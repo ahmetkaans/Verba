@@ -2,6 +2,11 @@
 
 What changed in Verba, in plain language. The newest change is at the top. Every commit adds one entry here: its date, a short title and two or three sentences about what was added or changed. The code in brackets is the commit's ID on GitHub, so you can open that exact version.
 
+## 2026-11-27
+
+### Regroup the grammar question method (documentation only)
+The grammar method in docs/QUESTION_METHOD.md is now grouped into planning, writing, testing and fixing faults, with repeated rules merged. The README notes how the question tools treat grammar drafts and adds the grammar tools self-test.
+
 ## 2026-11-26
 
 ### Add grammar quiz support and the grammar question method
