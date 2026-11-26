@@ -43,6 +43,7 @@ const CONFIG = {
   SCORE_MAX: 100,
   UNGRADED_TYPES: [],            // types that give/take no points (none since matching is graded)
   MC_OPTIONS: 4,
+  MC_MIN_OPTIONS: 2,             // grammar quizzes only: fewer options where no fair fourth one exists (vocabulary always has MC_OPTIONS)
   MC_MAX_SAME_POSITION_IN_A_ROW: 2, // correct answer never in the same position more often in a row
   MATCH_PAIRS: 4,
   MATCH_MIN_QUESTIONS: 2,        // matching quizzes have a variable length (see README.md)

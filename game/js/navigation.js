@@ -1,8 +1,8 @@
 /* js/navigation.js - screens, the path line, the button builder (with the gray "not finished" buttons), difficulty buttons, the same-duration switch
    Provides: breadcrumbParts, refreshBreadcrumb, markTopbarButton, showScreen, showScreenRaw, renderButtons, getQuestionSeconds, setSameDuration,
              renderDifficultyButtons, SCREEN_DEPTH
-   Needs: bhNavigate, walkerModalClosed, stopConfetti, stopWordAudio, clearQuizRun, HISTORY_SCREENS, vocabAccent, CONFIG, el, findById, savePref, state, $, t, getTopics, renderCategoryButtons,
-          renderTopicButtons, openUnfinishedConfirm, refreshSettings, startQuiz, ICONS, openLockedLevel */
+   Needs: typeName, bhNavigate, walkerModalClosed, stopConfetti, stopWordAudio, clearQuizRun, HISTORY_SCREENS, vocabAccent, CONFIG, el, findById, savePref, state, $, t, getTopics, renderCategoryButtons,
+          renderTopicButtons, renderTypeButtons, openUnfinishedConfirm, refreshSettings, startQuiz, ICONS, openLockedLevel */
 'use strict';
 /* =========================================================================
  * NAVIGATION / MENUS
@@ -15,7 +15,7 @@ function breadcrumbParts() {
     nav.level,
     nav.category ? t(`category.${nav.category}`) : null,
     nav.topic !== null ? getTopics(nav)[nav.topic] : null,
-    nav.type ? t(`type.${nav.type}`) : null,
+    nav.type ? typeName(nav.type, nav.category) : null,
     nav.difficulty ? `${t(`difficulty.${nav.difficulty}`)} (${t('secondsShort', { n: getQuestionSeconds() })})` : null,
   ];
 }
@@ -73,6 +73,7 @@ function showScreenRaw(name) {
   // These grids depend on the chosen level / category (the gray "not finished" buttons too): built each time they are shown.
   if (name === 'category') renderCategoryButtons();
   if (name === 'topic') renderTopicButtons();
+  if (name === 'type') renderTypeButtons();
   if (name === 'difficulty') renderDifficultyButtons();
   window.scrollTo(0, 0);
 }

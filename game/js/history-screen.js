@@ -4,7 +4,7 @@
              historyScore, historyTag, historyRow, appendHistoryRows, updateHistoryFooter, renderHistoryList, renderHistoryDetail,
              historyQuitRow, historyPlayAgain, updateHistoryQuitCount, refreshHistoryScreen, openHistory, closeHistory, openHistoryPlay,
              backToHistoryList, showMoreHistory, initHistory
-   Needs: CONFIG, el, fmt, englishText, questionSpan, noteText, state, $, t, ICONS, loadHistory, clearHistory, loadStats, resetStats, overallResult, overallBand,
+   Needs: typeName, CONFIG, el, fmt, englishText, questionSpan, noteText, state, $, t, ICONS, loadHistory, clearHistory, loadStats, resetStats, overallResult, overallBand,
           loadPref, savePref, currentTips, tipElement, showAllQuestions, updateViewPill, allCorrectCard, openModal, closeModal,
           showScreen, renderResultsContent, getTopics,
           quizIsReal, startQuiz */
@@ -52,7 +52,7 @@ function historyPath(p) {
 }
 
 function historyMeta(p) {
-  return `${t(`type.${p.type}`)} · ${t(`difficulty.${p.difficulty}`)}`;
+  return `${typeName(p.type, p.category)} · ${t(`difficulty.${p.difficulty}`)}`;
 }
 
 // The counts of the results screen: Correct, Misspelled / Partly correct (only when above 0), Incorrect, Skipped, Not answered.

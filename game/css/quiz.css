@@ -150,6 +150,8 @@
      the rest, and the pair badge sits on the top-right corner, so no text space is kept free for it.
      Wider screens: equal columns, badge inside the box on the right. */
   .match-columns { display: grid; grid-template-columns: auto 1fr; gap: var(--gap); margin-bottom: 16px; }
+  /* Grammar Matching has text on both sides (sentence halves): two equal columns, also on a phone */
+  .match-columns.halves { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .match-col { display: grid; gap: 10px; align-content: start; }
   .match-item { position: relative; min-height: 52px; padding: 10px 12px; text-align: left; overflow-wrap: anywhere; }
   .match-col:first-child .match-item { overflow-wrap: normal; }

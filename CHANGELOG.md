@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-26
 
+### Add grammar quiz support and the grammar question method
+The game now supports A1 Grammar quizzes: a topic pop-up, Correct or Incorrect questions, no half points in Fill, 2 to 4 options and two equal Matching columns. The question method has new rules for writing and checking grammar questions. No grammar questions or pop-up texts are in the game yet.
+
 ### Two-tier check gate and rule layout (documentation only)
 AGENTS.md and the full rules now separate the rules that need judgment from those a script enforces, with a reader-only checklist. A fast gate runs before a theme commit and a full gate must pass before any merge to main.
 

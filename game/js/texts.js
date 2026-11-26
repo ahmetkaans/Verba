@@ -1,5 +1,5 @@
 /* js/texts.js - the English and Turkish texts and the text function t()
-   Provides: t, LANGS, LANG_NAMES, I18N
+   Provides: t, typeName, LANGS, LANG_NAMES, I18N
    Needs: state */
 'use strict';
 /* =========================================================================
@@ -77,7 +77,7 @@ const I18N = {
     practiceTitle: 'What do you want to practice?', topicTitle: 'Choose a topic',
     typeTitle: 'Choose a question type', difficultyTitle: 'Choose a difficulty',
     'category.vocabulary': 'Vocabulary', 'category.grammar': 'Grammar',
-    'type.mc': 'Multiple Choice', 'type.fill': 'Fill in the Blanks', 'type.tf': 'True or False', 'type.match': 'Matching',
+    'type.mc': 'Multiple Choice', 'type.fill': 'Fill in the Blanks', 'type.tf': 'True or False', 'type.match': 'Matching', 'type.tfGrammar': 'Correct or Incorrect',
     'difficulty.easy': 'Easy', 'difficulty.medium': 'Medium', 'difficulty.hard': 'Hard', 'difficulty.veryhard': 'Very Hard',
     nextTag: 'Next', secondsShort: '{n}s',
     sameDuration: 'Same duration per question across all difficulty settings',
@@ -219,7 +219,7 @@ const I18N = {
     practiceTitle: 'Neyi çalışmak istiyorsun?', topicTitle: 'Bir konu seç',
     typeTitle: 'Bir soru türü seç', difficultyTitle: 'Bir zorluk seviyesi seç',
     'category.vocabulary': 'Kelime Bilgisi', 'category.grammar': 'Dil Bilgisi',
-    'type.mc': 'Çoktan Seçmeli', 'type.fill': 'Boşluk Doldurma', 'type.tf': 'Doğru veya Yanlış', 'type.match': 'Eşleştirme',
+    'type.mc': 'Çoktan Seçmeli', 'type.fill': 'Boşluk Doldurma', 'type.tf': 'Doğru veya Yanlış', 'type.match': 'Eşleştirme', 'type.tfGrammar': 'Doğru veya Yanlış',
     'difficulty.easy': 'Kolay', 'difficulty.medium': 'Orta', 'difficulty.hard': 'Zor', 'difficulty.veryhard': 'Çok Zor',
     nextTag: 'Sıradaki', secondsShort: '{n} sn',
     sameDuration: 'Tüm zorluk seviyelerinde soru başına aynı süre',
@@ -297,6 +297,11 @@ const I18N = {
     used: 'kullanıldı', notGraded: 'puanlanmıyor', questionNumber: 'Soru {n}.',
   },
 };
+
+// The name of a question type. In grammar topics True or False is called "Correct or Incorrect".
+function typeName(type, category) {
+  return t(type === 'tf' && category === 'grammar' ? 'type.tfGrammar' : `type.${type}`);
+}
 
 // The text for `key` in the chosen language (English if a Turkish text is missing). {name} is replaced from params.
 function t(key, params) {

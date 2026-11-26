@@ -6,7 +6,7 @@
              buildScenario, addManualPlay, setNewestPlayDaysAgo, describeTips, removeDemoData, initDemoData
    Needs: CONFIG, QUESTION_BANK, state, findById, getQuestions, prepareQuiz, getTopics, buildPlayRecord, buildQuitRecord, newPlayId,
           HISTORY_KEY, STATS_KEY, loadHistory, saveHistory, loadStats, saveStats, statsFromPlays, recordStats, overallResult,
-          countPlaysToReview, tipsFor, currentTips, tipKey, tipText, openHistory */
+          countPlaysToReview, tipsFor, currentTips, tipKey, tipText, openHistory, tfLabels */
 'use strict';
 /* =========================================================================
  * DEMO DATA (HIDDEN TEST BUTTONS)  (README.md, "Testing", "Hidden test buttons")
@@ -22,7 +22,7 @@ const demoPick = (list) => list[Math.floor(Math.random() * list.length)];
 
 function demoWrongAnswer(q) {
   if (q.type === 'mc') return q.options.find((option, i) => i !== q.answer);
-  if (q.type === 'tf') return q.answer ? 'False' : 'True';
+  if (q.type === 'tf') return tfLabels(q)[q.answer ? 1 : 0];
   if (q.type === 'fill') return q.bank.find((word) => word !== q.answer) || '-';
   return 'wrong pairing';
 }
@@ -54,7 +54,7 @@ function makeDemoPlay() {
     const roll = Math.random();
     if (roll < 0.6) {
       Object.assign(rec, { status: 'incorrect', points: -CONFIG.POINTS_INCORRECT, userAnswer: demoWrongAnswer(q) });
-    } else if (roll < 0.7 && q.type === 'fill' && q.answer.length > CONFIG.SPELL_EXACT_MAX_LENGTH) {
+    } else if (roll < 0.7 && q.type === 'fill' && !q.grammar && q.answer.length > CONFIG.SPELL_EXACT_MAX_LENGTH) {
       const typed = q.answer.slice(0, -1);
       Object.assign(rec, { status: 'partial', points: CONFIG.POINTS_CORRECT * CONFIG.FILL_MISSPELLED_SHARE, userAnswer: typed, note: { key: 'spellingWarning', params: { answer: q.answer, typed } } });
     } else if (roll < 0.85) {

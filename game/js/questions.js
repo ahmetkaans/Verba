@@ -1,6 +1,7 @@
 /* js/questions.js - the quiz key, which parts have real questions, getting and shuffling questions, lorem questions, checking a typed Fill answer
    Provides: quizKey, hasRealQuizzes, isInUnfinished, quizIsReal, getQuestions, generateLoremQuestions, prepareQuiz,
-             orderQuestions, balancedPositions, editDistance, normalizeAnswer, fillAnswers, alsoCorrectForms, judgeFill, questionText, correctAnswerText
+             orderQuestions, balancedPositions, runTooLong, mcPositions, editDistance, normalizeAnswer, fillAnswers, alsoCorrectForms, judgeFill,
+             tfLabels, questionText, correctAnswerText
    Needs: CONFIG, hashString, mulberry32, makeLorem, QUESTION_BANK, fillBefore, fillAfter */
 'use strict';
 /* =========================================================================
@@ -92,14 +93,17 @@ function generateLoremQuestions(nav) {
  * - fill: bank order shuffled.
  * - match: the pairs (the left column) are shuffled, then the right-side order is shuffled, never the same order as
  *          the left side. Sets q.rightOrder.
+ * - grammar quizzes (the key's category): every copy also gets q.grammar = true (judgeFill, tfLabels, the Matching columns).
+ *          A grammar Multiple Choice question may have fewer than MC_OPTIONS options (mcPositions).
  */
 function prepareQuiz(questions, key, seed) {
   const L = makeLorem(mulberry32(seed === undefined ? hashString(`shuffle|${key}`) : seed));
   const asked = orderQuestions(questions, L);
-  const mcCount = asked.filter((q) => q.type === 'mc').length;
-  const positions = balancedPositions(mcCount, CONFIG.MC_OPTIONS, CONFIG.MC_MAX_SAME_POSITION_IN_A_ROW, L);
+  const positions = mcPositions(asked.filter((q) => q.type === 'mc').map((q) => q.options.length), L);
+  const grammar = key.split('|')[1] === 'grammar' ? { grammar: true } : {};
   let mcIndex = 0;
-  return asked.map((q) => {
+  return asked.map((stored) => {
+    const q = { ...stored, ...grammar };
     if (q.type === 'mc') {
       const [correct, ...wrong] = q.options;
       const options = L.shuffle(wrong);
@@ -145,10 +149,28 @@ function orderQuestions(questions, L) {
 
 function balancedPositions(count, slots, maxRun, L) {
   const list = Array.from({ length: count }, (_, i) => i % slots);
-  const runTooLong = (arr) => arr.some((_, i) => i >= maxRun && arr.slice(i - maxRun, i + 1).every((v) => v === arr[i]));
   let order = L.shuffle(list);
-  for (let tries = 0; tries < 200 && runTooLong(order); tries++) order = L.shuffle(list);
+  for (let tries = 0; tries < 200 && runTooLong(order, maxRun); tries++) order = L.shuffle(list);
   return order;
+}
+
+// True when one position comes more than maxRun times in a row.
+function runTooLong(arr, maxRun) {
+  return arr.some((_, i) => i >= maxRun && arr.slice(i - maxRun, i + 1).every((v) => v === arr[i]));
+}
+
+// The answer position of each Multiple Choice question. optionCounts = the number of options of each question, in the
+// order asked. Positions are balanced among the questions with the same number of options, so a position always has a
+// button. When every question has the same number (every vocabulary quiz) this is one call of balancedPositions().
+function mcPositions(optionCounts, L) {
+  const max = CONFIG.MC_MAX_SAME_POSITION_IN_A_ROW;
+  let positions = [];
+  for (let tries = 0; tries < 200; tries++) {
+    const bySize = new Map([...new Set(optionCounts)].map((n) => [n, balancedPositions(optionCounts.filter((c) => c === n).length, n, max, L)]));
+    positions = optionCounts.map((n) => bySize.get(n).shift());
+    if (!runTooLong(positions, max)) break;
+  }
+  return positions;
 }
 
 // Spelling: optimal string alignment distance (insert, delete, replace, or swap of two neighbors = 1).
@@ -193,7 +215,8 @@ function judgeFill(input, q) {
   const answers = fillAnswers(q);
   const others = q.bank.map(normalizeAnswer).filter((w) => !answers.includes(w));
   if (answers.includes(typed)) return 'correct';
-  if (others.includes(typed)) return 'incorrect';
+  // Grammar: only an exact accepted form scores. A close spelling is often the wrong grammar form (play / plays).
+  if (q.grammar || others.includes(typed)) return 'incorrect';
   // Misspelled = close to ONE accepted form and strictly closer to it than to every wrong bank word.
   const misspelled = answers.some((answer) => {
     if (answer.length <= CONFIG.SPELL_EXACT_MAX_LENGTH) return false; // very short answers (hi, oh, one, six) must be exact: one wrong letter often makes another real word
@@ -204,6 +227,11 @@ function judgeFill(input, q) {
   return misspelled ? 'misspelled' : 'incorrect';
 }
 
+// The two True or False answers, the "yes" one first. A grammar quiz asks whether the sentence is right (A1 words).
+function tfLabels(q) {
+  return q.grammar ? ['Yes', 'No'] : ['True', 'False'];
+}
+
 function questionText(q) {
   if (q.type === 'fill') return `${fillBefore(q.before)}___${fillAfter(q.after)}`;
   return q.prompt;
@@ -211,7 +239,7 @@ function questionText(q) {
 
 function correctAnswerText(q) {
   if (q.type === 'mc') return q.options[q.answer];
-  if (q.type === 'tf') return q.answer ? 'True' : 'False';
+  if (q.type === 'tf') return tfLabels(q)[q.answer ? 0 : 1];
   if (q.type === 'fill') return q.answer;
   if (q.type === 'match') return q.pairs.map((p) => `${p.left} → ${p.right}`).join('; ');
   return '';

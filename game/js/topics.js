@@ -1,5 +1,5 @@
 /* js/topics.js - topic names, credits, the two lists the data files fill, lorem words, icons
-   Provides: getTopics, DEFAULT_TOPICS, TOPICS_BY_SECTION, CREDITS, VOICE_LINKS, QUESTION_BANK, GLOSSARY, LOREM_WORDS, ICONS
+   Provides: getTopics, DEFAULT_TOPICS, TOPICS_BY_SECTION, CREDITS, VOICE_LINKS, QUESTION_BANK, GLOSSARY, LOREM_WORDS, ICONS, GRAMMAR
    Needs: GAME_DATA, CONFIG */
 'use strict';
 /* =========================================================================
@@ -103,6 +103,7 @@ const VOICE_LINKS = [
 // Real questions and the glossary come from the files of data/ (loaded before this script, see index.html).
 const QUESTION_BANK = GAME_DATA.questions;
 const GLOSSARY = GAME_DATA.glossary;
+const GRAMMAR = GAME_DATA.grammar;   // grammar pop-ups, key "level|grammar|topic" (data/grammar/)
 
 const LOREM_WORDS = Array.from(new Set((
   'lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et ' +

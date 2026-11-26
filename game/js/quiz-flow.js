@@ -1,9 +1,10 @@
-/* js/quiz-flow.js - starting a quiz, the words pop-up, one question, answering, quitting
+/* js/quiz-flow.js - starting a quiz, the words pop-up (grammar quizzes: the grammar pop-up), one question, answering, quitting
    Provides: startQuiz, questionTargets, quizTargetWords, glossarySenses, testedSenseIndex, wordRow, openWordPreview, currentQuestion, currentRecord,
              renderQuestion, updateScoreDisplay, submitAnswer, goNext, skipQuestion, requestQuit
    Needs: CONFIG, wordAudioButton, el, fmt, englishText, noteText, hashString, mulberry32, makeLorem, state, $, playSound, t, GLOSSARY,
           quizKey, getQuestions, prepareQuiz, correctAnswerText, showScreen, getQuestionSeconds, openModal,
-          closeModal, startTimer, resumeTimer, pauseTimer, stopTimer, renderFillTap, RENDERERS, showResults, sinkWalker, saveQuizRun, newPlayId */
+          closeModal, startTimer, resumeTimer, pauseTimer, stopTimer, renderFillTap, RENDERERS, showResults, sinkWalker, saveQuizRun, newPlayId,
+          openGrammarPopup */
 'use strict';
 /* =========================================================================
  * QUIZ FLOW
@@ -38,7 +39,7 @@ function startQuiz() {
     ui: {},                                     // per-question renderer state
   };
   showScreen('quiz');
-  // The "Words in this game" pop-up comes first (also on Retry); the timer starts when it closes.
+  // The pop-up comes first (also on Retry): "Words in this game", or the grammar pop-up. The timer starts when it closes.
   $('#quiz-question').replaceChildren();
   $('#quiz-feedback').hidden = true;
   $('#quiz-next').hidden = true;
@@ -115,6 +116,13 @@ function wordRow(word, senses, used, key) {
 }
 
 function openWordPreview(start) {
+  // The arrow leaves before the quiz begins: same place as Quit, the Difficulty screen (nothing was answered yet).
+  // The browser's Back button does the same.
+  const leave = () => { closeModal(); state.quiz = null; showScreen('difficulty'); };
+  if (state.nav.category === 'grammar') {   // grammar topics have no word list
+    openGrammarPopup(start, leave);
+    return;
+  }
   const level = state.nav.level;
   const key = quizKey(state.nav);
   let anyStar = false;
@@ -129,10 +137,8 @@ function openWordPreview(start) {
     title: t('wordsTitle'),
     body,
     buttons: [{ label: t('start'), primary: true, onClick: start }],
-    // The arrow leaves before the quiz begins: same place as Quit, the Difficulty screen (nothing was answered yet)
-    onBack: () => { closeModal(); state.quiz = null; showScreen('difficulty'); },
-    // The browser's Back button does the same as the arrow
-    onDismiss: () => { closeModal(); state.quiz = null; showScreen('difficulty'); },
+    onBack: leave,
+    onDismiss: leave,
   });
 }
 
