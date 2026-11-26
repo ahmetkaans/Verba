@@ -2,6 +2,11 @@
 
 What changed in Verba, in plain language. The newest change is at the top. Every commit adds one entry here: its date, a short title and two or three sentences about what was added or changed. The code in brackets is the commit's ID on GitHub, so you can open that exact version.
 
+## 2026-11-26
+
+### Two-tier check gate and rule layout (documentation only)
+AGENTS.md and the full rules now separate the rules that need judgment from those a script enforces, with a reader-only checklist. A fast gate runs before a theme commit and a full gate must pass before any merge to main.
+
 ## 2026-11-25
 
 ### Lock the A1 Grammar part behind the developer password
