@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-27
 
+### Move the question docs out of README (documentation only)
+The question types, question bank, content method and review workflow sections now live in four docs/QUESTION_*.md files. Pointers are updated and the README has a new Where things are table. No file in game/ changed.
+
 ### Move the check script guide to its own doc (documentation only)
 The README section Check script is now docs/CHECK_SCRIPT.md, with the same text. Pointers lead to the new file, and the file map check also reads it for stale names.
 
