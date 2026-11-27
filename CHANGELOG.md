@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-27
 
+### Rewrite the question bank doc (documentation only)
+docs/QUESTION_BANK.md now has a table of written themes and short lines; the history moved to docs/archive/QUESTION_BANK_HISTORY.md. The digit rule now counts for every level and for grammar questions too, never forced.
+
 ### Rewrite the question types doc (documentation only)
 docs/QUESTION_TYPES.md has shorter lines, a table for the extra question fields and a result table for typed Fill in the Blanks; dates and old wording moved to docs/archive/QUESTION_TYPES_HISTORY.md. It now says the stored shapes shown are the vocabulary ones.
 

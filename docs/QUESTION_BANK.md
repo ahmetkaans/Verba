@@ -2,39 +2,153 @@
 
 ## Content (questions)
 
-**Written so far:** A1 Vocabulary, Greetings and Feelings (pilot theme, plan approved 2026-10-31): all 16 quizzes (4 question types × 4 difficulties), with glossary entries for all 34 words of the theme. **Numbers and Amounts** (topic index 1; plan approved 2026-11-01): all 16 quizzes are written (Multiple Choice, Fill in the Blanks and True or False with 8 questions each, Matching with 2 questions; 104 questions, owner-reviewed). Its glossary has meanings for all 41 words (digits are used in the meanings of number words, approved by the owner 2026-11-01). Matching meanings mix real situations, digits in a real place (page 15, room 18), order ("the number after 89") and three sums for the big numbers (sixteen, thousand, million), which the owner approved on 2026-11-01 because the A1 list has no real-life word for them. **People and Family** (topic index 2; plan approved 2026-11-11, owner-reviewed, written 2026-11-11): **all 16 quizzes are written** (Multiple Choice, Fill in the Blanks and True or False with 8 questions each, Matching with 2 questions; 104 questions), with glossary meanings for all 50 words of the plan. The Matching meanings say how a word relates to *you* or to a named person ("the woman who has you as her child", "the man that Anna is married to"), so that no meaning can fit two words of its question; words that overlap in real life (*baby* with *brother* or *sister*, *adult* with *parent*) are in different questions. *brother* and *sister* share an Easy question, and *adult* and *teenager* a Very Hard one, on purpose (their meanings use different ages and genders). A Fill question of Very Hard has an `accept` list (*blond* / *blonde*). **School and Classroom** (topic index 3; plan approved 2026-11-11, owner-reviewed, written 2026-11-12): **all 16 quizzes are written** (104 questions), with glossary meanings for 45 of the plan's words (the hardest ones were left out on purpose, as the owner allowed). A word with several meanings (*class*, *hard*) has one test per meaning; the Fill question for *dialogue* has an `accept` list (*dialog*). **Time and Dates** (topic index 4; plan approved 2026-11-13, owner-reviewed, written 2026-11-13): **all 16 quizzes are written** (Multiple Choice, Fill in the Blanks and True or False with 8 questions each, Matching with 3 questions; 108 questions), with glossary meanings for the 52 words that had none (*second, half, quarter* and *birthday* reuse their old meanings). Months and days use one-step clues (order, counting days, famous dates); the holiday names (*Halloween, April Fools' Day, New Year's Day*) are used only where they help. The *weekend* meaning names no country and no days ("the days at the end of the week when many people do not work or go to school"), so no question says which days they are (owner, 2026-11-13). The Fill answer *o'clock* is also accepted as *oclock* (`normalizeAnswer`). **Home and Daily Routine, Food and Drink, and Clothes and Colors** (topic indexes 5, 6 and 7; the three plans were approved together on 2026-11-15, the questions were drafted, audited and reviewed as one batch and written together on 2026-11-15): **all 48 quizzes are written** (Home 104 questions, Food 108, Clothes 104), with 126 new glossary meanings (41, 54 and 31). Matching has 2 questions in Home and in Clothes and 3 in Food, and every Matching question was grouped so that no near words (for example *breakfast / lunch / dinner*, *coat / jacket*) share a question. *breakfast, lunch, dinner* and *cook* are the daily routine in Home and the food in Food; *orange* is the fruit in Food and the color in Clothes; *light* is the noun in Home and the adjective in Clothes. *beer* and *wine* are used like any other word, in sentences about adults (owner, 2026-11-15). The color questions give one object whose color never changes (the ocean, a tomato, snow, milk); *pink* is "the color of a pig" and "a light red color", *purple* and *green* use "between red and blue" and "between yellow and blue" in Matching, because the owner did not accept "red and white together" (2026-11-15), and the wrong options of a color question are never colors. **Town and Shopping, Free Time and Sports, and Body and Health** (topic indexes 8, 9 and 10; the three plans were approved together on 2026-11-16, the questions were drafted, audited twice and reviewed as one batch and written together on 2026-11-16): **all 48 quizzes are written** (Town and Shopping 107 questions with 3-3-3-2 Matching questions, Free Time and Sports 112 with 4 Matching questions at every difficulty, Body and Health 104 with 2 and every one of its 32 words tested in all four question types), with 132 new glossary meanings (53, 60 and 19; the pop-up of *order* now covers stores as well as restaurants, and *club* covers a group as well as a place). *shop, park, cost, change, order, show, practice, interest, sound, match, dance, paint, favorite, back* and *exercise* have one test for each of their word types, and *match* has both its noun (a game) and its verb (to look good with something else). The five positive adjectives (*amazing, awesome, fantastic, wonderful, cool*) are never together in an option list, a bank or a Matching question, and the dollar, the pound and the euro are told with New York, London and Paris and Berlin (*United States* is not an A1 word). *football* is only "two teams and a ball"; *bar* is a place where adults have a beer or a wine (owner, 2026-11-15). The meanings of *building, hobby* and *activity* are group names ("the word for things like ..."), kept as they are by the owner (2026-11-16). **Nature and Animals, Travel and the World, and Jobs and Technology** (topic indexes 11, 12 and 13; the three plans were approved together on 2026-11-21; drafted with the 2026-11-21 drafting changes, helper-reviewed once each with 3 of 3 planted questions caught, owner-reviewed and written together on 2026-11-21): **all 48 quizzes are written** (Nature and Animals 104 questions with 2 Matching questions at every difficulty, Travel and the World 107 with 3-3-3-2, Jobs and Technology 107 with 3-3-3-2; 1,481 questions in 224 quizzes in all), with 126 glossary entries from the drafts (122 new words and 4 replaced entries). **Words with several meanings** now carry tagged meanings (`"for"`, see `docs/DECISIONS.md`, 2026-11-21): *chicken* (food in theme 6, animal in 11), *mouse* (animal in 11, computer mouse in 13), *letter* and *text* (theme 3 and theme 13), *miss* (feel sad in theme 0, be too late for a bus in 0 and 12), and, from the earlier data, *class* (group and lesson, theme 3) and *lose* (a game and a lost thing, theme 9). Weak wrong options (*door, hat, kitchen*) were used at Hard and Very Hard where a closer word could also be right (A1 only, owner 2026-11-21); the directions *north, south, east, west* are never options together. **Learning and Ideas (theme 14, written 2026-11-23):** 107 questions in 16 quizzes (Matching 3-3-3-2), 1,588 questions in 240 quizzes in all, with 51 new glossary entries and changes to three older ones (*form*: the verb is now "to make a line or a group"; *match*: the old verb meaning is tagged `["9"]` and the new one `["14"]`; *right*: the old adjective is tagged `["12"]` and the new adjective "good because it has no mistakes" `["14"]`; the adverb meanings of *right* and *left* are now "to the hand that most people (do not) write with", no "toward", owner 2026-11-23). It was drafted, self-audited, helper-reviewed (second run trusted) and reviewed by the owner before writing; weak Hard and Very Hard wrong options were accepted by the owner (A1 only). **A2 Vocabulary, Food and Cooking** (topic index 3, the pilot of `docs/QUESTION_METHOD.md`; plan approved 2026-11-23): 16 quizzes and 104 questions (8 per Multiple Choice, Fill and True or False quiz; 2 Matching questions per quiz) with 36 glossary entries in `data/glossary/a2.js`; the 15 A2 theme names are in `TOPICS_BY_SECTION['A2|vocabulary']`; drafted, self-audited, helper-reviewed (trusted, 11 real findings fixed); owner review pending when written. **Shopping and Money** (topic index 4; plan approved 2026-11-24; the first theme made with the blueprint solver): 16 quizzes and 104 questions in `data/questions/a2-vocabulary-04-shopping-and-money.js`, 31 new glossary entries in `data/glossary/a2.js` (the five words shared with Food and Cooking keep their Food meanings); blueprint, self-audit, helper review (trusted, 3 of 3 planted questions caught; 6 findings kept) and the owner's review done before writing. **A2 Vocabulary themes 2 to 8 are in the game** (topic indexes: Home and Household, Food and Cooking, Shopping and Money, Clothes and Appearance, Health and Body, School and Learning, Work and Careers). Everything else is still lorem.
+- The question check script has its own doc: `docs/CHECK_SCRIPT.md`, "Check script" (commands, the checks, known warnings, changing it).
+- Counts, the line of each quiz and where a word is used: `.gitignore/tools/bank_index.py`.
 
-- **Question bank:** one file per theme in `game/data/questions/`, named level, category, topic number and topic name in lower case (for example `a1-vocabulary-00-greetings-and-feelings.js`), each one a single call `Object.assign(GAME_DATA.questions, { ...JSON... });`. `data/start.js` creates the empty lists (`GAME_DATA.questions`, `GAME_DATA.glossary` and `GAME_DATA.grammar`), the page loads the data files with script tags before the code files, and `js/topics.js` reads the lists into the constants `QUESTION_BANK` and `GLOSSARY` (a broken file stops the whole script, which the play-through test and the check script catch). The part inside the call is JSON, not a JS object, so the check script can read it. **To add a theme:** add its file, its script tag in `game/index.html` and its row in the Data file table of the file map.
-- **Glossary:** one file per level in `game/data/glossary/` (for example `a1.js`), written as `Object.assign(GAME_DATA.glossary, { ... });` with the JSON inside. Shape: `{ "A1": { "banana": { "type": "noun", "meaning": "a long yellow fruit" }, "drink": [ { "type": "noun", "meaning": "…" }, { "type": "verb", "meaning": "…" } ] } }`, keys in lower case. **One entry per tested word per level.** An entry is one sense (object) or a list of senses: **one sense per word type**, and **more than one sense of a type** when themes or quizzes test different meanings of the word (owner, 2026-11-21, see `docs/DECISIONS.md`). Such a sense carries `"for": ["11"]` (a list of quiz-key prefixes after `<LEVEL>|vocabulary|`: `"3"` = a whole theme, `"3|tf"` = its True or False quizzes, `"0|fill|veryhard"` = one quiz); a sense without `for` belongs to every quiz, and for a quiz the sense with the most exact matching prefix is the tested one. The check script (check 23), the pop-up and the Word list all read `for`.
-- **Grammar topics** (owner, 2026-11-26): no glossary and no word list. A question's `target` is the tested form (*am*, *is*, *are*). A Multiple Choice question may have fewer than 4 options (at least `MC_MIN_OPTIONS`). A True or False `answer` of `true` means the sentence is right, and its `explanation` shows the correct sentence. Questions go in `data/questions/` like any theme.
-- **Grammar pop-ups:** one file per level in `game/data/grammar/`, `Object.assign(GAME_DATA.grammar, { ... });` with the JSON inside, one entry per topic: `{"A1|grammar|0": {"use": "…", "pattern": {"type": "table", "head": ["…"], "rows": [["…"]]}, "examples": ["I *am* here.", "…"], "watchOut": {"wrong": "…", "right": "…"}}}`. Stars make words bold. The only pattern type so far is `table`. The texts are English only. A topic with no entry shows a lorem ipsum pop-up. Keep it short: it must fit a phone screen without scrolling.
-- **Which type a quiz uses:** when a tested word has more than one word type in the glossary, its question says which one it uses: `targetType` on Multiple Choice / Fill in the Blanks / True or False questions, `type` on a Matching pair (e.g. `{ "left": "drink", "right": "…", "type": "verb" }`). The pop-up marks the tested meaning of that type with `*` (since 2026-11-21; it used to underline the type).
+### Written so far
+
+Everything not listed here is still lorem ipsum. Every Multiple Choice, Fill in the Blanks and True or False quiz has 8 questions; each theme has 16 quizzes.
+"Matching" is the number of Matching questions at Easy-Medium-Hard-Very Hard.
+
+| Level | Index | Vocabulary theme | Questions | Matching |
+|---|---|---|---|---|
+| A1 | 0 | Greetings and Feelings (pilot) | 104 | 2-2-2-2 |
+| A1 | 1 | Numbers and Amounts | 104 | 2-2-2-2 |
+| A1 | 2 | People and Family | 104 | 2-2-2-2 |
+| A1 | 3 | School and Classroom | 104 | 2-2-2-2 |
+| A1 | 4 | Time and Dates | 108 | 3-3-3-3 |
+| A1 | 5 | Home and Daily Routine | 104 | 2-2-2-2 |
+| A1 | 6 | Food and Drink | 108 | 3-3-3-3 |
+| A1 | 7 | Clothes and Colors | 104 | 2-2-2-2 |
+| A1 | 8 | Town and Shopping | 107 | 3-3-3-2 |
+| A1 | 9 | Free Time and Sports | 112 | 4-4-4-4 |
+| A1 | 10 | Body and Health | 104 | 2-2-2-2 |
+| A1 | 11 | Nature and Animals | 104 | 2-2-2-2 |
+| A1 | 12 | Travel and the World | 107 | 3-3-3-2 |
+| A1 | 13 | Jobs and Technology | 107 | 3-3-3-2 |
+| A1 | 14 | Learning and Ideas | 107 | 3-3-3-2 |
+| A2 | 2 | Home and Household | 104 | 2-2-2-2 |
+| A2 | 3 | Food and Cooking (the pilot of `docs/QUESTION_METHOD.md`) | 104 | 2-2-2-2 |
+| A2 | 4 | Shopping and Money (the first theme made with the blueprint solver) | 104 | 2-2-2-2 |
+| A2 | 5 | Clothes and Appearance | 104 | 2-2-2-2 |
+| A2 | 6 | Health and Body | 104 | 2-2-2-2 |
+| A2 | 7 | School and Learning | 111 | 4-4-4-3 |
+| A2 | 8 | Work and Careers | 108 | 3-3-3-3 |
+
+- The 15 A2 theme names are in `TOPICS_BY_SECTION['A2|vocabulary']`.
+- A word shared by two themes of a level keeps one glossary entry. The five words A2 Shopping and Money shares with Food and Cooking keep their Food meanings.
+- A1 School and Classroom has glossary meanings for 45 of its plan's words: the hardest ones were left out on purpose (owner).
+
+### Choices kept in written themes
+
+Keep these when you change a written A1 theme.
+
+**Matching**
+
+- People and Family: the meanings say how a word relates to *you* or to a named person ("the woman who has you as her child", "the man that Anna is married to"), so that no meaning can fit two words of its question.
+- Words that overlap in real life (*baby* with *brother* or *sister*, *adult* with *parent*) are in different questions. *brother* and *sister* share an Easy question, and *adult* and *teenager* a Very Hard one, on purpose (their meanings use different ages and genders).
+- Near words (*breakfast / lunch / dinner*, *coat / jacket*) never share a question.
+- Numbers and Amounts: the meanings mix real situations, digits in a real place (page 15, room 18), order ("the number after 89") and three sums for sixteen, thousand and million (owner; the A1 list has no real-life word for them). Digits are used in the glossary meanings of number words (owner).
+- *building, hobby* and *activity*: the meanings are group names ("the word for things like ..."), kept as they are (owner).
+
+**Words and options**
+
+- A word with several meanings (*class*, *hard*) has one test per meaning.
+- *shop, park, cost, change, order, show, practice, interest, sound, match, dance, paint, favorite, back* and *exercise* have one test for each of their word types; *match* has both its noun (a game) and its verb (to look good with something else).
+- *breakfast, lunch, dinner* and *cook* are the daily routine in Home and the food in Food; *orange* is the fruit in Food and the color in Clothes; *light* is the noun in Home and the adjective in Clothes.
+- *amazing, awesome, fantastic, wonderful* and *cool* are never together in an option list, a bank or a Matching question.
+- *north, south, east* and *west* are never options together.
+- *beer* and *wine* are used like any other word, in sentences about adults (owner). *bar* is a place where adults have a beer or a wine (owner).
+- *football* is only "two teams and a ball".
+- The dollar, the pound and the euro are told with New York, London and Paris and Berlin (*United States* is not an A1 word).
+- Weak wrong options (*door, hat, kitchen*) are used at some Hard and Very Hard questions where a closer word could also be right (A1 only, owner).
+
+**Colors**
+
+- A color question gives one object whose color never changes (the ocean, a tomato, snow, milk), and its wrong options are never colors.
+- *pink* is "the color of a pig" and "a light red color"; *purple* and *green* use "between red and blue" and "between yellow and blue" in Matching (the owner did not accept "red and white together").
+
+**Time**
+
+- Months and days use one-step clues (order, counting days, famous dates). The holiday names (*Halloween, April Fools' Day, New Year's Day*) are used only where they help.
+- The *weekend* meaning names no country and no days ("the days at the end of the week when many people do not work or go to school"), so no question says which days they are (owner).
+
+**Accepted spellings:** *blond* / *blonde* (People and Family, Fill Very Hard) and *dialogue* / *dialog* (School and Classroom) through `accept`; *o'clock* also as *oclock* (`normalizeAnswer`).
+
+**Words with several meanings** carry tagged meanings (`"for"`, see `docs/DECISIONS.md`):
+
+| Word | Meanings (theme index) |
+|---|---|
+| *chicken* | food (6), animal (11) |
+| *mouse* | animal (11), computer mouse (13) |
+| *letter*, *text* | themes 3 and 13 |
+| *miss* | feel sad (0), be too late for a bus (0 and 12) |
+| *class* | group and lesson (3) |
+| *lose* | a game and a lost thing (9) |
+| *form* | the verb is "to make a line or a group" |
+| *match* | the old verb meaning is tagged `["9"]`, the new one `["14"]` |
+| *right* | the old adjective is tagged `["12"]`, "good because it has no mistakes" `["14"]` |
+
+The adverb meanings of *right* and *left* are "to the hand that most people (do not) write with", with no "toward" (owner).
+The pop-up of *order* covers stores as well as restaurants, and *club* covers a group as well as a place.
+
+### Files, keys and shapes
+
+- **Question bank:** one file per theme in `game/data/questions/`, named level, category, topic number and topic name in lower case (for example `a1-vocabulary-00-greetings-and-feelings.js`).
+  - Each file is a single call `Object.assign(GAME_DATA.questions, { ...JSON... });`. The part inside the call is JSON, not a JS object, so the check script can read it.
+  - `data/start.js` creates the empty lists (`GAME_DATA.questions`, `GAME_DATA.glossary` and `GAME_DATA.grammar`). The page loads the data files with script tags before the code files.
+  - `js/topics.js` reads the lists into the constants `QUESTION_BANK` and `GLOSSARY`. A broken file stops the whole script, which the play-through test and the check script catch.
+  - **To add a theme:** add its file, its script tag in `game/index.html` and its row in the Data file table of the file map.
+- **Glossary:** one file per level in `game/data/glossary/` (for example `a1.js`), written as `Object.assign(GAME_DATA.glossary, { ... });` with the JSON inside.
+  - Shape: `{ "A1": { "banana": { "type": "noun", "meaning": "a long yellow fruit" }, "drink": [ { "type": "noun", "meaning": "…" }, { "type": "verb", "meaning": "…" } ] } }`, keys in lower case.
+  - **One entry per tested word per level.** An entry is one sense (object) or a list of senses.
+  - **One sense per word type**, and **more than one sense of a type** when themes or quizzes test different meanings of the word (owner, see `docs/DECISIONS.md`).
+  - Such a sense carries `"for": ["11"]`: a list of quiz-key prefixes after `<LEVEL>|vocabulary|`. `"3"` = a whole theme, `"3|tf"` = its True or False quizzes, `"0|fill|veryhard"` = one quiz.
+  - A sense without `for` belongs to every quiz. For a quiz, the sense with the most exact matching prefix is the tested one.
+  - The check script (check 23), the pop-up and the Word list all read `for`.
+- **Grammar topics** (owner): no glossary and no word list. Questions go in `data/questions/` like any theme.
+  - A question's `target` is the tested form (*am*, *is*, *are*).
+  - A Multiple Choice question may have fewer than 4 options (at least `MC_MIN_OPTIONS`).
+  - A True or False `answer` of `true` means the sentence is right, and its `explanation` shows the correct sentence.
+- **Grammar pop-ups:** one file per level in `game/data/grammar/`, `Object.assign(GAME_DATA.grammar, { ... });` with the JSON inside, one entry per topic:
+  `{"A1|grammar|0": {"use": "…", "pattern": {"type": "table", "head": ["…"], "rows": [["…"]]}, "examples": ["I *am* here.", "…"], "watchOut": {"wrong": "…", "right": "…"}}}`
+  - Stars make words bold. The only pattern type so far is `table`. The texts are English only.
+  - A topic with no entry shows a lorem ipsum pop-up. Keep it short: it must fit a phone screen without scrolling.
+- **Which type a quiz uses:** when a tested word has more than one word type in the glossary, its question says which one it uses: `targetType` on Multiple Choice / Fill in the Blanks / True or False questions, `type` on a Matching pair (e.g. `{ "left": "drink", "right": "…", "type": "verb" }`). The pop-up marks the tested meaning of that type with `*`.
 - **Key:** `level|category|topicIndex|type|difficulty` (e.g. `A1|vocabulary|0|mc|easy`); difficulty ids: `easy`, `medium`, `hard`, `veryhard`. Each difficulty has its own questions.
 - `getQuestions(nav)`: Multiple Choice, Fill and True or False need at least 8 questions (the first 8 are used); Matching uses all of its questions (at least 2). Otherwise `generateLoremQuestions(nav)` creates placeholders in the same stored shapes (lorem Matching: 2–4 questions; lorem True or False: 4 true, 4 false).
 - Lorem questions use a seeded RNG (`hashString` + `mulberry32`) keyed by the quiz key, so the same quiz always produces the same questions (Retry repeats the exact quiz).
-- The question check script has its own doc: `docs/CHECK_SCRIPT.md`, "Check script" (commands, the checks, known warnings, changing it).
 
 ### A1 word lists
 
 Both files are in the private `.gitignore/` folder, which is never uploaded to GitHub (see AGENTS.md rule 8). For A1 questions, read **only `ORG_A1_WORDS.md`**.
 
-- **`.gitignore/words/A1_WORDS.md`**: the original list of every word considered A1 (901 entries), from a trusted source, with its A1 word types and its higher-level uses. **Never change this file.** `A1_WORDS.md` should be read only when you work on creating a file in the same format as `ORG_A1_WORDS.md` (for example for another level), just to understand how the original word file is turned into a useful file for AI, or when the owner asks you to. Everything in it is already in `ORG_A1_WORDS.md`.
-- **`.gitignore/words/ORG_A1_WORDS.md`**: the file to use for all A1 work. It holds the full A1 list with word types ("A1 word types (full list)" at the end) and splits the words into three categories, each word in exactly one category (but possibly in several vocabulary themes or grammar topics inside it):
+- **`.gitignore/words/A1_WORDS.md`**: the original list of every word considered A1 (901 entries), from a trusted source, with its A1 word types and its higher-level uses.
+  - **Never change this file.** Everything in it is already in `ORG_A1_WORDS.md`.
+  - `A1_WORDS.md` should be read only when you work on creating a file in the same format as `ORG_A1_WORDS.md` (for example for another level), to understand how the original word file is turned into a useful file for AI, or when the owner asks you to.
+- **`.gitignore/words/ORG_A1_WORDS.md`**: the file to use for all A1 work. It holds the full A1 list with word types ("A1 word types (full list)" at the end) and splits the words into three categories. Each word is in exactly one category (but possibly in several vocabulary themes or grammar topics inside it):
   1. **Vocabulary**: words tested for their meaning, grouped into 15 vocabulary themes of about 32–68 words each, in the same order as the game's A1 Vocabulary themes (`TOPICS_BY_SECTION['A1|vocabulary']`).
   2. **Grammar**: words tested for their grammar function, grouped by grammar topic (the game's 21 A1 grammar topics in order, plus other A1 grammar points that are not game topics yet).
   3. **Both**: words especially needed to build meaningful sentences (be, have, do, go, like, want, very, common everyday nouns, …).
-  Many vocabulary themes and grammar topics also have a "Goes well with (from Both)" line: Both words that belong naturally to them. The file ends with a "Watch out" list of common words whose A1 word types are limited.
+- Many vocabulary themes and grammar topics also have a "Goes well with (from Both)" line: Both words that belong naturally to them. The file ends with a "Watch out" list of common words whose A1 word types are limited.
 
 Rules for A1 questions:
 
 - Use only words from `ORG_A1_WORDS.md` in A1 questions, answers and wrong options. Names of people and places are fine.
 - Use each word only in the A1 word types listed for it in "A1 word types (full list)"; ignore its higher-level uses (e.g. *have* is not an auxiliary at A1, *after* is not a conjunction).
 - Normal forms of listed words are allowed: plurals, verb endings, past tenses, comparatives/superlatives and contractions (*is, were, went, children, playing, bigger, can't, I'd*).
-- **Digits** (owner's decision, 2026-11-01). Use digits only when the situation naturally has them: ages, clock times, dates, prices, phone numbers, floors, page numbers, ordinals such as 1st, 2nd, 3rd, 4th. **Never add a number just to make a sentence look real:** if a question works without one, leave it out. Words stay the default. Digits may appear in sentences, explanations and Matching meanings. The **tested part** (answer, wrong options, bank words, Matching words) is always a word, never digits. This is decided for A1; ask the owner before applying it to another level. Extra guidance for themes whose target words are numbers is in `docs/QUESTION_METHOD.md`, "Theme notes".
+- **Digits** (owner). Use digits only when the situation naturally has them: ages, clock times, dates, prices, phone numbers, floors, page numbers, ordinals such as 1st, 2nd, 3rd, 4th.
+  - **Never add a number just to make a sentence look real:** if a question works without one, leave it out. Words stay the default.
+  - Digits may appear in sentences, explanations and Matching meanings. The **tested part** (answer, wrong options, bank words, Matching words) is always a word, never digits.
+  - These digit rules count for every level, not only A1, and for grammar questions too (owner). Digits are never forced.
+  - Extra guidance for themes whose target words are numbers is in `docs/QUESTION_METHOD.md`, "Theme notes".
 - **Tested part** (the blank, the correct answer, the wrong options, the matching pairs) comes only from that quiz's own category (Vocabulary or Grammar) or from Both.
 - **"Goes well with" words**: in their vocabulary theme or grammar topic, use them whenever you can, so students learn which words go together. The list is a suggestion, not a limit: any Both word may be used in any quiz (tested or not) whenever the question needs it.
 - **Rest of the sentence** may use other A1 words when needed for meaning, preferring words from Both. A vocabulary word may appear in a grammar sentence, but it must never be what the grammar question tests, and the reverse.
-- **Exceptions** (*these, those, mine, yours, hers, ours, theirs*, *his* as a pronoun): not in the A1 list. They may be **tested** only in their own grammar topic ("This / that / these / those", "Possessives (my, mine, 's)"), as listed in `ORG_A1_WORDS.md`. In any other A1 question (any vocabulary theme or grammar topic) they may appear in the untested part of a sentence when needed. These limits apply only to A1 quizzes; higher levels follow their own rules. **If you are working on a level other than A1 and reach this rule, ask the owner what to do with these words for that level before deciding.**
+- **Exceptions** (*these, those, mine, yours, hers, ours, theirs*, *his* as a pronoun): not in the A1 list.
+  - They may be **tested** only in their own grammar topic ("This / that / these / those", "Possessives (my, mine, 's)"), as listed in `ORG_A1_WORDS.md`.
+  - In any other A1 question (any vocabulary theme or grammar topic) they may appear in the untested part of a sentence when needed.
+  - These limits apply only to A1 quizzes; higher levels follow their own rules. **If you are working on a level other than A1 and reach this rule, ask the owner what to do with these words for that level before deciding.**
 
 ### Building an organized word file for a level
 
@@ -53,7 +167,10 @@ Use this when the owner gives an original word list for a level (e.g. `A2_WORDS.
    - **Grammar**: words tested for their grammar function (articles, pronouns, possessives, prepositions, modal and auxiliary verbs, determiners, conjunctions, question words).
    - **Both**: words especially needed to build meaningful sentences (core verbs such as *be, have, do, go, like, want*; common everyday nouns, adjectives and adverbs such as *very*). Also put here the verbs and adjectives that grammar topics need to test (tense forms, comparatives), because a grammar question may only test Grammar or Both words.
    - Decide by the word's types **at this level** only; ignore its higher-level uses.
-4. **Vocabulary themes.** Group the Vocabulary words into themes that each form a clear thematic whole, of roughly 32–70 words (A1 has 15). **Every theme needs at least 32 words**, so that each of its four difficulties gets at least 8 (see `docs/QUESTION_METHOD.md`, "Question content method"). If a theme is too small, add related words that already sit in other themes (a word may be in several themes of its category), as was done for A1 Body and Health. Put the themes in **textbook theme order**: the order an English course for that level would teach them. The game's buttons use the same order, and so does the organized file.
+4. **Vocabulary themes.**
+   - Group the Vocabulary words into themes that each form a clear thematic whole, of roughly 32–70 words (A1 has 15).
+   - **Every theme needs at least 32 words**, so that each of its four difficulties gets at least 8 (see `docs/QUESTION_METHOD.md`, "Question content method"). If a theme is too small, add related words that already sit in other themes (a word may be in several themes of its category), as was done for A1 Body and Health.
+   - Put the themes in **textbook theme order**: the order an English course for that level would teach them. The game's buttons use the same order, and so does the organized file.
 5. **Grammar topics.** Group the Grammar words by the game's grammar topics for that level, in the game's order. Other grammar points of that level come after them, marked "(not a game topic yet)".
 6. **"Goes well with (from Both)" lines.** For each vocabulary theme and grammar topic, list the Both words that belong naturally to it.
 7. **Exceptions.** If a grammar topic needs a word that is missing from the list (as *these, mine* were for A1), ask the owner. If it is allowed, list it under that grammar topic as "Exceptions (not in the <level> list)", and write its rule in the rules section.
@@ -65,24 +182,70 @@ Use this when the owner gives an original word list for a level (e.g. `A2_WORDS.
     - no word that is not in the original appears, except listed exceptions;
     - every "Goes well with" word is in Both;
     - the full word-type list has the same number of rows as the original.
+
     Run the same check again after every later change to the file.
     The script can do the first, second and fourth checks for you and shows how it reads the file: `python -I .gitignore/tools/check_questions.py --show-level <LEVEL>`. It must end with `Result: OK.` Compare its counts with the original list (a word written twice, such as *like*, or with two notes, such as *second*, counts once).
-12. **Update the docs.** In README.md, describe the new files next to "A1 word lists". When the vocabulary themes or grammar topics go into the game, add their names to `TOPICS_BY_SECTION` and to docs/DESIGN_STATUS.md's list of fixed names.
+12. **Update the docs.** In this doc, describe the new files next to "A1 word lists". When the vocabulary themes or grammar topics go into the game, add their names to `TOPICS_BY_SECTION` and to the list of fixed names in `docs/DESIGN_STATUS.md`.
 
-**What the check script needs from a new organized word file** (it reads the file by its headings, so keep them exactly as in `ORG_A1_WORDS.md`, the model). Do this before any question is written for the new level:
+#### What the check script needs from a new organized word file
+
+The script reads the file by its headings, so keep them exactly as in `ORG_A1_WORDS.md`, the model. Do this before any question is written for the new level.
+
 - **Name and place:** `ORG_<LEVEL>_WORDS.md` (for example `ORG_A2_WORDS.md`) in the `.gitignore/words/` folder, saved as UTF-8. Words are separated by ` · ` (space, middle dot, space). Lower levels are read automatically (an A2 quiz may use A1 words), so `ORG_A1_WORDS.md` must stay in the same folder.
 - **Categories:** headings that start with `## 1.` (Vocabulary), `## 2.` (Grammar) and `## 3.` (Both), with a single digit. A heading that starts with `## Watch` ends the categories.
 - **Themes and topics:** each is a `### ` heading (a number and a dot before the name, as in `### 3. Present simple`, is fine), followed by a line that starts exactly with `- **Words:**`. A note in parentheses after a word (`bank (money)`) is allowed. "Goes well with" lines are ignored by the script, so they must not start with `- **Words:**`.
 - **Exceptions:** a line `- **Exceptions (not in the <LEVEL> list):**` under the grammar topic that owns them.
 - **Full word-type list:** a heading that contains `word types (full list)` (for example `## A2 word types (full list)`), then rows written `word | types | higher-level uses`. Its header line must start with `Format:`, and no other line in that section may contain ` | `.
 - **Check it:** run `--show-level <LEVEL>`: it must end with `Result: OK.`, the themes and topics must be in the game's order, and no vocabulary theme may have fewer than 32 words.
-- **Then extend the script's lists** (at the top of `check_questions.py`) if the new level needs it: the longest-sentence table (A1 and A2 are decided, so ask the owner for the rest), the name list, the British-spelling list, the irregular-forms table (add a missing irregular form instead of weakening a check). Add the level's theme and topic names to `TOPICS_BY_SECTION` in `game/js/topics.js`, because the script reads topic names from there. Target-word plans are read from `PLAN_<LEVEL>_<CATEGORY>.md`.
-- **Test before real questions:** run the script on a small sample bank (`--bank-file sample.json`, which replaces the real bank, or `--draft`) for the new level and read every warning, as was done for A1.
+- **Then extend the script's lists** (at the top of `check_questions.py`) if the new level needs it: the longest-sentence table (A1 and A2 are decided, so ask the owner for the rest), the name list, the British-spelling list, the irregular-forms table (add a missing irregular form instead of weakening a check).
+- Add the level's theme and topic names to `TOPICS_BY_SECTION` in `game/js/topics.js`, because the script reads topic names from there. Target-word plans are read from `PLAN_<LEVEL>_<CATEGORY>.md`.
+- **Test before real questions:** run the script on a small sample bank (`--bank-file sample.json`, which replaces the real bank, or `--draft`) for the new level and read every warning.
 
-### Question repetition (owner, 2026-11-22)
+### Question repetition
 
-The owner noticed "too many repetitive sentences in structure" in the theme 14 draft. `check_questions` looks at one question at a time, so it could not see it. The private tool `.gitignore/tools/questions/repetition_report.py` (Python since 2026-11-24; the `.ps1` is the frozen oracle; `--draft N` / `--theme N` / `--files a.json b.json`) counts repetition inside one theme (usage: docs/ADDING_QUESTIONS.md step 2b): wrong options and bank words, explanation openings, the "A/An/To X is ..." template, names and 5-word phrases, with limits that print REPEAT when broken. **Measured on 2026-11-22:** the written themes 0 to 13 all broke some limit (a wrong option used up to 14 times, for example *bored* in theme 0; a name in up to 11 questions; the definition template in up to 45 % of the explanations), so **the older themes repeated in the same way**; the theme 14 draft was rewritten until it passed (the first draft had *wash* 14 times, *cook* 12 times and the template in 47 %). **Fixed the same day at the owner's request (only wrong options and names; no question text, answer or explanation was rewritten):** with the private tool `.gitignore/tools/questions/repetition_fix.ps1` about 130 wrong options in Fill and Multiple Choice banks were replaced one by one (each swap refused unless the word is not the answer and is in the question once; the new word is checked by the check script as an A1 word) and about 60 names were replaced by the least used name of the same gender, only names that the check script knows (its NAMES list); `.gitignore/tools/questions/repetition_overview.py --limit 4` prints one line per A1 theme. Result: wrong options above 6 uses fell from 157 extra uses to 28; names above 6 questions fell to 0; the whole bank still checks with 0 errors and loads in the browser without console errors. **Theme 0 feelings (corrected the same day):** first they were wrongly called "left on purpose"; the owner said that was not their decision. Then 25 more wrong options in theme 0 Hard and Very Hard were swapped for other theme words (*sad, happy, fine, tall, hot, tired, angry, boring*): *bored* fell from 14 to 8, *afraid* from 12 to 6 or less, *interested* from 7 to 6. What stays is mostly on purpose in the question design: the "-ed / -ing" pair questions (*bored / boring*, *excited / exciting*, *interested / interesting*) need the paired word as a wrong option; `repetition_report.py` no longer counts those. **Weak points of that manual fix, and the tool built for them (owner: "build it"):** the new words were chosen by hand, only counts were checked, and each swap moved the problem to another word (*sad* 8, *happy* 6: three rounds). So `.gitignore/tools/questions/repetition_propose.py --theme N --limit 4` (A1 themes only, like `repetition_fix.ps1`) now PROPOSES swaps (changes nothing in `game/`): it chooses with running counts, from words of the same theme with the same main word type as the question (the vote of its 4 options), without near words, without a hint from a / an, without a duplicate option set, and never touches a pair question; it writes a sheet (`.gitignore/drafts/proposals/propose_theme_NN.md`, each sentence filled in with the new word, to read: clearly wrong? could it also be right?) and a swaps file for `repetition_fix.ps1 -Swaps` (A1 only), and ends with a pool block per word type. A line says POOL TIGHT or NO CANDIDATE when the theme has too few words: that is the owner's decision, never made silently. It cannot judge meaning (a weak option such as *cheap* in a feelings sentence is only visible in the sheet); weak options are accepted at A1 only (README rule, memory note). After applying: repetition report, check script, `set_versions.py`, browser load. **Left as it is:** the number words in theme 1, and the container words (*bottle, glass, cup*) in theme 6; a few words stay at 7 uses. **The definition template ("A/An/To X is ...", 43 to 45 % in themes 3, 5, 8 and 13) was not changed**: it needs a rewrite of explanations that the owner has reviewed; it is an open decision. The limits are a first guess (4 / 6 / 45 % / 6 / 3).
+`check_questions` looks at one question at a time, so it cannot see structures that repeat (owner). These private tools in `.gitignore/tools/questions/` look at a whole theme. Usage steps: `docs/ADDING_QUESTIONS.md`, step 2b.
 
-### Wrong options: closeness check (owner, 2026-11-22)
+| Tool | What it does |
+|---|---|
+| `repetition_report.py` (`--draft N` / `--theme N` / `--files a.json b.json`) | counts, inside one theme, wrong options and bank words, explanation openings, the "A/An/To X is ..." template, names and 5-word phrases; prints REPEAT when a limit is broken |
+| `repetition_overview.py --limit 4` | one line per A1 theme |
+| `repetition_propose.py --theme N --limit 4` | A1 only; proposes swaps and changes nothing in `game/` |
+| `repetition_fix.ps1` | A1 only; applies a swaps file (`-Swaps`) |
 
-**Owner's goal:** wrong options that never cause a dilemma (never a second right answer) and that make the user think a bit, more at Hard and Very Hard and more at higher levels, with a check that is fast but dependable. **Private tool:** `python -I .gitignore/tools/questions/option_check.py --theme N [--detail] [--level A2] [--file <draft file>]` (Python since 2026-11-24, same output as the frozen oracle `option_check.ps1`; self-test: `option_check_selftest.py`; read-only; about 1 second; one line per quiz, `-Detail` lists the questions that break a rule). It reads two private files: `.gitignore/plans/questions/word_groups.txt` (per word: a GROUP = tight, e.g. *hungry / thirsty / tired*; a FAMILY = broad, e.g. *feeling*; and `must:` sets of words that are never options together, a veto at every level) and `.gitignore/plans/questions/option_settings.txt` (per level and difficulty: `min_family`, `max_tight`, `min_tight`; A1 filled in: Easy 0/1/0, Medium 0/2/0, Hard 2/3/0, Very Hard 3/3/1). It reports TOO EASY (options too far for the difficulty), TOO CLOSE (more tight options than allowed: each needs a reader's check), VETO (a MUST set inside one question), UNKNOWN (a word with no group line: add it first). -ed / -ing pair questions are skipped (the pair is the point). **A level with no rows in the settings file STOPS the tool; the numbers of another level are never used:** A2 has rows; the owner decides the rows of B1 to C1 when each level starts (at C1 even Easy may need tight options; remove the "weak option is fine" fallback from A2 on; make the groups finer at B2 and C1, e.g. near-synonyms with different shades). `option_check_selftest.py` proves the tool on small cases (must say `RESULT: 0 failed`). **Limits:** a script cannot prove that a sentence has exactly one right answer; it only finds where the closeness is wrong and where a MUST pair sits. A reader still checks every tight option (`docs/QUESTION_WORKFLOW.md`, "Review checklist"), and the groups are the assistant's draft that the owner skims once per theme . First result on theme 0: 4 questions too easy, 1 too close, 1 VETO (*fine / happy* together in a Fill question, caused by the manual swaps of the same day). The tool also stays small on purpose: no meaning is judged by it, `repetition_propose.py` is the tool that picks new words and will be given the same groups when the owner approves.
+- The limits are a first guess: 4 uses of a wrong option, 6 of an explanation opening, 45 % for the definition template, 6 questions for a name, 3 for a phrase.
+- "-ed / -ing" pair questions (*bored / boring*, *excited / exciting*, *interested / interesting*) need the paired word as a wrong option; the report does not count those.
+- `repetition_propose.py` chooses with running counts, from words of the same theme with the same main word type as the question (the vote of its 4 options). It avoids near words, a hint from *a / an* and a duplicate option set, and never touches a pair question.
+- It writes a sheet (`.gitignore/drafts/proposals/propose_theme_NN.md`, each sentence filled in with the new word) and a swaps file for `repetition_fix.ps1`, and ends with a pool block per word type.
+- **Read the sheet:** is the new word clearly wrong, and could it also be right? The tool cannot judge meaning. Weak options are accepted at A1 only (`docs/QUESTION_METHOD.md`, "Level settings").
+- A line that says POOL TIGHT or NO CANDIDATE means the theme has too few words: the owner decides, never silently.
+- `repetition_fix.ps1` refuses a swap unless the word is not the answer and is in the question once.
+- After applying: repetition report, check script, `set_versions.py`, load in the browser.
+- **Left as it is:** the number words in theme 1 and the container words (*bottle, glass, cup*) in theme 6; a few words stay at 7 uses.
+- **Open decision:** the definition template in A1 themes 3, 5, 8 and 13 (43 to 45 %) was not changed; it needs a rewrite of explanations the owner has reviewed.
+
+### Wrong options: closeness check
+
+**Owner's goal:** wrong options never cause a dilemma (never a second right answer) and make the user think a bit, more at Hard and Very Hard and more at higher levels, with a check that is fast but dependable.
+
+**Tool** (private, read-only, about 1 second):
+`python -I .gitignore/tools/questions/option_check.py --theme N [--detail] [--level A2] [--file <draft file>]`
+It prints one line per quiz; `--detail` lists the questions that break a rule. Its self-test, `option_check_selftest.py`, must say `RESULT: 0 failed`.
+
+It reads two private files in `.gitignore/plans/questions/`:
+
+- `word_groups.txt`: per word a GROUP (tight, e.g. *hungry / thirsty / tired*) and a FAMILY (broad, e.g. *feeling*), and `must:` sets of words that are never options together (a veto at every level).
+- `option_settings.txt`: per level and difficulty `min_family`, `max_tight`, `min_tight`. The A1 and A2 numbers are in `docs/QUESTION_METHOD.md`, "Level settings".
+
+| It reports | Meaning |
+|---|---|
+| TOO EASY | options too far from the answer for this difficulty |
+| TOO CLOSE | more tight options than allowed: each needs a reader's check |
+| VETO | a `must:` set inside one question |
+| UNKNOWN | a word with no group line: add it first |
+
+- "-ed / -ing" pair questions are skipped (the pair is the point).
+- **A level with no rows in the settings file stops the tool; the numbers of another level are never used.** The owner decides the rows of B1 to C1 when each level starts (at C1 even Easy may need tight options). Make the groups finer at B2 and C1 (e.g. near-synonyms with different shades).
+- From A2 on there is no "a weak option is fine" fallback.
+- **Limits:** a script cannot prove that a sentence has exactly one right answer; it only finds where the closeness is wrong and where a `must:` pair sits. A reader still checks every tight option (`docs/QUESTION_WORKFLOW.md`, "Review checklist").
+- The groups are the assistant's draft that the owner skims once per theme.
+- No meaning is judged. `repetition_propose.py` picks new words; it will be given the same groups when the owner approves.

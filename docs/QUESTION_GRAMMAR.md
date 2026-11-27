@@ -55,6 +55,7 @@ Checks 36 and 37 are for vocabulary quizzes only.
 - **Write from the situation:** first decide who is speaking, when and why; then write what they would really say.
 - **Words and grammar:** use words of this level and lower. Untested parts may use grammar of the same or a lower level.
   Solving never depends on a later topic, also not for the meaning that decides the answer.
+- **Digits** (owner): as in vocabulary questions, at every level, only where the situation naturally has them, never forced (`docs/QUESTION_BANK.md`, "A1 word lists").
 - **A1 words only:** in A1 grammar, every word apart from the tested grammar is in the A1 list (the Exceptions of `ORG_A1_WORDS.md` aside): in questions, options, explanations, pop-up and fixed on-screen lines.
   Check 7 only warns, so read its lines and replace the word.
 - **Natural possession:** for people and their things, write *my friend's parents*, not *the parents of my friend*.
