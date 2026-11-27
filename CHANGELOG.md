@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-27
 
+### Move two history documents to docs/archive (documentation only)
+The 2026-11-25 audit and the finished Roadmap items now live in docs/archive, and the README points to them there. One broken pointer in the finished items was corrected. The README file map also lists the new private document check. The game itself did not change.
+
 ### Documentation facts fixed and the Reset calculation warning mentions tips
 The rules, guides, README and design notes now match how the project works today, and a check now catches paths and script names that no longer exist. A grammar question from A2 up may test vocabulary words. The Reset calculation warning says the tips start again too, and the old voice program is no longer used.
 
