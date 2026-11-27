@@ -19,6 +19,7 @@
 | `docs/archive/README_HISTORY.md` | text removed from README because it is no longer true or current; history only, never read for a task |
 | `docs/archive/DESIGN_HISTORY.md` | superseded design text removed from the DESIGN docs; history only |
 | `docs/archive/AGENTS_HISTORY.md` | history text removed from AGENTS.md and docs/RULES_FULL.md (how they began, the old reading rule, rule dates); history only |
+| `docs/archive/ADDING_QUESTIONS_HISTORY.md` | history text removed from docs/ADDING_QUESTIONS.md (dates, helper review measurements, why the guide was made); history only |
 | `docs/archive/AUDIT_2026-11-25.md` | the efficiency and consistency audit of 2026-11-25 (11 ranked findings, wording of the root-cause rule); a dated report, history only (not checked) |
 | `docs/QUESTION_METHOD.md` | the question method for every level (A2 to C1 and new A1 work): the level rule, the level settings, the step order with the blueprint step; read it after ADDING_QUESTIONS.md for A2 and higher (owner, 2026-11-23) |
 | `docs/CHECK_SCRIPT.md` | the guide of the question check script: commands, the checks, reading the report, known warnings, changing the script |

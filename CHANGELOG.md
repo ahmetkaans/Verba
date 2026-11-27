@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-27
 
+### Rewrite the question guide for reading (documentation only)
+docs/ADDING_QUESTIONS.md now has shorter lines and clearer sections, and its stale pointers are corrected. Its dates and measurements moved to docs/archive/ADDING_QUESTIONS_HISTORY.md, which has a new file map row.
+
 ### Rule files rewritten for reading; new asking rule (documentation only)
 AGENTS.md and docs/RULES_FULL.md are split into short headed sections, and their history moved to docs/archive/AGENTS_HISTORY.md. Small, needed fixes are now made and then reported; important decisions are still asked first. Nothing in the game changed.
 
