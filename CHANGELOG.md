@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-27
 
+### Documentation facts fixed and the Reset calculation warning mentions tips
+The rules, guides, README and design notes now match how the project works today, and a check now catches paths and script names that no longer exist. A grammar question from A2 up may test vocabulary words. The Reset calculation warning says the tips start again too, and the old voice program is no longer used.
+
 ### Regroup the grammar question method (documentation only)
 The grammar method in docs/QUESTION_METHOD.md is now grouped into planning, writing, testing and fixing faults, with repeated rules merged. The README notes how the question tools treat grammar drafts and adds the grammar tools self-test.
 
