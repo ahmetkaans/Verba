@@ -77,11 +77,11 @@ Parts of this map in other files: **B** (the page, css, data and code files) is 
 | `Lessons from the first A2 themes (owner and writer, 2026-11-24)` | `docs/QUESTION_LESSONS.md` | before writing or reviewing questions |
 | `Question content method` | `docs/QUESTION_METHOD.md` | planning and writing questions |
 | `The tools (private, in `.gitignore/tools/`; run every command from the project folder)` | `docs/QUESTION_METHOD.md` | running a question tool |
-| `The level rule (owner, 2026-11-23)` | `docs/QUESTION_METHOD.md` | wrong options and word levels at A2 and higher |
-| `The two word rules (owner, 2026-11-23)` | `docs/QUESTION_METHOD.md` | wrong options and word levels at A2 and higher |
+| `The level rule (owner)` | `docs/QUESTION_METHOD.md` | wrong options and word levels at A2 and higher |
+| `The two word rules (owner)` | `docs/QUESTION_METHOD.md` | wrong options and word levels at A2 and higher |
 | `Level settings` | `docs/QUESTION_METHOD.md` | sentence length, grammar words, closeness numbers |
 | `Steps (one theme per fresh window; the owner opens it)` | `docs/QUESTION_METHOD.md` | the order of work on a theme |
-| `Dual working principle (owner, 2026-11-24; AGENTS.md rules 15 and 16)` | `docs/QUESTION_METHOD.md` | a change that touches code and teaching |
+| `Dual working principle (owner; AGENTS.md rules 15 and 16)` | `docs/QUESTION_METHOD.md` | a change that touches code and teaching |
 | `What each step prevents (A1 mistakes)` | `docs/QUESTION_METHOD.md` | why a step exists |
 | `Workflow: draft → review → write (AGENTS.md rule 9)` | `docs/QUESTION_WORKFLOW.md` | drafting, reviewing and writing |
 | `Review checklist` | `docs/QUESTION_WORKFLOW.md` | reviewing questions |

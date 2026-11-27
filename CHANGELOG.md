@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-27
 
+### Rewrite the question method for reading (documentation only)
+docs/QUESTION_METHOD.md follows the writing standard, with sub-headings under Writing the questions and a few disagreements settled. Dates and finished work moved to docs/archive/QUESTION_METHOD_HISTORY.md, and the file map rows were updated.
+
 ### New order for wrong options from A2 up (documentation only)
 Wrong options now come from the tested theme first, then lower-level words, then this level's other themes; the answer and Matching words always come from the theme. Check 37 is unchanged, and B1 explanations may use more grammar words.
 
