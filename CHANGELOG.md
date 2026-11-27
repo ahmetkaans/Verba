@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-27
 
+### Decisions and roadmap have their own documents (documentation only)
+The confirmed decisions and the roadmap moved from the README into docs/DECISIONS.md and docs/ROADMAP.md, word for word. Pointers to them were updated, including two code comments; the game itself looks and plays the same.
+
 ### Move the game docs out of README into docs/GAME_*.md (documentation only)
 The screen, scoring, history, results, tips, language and theme sections move word for word into three docs; only pointers change. The file map check reads the new docs. Step 5.6 of the documentation split.
 
