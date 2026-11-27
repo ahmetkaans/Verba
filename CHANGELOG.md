@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-27
 
+### Rewrite the grammar method for reading (documentation only)
+docs/QUESTION_GRAMMAR.md now has headings, short lines and a difficulty table; its dates and old wording are in docs/archive/QUESTION_GRAMMAR_HISTORY.md. The A1-words-only line now names the exception words of ORG_A1_WORDS.md as an exception, and the file maps are updated.
+
 ### Rewrite the question method for reading (documentation only)
 docs/QUESTION_METHOD.md follows the writing standard, with sub-headings under Writing the questions and a few disagreements settled. Dates and finished work moved to docs/archive/QUESTION_METHOD_HISTORY.md, and the file map rows were updated.
 

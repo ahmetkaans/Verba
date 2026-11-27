@@ -73,7 +73,7 @@ Parts of this map in other files: **B** (the page, css, data and code files) is 
 | `Tips` | `docs/GAME_RESULTS.md` | the tips ("Tips for you"): the kinds, the thresholds, the priority, what is decided and what is still to build |
 | `Question types` | `docs/QUESTION_TYPES.md` | stored question shapes, typed and SmartBoard Fill, Matching, shuffling |
 | `Content (questions)` | `docs/QUESTION_BANK.md` | question bank, glossary, A1 word lists, organized word files |
-| `Grammar topics (owner, 2026-11-24 and 2026-11-26)` | `docs/QUESTION_GRAMMAR.md` | any grammar topic |
+| `Grammar topics (owner)` | `docs/QUESTION_GRAMMAR.md` | any grammar topic |
 | `Lessons from the first A2 themes (owner and writer, 2026-11-24)` | `docs/QUESTION_LESSONS.md` | before writing or reviewing questions |
 | `Question content method` | `docs/QUESTION_METHOD.md` | planning and writing questions |
 | `The tools (private, in `.gitignore/tools/`; run every command from the project folder)` | `docs/QUESTION_METHOD.md` | running a question tool |
