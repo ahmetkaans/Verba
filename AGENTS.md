@@ -1,55 +1,130 @@
 # AGENTS.md
 
-A short index of the owner's working rules. The **full text of every rule** is in `docs/RULES_FULL.md` (the old AGENTS.md, unchanged); read the rule there when you apply it or are unsure. Don't change AGENTS.md or `docs/RULES_FULL.md` unless asked, and when a rule changes, change both.
-
-## Why it looks like this (2026-11-19)
-This file was shortened **only to save context**: the owner's context window drained fast, and the old "always read the whole File map" rule cost about 10k tokens per session. **No quality rule changed** (only the reading rule was shortened); the full wording is in `docs/RULES_FULL.md`. The reading lists below, `docs/ADDING_QUESTIONS.md`, the two tools and `.claude/settings.json` belong to the same change. Reasons and measurements: `docs/ROADMAP.md`, item 14, d, and `docs/DECISIONS.md`.
+A short index of the owner's working rules. Full text: `docs/RULES_FULL.md`, same numbers.
+Read the rule there when you apply it or are unsure.
+Don't change AGENTS.md or `docs/RULES_FULL.md` unless asked. When a rule changes, change both.
 
 ## What to read (and what not)
-- **Writing, checking or reviewing questions or glossary meanings:** read `docs/ADDING_QUESTIONS.md` and nothing else first. It lists the few doc sections you need. For **new question work at any level** (A2 to C1, new A1 work such as grammar) also read `docs/QUESTION_METHOD.md` (the level rule, level settings and the step order; it wins over the recipe where they differ, and a disagreement goes to the owner, rule 10).
-- **Changing the game (code, css, data, a text, a number):** `docs/FILE_MAP.md`, "File map", **section A only**, to find your task's row; then read the README / `docs/` sections it points to. To print one section without opening the whole file: `python -I .gitignore/tools/show_section.py "<heading>"` (it searches README and `docs/`; `--file` names one file; `--list` lists the headings with their line number and size; `--find <word>` shows which headings and sections use a word). To edit a section: take its line from `--list`, `Read` that range with `offset`/`limit`, then `Edit`; never read a whole README or DESIGN. Before a change, also read `docs/DECISIONS.md` and the matching "Change together" row of the map (section E; B is `docs/FILE_MAP_GAME.md`, D `docs/FILE_MAP_OTHER.md`; same tool).
-- **A plain question about how things work:** you may skip "Confirmed decisions" and "Change together". When unsure, read more, not less.
-- **Making, listening to, fixing, copying or deleting word recordings (audio):** read `.gitignore/plans/audio/AUDIO_GUIDE.md` completely first, then `.gitignore/plans/audio/audio_pronunciation_log.md` (rule 14). Nothing else is needed for audio.
-- **Never read** (large, generated or old): a whole theme file or glossary file `game/data/glossary/*.js` (search them: `.gitignore/tools/bank_index.py --word <word>`), `.gitignore/archive/`, `docs/archive/`, `.gitignore/drafts/**/*_ALL.json`, `.gitignore/tools/playthrough.js`, the `.mp3` and `.wav` files of `.gitignore/audio/` (its `.md` notes are fine to read), `.gitignore/audio/voices/` and `.gitignore/audio/piper15/venv/`. Of `.gitignore/audio/third_party/` read only a named file (the trimmed docs are small). `CHANGELOG.md`: do not read it; add an entry with `changelog_add.py` (see Commands).
-- **Reports and sheets:** the tools write their full reports to disk. Read them from disk with `offset`/`limit` or print only the short view; never print a whole report, blueprint or review sheet in chat.
-- Edit README.md, `docs/FILE_MAP*.md`, `docs/DECISIONS.md`, `docs/ROADMAP.md`, `docs/GAME_*.md`, `docs/QUESTION_*.md` and `docs/DESIGN*.md` when it is needed and logical: README holds the algorithms and details a future change needs, DESIGN the design process and language.
 
-## Active rules (owner decisions and judgment; full text: `docs/RULES_FULL.md`, same numbers)
-The numbers never change. A rule that a script checks fully (12, 13, 16 c, 16 d) lives in **Appendix A** below and in `docs/RULES_FULL.md` Appendix A; its number stays here as a one-line stub. A script PASS is evidence, never approval (rule 9).
-1. **Ask first.** Before changing any file, ask the owner about every important decision and wait. An answer covers only its own item; a question, an explain request or one "yes" is not a go-ahead for the rest. The exceptions are the small fixes of rule 17 and the memory notes and plan files of rule 19.
-2. **Plain files, no build step.** `game/` = `index.html`, `css/`, `js/`, `data/` and `audio/` (the word recordings, one .mp3 per word, made by the private audio tools of rule 14, with a licence file; owner, 2026-11-22); opens by double-click, offline; no other audio and no image files; only the Inter font is external; lowercase file names; private material only in `.gitignore/`.
-3. **Placeholder content.** Text the owner has not named stays lorem ipsum (names fixed by the owner: docs/DESIGN_STATUS.md).
+### Reading lists by task
+- **Questions or glossary meanings** (writing, checking, reviewing): read `docs/ADDING_QUESTIONS.md` first and nothing else. It lists the few doc sections you need.
+- **New question work at any level** (A2 to C1, and new A1 work such as grammar): also read `docs/QUESTION_METHOD.md` (level rule, level settings, step order). It wins over the recipe where they differ, and a disagreement goes to the owner (rule 10).
+- **Changing the game** (code, css, data, a text, a number):
+  1. Read `docs/FILE_MAP.md`, "File map", **section A only**, and find your task's row.
+  2. Read the README / `docs/` sections that row points to.
+  3. Before the change, also read `docs/DECISIONS.md` and the matching "Change together" row (section E of the map; B is `docs/FILE_MAP_GAME.md`, D is `docs/FILE_MAP_OTHER.md`).
+- **A plain question about how things work:** you may skip "Confirmed decisions" and "Change together". When unsure, read more, not less.
+- **Audio** (making, listening to, fixing, copying or deleting word recordings): read `.gitignore/plans/audio/AUDIO_GUIDE.md` completely, then `.gitignore/plans/audio/audio_pronunciation_log.md` (rule 14). Nothing else is needed.
+
+### Reading one section
+- Print it: `python -I .gitignore/tools/show_section.py "<heading>"`. It searches README and `docs/`.
+- Options: `--file` names one file; `--list` lists headings with line number and size; `--find <word>` shows which headings and sections use a word.
+- To edit a section: take its line from `--list`, `Read` that range with `offset`/`limit`, then `Edit`. Never read a whole README or DESIGN.
+
+### Never read (large, generated or old)
+- A whole theme file or glossary file `game/data/glossary/*.js`. Search them with `.gitignore/tools/bank_index.py --word <word>`.
+- `.gitignore/archive/`, `docs/archive/`, `.gitignore/drafts/**/*_ALL.json`, `.gitignore/tools/playthrough.js`.
+- The `.mp3` and `.wav` files of `.gitignore/audio/` (its `.md` notes are fine), `.gitignore/audio/voices/`, `.gitignore/audio/piper15/venv/`.
+- Of `.gitignore/audio/third_party/` read only a named file (the trimmed docs are small).
+- `CHANGELOG.md`: add an entry with `changelog_add.py` (see Commands).
+
+### Reports and doc edits
+- Tools write full reports to disk. Read them with `offset`/`limit` or print only the short view. Never print a whole report, blueprint or review sheet in chat.
+- Edit README.md, `docs/FILE_MAP*.md`, `docs/DECISIONS.md`, `docs/ROADMAP.md`, `docs/GAME_*.md`, `docs/QUESTION_*.md` and `docs/DESIGN*.md` when it is needed and logical.
+- README: algorithms and details a future change needs. DESIGN: design process and language.
+
+## Active rules (full text: `docs/RULES_FULL.md`, same numbers)
+The numbers never change. A script PASS is evidence, never approval (rule 9).
+Rules a script checks fully (12, 13, 16 c, 16 d) are in Appendix A; their number stays here as a stub.
+
+### Rules 1 to 8: asking, the game, git
+1. **Ask first** about every important decision (rule 17 says which) before changing a file, and wait.
+   - An answer covers only its own item. A question, an explain request or one "yes" is not a go-ahead for the rest.
+   - No asking needed: the small fixes of rule 17, and the memory notes and plan files of rule 19.
+2. **Plain files, no build step.** `game/` = `index.html`, `css/`, `js/`, `data/`, `audio/`.
+   - It opens by double-click, offline. Only the Inter font is external. Lowercase file names.
+   - No image files. No audio except the word recordings: one .mp3 per word, with a licence file, made by the private audio tools (rule 14) (owner).
+   - Private material only in `.gitignore/`.
+3. **Placeholder content.** Text the owner has not named stays lorem ipsum (names fixed by the owner: `docs/DESIGN_STATUS.md`).
 4. **Don't decide open questions.** Follow `docs/QUESTION_WORKFLOW.md`, "Open questions", and the ones in `docs/ROADMAP.md`, and ask.
 5. **Numbers live in `CONFIG`.** Change them only there, and update the README Configuration table.
-6. **Test before handing over:** no console errors; phone width; light and dark; "reduce motion"; remembered settings (in a normal browser, not a `data:` preview); website and double-click offline (README "Testing", "Website check"); a change of question or glossary data only skips dark mode and "reduce motion" (phone width stays); after any change in `game/` run `python -I .gitignore/tools/set_versions.py`, and with `--check` it must say OK before you commit.
-7. **Git.** Commit only when asked, with a meaningful message; don't push unless asked; **every commit adds a `CHANGELOG.md` entry** (README "Changelog"). **Gate (owner, 2026-11-25): before any merge to `main`, run `python -I .gitignore/tools/questions/theme_gate.py --tier full`; it must say PASS (every suite step, nothing skipped). Before a theme commit run `--tier fast` (add `--prefix <Prefix>` while it is still a draft).**
-8. **Private `.gitignore/` folder.** Never `git add`, commit or push it (it is excluded through `.git/info/exclude`). Drawers: `tools/` (the daily tools; `questions/` = question-writing helpers, `lib/` = helper library), `audio/` (`tools/` the old-Piper tools, `recordings/` the recordings workspace, `voices/` the Amy voice, `piper15/` the new Piper and its scripts, `third_party/` programs and docs that are not ours, `licence_evidence/`), `drafts/`, `words/`, `exports/` (generated copies), `plans/` (`questions/`, `audio/`), `archive/` (never changed, never needed). For a level read `words/ORG_<LEVEL>_WORDS.md`; `words/<LEVEL>_WORDS.md` only to build a file in the same format or when asked.
-9. **Draft, validate, review, then write** (`docs/QUESTION_WORKFLOW.md`, "Workflow: draft → review → write"): drafts only in `.gitignore/drafts/`, run the check script, show a readable draft, review item by item with a quote as evidence (a script result is evidence, never approval), change the files only after the owner's go-ahead.
-10. **Check for inconsistencies first.** Check only the files you have read. If two of them disagree (rules that contradict, docs vs code vs `CONFIG`, a plan vs its questions), quote both lines, tell the owner, suggest a fix, and wait. **Root cause first:** when a script fails, a check catches an error or a step costs extra effort, find the cause before patching, then propose a backward-compatible guard for the whole class of error (a new check plus a self-test, a tightened rule, a structural guard); never weaken a check, cap or CEFR ceiling to pass; wait for the owner. **Spotted while working:** while reading files the task already needs (no extra reads), note any stale path or doc, inconsistency or clear token or speed gain in a short "Spotted while working" note at handoff; touch nothing outside the task until the owner approves.
-11. **Change a rule everywhere.** Search (grep) for every place a rule, name, number or fact appears: AGENTS.md, `docs/RULES_FULL.md`, `docs/ADDING_QUESTIONS.md`, README, `docs/FILE_MAP*.md`, `docs/GAME_*.md`, `docs/QUESTION_*.md`, `docs/DESIGN*.md`, the game files, the check scripts, the private files (never `A1_WORDS.md` or another original word list) and memory notes. Tell the owner which places changed.
-12. **Keep the file map true.** Enforced by `check_filemap.ps1`: see Appendix A.
-13. **Keep the question check script and its guide true.** Enforced by the self-tests and `run_all_tests.py`: see Appendix A.
-14. **Audio (the word recordings).** Read `.gitignore/plans/audio/AUDIO_GUIDE.md` and `audio_pronunciation_log.md` before any audio work. Never regenerate an approved recording (Piper is random: a remake is a different take). Make a theme only into its folder in `.gitignore/audio/recordings/<LEVEL>_VOICES/`, never into `game/audio/` (only the new Piper: `.gitignore/audio/piper15/make_audio.py`, and `make_fixes.py` for a wrong word; the old Piper and its scripts are retired to the archive and never used again, owner); only `publish_audio.ps1` copies approved files to `game/audio/`. One word has one file, and the same file is kept in the folder of every theme that needs it; `publish_audio.ps1` never overwrites an existing different file silently (it says it already exists and the owner decides); a word with several pronunciations uses the one of the theme's meaning (not built: ask the owner first). Log every new mispronunciation in the log and learn from the log for the next theme.
-15. **Two hats, always.** Work as a software engineer (modular, fast, deterministic, regression-free scripts, code, data and files) and as an experienced EFL teacher (every word split, wrong option, collocation, hint and game mechanic is pedagogical, fair and clear for that CEFR level). Never sacrifice teaching quality for a quick code hack, and never write fragile or bloated code for a narrow teaching edge case; when they pull apart, say so and ask (owner, 2026-11-24; docs/QUESTION_METHOD.md, "Dual working principle").
-16. **Four habits, in every folder (owner, 2026-11-24).** (a) **Tidy and modular:** `game/` is production only, `docs/` documentation, `.gitignore/` private: `tools/` (`questions/` helpers, `lib/`), `plans/`, `words/`, `exports/`, `drafts/` (`themes/` active drafts only, `gen/` generator scripts, `proposals/`, `mockups/`, `old/`), `audio/`, `archive/` (history, never changed); no temp files or `__pycache__` in the tree; flag stale drafts, duplicate or retired scripts and misplaced files, and move or delete them only with the owner's approval; a script is retired only after its replacement passes a byte-for-byte or golden-output test. (b) **Codify every lesson in the right permanent file, starting from the root cause (rule 10)** (full table in `docs/RULES_FULL.md` rule 16): method and pedagogy in `docs/QUESTION_METHOD.md`, word limits in `plans/questions/*.txt`, a recurring error as a new check plus a self-test (rule 13), a rule here and in RULES_FULL (rule 11). Memory keeps the owner's preferences plus ONE rolling state note (`project-a2-themes-progress`). (c) wiring in sync and (d) safe optimizing are checked by scripts: see Appendix A.
-17. **Fix small things quietly, ask about big ones (owner, 2026-11-25).** As coder and EFL teacher, fix small coding, formatting, wrong-option, sentence and rule-edge problems yourself with your best pedagogical and logical judgment, and list every such fix in a short table at the end of the turn (row, before, after, why). **Always ask first, in plain words,** before changing: core game logic, code architecture or engines; a word's core meaning or tested type; an approved plan (the split, the test counts); a level-share exception; the repetition cap; or any check (never weaken one; rules 10 and 13). Full text: `docs/RULES_FULL.md`.
-18. **Circuit breaker (owner, 2026-11-25).** Stop at once when an action drags (a command over about 2 minutes; the known long suites run in the background and do not count), loops (three fix rounds on one question type) or hits the same error twice on the same row or file. If the cause is small, fix it and say so in the summary; if it needs anything from the list in rule 17, stop and ask in plain words. Full text: `docs/RULES_FULL.md`.
-19. **Clean-desk flush (owner, 2026-11-25).** Extends rule 16(b): before the final reply of any finished task, save its new lessons, open items and state in their permanent file (a memory note or a plan file without asking; rule files, `docs/QUESTION_METHOD.md` and game files only as rule 1 and 17 allow; `CHANGELOG.md` only with a commit, rule 7), then end the reply with a 3-line status block: `Saved to disk`, `Uncommitted / open`, `Next step`. Overwrite the state note, never append. A dated or finished note is retired in the same flush. `MEMORY.md` stays at or below ~30 lines and 4 KB (each line ≤ 150 chars). Full text: `docs/RULES_FULL.md`.
-20. **No helper agents (owner).** Do not use or recommend helper agents or sub-sessions for reviews or searches; do the work in the main conversation and split a big task into steps. The one exception is the helper review of a theme: one helper agent, once per theme (`docs/ADDING_QUESTIONS.md`, step 3b and "Helper review").
+6. **Test before handing over:** no console errors; phone width; light and dark; "reduce motion"; website and double-click offline (README "Testing", "Website check").
+   - Remembered settings: test in a normal browser, not a `data:` preview.
+   - A change of question or glossary data only skips dark mode and "reduce motion"; phone width stays.
+   - After any change in `game/` run `python -I .gitignore/tools/set_versions.py`; with `--check` it must say OK before you commit.
+7. **Git.** Commit only when asked, with a meaningful message. Don't push unless asked. **Every commit adds a `CHANGELOG.md` entry** (README "Changelog").
+   - **Gate (owner):** before any merge to `main`, `python -I .gitignore/tools/questions/theme_gate.py --tier full` must say PASS (every suite step, nothing skipped).
+   - Before a theme commit run `--tier fast` (add `--prefix <Prefix>` while it is still a draft).
+8. **Private `.gitignore/` folder.** Never `git add`, commit or push it (it is excluded through `.git/info/exclude`).
+   - Drawers: `tools/` (daily tools; `questions/`, `lib/`), `audio/`, `drafts/`, `words/`, `exports/`, `plans/` (`questions/`, `audio/`), `archive/` (never changed, never needed).
+   - For a level read `words/ORG_<LEVEL>_WORDS.md`. Read `words/<LEVEL>_WORDS.md` only to build a file in the same format, or when asked.
 
-## Appendix A: Enforced by script (rule numbers unchanged; full text in `docs/RULES_FULL.md` Appendix A)
-A script is the judge here; do not re-check these by hand, run the command and read only the failing lines.
+### Rules 9 to 14: drafting, checking, audio
+9. **Draft, validate, review, then write** (`docs/QUESTION_WORKFLOW.md`, "Workflow: draft → review → write").
+   - Drafts only in `.gitignore/drafts/`. Run the check script, show a readable draft.
+   - Review item by item with a quote as evidence (a script result is evidence, never approval). Change the files only after the owner's go-ahead.
+10. **Check for inconsistencies first,** in the files you have read. If two disagree (rules, docs vs code vs `CONFIG`, a plan vs its questions), quote both lines, tell the owner, suggest a fix, and wait.
+    - **Root cause first:** when a script fails, a check catches an error or a step costs extra effort, find the cause before patching.
+    - Small, needed fix: do and report (rule 17). A new guard (check plus self-test, tighter rule): propose and wait.
+    - Never weaken a check, cap or CEFR ceiling to pass.
+    - **Spotted while working:** note stale paths or docs, inconsistencies and clear token or speed gains seen in files the task already needs (no extra reads). Report them in a short note of that name at handoff; touch nothing outside the task until the owner approves.
+11. **Change a rule everywhere.** Grep for every place a rule, name, number or fact appears:
+    - AGENTS.md, `docs/RULES_FULL.md`, `docs/ADDING_QUESTIONS.md`, README, `docs/FILE_MAP*.md`, `docs/GAME_*.md`, `docs/QUESTION_*.md`, `docs/DESIGN*.md`;
+    - the game files, the check scripts, the private files (never `A1_WORDS.md` or another original word list) and memory notes.
+    - Tell the owner which places changed.
+12. **Keep the file map true.** Enforced by `check_filemap.ps1`: Appendix A.
+13. **Keep the question check script and its guide true.** Enforced by the self-tests and `run_all_tests.py`: Appendix A.
+14. **Audio.** Before any audio work read `.gitignore/plans/audio/AUDIO_GUIDE.md` and `audio_pronunciation_log.md`.
+    - **Never regenerate an approved recording** (Piper is random: a remake is a different take).
+    - Use only the new Piper: `.gitignore/audio/piper15/make_audio.py`, and `make_fixes.py` for a wrong word. The old Piper is retired and never used again (owner).
+    - A theme is made only into its folder in `.gitignore/audio/recordings/<LEVEL>_VOICES/`, never into `game/audio/`. Only `publish_audio.ps1` copies approved files there.
+    - One word, one file, kept in the folder of every theme that needs it. `publish_audio.ps1` never overwrites a different file silently: the owner decides.
+    - A word with several pronunciations uses the one of the theme's meaning (not built: ask the owner first).
+    - Log every new mispronunciation, and learn from the log for the next theme.
+
+### Rules 15 to 20: how to work
+15. **Two hats, always** (owner; `docs/QUESTION_METHOD.md`, "Dual working principle").
+    - Software engineer: modular, fast, deterministic, regression-free scripts, code, data and files.
+    - Experienced EFL teacher: every word split, wrong option, collocation, hint and game mechanic is pedagogical, fair and clear for that CEFR level.
+    - Never trade teaching quality for a quick code hack, nor write fragile or bloated code for a narrow teaching edge case. When they pull apart, say so and ask.
+16. **Four habits, in every folder (owner).**
+    - (a) **Tidy and modular:** `game/` is production only, `docs/` documentation, `.gitignore/` private (layout: RULES_FULL rule 16). No temp files or `__pycache__` in the tree.
+    - Flag stale drafts, duplicate or retired scripts and misplaced files; move or delete only with the owner's approval. A script is retired only after its replacement passes a byte-for-byte or golden-output test.
+    - (b) **Codify every lesson in the right permanent file, from the root cause** (rule 10; table in RULES_FULL rule 16): method and pedagogy in `docs/QUESTION_METHOD.md`, word limits in `plans/questions/*.txt`, a recurring error as a new check plus a self-test (rule 13), a rule here and in RULES_FULL (rule 11).
+    - Memory keeps the owner's preferences plus ONE rolling state note (`project-a2-themes-progress`).
+    - (c) wiring in sync and (d) safe optimizing are checked by scripts: Appendix A.
+17. **Do small fixes; ask about important decisions (owner).**
+    - **Do, then report:** small, needed fixes you recommend, in code or teaching (a bug against the intended behavior, a small tool fault, a weak wrong option, a long sentence, a typo).
+    - **Ask first:**
+      - what players or students experience (behavior, scoring, timer, saved progress, screens);
+      - teaching decisions (a word's meaning or tested type, an approved split or test count, level-share or repetition limits);
+      - big or risky code changes (rebuilding part of the game or a main tool, deleting, hard to undo);
+      - checks: changing what one accepts or rejects, or adding one. Never weaken one without a yes (rules 10 and 13).
+    - **Ask in plain words:** what changes for the owner or students, your recommendation, what "no" means.
+    - **Report** small fixes in a plain table (where, wrong, changed, why).
+18. **Circuit breaker (owner).** Stop at once when an action drags (a command over about 2 minutes; the known long suites run in the background and do not count), loops (three fix rounds on one question type) or hits the same error twice on the same row or file.
+    - If the cause is small, fix it and say so in the summary. If it needs an "Ask first" item of rule 17, stop and ask.
+19. **Clean-desk flush (owner).** Before the final reply of a finished task, save its lessons, open items and state in their permanent file.
+    - A memory note or plan file needs no permission. Rule files, `docs/QUESTION_METHOD.md` and game files only as rules 1 and 17 allow. `CHANGELOG.md` only with a commit (rule 7).
+    - End the reply with 3 lines: `Saved to disk`, `Uncommitted / open`, `Next step`.
+    - Overwrite the state note, never append. Retire a dated or finished note in the same flush. `MEMORY.md`: about 30 lines and 4 KB at most, each line 150 characters at most.
+20. **No helper agents (owner).** No helper agents or sub-sessions for reviews or searches, and don't recommend them. Split a big task into steps.
+    - One exception: the helper review of a theme, one agent, once per theme (`docs/ADDING_QUESTIONS.md`, step 3b and "Helper review").
+
+## Appendix A: Enforced by script (full text in `docs/RULES_FULL.md` Appendix A)
+The script judges: don't re-check by hand; read only the failing lines.
+
 | Rule | What the script enforces | Command |
 |---|---|---|
-| 6 (the mechanical part) | version numbers on the page's file links are current | `python -I .gitignore/tools/set_versions.py` after a change in `game/`, then `--check` must say OK (the browser tests of rule 6 stay manual) |
+| 6 (mechanical part) | version numbers on the page's file links are current (the browser tests stay manual) | `python -I .gitignore/tools/set_versions.py` after a change in `game/`, then `--check` must say OK |
 | 12 | the file map (`docs/FILE_MAP*.md`) matches the files, both ways | `powershell -ExecutionPolicy Bypass -File .gitignore/tools/check_filemap.ps1` must say OK |
 | 13 | the question check, its guide, `--checks` list and self-tests agree; the real bank's report is compared before and after | `python -I .gitignore/tools/test_check_questions.py`, inside `run_all_tests.py` |
 | 16 (c) | registration, data files, script tags, glossary, recordings, `index.json`, doc paths agree | `python -I .gitignore/tools/sync_check.py` |
 | 16 (d) | zero regressions after any script, data or game-code change | `python -I .gitignore/tools/run_all_tests.py` (`--quick` while working only) |
-| 7 gate | the two tiers of the checks: **fast** = whole bank + sync + versions + file map (+ the draft check with `--prefix`), **full** = the whole suite; a stage that read nothing fails | `python -I .gitignore/tools/questions/theme_gate.py --tier fast|full [--prefix <Prefix>]`; **full before every merge to `main`** |
+| 7 gate | **fast** = whole bank + sync + versions + file map (+ draft check with `--prefix`); **full** = the whole suite; a stage that read nothing fails | `python -I .gitignore/tools/questions/theme_gate.py --tier fast\|full [--prefix <Prefix>]`; **full before every merge to `main`** |
 
-## Reader-only checklist (no script can check these; the writer and the reviewer read, with a quote as evidence)
-1. **One right answer:** every wrong option argued against, a quote each; `risk_table.py` points to where to look (`docs/QUESTION_METHOD.md` steps 3 and 6).
+## Reader-only checklist (no script can check these; writer and reviewer read, with a quote as evidence)
+1. **One right answer:** every wrong option argued against, a quote each; `risk_table.py` shows where to look (`docs/QUESTION_METHOD.md` steps 3 and 6).
 2. **Natural collocations and native-speaker English:** the answer sits in a natural pairing; read the finished sentence aloud (step 6).
 3. **Word type and grammar at the level:** the word is used in the tested type; no grammar above the level (the scripts see only the listed patterns).
 4. **Fresh contexts across modes:** the same target word in Multiple Choice and Fill gets different settings, actors and frames (step 4; check 22 sees only identical sentences).
@@ -59,9 +134,25 @@ A script is the judge here; do not re-check these by hand, run the command and r
 8. **Synonym clusters:** near words get a collocation clue that only the answer fits, one per question (swap test).
 
 ## Commands
-- Question check: `python -I .gitignore/tools/questions/check_brief.py --only 'A1|vocabulary|4|'` is the **short view** to use in chat (same arguments and exit code as `check_questions.py`; it prints the summary, every error, warnings counted per check, and what is new; the full report goes to `%TEMP%\check_brief_full.txt`). The bare `python -I .gitignore/tools/check_questions.py [--only ...]` gives the full report (with no option it checks the whole bank; options: `docs/CHECK_SCRIPT.md`, "Check script"; the old `check_questions.ps1` is frozen as the oracle in `.gitignore/archive/tools/ps_oracles/`). Self-tests: `python -I .gitignore/tools/test_check_questions.py`.
-- Changelog entry (rule 7, no need to read the file): `python -I .gitignore/tools/changelog_add.py --title "Short title (documentation only)" --body "Two or three plain sentences."` (`--date YYYY-MM-DD`, `--dry-run`); it puts the entry under the newest date, or makes a new date heading. The commit ID is added by hand after the commit.
+
+### Question check
+- Short view for chat: `python -I .gitignore/tools/questions/check_brief.py --only 'A1|vocabulary|4|'`.
+- Same arguments and exit code as `check_questions.py`; prints the summary, every error, warnings per check and what is new. Full report: `%TEMP%\check_brief_full.txt`.
+- Full report: `python -I .gitignore/tools/check_questions.py [--only ...]` (no option: the whole bank). Options: `docs/CHECK_SCRIPT.md`, "Check script".
+- Self-tests: `python -I .gitignore/tools/test_check_questions.py`.
+
+### Other tools
+- Changelog entry (rule 7): `python -I .gitignore/tools/changelog_add.py --title "Short title (documentation only)" --body "Two or three plain sentences."`
+  - Options `--date YYYY-MM-DD`, `--dry-run`. It writes under the newest date or makes a new date heading. Add the commit ID by hand after the commit.
 - Bank index (counts, line of each quiz, where a word is used): `.gitignore/tools/bank_index.py`.
 - File map: `.gitignore/tools/check_filemap.ps1`. Versions: `python -I .gitignore/tools/set_versions.py --check`.
-- Draft of a new theme (2026-11-24): `python -I .gitignore/tools/questions/pool_check.py --level A2 --theme "<name>"` before the plan is approved, `python -I .gitignore/tools/questions/draft_check.py --prefix <Prefix>` for the whole draft check, `risk_table.py --prefix <Prefix>` for where a second answer is likely (docs/QUESTION_METHOD.md, "The tools").
-- Audio (read `AUDIO_GUIDE.md` first): new level words `.gitignore/audio/piper15/venv/Scripts/python.exe .gitignore/audio/piper15/make_audio.py --level <LEVEL> --stage N --dry-run` (drop `--dry-run` to make them), takes for a wrong word `... piper15/make_fixes.py --level <LEVEL> --words a,b`, `.gitignore/audio/tools/publish_audio.ps1 -DryRun` (copy the approved files to the game).
+
+### New theme drafts (`docs/QUESTION_METHOD.md`, "The tools")
+- Before the plan is approved: `python -I .gitignore/tools/questions/pool_check.py --level A2 --theme "<name>"`.
+- Whole draft check: `python -I .gitignore/tools/questions/draft_check.py --prefix <Prefix>`.
+- Where a second answer is likely: `risk_table.py --prefix <Prefix>`.
+
+### Audio (read `AUDIO_GUIDE.md` first)
+- New level words: `.gitignore/audio/piper15/venv/Scripts/python.exe .gitignore/audio/piper15/make_audio.py --level <LEVEL> --stage N --dry-run` (drop `--dry-run` to make them).
+- Takes for a wrong word: `... piper15/make_fixes.py --level <LEVEL> --words a,b`.
+- Copy approved files to the game: `.gitignore/audio/tools/publish_audio.ps1 -DryRun`.

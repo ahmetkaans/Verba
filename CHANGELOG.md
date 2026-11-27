@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-27
 
+### Rule files rewritten for reading; new asking rule (documentation only)
+AGENTS.md and docs/RULES_FULL.md are split into short headed sections, and their history moved to docs/archive/AGENTS_HISTORY.md. Small, needed fixes are now made and then reported; important decisions are still asked first. Nothing in the game changed.
+
 ### File map moved out of README (documentation only)
 The File map is now three documents in the docs folder, with the same text; pointers lead there and the file map check reads them. Step 5.8, the last move of the documentation split. The game itself did not change.
 
