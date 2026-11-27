@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-27
 
+### File map moved out of README (documentation only)
+The File map is now three documents in the docs folder, with the same text; pointers lead there and the file map check reads them. Step 5.8, the last move of the documentation split. The game itself did not change.
+
 ### Decisions and roadmap have their own documents (documentation only)
 The confirmed decisions and the roadmap moved from the README into docs/DECISIONS.md and docs/ROADMAP.md, word for word. Pointers to them were updated, including two code comments; the game itself looks and plays the same.
 
