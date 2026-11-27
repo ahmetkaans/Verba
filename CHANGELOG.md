@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-27
 
+### Rewrite the check script, roadmap, decisions, README and file map docs
+These docs now have shorter lines and smaller sections, and their dates and old wording moved to docs/archive/. A broken row in the file map and two rows with a bare pipe character were fixed. A code comment in game/data/start.js now says there are three lists; the game behaves as before.
+
 ### Rewrite the question bank doc (documentation only)
 docs/QUESTION_BANK.md now has a table of written themes and short lines; the history moved to docs/archive/QUESTION_BANK_HISTORY.md. The digit rule now counts for every level and for grammar questions too, never forced.
 
