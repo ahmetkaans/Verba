@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-27
 
+### New order for wrong options from A2 up (documentation only)
+Wrong options now come from the tested theme first, then lower-level words, then this level's other themes; the answer and Matching words always come from the theme. Check 37 is unchanged, and B1 explanations may use more grammar words.
+
 ### Move the old content method into the question method (documentation only)
 The rules of docs/QUESTION_CONTENT.md now live in docs/QUESTION_METHOD.md, grammar topics in docs/QUESTION_GRAMMAR.md and lessons in docs/QUESTION_LESSONS.md. The old doc is kept in docs/archive/, and pointers and the file map are updated. No rule changed.
 

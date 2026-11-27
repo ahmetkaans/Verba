@@ -183,16 +183,25 @@ Still PowerShell: `make_draft_kit.ps1` (makes `draft_kit_<LEVEL>.md`), `repetiti
 5. **One word type per level (owner, 2026-11-24).** When a word is listed in `ORG_<LEVEL>_WORDS.md` ("word types (full list)") with a word type that is new at this level, only the type(s) listed THERE may be tested, never a type already taught at a lower level. This holds for the whole tested part: the answer, the wrong options, the Fill bank words and the Matching words. Example: *free* is an A1 adjective and an A2 adverb, so at A2 it is tested, and offered as an option, only as the adverb (*Children enter free*). When the level lists several types for one word (*taste*: noun, verb), every question names one of them (the plan line "Tested types"). The rest of a sentence, the explanations and the pop-up meanings keep Rule 2 below (any type of an A1 or A2 word).
 
 ## The two word rules (owner, 2026-11-23)
-**Rule 1, the tested part.** The tested part (the correct answer, the wrong options, the Fill bank words, the Matching words) of a vocabulary-theme question comes from the theme's own words of the level plus its "Goes well with" words. Lower-level words may be added when the theme has too few close words; most wrong options (at least 2 of 3) still come from the theme. Words of other themes are not used: when a theme runs short, the writer tells the owner and asks. (A grammar topic follows `docs/QUESTION_GRAMMAR.md`, "Grammar topics".)
+**Rule 1, the tested part** (A2 and higher; A1 keeps allowing words of other themes). The tested part is the correct answer, the wrong options, the Fill bank words and the Matching words. In a vocabulary theme the correct answer and the Matching words always come from the tested theme: its own words of the level plus its "Goes well with" words.
+
+**Wrong options and bank words, in this order of preference (owner, 2026-11-27):**
+1. the theme's own words and its "Goes well with" words;
+2. words of lower levels;
+3. words of this level's other themes.
+
+Steps 2 and 3 are for a theme with too few close words; the writer picks the pedagogically best choice and says why in the audit.
+"At least 2 of the 3 wrong options from the current level and the theme" is a flexible aim, not a hard limit (owner): when another way teaches better, it is recommended and used, with the reason in the audit. Check 37 (level share, ERROR) is unchanged. An exception line is added only with the owner's yes (owner, 2026-11-27).
+(A grammar topic follows `docs/QUESTION_GRAMMAR.md`, "Grammar topics".)
 **Rule 2, everything else.** The rest of a sentence, the explanations and the pop-up meanings may use words of this level and of the lower levels, never a higher level.
-The same text is in `ORG_A2_WORDS.md`, "Rules for A2 questions". Check 38 of `check_questions.py` and check B10 of `blueprint_check.py` (the blueprint file starts with a line `theme: <theme name>`) report a wrong option from another theme as a warning; the writer then changes the option or asks the owner when the theme runs short.
+The same text is in `ORG_A2_WORDS.md`, "Rules for A2 questions". Check 38 of `check_questions.py` and check B10 of `blueprint_check.py` (the blueprint file starts with a line `theme: <theme name>`) report a wrong option from another theme as a warning; the writer then changes the option, or keeps it by the order above with the reason in the audit.
 
 ## Level settings
 | Setting | A1 | A2 | B1 to C1 |
 |---|---|---|---|
 | Sentence length | about 12 words | about 15 words | owner decides when the level starts |
 | Weak wrong options at Hard and Very Hard (vocabulary themes only; grammar topics never use an unlikely option, "Realistic mistakes only") | allowed when a closer word could also be right | not allowed | not allowed |
-| Grammar words in explanations | none (grammar topics: none heavy, concrete pattern words) | rare: *noun, verb, adjective*, only when needed | owner decides |
+| Grammar words in explanations | none (grammar topics: none heavy, concrete pattern words) | rare: *noun, verb, adjective*, only when needed | B1: more allowed, never forced (owner); B2, C1: owner decides |
 | Grammar in sentences | A1 limits (Review checklist, section 2) | see below | owner decides |
 | Option closeness numbers (min family / max group / min group) | A1: Easy 0/1/0, Medium 0/2/0, Hard 2/3/0, Very Hard 3/3/1 | A2 (owner, 2026-11-23): Easy 1/1/0, Medium 2/2/0, Hard 3/3/1, Very Hard 3/3/2 | owner decides when the level starts |
 
