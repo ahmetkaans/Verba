@@ -86,7 +86,6 @@ Parts of this map in other files: **B** (the page, css, data and code files) is 
 | `Workflow: draft → review → write (AGENTS.md rule 9)` | `docs/QUESTION_WORKFLOW.md` | drafting, reviewing and writing |
 | `Review checklist` | `docs/QUESTION_WORKFLOW.md` | reviewing questions |
 | `Open questions (ask the owner; do not decide)` | `docs/QUESTION_WORKFLOW.md` | what the method leaves open |
-| `Code changes for real questions: done` | `docs/QUESTION_WORKFLOW.md` | what the code already does for real questions |
 | `Confirmed decisions` | `docs/DECISIONS.md` | before you change something (not needed for a plain question) |
 | `Roadmap` | `docs/ROADMAP.md` | planning, owner's ideas, history design, the file split |
 

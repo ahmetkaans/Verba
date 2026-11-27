@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-27
 
+### Rewrite the question workflow doc (documentation only)
+docs/QUESTION_WORKFLOW.md has shorter lines and a heading for each step and checklist group; dates and finished work moved to docs/archive/QUESTION_WORKFLOW_HISTORY.md. Four checklist lines now state their level or quiz kind, to match the question method and the grammar method.
+
 ### Rewrite the grammar method for reading (documentation only)
 docs/QUESTION_GRAMMAR.md now has headings, short lines and a difficulty table; its dates and old wording are in docs/archive/QUESTION_GRAMMAR_HISTORY.md. The A1-words-only line now names the exception words of ORG_A1_WORDS.md as an exception, and the file maps are updated.
 
