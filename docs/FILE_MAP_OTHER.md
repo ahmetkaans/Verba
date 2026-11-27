@@ -2,131 +2,380 @@
 
 ## D. Other files
 
+Docs, tools and private files. The page, css, data and code files are in `docs/FILE_MAP_GAME.md`.
+
+### Rules and project files
+
 | File | What and when |
 |---|---|
 | `AGENTS.md` | the working rules as a short index (what to read, one short entry per rule, commands); read first, every session |
 | `docs/RULES_FULL.md` | the full text of every rule; read the rule there when you apply it; change it together with AGENTS.md |
+| `LICENSE` | the licence, in English and Turkish (owner's text) |
+| `CHANGELOG.md` | plain-language log; do not read it to add an entry: use `changelog_add.py` |
+| `.github/workflows/pages.yml` | publishes the `game/` folder on GitHub Pages after every push to `main` |
+
+- `LICENSE`: all rights reserved; playing on the official website is free of charge, also in a classroom.
+- Permission for anything else is asked through the GitHub issues page. Third-party material (the voice recordings) keeps its own licences.
+- It is "as is", with no warranty. If the English and Turkish versions differ, the English one prevails (owner). A plain-language text, not reviewed by a lawyer.
+- `pages.yml`: official GitHub actions only, no build, no secrets. Pages is on (repository Settings > Pages > Source: GitHub Actions).
+- The site is live at `https://ahmetkaans.github.io/Verba/` (Roadmap item 11, "Website check").
+
+### Map, design and game docs
+
+| File | What and when |
+|---|---|
+| `docs/FILE_MAP.md` | the "File map" section: what to read for a task (A), docs by section (C), change together (E), keeping the map true (F) |
+| `docs/FILE_MAP_GAME.md` | file map section B: the page, the css, data and code files |
+| `docs/FILE_MAP_OTHER.md` | file map section D: this page |
 | `docs/DESIGN.md` | the design language: style, colors, light and dark, fonts, motion, sound, where the controls are |
 | `docs/DESIGN_COMPONENTS.md` | the "Components" section: every button, switch, pop-up, toggle and card |
 | `docs/DESIGN_STATUS.md` | the "Status" section: what is decided, the names fixed by the owner and the approved texts (English and Turkish) |
-| `docs/ADDING_QUESTIONS.md` | the recipe for writing questions and glossary meanings: the minimal read list, the shapes, the steps, the checks; read it first for any question task |
-| `docs/FILE_MAP.md` | the "File map" section: what to read for a task (A), docs by section (C), change together (E), keeping the map true (F) |
-| `docs/FILE_MAP_GAME.md` | file map section B: the page, the css, data and code files |
-| `docs/FILE_MAP_OTHER.md` | file map section D: this table |
-| `docs/DECISIONS.md` | the "Confirmed decisions" section: what the owner has decided |
-| `docs/archive/DECISIONS_HISTORY.md` | docs/DECISIONS.md as it was before the rewrite, word for word (dates, old wording, the stories behind decisions); history only |
-| `docs/ROADMAP.md` | the "Roadmap" section: the "All items" table, the open items and ideas, the open questions, later ideas |
-| `docs/archive/ROADMAP_DONE.md` | the BUILT Roadmap items 3 to 9, 12, 13, 15, 18, 20, 28 and 29 and the body of "Draft design: history, ..." exactly as they were in README (moved 2026-11-25, owner approved); docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N" still resolves; open items, ideas and item 14 stay in docs/ROADMAP.md |
-| `docs/archive/ROADMAP_HISTORY.md` | docs/ROADMAP.md as it was before the rewrite, word for word (dates, measurements, old wording); history only |
-| `docs/archive/README_HISTORY.md` | text removed from README because it is no longer true or current; history only, never read for a task |
-| `docs/archive/FILE_MAP_HISTORY.md` | history text removed from docs/FILE_MAP.md (the folder split step, a dated incident, old wording); history only |
-| `docs/archive/DESIGN_HISTORY.md` | superseded design text removed from the DESIGN docs; history only |
-| `docs/archive/AGENTS_HISTORY.md` | history text removed from AGENTS.md and docs/RULES_FULL.md (how they began, the old reading rule, rule dates); history only |
-| `docs/archive/ADDING_QUESTIONS_HISTORY.md` | history text removed from docs/ADDING_QUESTIONS.md (dates, helper review measurements, why the guide was made); history only |
-| `docs/archive/QUESTION_METHOD_HISTORY.md` | history text removed from docs/QUESTION_METHOD.md (dates, A1 writing order, how rules were found); history only |
-| `docs/archive/QUESTION_GRAMMAR_HISTORY.md` | history text removed from docs/QUESTION_GRAMMAR.md (dates, old headings and wording); history only |
-| `docs/archive/QUESTION_WORKFLOW_HISTORY.md` | history text removed from docs/QUESTION_WORKFLOW.md (dates, where rules were found, the finished code changes); history only |
-| `docs/archive/QUESTION_TYPES_HISTORY.md` | history text removed from docs/QUESTION_TYPES.md (dates, old wording); history only |
-| `docs/archive/QUESTION_BANK_HISTORY.md` | history text removed from docs/QUESTION_BANK.md (finished themes, dates, measurements); history only |
-| `docs/archive/CHECK_SCRIPT_HISTORY.md` | history text removed from docs/CHECK_SCRIPT.md (the move to Python, dates, old wording); history only |
-| `docs/archive/AUDIT_2026-11-25.md` | the efficiency and consistency audit of 2026-11-25 (11 ranked findings, wording of the root-cause rule); a dated report, history only (not checked) |
-| `docs/QUESTION_METHOD.md` | the question method for every level (A2 to C1 and new A1 work): the content rules for every question (targets, wrong options, plans, writing), the level rule, the level settings, the step order with the blueprint step; read it after ADDING_QUESTIONS.md for A2 and higher (owner, 2026-11-23) |
-| `docs/CHECK_SCRIPT.md` | the guide of the question check script: commands, the checks, reading the report, known warnings, changing the script |
 | `docs/GAME_SCREENS.md` | screens and pop-ups, state, scoring, the timer, answer feedback |
 | `docs/GAME_RESULTS.md` | the saved plays, the overall result and the tips |
 | `docs/GAME_LANGUAGE_AND_LOOK.md` | the two languages; theme, sound, saved settings, confetti, word audio |
-| `docs/QUESTION_TYPES.md` | the question shapes, typed and SmartBoard Fill in the Blanks, Matching, shuffling, dialogues |
-| `docs/QUESTION_BANK.md` | the question bank and glossary, the word lists, question repetition, the closeness check |
+| `docs/DECISIONS.md` | the "Confirmed decisions" section: what the owner has decided |
+| `docs/ROADMAP.md` | the "Roadmap" section: the "All items" table, the open items and ideas, the open questions, later ideas |
+
+### Question docs
+
+| File | What and when |
+|---|---|
+| `docs/ADDING_QUESTIONS.md` | the recipe for questions and glossary meanings: the minimal read list, shapes, steps, checks; read it first for any question task |
+| `docs/QUESTION_METHOD.md` | the question method for every level (A2 to C1 and new A1 work); read it after ADDING_QUESTIONS.md for A2 and higher (owner) |
 | `docs/QUESTION_GRAMMAR.md` | the method for grammar topics: planning, writing, testing, fixing faults, the steps |
 | `docs/QUESTION_LESSONS.md` | lessons learned while writing questions, numbered (other docs name them by number) |
-| `docs/archive/QUESTION_CONTENT_HISTORY.md` | the old content method doc as it was before its rules moved into docs/QUESTION_METHOD.md; history only |
 | `docs/QUESTION_WORKFLOW.md` | draft, review and write; the Review checklist; the open questions of the method |
-| `.gitignore/tools/show_section.py` | Python port (2026-11-25) of `show_section.ps1`, which is frozen as the oracle in `.gitignore/archive/tools/ps_oracles/`: prints one section by its heading; it searches README.md and `docs/*.md` (`--file` names one file, also a plan or word file); `--list` shows the headings with their line number and size (use the line for a `Read` with `offset`/`limit`); `--find <word>` shows the headings that contain a word and the sections whose text uses it; never changes a file; output byte for byte as the original |
-| `.gitignore/tools/test_show_section.py` | golden test of `show_section.py`: 15 cases made by the old `.ps1` on `golden/show_section/fixture.md` (CRLF, fences, duplicate headings, accents, emoji) plus a `--find` case |
-| `.gitignore/tools/test_check_filemap.py` | self-test of the split-docs part of `check_filemap.ps1` on a scratch copy of the docs and the game: a missing heading, an unlisted heading, a wrong file and a missing file must each fail |
-| `.gitignore/tools/export_for_teacher.py` | read-only export for real English teachers (2026-11-25): turns a wired theme (`--themes 5`, `1 3 5`, `1-5`, or `--all`; `--level A1\|A2`) into Markdown, print-ready HTML and a PDF (`--pdf`, `--both`; the PDF is made by headless Edge / Chrome when found, no PDF library needed); modes `key` (answers marked), `worksheet` (no answers, seeded shuffle that never leaves the correct option first) and `audit` (explanations, target types, teacher-notes lines); `--split` = one file per theme; writes only to `.gitignore/exports/teacher/` (refuses a folder inside `game/`); never changes `game/`; the word table shows only the word types the questions test (`targetType`), headings read Easy / Medium / Hard / Very Hard, and each question block never splits across printed pages |
-| `.gitignore/tools/test_export_for_teacher.py` | self-test of `export_for_teacher.py` (26 checks): `game/` byte-for-byte unchanged, output inside `game/` refused, theme parsing, counts, worksheet has no answers and is identical on every run, audit notes, file names, page break, check marks, prompt-above-options layout, Very Hard heading, tested-types-only glossary |
-| `.gitignore/tools/bank_index.py` | Python port of `bank_index.ps1` (same flags: `--only`, `--word`, `--data`; the `-Only` spelling works too); the output is the same line for line (checked for every theme and 7 words, now frozen in `tools/golden/`); the `.ps1` original is retired to `.gitignore/archive/tools/ps_oracles/` and its outputs are frozen in `.gitignore/tools/golden/` |
-| `LICENSE` | the licence, in English and Turkish (owner's text, 2026-11-24): all rights reserved; playing on the official website is allowed free of charge, also in a classroom; permission for anything else is asked through the GitHub issues page; third-party material (the voice recordings) keeps its own licences; "as is", no warranty; if the English and Turkish versions differ, the English one prevails (owner's choice, 2026-11-24). A plain-language text, not reviewed by a lawyer |
-| `CHANGELOG.md` | plain-language log; do not read it to add an entry: `changelog_add.py` inserts the entry in the right place (the commit ID is still added by hand) |
-| `.gitignore/tools/check_questions.py` | question check, draft check and review worksheet; **the daily command since 2026-11-24** (Python, standard library only, run as `python -I`); run after any question change (`docs/CHECK_SCRIPT.md`, "Check script") |
-| `.gitignore/tools/test_check_questions.py` | self-tests of the question check (run in one process; the last line must say `0 failed`); run after changing that script (`docs/CHECK_SCRIPT.md`, "Changing the script") |
-| `.gitignore/tools/questions/option_check.py` | the Python port (2026-11-24) of `option_check.ps1`: closeness audit of the wrong options of one theme or one draft file (`--theme N`, `--level A2`, `--file <draft>`, `--detail`); the `.ps1` is frozen as the oracle |
-| `.gitignore/tools/questions/option_check_selftest.py` | the Python port (2026-11-24) of `option_check_selftest.ps1`: proves `option_check.py` catches what it should (8 cases, about 1 second); the `.ps1` is frozen as the oracle |
-| `.gitignore/tools/questions/repetition_report.py` | the Python port (2026-11-24) of `repetition_report.ps1`: repetition inside one theme (`--draft N`, `--theme N`, `--files a.json b.json`); the `.ps1` is frozen as the oracle. **Grammar files** (every quiz key is a grammar key; owner, 2026-11-26): repeated wrong options and explanation openings are info only; new per-quiz limits, Matching not counted: a name in at most 2 questions, the same first two words in at most 2 |
-| `.gitignore/tools/questions/blueprint_check.py` | the Python port (2026-11-24) of `blueprint_check.ps1`: checks a theme's blueprint before any sentence is written (`--file <blueprint> --level A2 [--detail]`); the `.ps1` is frozen as the oracle |
-| `.gitignore/tools/questions/blueprint_check_selftest.py` | the Python port (2026-11-24) of `blueprint_check_selftest.ps1`: 31 cases for `blueprint_check.py`, run in one process (`RESULT: 31 passed, 0 failed`); the `.ps1` is frozen as the oracle |
-| `.gitignore/tools/questions/multi_meaning_report.py` | the Python port (2026-11-24) of `multi_meaning_report.ps1`: writes the markdown table of words that may need more than one glossary meaning (`--out <file.md> --level A1 --drafts "11,12,13" --guesses <file>`); the output file is byte-identical to the PowerShell one except for the tool name in its first line; the `.ps1` is frozen as the oracle |
-| `.gitignore/tools/questions/repetition_overview.py` | the Python port (2026-11-24) of `repetition_overview.ps1`: one line per A1 theme with the repetition numbers (`--limit 4`); runs `repetition_report.py` in the same process; the `.ps1` is frozen as the oracle |
-| `.gitignore/tools/questions/repetition_propose.py` | the Python port (2026-11-24) of `repetition_propose.ps1`: proposes replacements for repeated wrong options of a written A1 theme and writes the review sheet and the swaps file into `.gitignore/drafts/proposals/` (`--theme N --limit 4`, optional `--out` and `--sheet`); changes no game file; the swaps files are identical to the PowerShell ones; the `.ps1` is frozen as the oracle |
-| `.gitignore/tools/questions/blind_sheet.ps1` | makes the blind-solve sheet of a draft (`<Prefix>_BLIND.md`: questions and options shuffled, no answers, no explanations, with the reader's instructions) and its answer key (`<Prefix>_BLIND_KEY.json`, for the writer only) from a draft file; added 2026-11-19, now only an optional extra for Matching quizzes (docs/ADDING_QUESTIONS.md "Helper review", step 6) |
-| `.gitignore/tools/questions/blueprint_solve.py` | Python (standard library only): PROPOSES the blueprint of an A2+ vocabulary theme from the approved plan, `ORG_<LEVEL>_WORDS.md`, `word_groups.txt`, `option_settings.txt` and `level_share_exceptions.txt` (wrong options of every `mc` and `fill` row, under the same rules as `blueprint_check.py`; `tf` and `match` rows copied from the plan); rows it cannot solve are marked `POOL TIGHT` or `NO CANDIDATE`, never bent; usage in its header: `python .gitignore/tools/questions/blueprint_solve.py --level A2 --theme "Food and Cooking"` (search time capped at 15 seconds; `--pin FILE` keeps hand-fixed rows, `--avoid a,b` bans unfit words; plan lines `Tested types:` and `Only as:` name a word's type and must be types that ORG_<LEVEL>_WORDS.md lists for the level, docs/QUESTION_METHOD.md level rule 5), then run `blueprint_check.py` on the result; it does not judge meaning (a reader checks every close option; rows with unrelated fillers carry a `## FILLER` note); added 2026-11-23, docs/QUESTION_METHOD.md step 3 |
-| `.gitignore/tools/questions/make_draft_kit.ps1` | writes `draft_kit_<LEVEL>.md` (level rule, order of work, look-alike words that are in no list up to the level, limited word types, every word of the level and of the lower levels) from the `ORG_<LEVEL>_WORDS.md` files; `-Level A2`; refuses A1 (its kit is older and kept); added 2026-11-23 |
-| `.gitignore/tools/questions/make_readable.py` | Python port of `make_readable.ps1` (`--prefix`, `--title`, `--drafts-dir`; `-Prefix` works too): `<Prefix>_READABLE.md` is byte for byte the same as the PowerShell tool's (the word types in the by-word table are now sorted in both), `<Prefix>_ALL.json` has the same content (layout differs, compared by content); also imported by `draft_check.py`. Grammar drafts: "Correct or Incorrect" with Yes / No, the pop-up of `<Prefix>_popup.json`, no glossary line |
-| `.gitignore/tools/questions/check_brief.py` | Python port of `check_brief.ps1`: the short view of `check_questions.py` (errors, warnings per check with two examples, what is new since the previous run); accepts the PowerShell flag spellings (`-Draft`, `-DraftGlossary`, `-Only`...) (the old `CHECK_BRIEF_ENGINE=ps` switch was removed 2026-11-25: the oracle is archived) |
-| `.gitignore/tools/questions/review_sheet.py` | Python port of `review_sheet.ps1` (sheet, prompt, map, `--score`): `sheet.md` and `prompt.txt` are byte for byte the same, including where the canaries go (it reproduces the .NET `System.Random` of the seed), the score text and exit code are the same for vocabulary. Grammar drafts have their own rubric and planted questions (written for "To be"; a new topic needs its own), show the Matching instruction and `accept`, and add the writer's notes `<Prefix>_review.txt` (rival forms, mistake list, acceptable forms) and the pop-up (findings `P \| ...`) |
-| `.gitignore/tools/sync_check.py` | ONE check that the theme registration (`js/topics.js`), the question files and their `<script>` tags, the glossary, the recordings in `game/audio/` and `index.json` are in step (owner approved 2026-11-24, rule 16 c). Fails only for ACTIVE themes (a question file in `game/data/questions/` and a name in `topics.js`); pending or unpublished content (a registered theme with no questions, the A2 glossary words, recordings published ahead of their level) is only INFO. Also compares the file name rule of the game (`wordAudioFile`) with the publishing script's. Since 2026-11-25 (section 4): every backticked `.gitignore/...`, `docs/...` or `game/...` path in `AGENTS.md`, `README.md` and `docs/*.md` must exist (skipped: paths with `< > * { }`, `NN` / `XX` placeholders, `docs/AUDIT_*.md`), and so must every backticked script name (`x.py`, `x.ps1`) outside the archive, unless the text near it marks it as history. |
-| `.gitignore/tools/test_sync_check.py` | self-test of `sync_check.py`: the real project passes; each kind of breakage of an active theme fails; pending A2 content stays a pass (copies of `game/` are broken in a scratch folder); the doc-path check (a missing path fails; placeholders, patterns, `:line` suffixes and `AUDIT_*` docs pass) |
-| `.gitignore/tools/doc_check.py` | size limits (line, section, file) and dead heading pointers of the working docs (writing standard, owner); what `doc_check_baseline.json` lists is a warning, anything new is an error; `--all`, `--save-baseline` (prints what it adds) |
+| `docs/QUESTION_TYPES.md` | the question shapes, typed and SmartBoard Fill in the Blanks, Matching, shuffling, dialogues |
+| `docs/QUESTION_BANK.md` | the question bank and glossary, the word lists, question repetition, the closeness check |
+| `docs/CHECK_SCRIPT.md` | the guide of the question check script: commands, checks, reading the report, known warnings, changing the script |
+
+`QUESTION_METHOD.md` holds the content rules for every question (targets, wrong options, plans, writing), the level rule, the level settings and the step order with the blueprint step.
+
+### Doc history
+
+History only: never read for a task.
+
+| File | What and when |
+|---|---|
+| `docs/archive/AGENTS_HISTORY.md` | from AGENTS.md and docs/RULES_FULL.md: how they began, the old reading rule, rule dates |
+| `docs/archive/README_HISTORY.md` | from README: text that is no longer true or current |
+| `docs/archive/FILE_MAP_HISTORY.md` | from the file map docs: the folder split step, a dated incident, old wording |
+| `docs/archive/DESIGN_HISTORY.md` | from the DESIGN docs: superseded design text |
+| `docs/archive/DECISIONS_HISTORY.md` | docs/DECISIONS.md as it was before the rewrite, word for word (dates, the stories behind decisions) |
+| `docs/archive/ROADMAP_HISTORY.md` | docs/ROADMAP.md as it was before the rewrite, word for word (dates, measurements) |
+| `docs/archive/ROADMAP_DONE.md` | the BUILT Roadmap items, exactly as they were in README (owner) |
+| `docs/archive/ADDING_QUESTIONS_HISTORY.md` | from docs/ADDING_QUESTIONS.md: dates, helper review measurements, why the guide was made |
+| `docs/archive/QUESTION_METHOD_HISTORY.md` | from docs/QUESTION_METHOD.md: dates, A1 writing order, how rules were found |
+| `docs/archive/QUESTION_GRAMMAR_HISTORY.md` | from docs/QUESTION_GRAMMAR.md: dates, old headings and wording |
+| `docs/archive/QUESTION_WORKFLOW_HISTORY.md` | from docs/QUESTION_WORKFLOW.md: dates, where rules were found, finished code changes |
+| `docs/archive/QUESTION_TYPES_HISTORY.md` | from docs/QUESTION_TYPES.md: dates, old wording |
+| `docs/archive/QUESTION_BANK_HISTORY.md` | from docs/QUESTION_BANK.md: finished themes, dates, measurements |
+| `docs/archive/QUESTION_CONTENT_HISTORY.md` | the old content method doc, before its rules moved into docs/QUESTION_METHOD.md |
+| `docs/archive/CHECK_SCRIPT_HISTORY.md` | from docs/CHECK_SCRIPT.md: the move to Python, dates, old wording |
+| `docs/archive/AUDIT_2026-11-25.md` | a dated report: the efficiency and consistency audit (11 ranked findings, the root-cause rule); not checked |
+
+`ROADMAP_DONE.md` holds items 3 to 9, 12, 13, 15, 18, 20, 28 and 29 and the body of "Draft design: history, ...".
+docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N" still resolves. Open items, ideas and item 14 stay in docs/ROADMAP.md.
+
+### Project check tools
+
+| File | What and when |
+|---|---|
+| `.gitignore/tools/run_all_tests.py` | the WHOLE regression suite with one PASS / FAIL summary (rule 16 d); `--quick` skips slow steps, `--list` shows the steps |
+| `.gitignore/tools/sync_check.py` | ONE check that registration, question files, script tags, glossary, recordings and doc paths are in step (owner, rule 16 c) |
+| `.gitignore/tools/test_sync_check.py` | self-test of `sync_check.py` on broken copies of `game/` and on made-up doc paths |
+| `.gitignore/tools/check_filemap.ps1` | file map check, also for stale function and constant names in the docs; run after any structural change or doc edit (F) |
+| `.gitignore/tools/test_check_filemap.py` | self-test of the split-docs part of `check_filemap.ps1`, on a scratch copy of the docs and the game |
+| `.gitignore/tools/lib/jsnames.ps1` | the scanner behind the header check of `check_filemap.ps1`; not run by hand |
+| `.gitignore/tools/set_versions.py` | puts a fingerprint after `?v=` on every local file link of `game/index.html`; `--check` only reports |
+| `.gitignore/tools/test_set_versions.py` | golden test of `set_versions.py` on a fixture game |
+| `.gitignore/tools/doc_check.py` | size limits and dead heading pointers of the working docs (owner); `--all`, `--save-baseline` |
 | `.gitignore/tools/doc_check_baseline.json` | generated by `doc_check.py --save-baseline`: the old text that only warns |
 | `.gitignore/tools/test_doc_check.py` | self-test of `doc_check.py` on made-up projects; run by `run_all_tests.py` |
-| `.gitignore/tools/changelog_add.py` | adds ONE entry to `CHANGELOG.md` without reading the file (owner approved 2026-11-25, AGENTS.md rule 7): `--title`, `--body`, `[--date YYYY-MM-DD] [--dry-run]`; under the newest heading when the date matches, else a new date heading; keeps CRLF or LF; refuses a bad date, an empty body, a `#` line or a duplicate title; the commit ID is still added by hand |
-| `.gitignore/tools/lib/tool_common.py` | the shared file helpers of the Python tools (owner approved 2026-11-25): `read_text`, `read_lines` (UTF-8, BOM dropped, CRLF / LF / CR, like .NET `ReadAllLines`), `strip_parens`, `norm`; replaced nine private copies; the lenient readers of `show_section.py` / `set_versions.py` and `blueprint_solve.py`'s own `read_lines` stay local on purpose |
-| `.gitignore/tools/test_tool_common.py` | self-test of `tool_common.py`: equals the old copies on tricky files (BOM, CRLF, CR, no final newline, accents) and on the real word lists, plans and game data; fails when a tool defines its own copy again |
-| `.gitignore/tools/test_changelog_add.py` | self-test of `changelog_add.py` (17 cases on scratch copies, the real file only as a model); run by `run_all_tests.py` |
-| `.gitignore/tools/run_all_tests.py` | the WHOLE regression suite in one command with one PASS / FAIL summary (rule 16 d): the self-tests, `golden.py check`, `test_draft_check`, `test_pool_check`, `test_risk_table`, `test_theme_gate`, the whole-bank question check, `sync_check`, the file map and the version numbers; `--quick` skips the slow steps, `--list` shows the steps; also `test_grammar_tools` |
-| `.gitignore/tools/questions/golden.py` | the GOLDEN OUTPUTS of the question tools (2026-11-24): `check` runs every Python tool on frozen inputs and compares with what the retired PowerShell originals printed (124 cases: readable file, sheet, score, check_brief, bank_index, question check, option check, repetition, blueprint check, multi-meaning); `make` rebuilds the folder from the originals in `archive/tools/ps_oracles/`; `rebaseline <case>` accepts a reviewed change. Four cases carry a documented difference (the Python question check is stricter on three A1 drafts, and check 40 exists only in Python). Rebaselined 2026-11-26 (owner approved): `option_check_mc_A2_vocabulary_1` and `_4`, `blueprint_check_A2_vocabulary_1`, `multi_meaning_report_A2`; the draft inputs are frozen, but these tools also read live data (word lists, groups, glossary), which had moved on Re-saved 2026-11-26 (owner approved): `check_questions_checks`, because the descriptions of checks 4, 12, 14, 23 and 26 now name their grammar rules. |
-| `.gitignore/tools/golden/` | the frozen inputs (`inputs/drafts`: the drafts of 16 themes; `inputs/data`: a copy of `game/data`) and the expected outputs (`expected/<case>/`) of `golden.py` |
-| `.gitignore/archive/tools/ps_oracles/` | the 14 PowerShell originals of the ported question tools (`check_questions`, `test_check_questions`, `bank_index`, `option_check` and its self-test, the three `repetition_*`, `blueprint_check` and its self-test, `multi_meaning_report`, `check_brief`, `make_readable`, `review_sheet`), retired 2026-11-24 after their outputs were frozen in `tools/golden/`; never changed |
-| `.gitignore/archive/private_tools_backup_2026-11-24.zip` | a restore point of the private folders `tools/`, `plans/`, `drafts/` and `words/` (624 files, 2.2 MB, made 2026-11-24 right after the commit b5b6387; git does not hold these folders); never changed |
-| `.gitignore/archive/private_tools_backup_2026-11-25.zip` | a second restore point of the private folders `tools/`, `plans/`, `drafts/` and `words/` (made 2026-11-25 after the refreshed `playthrough.js`, the repaired A2 theme 1 draft and the new level-share exceptions); never changed |
-| `.gitignore/archive/tools/batch_themes_11_14/` | the batch helpers used to write the A1 themes 11 to 14 (`make_plan`, `check_plan`, `cross_check`, `merge_drafts`, `themes_11_13`, `themes_14`); retired 2026-11-24, the themes are written |
-| `.gitignore/tools/questions/draft_check.py` | ONE command for the whole draft check of a theme (owner approved 2026-11-24): readable file, blueprint check, question check, repetition report, option check and (with `--sheet-dir`) the review sheet, one PASS / FAIL line per stage and a verdict; `python -I .gitignore/tools/questions/draft_check.py --prefix A2_vocabulary_1`. A grammar draft skips the option check (closeness of meaning does not apply; a reader judges the wrong options) |
-| `.gitignore/tools/questions/pool_check.py` | the POOL MATH of a vocabulary theme BEFORE its plan is approved: per word type, how many level wrong options the planned questions need and whether the theme can supply them with each word used at most 4 times (maximum-flow check; OK / TIGHT / SHORT), and the slot arithmetic (8 different answers per quiz); `--level A2 --theme "Daily Life and Habits"` |
-| `.gitignore/tools/questions/risk_table.py` | READ-ONLY second-answer risk table of a draft: every wrong option that is close to the answer in `word_groups.txt` (VETO, HIGH = same group, MEDIUM = same family) with the sentence completed with that option, written to `<Prefix>_RISK.md`; it says where to look, the reader judges the clue |
-| `.gitignore/tools/questions/theme_gate.py` | the TWO-TIER GATE in one command (owner approved 2026-11-25; AGENTS.md rule 7, `docs/RULES_FULL.md` Appendix A): `--tier fast` = whole-bank question check, `sync_check`, `set_versions --check`, `check_filemap` (+ `draft_check` with `--prefix`); `--tier full` = `run_all_tests.py` without `--quick`, and it must say PASS before ANY merge to `main`; every stage reports an item count above zero (a check that read nothing never passes); prints PASS or only the failing lines plus one counts line |
-| `.gitignore/tools/questions/test_theme_gate.py` | self-test of `theme_gate.py` (27 cases with fake tool outputs: real samples pass, empty checks and missing verdicts fail, tiers and exit codes); run by `run_all_tests.py` |
-| `.gitignore/tools/questions/test_draft_check.py` | regression test (2026-11-24): what `draft_check.py` reports equals what the single tools report, for every draft theme, and its readable file is the one `make_readable.py` writes |
-| `.gitignore/tools/questions/test_grammar_tools.py` | self-test of the grammar rules of `repetition_report`, `draft_check`, `make_readable` and `review_sheet` on made-up drafts (each rule: works for grammar, leaves vocabulary alone); run by `run_all_tests.py` |
-| `.gitignore/tools/questions/test_pool_check.py` | regression test (2026-11-24): `pool_check.py` against `blueprint_solve.py` on the four A2 themes (OK means the solver finds every row; SHORT means it fails) plus a synthetic SHORT case (Food and Cooking with no level-share exceptions) |
-| `.gitignore/tools/questions/test_risk_table.py` | regression test (2026-11-24): `risk_table.py` lists the four second-answer risks the helper found in theme 0 (and not a control question), lists every question `option_check.py` calls TOO CLOSE, and changes no draft file |
-| `.gitignore/drafts/` | private, never committed. Sub-folders (sorted 2026-11-23): `themes/` = ACTIVE question drafts only (candidate and unpublished themes stay here, untouched), with their glossary drafts, audit reports and the generated readable, risk and joined files (flat, because the tools find them by name: `A2_vocabulary_<N>_<type>.json`); `written/` = the finished drafts of the A1 themes 3 to 14 (already in the game; kept as a regression corpus; moved here 2026-11-24); `gen/` = the generator scripts that write the draft files of a theme (`t1_mcfill.py`, `t1_rest.py`); `a2_themes_taken_out_2026-11-24/` = the question files of the A2 themes 3 and 4, taken out of the game on purpose; `proposals/` = work still open (option review proposals, the repetition tool's sheets, theme 14 notes, the dialogue list); `mockups/` = the `verba_*.html` design mock-ups; `old/` = finished or built drafts, kept only in case; the audio work is no longer here (moved 2026-11-23 to `.gitignore/audio/`, see below) |
-| `.gitignore/tools/check_filemap.ps1` | file map check, which also looks for stale function and constant names in the docs; run after any structural change or doc edit (F) |
-| `.gitignore/archive/tools/serve.ps1` | the old test server (served only an `index.html` in the project folder); retired 2026-11-02 and replaced by `serve_test.ps1`, kept only in case |
-| `.gitignore/tools/serve_test.ps1` | private test server for any folder (also a split one); adds the play-through test to the page when the address ends in `?playtest` (README Testing) |
-| `.github/workflows/pages.yml` | the GitHub Actions workflow that publishes the `game/` folder on GitHub Pages after every push to `main` (official GitHub actions only, no build, no secrets); Pages is switched on (repository Settings > Pages > Source: GitHub Actions) and the site is live at `https://ahmetkaans.github.io/Verba/` (Roadmap item 11, "Website check"); added 2026-11-19 |
-| `.gitignore/tools/serve.ps1` | private, read-only static server for looking at the game (and mock-ups in `.gitignore/drafts/mockups/`) in the browser pane (`-Port`, default 8765); started by `.claude/launch.json`; never part of the game |
-| `.gitignore/tools/playthrough.js` | the play-through test: plays every question type, the timer, pop-ups, language and settings through the real screens (README Testing); run by `serve_test.ps1`, never part of the game |
-| `.gitignore/tools/set_versions.py` | Python port (2026-11-25) of `set_versions.ps1` (frozen as the oracle in `.gitignore/archive/tools/ps_oracles/`): puts a version number (a fingerprint of the file's own text) after `?v=` on every local file link of `game/index.html`, so a browser never mixes old and new files after an update; `--check` only reports (exit code 1 when a number is missing or old); run it after changing any file in `game/` and before a commit (Roadmap item 11) |
-| `.gitignore/tools/test_set_versions.py` | golden test of `set_versions.py`: a fixture game (LF, CRLF, non-ASCII, an old number, an external link, a missing file) played through check / write / change steps; the transcript `golden/set_versions/transcript.txt` was made by the old `.ps1` |
-| `.gitignore/plans/audio/AUDIO_GUIDE.md` | private: the one guide for the word recordings (rules, where everything is, the workflow, the candidates rounds); read it completely before any audio work (AGENTS.md rule 14) |
-| `.gitignore/plans/audio/audio_pronunciation_log.md` | private: every pronunciation problem so far (patterns, one row per word, watch-list); read before making audio, add every new mistake |
-| `.gitignore/plans/audio/PLAN_audio_words.md` | private: decisions, licence facts and the credit text of the word audio (history; the workflow is in the guide) |
-| `.gitignore/archive/old_piper/` | private, history only: the retired old Piper program, its two scripts, its two voice helper files and the record of its per-word fixes, each under its old path; never run (owner) |
-| `.gitignore/audio/tools/publish_audio.ps1` | private: copies the approved recordings from the theme folders to `game/audio/`, stops on two takes of one word, lists existing different files for the owner to decide, rebuilds `index.json` |
-| `.gitignore/audio/voices/amy/` | private, not ours: the Amy voice (`en_US-amy-medium.onnx` and its json, the helper json copies made for the old Piper, a copy of the model card), shared by the old and the new Piper; its licence is NOT settled (plan, decision 7) |
-| `.gitignore/audio/piper15/` | private: the new Piper (piper-tts 1.8.0 in `venv/`) with our scripts (`make_audio.py` makes the recordings of a level's vocabulary themes in stages, first used for A2 into `recordings/A2_VOICES/`; `wav_to_mp3.ps1` converts them; `make_fixes.py` (with `audiolib.py`) makes variants of words the owner reported, into `recordings/<LEVEL>_VOICES/_variants/<word>/`; `make_batch.py`, `make_variants.py`, `make_pairs.py`, `make_steady.py`, `to_mp3.ps1`, `play_pairs.ps1` were for the A1 round and the tests; none of them plays anything unless asked), `round1/` (the 54 remade words, `MAP.txt`, `VARIANTS.txt`) and `tests/` (the three blind tests) |
-| `.gitignore/audio/third_party/piper1-gpl_docs/` | private, not ours: the docs of the new Piper project, trimmed (docs, README, CHANGELOG, licences, setup.py); read a named file only |
-| `.gitignore/audio/third_party/espeak-ng_docs/` | private, not ours: the README and licence files of espeak-ng, trimmed (Piper has its own copy of the data) |
-| `.gitignore/audio/licence_evidence/` | private: copies of what the voice credit rests on (model card, Piper's licence pages) and fingerprints of the voice files; its README says what each is |
-| `.gitignore/audio/recordings/` | private: all the audio work: `A1_VOICES/NN-theme/` (the recordings), `_candidates/` (numbered takes), `01_` to `08_` (old settings tests), `README_VOICE.md` (index and status) |
-| `.gitignore/archive/tools/dryrun_split.ps1` | dry run of the folder split into a scratch folder, with the text proofs (private plan: `.gitignore/archive/FOLDER_SPLIT_PLAN.md`) |
-| `.gitignore/archive/single-file-2026-11-02/index.html` | the old single-file version of the game (with the notes of that time and a READ_ME_FIRST.txt), kept just in case; never changed, never read for a task |
-| `.gitignore/archive/tools/split_code2.ps1` | step 4b of the folder split: moves the rest of the script (QUESTIONS to INIT) into 14 more files of `game/js/` and removes the main script from the page, with the same proofs (used once; kept as the record of how the split was made) |
-| `.gitignore/archive/tools/split_code1.ps1` | step 4a of the folder split: moves the first nine sections of the script into `game/js/` with headers, and proves that nothing changed (used once; kept as the record of how the split was made) |
-| `.gitignore/archive/tools/split_data.ps1` | step 3 of the folder split: moves the question bank and the glossary out of the page into `game/data/` and proves that nothing changed (used once; kept as the record of how the split was made) |
-| `.gitignore/archive/tools/split_css.ps1` | step 2 of the folder split: cuts the old `<style>` block into the five css files and proves that nothing changed (used once; kept as the record of how the split was made) |
-| `.gitignore/tools/lib/jsnames.ps1` | the scanner behind the header check of `check_filemap.ps1`: finds the names a code file defines and the names it uses from other files; not run by hand |
-| `.gitignore/words/ORG_A1_WORDS.md` | A1 word lists, about 40,000 characters: read only the theme or topic you need |
-| `.gitignore/plans/questions/PLAN_A1_VOCABULARY.md` | target-word plans, about 7,000 characters |
-| `.gitignore/plans/questions/PLAN_A2_VOCABULARY.md` | the A2 target-word plans, one section per theme, in writing order |
-| `.gitignore/plans/questions/level_share_exceptions.txt` | exceptions to the level rule (check 37 and blueprint B3): lines `<level> \| <answer word> \| <max lower-level wrong options> \| <reason>`, for answers whose word type has too few words in the theme (A2: fresh, sweet, taste, serve, boil); owner approved 2026-11-23 |
-| `.gitignore/words/A1_WORDS.md` | the original A1 list, never changed, almost never read |
-| `.gitignore/words/A2_WORDS.md` | the A2 list (871 entries: only the words and word types that are new at A2), made 2026-11-23 from the Oxford 3000 in the style of `A1_WORDS.md`; A2 questions may also use all A1 words; the organized file is `ORG_A2_WORDS.md` |
-| `.gitignore/words/ORG_A2_WORDS.md` | A2 words only (the new ones), organized like `ORG_A1_WORDS.md`: 15 vocabulary themes (names proposed by the writer, approved by the owner 2026-11-23, now in `topics.js`), the 24 grammar topics of `GRAMMAR_LIST.md`, "Both" words, a "Watch out" list and the full A2 word-type list; A2 questions also use all A1 words; read only the theme or topic you need; `check_questions.py --show-level A2` says OK |
-| `.gitignore/words/B1_WORDS.md` | the B1 list (809 entries: only the words and word types that are new at B1), made 2026-11-23 from the Oxford 3000 (plus the one B1 word of the Oxford 5000, *specialize*) in the style of `A1_WORDS.md`; B1 questions may also use all A1 and A2 words; no organized B1 file yet |
-| `.gitignore/words/B2_WORDS.md` | the B2 list (1,430 entries: only the words and word types that are new at B2), made 2026-11-23 from the B2 entries of both the Oxford 3000 and the Oxford 5000 in the style of `A1_WORDS.md`; B2 questions may also use all A1, A2 and B1 words; no organized B2 file yet |
-| `.gitignore/words/C1_WORDS.md` | the C1 list (1,310 entries: only the words and word types that are new at C1), made 2026-11-23 from the C1 entries of the Oxford 5000 in the style of `A1_WORDS.md`; C1 questions may also use all A1, A2, B1 and B2 words; column 3 is always "-"; no organized C1 file yet |
-| `.gitignore/words/GRAMMAR_LIST.md` | CEFR grammar points per level and the Grammar topics (not described elsewhere) |
+| `.gitignore/tools/lib/tool_common.py` | the shared file helpers of the Python tools (owner): `read_text`, `read_lines`, `strip_parens`, `norm` |
+| `.gitignore/tools/test_tool_common.py` | self-test of `tool_common.py`; fails when a tool defines its own copy again |
 
-**Git leftovers (local only, nothing to do with them).** The branch `split` is the finished work of the folder split; it is already joined into `main`. The tag `before-split` marks the last version where the whole game was one `index.html`. Both exist only on the owner's PC (never pushed), and neither may be deleted without asking the owner. A new session can ignore them. To look at the old single-file game, `git checkout before-split` (look only, then `git checkout main` to come back); the same file is also kept in `.gitignore/archive/`.
+**`sync_check.py`**
+- It covers the theme registration (`js/topics.js`), the question files and their `<script>` tags, the glossary, the recordings in `game/audio/` and `index.json`.
+- It fails only for ACTIVE themes (a question file in `game/data/questions/` and a name in `topics.js`).
+- Pending or unpublished content is only INFO: a registered theme with no questions, the A2 glossary words, recordings published ahead of their level.
+- It compares the file name rule of the game (`wordAudioFile`) with the publishing script's.
+- Section 4: every backticked `.gitignore/...`, `docs/...` or `game/...` path in `AGENTS.md`, `README.md` and `docs/*.md` must exist.
+- Skipped there: paths with `< > * { }`, `NN` / `XX` placeholders, `:line` suffixes, `docs/AUDIT_*.md`.
+- Every backticked script name (`x.py`, `x.ps1`) outside the archive must exist too, unless the text near it marks it as history.
+- `test_sync_check.py`: the real project passes; each kind of breakage of an active theme fails; pending A2 content stays a pass; a missing path fails.
+
+**Others**
+- `run_all_tests.py` runs the self-tests, `golden.py check`, `test_draft_check`, `test_pool_check`, `test_risk_table`, `test_theme_gate`, `test_grammar_tools`,
+  the whole-bank question check, `sync_check`, the file map and the version numbers.
+- `doc_check.py`: what `doc_check_baseline.json` lists is a warning, anything new is an error. `--save-baseline` prints what it adds.
+- `jsnames.ps1` finds the names a code file defines and the names it uses from other files.
+- `set_versions.py`: a browser then never mixes old and new files. Exit code 1 from `--check` means a number is missing or old. Run it after any change in `game/` and before a commit.
+- `test_set_versions.py` plays a fixture (LF, CRLF, non-ASCII, an old number, an external link, a missing file) against `golden/set_versions/transcript.txt`.
+- `test_check_filemap.py`: a missing heading, an unlisted heading, a wrong file and a missing file must each fail.
+- `tool_common.py`: reads are UTF-8 with the BOM dropped and accept CRLF, LF or CR, like .NET `ReadAllLines`.
+- The lenient readers of `show_section.py` / `set_versions.py` and the `read_lines` of `blueprint_solve.py` stay local on purpose.
+- `test_tool_common.py` compares with the old copies on tricky files and on the real word lists, plans and game data.
+
+### Helper tools
+
+| File | What and when |
+|---|---|
+| `.gitignore/tools/show_section.py` | prints one section by its heading from README.md and `docs/*.md`; never changes a file |
+| `.gitignore/tools/test_show_section.py` | golden test of `show_section.py` |
+| `.gitignore/tools/bank_index.py` | index of the question bank: counts, line of each quiz, where a word is used (`--only`, `--word`, `--data`) |
+| `.gitignore/tools/changelog_add.py` | adds ONE entry to `CHANGELOG.md` without reading the file (owner, AGENTS.md rule 7) |
+| `.gitignore/tools/test_changelog_add.py` | self-test of `changelog_add.py` (17 cases on scratch copies); run by `run_all_tests.py` |
+| `.gitignore/tools/export_for_teacher.py` | read-only export of themes for real English teachers; never changes `game/` |
+| `.gitignore/tools/test_export_for_teacher.py` | self-test of `export_for_teacher.py` (26 checks) |
+
+**`show_section.py`**
+- `--file` names one file, also a plan or word file. `--list` shows the headings with line number and size (use the line for a `Read` with `offset`/`limit`).
+- `--find <word>` shows the headings that contain a word and the sections whose text uses it.
+- Its output is byte for byte that of the frozen `show_section.ps1`. The test has 15 cases from that original on `golden/show_section/fixture.md` plus a `--find` case.
+
+**`bank_index.py`**
+- The `-Only` spelling works too. Its output matches the frozen original line for line (the outputs are in `.gitignore/tools/golden/`).
+
+**`changelog_add.py`**
+- `--title`, `--body`, `[--date YYYY-MM-DD] [--dry-run]`. Under the newest heading when the date matches, else a new date heading.
+- It keeps CRLF or LF and refuses a bad date, an empty body, a `#` line or a duplicate title. The commit ID is still added by hand.
+
+**`export_for_teacher.py`**
+- It takes a wired theme: `--themes 5`, `1 3 5`, `1-5`, or `--all`; `--level A1|A2`. It writes Markdown, print-ready HTML and a PDF (`--pdf`, `--both`).
+- The PDF is made by headless Edge / Chrome when found; no PDF library is needed.
+- Modes: `key` (answers marked), `worksheet` (no answers, seeded shuffle that never leaves the correct option first), `audit` (explanations, target types, teacher-notes lines).
+- `--split` makes one file per theme. It writes only to `.gitignore/exports/teacher/` and refuses a folder inside `game/`.
+- The word table shows only the word types the questions test (`targetType`). Headings read Easy / Medium / Hard / Very Hard.
+- A question block never splits across printed pages.
+- The test checks: `game/` byte for byte unchanged, output inside `game/` refused, theme parsing, counts.
+- Also: the worksheet has no answers and is identical on every run, audit notes, file names, page break, check marks, layout, Very Hard heading, glossary types.
+
+### Looking at and testing the game
+
+| File | What and when |
+|---|---|
+| `.gitignore/tools/serve.ps1` | private, read-only static server for the browser pane (`-Port`, default 8765); started by `.claude/launch.json` |
+| `.gitignore/tools/serve_test.ps1` | private test server for any folder (also a split one); `?playtest` adds the play-through test (README Testing) |
+| `.gitignore/tools/playthrough.js` | the play-through test: every question type, the timer, pop-ups, language and settings through the real screens (README Testing) |
+
+`serve.ps1` also shows mock-ups in `.gitignore/drafts/mockups/`. The play-through test is run by `serve_test.ps1`. Neither server nor test is part of the game.
+
+### Question check and gate
+
+| File | What and when |
+|---|---|
+| `.gitignore/tools/check_questions.py` | question check, draft check and review worksheet; the daily command; run after any question change |
+| `.gitignore/tools/test_check_questions.py` | self-tests of the question check; the last line must say `0 failed`; run after changing that script |
+| `.gitignore/tools/questions/check_brief.py` | the short view of `check_questions.py`: errors, warnings per check with two examples, what is new |
+| `.gitignore/tools/questions/theme_gate.py` | the TWO-TIER GATE in one command (owner; AGENTS.md rule 7, `docs/RULES_FULL.md` Appendix A) |
+| `.gitignore/tools/questions/test_theme_gate.py` | self-test of `theme_gate.py` (27 cases with fake tool outputs); run by `run_all_tests.py` |
+
+- `check_questions.py` is Python with the standard library only, run as `python -I` (`docs/CHECK_SCRIPT.md`, "Check script" and "Changing the script").
+- `check_brief.py` accepts the PowerShell flag spellings (`-Draft`, `-DraftGlossary`, `-Only`...).
+- `theme_gate.py --tier fast`: whole-bank question check, `sync_check`, `set_versions --check`, `check_filemap` (plus `draft_check` with `--prefix`).
+- `theme_gate.py --tier full`: `run_all_tests.py` without `--quick`; it must say PASS before ANY merge to `main`.
+- Every gate stage reports an item count above zero (a check that read nothing never passes). It prints PASS, or only the failing lines and one counts line.
+- `test_theme_gate.py`: real samples pass; empty checks and missing verdicts fail; tiers and exit codes.
+
+### Planning and drafting tools
+
+| File | What and when |
+|---|---|
+| `.gitignore/tools/questions/pool_check.py` | the POOL MATH of a vocabulary theme BEFORE its plan is approved (OK / TIGHT / SHORT) |
+| `.gitignore/tools/questions/test_pool_check.py` | regression test: `pool_check.py` against `blueprint_solve.py` |
+| `.gitignore/tools/questions/blueprint_solve.py` | PROPOSES the blueprint of an A2+ vocabulary theme from the approved plan and the word files |
+| `.gitignore/tools/questions/blueprint_check.py` | checks a theme's blueprint before any sentence is written (`--file <blueprint> --level A2 [--detail]`) |
+| `.gitignore/tools/questions/blueprint_check_selftest.py` | 31 cases for `blueprint_check.py`, in one process (`RESULT: 31 passed, 0 failed`) |
+| `.gitignore/tools/questions/make_draft_kit.ps1` | writes `draft_kit_<LEVEL>.md` from the `ORG_<LEVEL>_WORDS.md` files (`-Level A2`) |
+| `.gitignore/tools/questions/draft_check.py` | ONE command for the whole draft check of a theme (owner), one PASS / FAIL line per stage and a verdict |
+| `.gitignore/tools/questions/test_draft_check.py` | regression test: `draft_check.py` reports what the single tools report, for every draft theme |
+| `.gitignore/tools/questions/build_theme_file.ps1` | builds the game data file of ONE vocabulary theme from its four draft files (dry run with `-OutDir`, `-Apply` writes) |
+| `.gitignore/tools/questions/merge_glossary.ps1` | puts the glossary drafts of new themes into the level's glossary file (dry run with `-OutDir`, `-Apply` writes) |
+
+**Pool check**
+- Per word type: how many level wrong options the planned questions need, and whether the theme can supply them with each word used at most 4 times.
+- Also the slot arithmetic (8 different answers per quiz). Usage: `--level A2 --theme "Daily Life and Habits"`.
+- Its test: the four A2 themes (OK means the solver finds every row; SHORT means it fails) plus a made-up SHORT case.
+
+**Blueprint solver**
+- Reads the plan, `ORG_<LEVEL>_WORDS.md`, `word_groups.txt`, `option_settings.txt` and `level_share_exceptions.txt`.
+- Proposes the wrong options of every `mc` and `fill` row under the same rules as `blueprint_check.py`; `tf` and `match` rows are copied from the plan.
+- A row it cannot solve is marked `POOL TIGHT` or `NO CANDIDATE`, never bent.
+- Usage: `python .gitignore/tools/questions/blueprint_solve.py --level A2 --theme "Food and Cooking"`.
+- Search time is capped at 15 seconds. `--pin FILE` keeps hand-fixed rows; `--avoid a,b` bans unfit words.
+- Plan lines `Tested types:` and `Only as:` name a word's type; it must be a type that ORG_<LEVEL>_WORDS.md lists for the level (docs/QUESTION_METHOD.md level rule 5).
+- Then run `blueprint_check.py` on the result. It does not judge meaning: a reader checks every close option; rows with unrelated fillers carry a `## FILLER` note.
+- It is step 3 of docs/QUESTION_METHOD.md.
+
+**Draft kit and draft check**
+- The kit holds the level rule, the order of work, look-alike words in no list up to the level, limited word types, and every word of the level and lower levels.
+- `make_draft_kit.ps1` refuses A1 (its kit is older and kept).
+- `python -I .gitignore/tools/questions/draft_check.py --prefix A2_vocabulary_1` runs: readable file, blueprint check, question check, repetition report, option check and (with `--sheet-dir`) the review sheet.
+- A grammar draft skips the option check (closeness of meaning does not apply; a reader judges the wrong options).
+- `test_draft_check.py` also checks that the readable file is the one `make_readable.py` writes.
+
+**Writing into the game**
+- `build_theme_file.ps1 -Number <N> [-Level A1]` then checks: pure ASCII, 16 keys, equal to the joined draft. It refuses to overwrite a theme file.
+- `merge_glossary.ps1 -Themes "11,12,13" [-Level A1]` appends new words, replaces entries in place and prints every replaced one for the owner to approve.
+
+### Review and repetition tools
+
+| File | What and when |
+|---|---|
+| `.gitignore/tools/questions/make_readable.py` | writes `<Prefix>_READABLE.md` and `<Prefix>_ALL.json` of a draft (`--prefix`, `--title`, `--drafts-dir`; `-Prefix` works too) |
+| `.gitignore/tools/questions/review_sheet.py` | the review sheet of a draft: sheet, prompt, map, `--score` |
+| `.gitignore/tools/questions/blind_sheet.ps1` | the blind-solve sheet of a draft and its answer key; now only an optional extra for Matching quizzes |
+| `.gitignore/tools/questions/risk_table.py` | READ-ONLY table of second-answer risks in a draft; it says where to look, the reader judges |
+| `.gitignore/tools/questions/test_risk_table.py` | regression test of `risk_table.py` |
+| `.gitignore/tools/questions/option_check.py` | closeness audit of the wrong options of one theme or one draft file (`--theme N`, `--level A2`, `--file <draft>`, `--detail`) |
+| `.gitignore/tools/questions/option_check_selftest.py` | proves `option_check.py` catches what it should (8 cases, about 1 second) |
+| `.gitignore/tools/questions/multi_meaning_report.py` | writes the table of words that may need more than one glossary meaning |
+| `.gitignore/tools/questions/repetition_report.py` | repetition inside one theme (`--draft N`, `--theme N`, `--files a.json b.json`) |
+| `.gitignore/tools/questions/repetition_overview.py` | one line per A1 theme with the repetition numbers (`--limit 4`) |
+| `.gitignore/tools/questions/repetition_propose.py` | proposes replacements for repeated wrong options of a written A1 theme; changes no game file |
+| `.gitignore/tools/questions/repetition_fix.ps1` | A1 only: lists the repeated wrong options of a written theme, or applies a swaps file (`-Swaps`) to the theme file |
+| `.gitignore/tools/questions/test_grammar_tools.py` | self-test of the grammar rules of the draft tools on made-up drafts; run by `run_all_tests.py` |
+
+**Readable file and sheets**
+- `make_readable.py`: the `.md` is byte for byte that of the frozen original (word types in the by-word table are sorted in both); the `.json` has the same content.
+- It is also imported by `draft_check.py`. Grammar drafts show "Correct or Incorrect" with Yes / No, the pop-up of `<Prefix>_popup.json`, and no glossary line.
+- `review_sheet.py`: for vocabulary the sheet, prompt, planted questions' places, score text and exit code are those of the frozen original.
+- Grammar drafts have their own rubric and planted questions (written for "To be"; a new topic needs its own) and show the Matching instruction and `accept`.
+- They add the writer's notes `<Prefix>_review.txt` (rival forms, mistake list, acceptable forms) and the pop-up (findings `P | ...`).
+- `blind_sheet.ps1`: `<Prefix>_BLIND.md` (questions and options shuffled, no answers or explanations, reader instructions) and `<Prefix>_BLIND_KEY.json` (writer only).
+- When it is used: docs/ADDING_QUESTIONS.md "Helper review", step 6.
+
+**Risk table and option check**
+- `risk_table.py` lists every wrong option close to the answer in `word_groups.txt`: VETO, HIGH (same group), MEDIUM (same family).
+- It shows each sentence completed with that option and writes `<Prefix>_RISK.md`.
+- Its test: it finds the four risks the helper found in theme 0 (not a control question), lists every `option_check.py` TOO CLOSE, and changes no draft file.
+- `multi_meaning_report.py`: `--out <file.md> --level A1 --drafts "11,12,13" --guesses <file>`.
+
+**Repetition**
+- `repetition_report.py`, grammar files (every quiz key is a grammar key; owner): repeated wrong options and explanation openings are info only.
+- New per-quiz limits there, Matching not counted: a name in at most 2 questions, the same first two words in at most 2.
+- `repetition_overview.py` runs `repetition_report.py` in the same process.
+- `repetition_propose.py --theme N --limit 4` (optional `--out`, `--sheet`) writes the review sheet and the swaps file into `.gitignore/drafts/proposals/`.
+- `repetition_fix.ps1` takes `-Theme <N> [-Limit 6]`. A swap is applied only when safe; a backup goes to `%TEMP%`. Run the question check after it.
+- `test_grammar_tools.py` covers `repetition_report`, `draft_check`, `make_readable` and `review_sheet`: each rule works for grammar and leaves vocabulary alone.
+
+### Golden outputs and frozen originals
+
+The Python question tools are ports of PowerShell scripts. The originals are retired and frozen; the ports must print what they printed.
+
+| File | What and when |
+|---|---|
+| `.gitignore/tools/questions/golden.py` | the golden outputs check: `check`, `make`, `rebaseline <case>` |
+| `.gitignore/tools/golden/` | the frozen inputs and the expected outputs (`expected/<case>/`) of `golden.py` |
+| `.gitignore/archive/tools/ps_oracles/` | the 14 PowerShell originals of the question tools, retired after their outputs were frozen; never changed |
+
+- `check` runs every Python tool on frozen inputs and compares with what the originals printed (124 cases).
+- Covered: readable file, sheet, score, check_brief, bank_index, question check, option check, repetition, blueprint check, multi-meaning.
+- `make` rebuilds the folder from the originals. `rebaseline <case>` accepts a reviewed change.
+- Four cases carry a documented difference: the Python question check is stricter on three A1 drafts, and check 40 exists only in Python.
+- Some tools also read live data (word lists, groups, glossary), so their golden outputs can move although the draft inputs are frozen.
+- The frozen inputs are `inputs/drafts` (the drafts of 16 themes) and `inputs/data` (a copy of `game/data`).
+- The originals: `check_questions`, `test_check_questions`, `bank_index`, `option_check` and its self-test, the three `repetition_*`.
+- Also `blueprint_check` and its self-test, `multi_meaning_report`, `check_brief`, `make_readable`, `review_sheet`.
+- The swaps files of `repetition_propose.py` are identical to the original's. The `multi_meaning_report.py` file differs only in the tool name in line 1.
+- The originals of `show_section` and `set_versions` are frozen in the same folder.
+
+### Word lists, plans and drafts
+
+| File | What and when |
+|---|---|
+| `.gitignore/words/ORG_A1_WORDS.md` | A1 word lists, about 40,000 characters: read only the theme or topic you need |
+| `.gitignore/words/ORG_A2_WORDS.md` | the new A2 words only, organized like `ORG_A1_WORDS.md`: read only the theme or topic you need |
+| `.gitignore/words/A1_WORDS.md` | the original A1 list, never changed, almost never read |
+| `.gitignore/words/A2_WORDS.md` | the A2 list (871 entries: only words and word types new at A2) |
+| `.gitignore/words/B1_WORDS.md` | the B1 list (809 entries new at B1); no organized B1 file yet |
+| `.gitignore/words/B2_WORDS.md` | the B2 list (1,430 entries new at B2); no organized B2 file yet |
+| `.gitignore/words/C1_WORDS.md` | the C1 list (1,310 entries new at C1); no organized C1 file yet |
+| `.gitignore/words/GRAMMAR_LIST.md` | CEFR grammar points per level and the Grammar topics (not described elsewhere) |
+| `.gitignore/plans/questions/PLAN_A1_VOCABULARY.md` | the A1 target-word plans, over 100,000 characters: read only the theme you need |
+| `.gitignore/plans/questions/PLAN_A2_VOCABULARY.md` | the A2 target-word plans, one section per theme, in writing order |
+| `.gitignore/plans/questions/level_share_exceptions.txt` | exceptions to the level rule (check 37 and blueprint B3) (owner) |
+| `.gitignore/drafts/` | private, never committed: question drafts, generators, proposals, mock-ups |
+
+**Word lists**
+- A2: made from the Oxford 3000 in the style of `A1_WORDS.md`. A2 questions may also use all A1 words.
+- `ORG_A2_WORDS.md`: 15 vocabulary themes (approved by the owner, now in `topics.js`), the 24 grammar topics of `GRAMMAR_LIST.md`, "Both" words.
+- It also has a "Watch out" list and the full A2 word-type list. `check_questions.py --show-level A2` says OK.
+- B1: from the Oxford 3000, plus the one B1 word of the Oxford 5000, *specialize*. B1 questions may also use all A1 and A2 words.
+- B2: from the B2 entries of the Oxford 3000 and 5000. C1: from the C1 entries of the Oxford 5000; its column 3 is always "-".
+- Each level may also use all lower-level words.
+
+**Exceptions file**
+- Lines: `<level> | <answer word> | <max lower-level wrong options> | <reason>`.
+- For answers whose word type has too few words in the theme (A2: fresh, sweet, taste, serve, boil).
+
+**Sub-folders of `drafts/`**
+
+| Folder | Holds |
+|---|---|
+| `themes/` | ACTIVE question drafts only (candidate and unpublished themes stay here, untouched), with glossary drafts, audit reports and generated files |
+| `written/` | the finished drafts of the A1 themes 3 to 14, kept as a regression corpus |
+| `gen/` | the generator scripts that write the draft files of a theme (`t1_mcfill.py`, `t1_rest.py`) |
+| `a2_themes_taken_out_2026-11-24/` | the question files of the A2 themes 3 and 4, taken out of the game on purpose |
+| `proposals/` | work still open (option review proposals, repetition sheets, theme 14 notes, the dialogue list) |
+| `mockups/` | the `verba_*.html` design mock-ups |
+| `old/` | finished or built drafts, kept only in case |
+
+`themes/` is flat, because the tools find the files by name: `A2_vocabulary_<N>_<type>.json`. Audio work is in `.gitignore/audio/`.
+
+### Audio
+
+| File | What and when |
+|---|---|
+| `.gitignore/plans/audio/AUDIO_GUIDE.md` | private: the one guide for the word recordings; read it completely before any audio work (AGENTS.md rule 14) |
+| `.gitignore/plans/audio/audio_pronunciation_log.md` | private: every pronunciation problem so far; read before making audio, add every new mistake |
+| `.gitignore/plans/audio/PLAN_audio_words.md` | private: decisions, licence facts and the credit text of the word audio (history; the workflow is in the guide) |
+| `.gitignore/audio/piper15/` | private: the new Piper in `venv/` with our scripts |
+| `.gitignore/audio/tools/publish_audio.ps1` | private: copies the approved recordings from the theme folders to `game/audio/` and rebuilds `index.json` |
+| `.gitignore/audio/recordings/` | private: all the audio work, one `<LEVEL>_VOICES/` folder per level, `_candidates/`, the settings tests |
+| `.gitignore/audio/voices/amy/` | private, not ours: the Amy voice; its licence is NOT settled |
+| `.gitignore/audio/licence_evidence/` | private: copies of what the voice credit rests on; its README says what each is |
+| `.gitignore/audio/third_party/piper1-gpl_docs/` | private, not ours: the docs of the new Piper project, trimmed; read a named file only |
+| `.gitignore/audio/third_party/espeak-ng_docs/` | private, not ours: the README and licence files of espeak-ng, trimmed |
+| `.gitignore/archive/old_piper/` | private, history only: the retired old Piper program and scripts; never run (owner) |
+
+**Guide and log:** the guide holds the rules, where everything is, the workflow and the candidates rounds. The log holds patterns, one row per word and a watch-list.
+
+**`piper15/`** (piper-tts 1.8.0)
+- `make_audio.py` makes the recordings of a level's vocabulary themes in stages (first used for A2, into `recordings/A2_VOICES/`).
+- `wav_to_mp3.ps1` converts them. `make_fixes.py` (with `audiolib.py`) makes variants of reported words into `recordings/<LEVEL>_VOICES/_variants/<word>/`.
+- `make_batch.py`, `make_variants.py`, `make_pairs.py`, `make_steady.py`, `to_mp3.ps1` and `play_pairs.ps1` were for the A1 round and the tests.
+- None of them plays anything unless asked. `round1/` has the 54 remade words, `MAP.txt` and `VARIANTS.txt`; `tests/` has the three blind tests.
+
+**Other audio folders**
+- `publish_audio.ps1` stops on two takes of one word and lists existing different files for the owner to decide.
+- `recordings/`: `A1_VOICES/NN-theme/` and `A2_VOICES/`, `_candidates/` (numbered takes), `01_` to `08_` (old settings tests), `README_VOICE.md` (index and status).
+- `voices/amy/`: `en_US-amy-medium.onnx` and its json, the helper json copies made for the old Piper, a copy of the model card. Shared by both Pipers; licence: plan, decision 7.
+- `licence_evidence/`: the model card, Piper's licence pages and fingerprints of the voice files.
+- `old_piper/`: also its two voice helper files and the record of its per-word fixes, each under its old path.
+
+### Archive and git leftovers
+
+| File | What and when |
+|---|---|
+| `.gitignore/archive/tools/serve.ps1` | the old test server (served only an `index.html` in the project folder), replaced by `serve_test.ps1` |
+| `.gitignore/archive/private_tools_backup_2026-11-24.zip` | a restore point of `tools/`, `plans/`, `drafts/` and `words/` (624 files, 2.2 MB, made right after commit b5b6387); never changed |
+| `.gitignore/archive/private_tools_backup_2026-11-25.zip` | a second restore point of the same folders; never changed |
+| `.gitignore/archive/tools/batch_themes_11_14/` | the batch helpers that wrote the A1 themes 11 to 14; retired, the themes are written |
+| `.gitignore/archive/single-file-2026-11-02/index.html` | the old single-file game with its notes and a READ_ME_FIRST.txt; never changed, never read for a task |
+| `.gitignore/archive/tools/dryrun_split.ps1` | dry run of the folder split into a scratch folder, with the text proofs |
+| `.gitignore/archive/tools/split_css.ps1` | folder split step 2: cut the old `<style>` block into the five css files |
+| `.gitignore/archive/tools/split_data.ps1` | folder split step 3: moved the question bank and glossary into `game/data/` |
+| `.gitignore/archive/tools/split_code1.ps1` | folder split step 4a: moved the first nine sections of the script into `game/js/` |
+| `.gitignore/archive/tools/split_code2.ps1` | folder split step 4b: moved the rest of the script into 14 more files of `game/js/` and removed the main script from the page |
+
+- The restore points exist because git does not hold the private folders. The second was made after the refreshed `playthrough.js`, a repaired A2 theme 1 draft and new level-share exceptions.
+- Batch helpers: `make_plan`, `check_plan`, `cross_check`, `merge_drafts`, `themes_11_13`, `themes_14`.
+- Each split script was used once, proves that nothing changed and is kept as the record. The private plan: `.gitignore/archive/FOLDER_SPLIT_PLAN.md`.
+
+**Git leftovers (local only, nothing to do with them).**
+- The branch `split` is the finished folder split; it is already joined into `main`.
+- The tag `before-split` marks the last version where the whole game was one `index.html`.
+- Both exist only on the owner's PC (never pushed), and neither may be deleted without asking the owner. A new session can ignore them.
+- To look at the old single-file game: `git checkout before-split` (look only, then `git checkout main`). The same file is kept in `.gitignore/archive/`.

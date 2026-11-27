@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-27
 
+### Rewrite the file map of other files (documentation only)
+The table of docs, tools and private files is now grouped by topic, with short cells and the details under each table. The old text is kept in the history file, and three facts were corrected.
+
 ### Rewrite the check script, roadmap, decisions, README and file map docs
 These docs now have shorter lines and smaller sections, and their dates and old wording moved to docs/archive/. A broken row in the file map and two rows with a bare pipe character were fixed. A code comment in game/data/start.js now says there are three lists; the game behaves as before.
 
