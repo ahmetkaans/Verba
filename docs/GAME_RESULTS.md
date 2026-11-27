@@ -2,54 +2,341 @@
 
 ## History
 
-The history (owner's request, 2026-11-06). **Step 1 (recording, 2026-11-06) and step 2 (the History screens, 2026-11-07) are built.** Every time a real quiz finishes, `recordPlay()` (`js/history.js`, called by `showResults()`) saves one record in the browser.
+Owner. `recordPlay()` (`js/history.js`, called by `showResults()`) saves one record in the browser every time a real quiz finishes. The History screens show the records.
 
-- **Where:** `localStorage` key `lg-history`, the text `{ "v": 1, "plays": [ ... ] }`, newest first, at most `CONFIG.HISTORY_MAX` (500) plays; the oldest are dropped first.
-- **What is recorded:** only a **finished, real** quiz (`quizIsReal(nav)` in `questions.js`: the question bank holds enough questions for this exact quiz; lorem ipsum quizzes record nothing, even inside a part that has real quizzes). **Not recorded as a play:** a quiz the player quit with the Quit button or the back arrow of the words pop-up, and a play of a lorem quiz. Retry is a new play. (A quiz cut short by a reload, a closed tab or a closed browser is recorded as a **quit play**, see below.) A game over is a finished play. A language switch on the results screen never records again (`quiz.recorded`).
-- **A record** (`buildPlayRecord()`): `id` (unique), `at` (milliseconds since 1970), `end` (`'finished'`, or `'quit'` for a quit play), `level`, `category`, `topic` (position) and `topicName`, `type`, `difficulty`, `seconds` (per question) and `sameDuration`, `graded`, `score` (clamped, as on the results screen) and `max`, `counts` (`correct`, `partial`, `incorrect`, `skipped`, `unanswered`), `total` (questions), `extensions` (questions that used extra time), `over` (game over), and two lists of questions, in the order they were asked (`n` = the place in that order): `missed`: one item for every question that was **not fully correct** (partly correct, incorrect, skipped, not answered, timed out): `n` (question number), `type`, `status`, `timedOut`, `question`, `userAnswer`, `correctAnswer`, `note` (`{ key, params }`, not a sentence, so it can be shown in either language), `points`, `penalty`, `extensionUsed`, `explanation`; and `correct` (owner, 2026-11-12; optional, older records do not have it): the fully correct questions, with exactly the same fields, so `missed` and `correct` together are the whole play (the History screens can show both; the Tips code reads only `missed`). The question, answers and explanation are English. The size is about 1.1 million characters for 500 plays of 8 questions (measured with the test plays: 0.55 million more than without `correct`), well inside the browser's storage; `saveHistory()` still drops the oldest plays one by one if the storage is ever full. The SmartBoard setting is **not** stored (owner's decision).
-- **Saving rules** (`loadHistory()`, `saveHistory()`): every save reads the saved list first (two open tabs do not overwrite each other). When the storage is full the oldest plays are dropped one by one until the new list fits. When the storage is blocked (a private window) nothing is saved and the game goes on. A damaged list is copied to `lg-history-backup` (one slot) and a fresh list starts. A list with a **newer** version number is left alone. `recordPlay()` never throws: the results screen always shows.
-- **Limits (said to the player in the "How your history works" panel at the bottom of the History screen: the 500-play limit, "a quiz you leave is saved as Quit", "Play again starts from the beginning"; the other limits below are only in these notes for now):** the history belongs to one browser on one device and one web address (the folder and a website have separate histories); clearing the browser's data empties it; a quiz cut short by a reload, a closed tab or a closed browser is saved as Quit (see "Quit plays" below).
-- **The History screens (step 2, `js/history-screen.js`, `css/history.css`):** `openHistory()` reads the saved plays (`readHistoryPlays()`; records of the wrong shape are skipped; a blocked storage or a list of a newer version shows the message "The history can't be shown in this browser.") and shows `#screen-history`: the first `CONFIG.HISTORY_PAGE_SIZE` (10) rows, newest first; **More** adds the next 10 below the rows already there (`showMoreHistory()`: nothing is redrawn, the page does not move) and disappears when all are shown (the keyboard focus then goes to the count line); the count line is a polite live region. A play with saved questions is a button (`.history-row`) that opens `#screen-history-detail` (`openHistoryPlay()`; a perfect play too since 2026-11-12, its row keeps the line "✓ All answers correct"): the summary, then the cards in the style of the results page, each with a tag (`historyTag()`: Correct, Incorrect, Partly correct / Misspelled, Skipped, Not answered, Time ran out); points are saved but not shown. **Which cards (the view pill, owner 2026-11-12):** by default only the questions that were not fully correct (`missed`), in the order they were asked, each with its play number; the pill under the heading (`#history-view-pill`) switches to all questions (`missed` and `correct` merged by `n`, the heading becomes "All questions"), and the same choice is used by the results page (see "The view pill" below). A play with no question to show in the first view shows a card saying "All answers correct"; a play saved before 2026-11-12 has no `correct` list: with all questions chosen it shows the note "The questions you got right weren't saved for this play." above its missed questions; the pill is always shown; a play with no right answer shows the line `noRightYet` under it when all questions are chosen. **Back from the detail** (`backToHistoryList()`) builds the list again with the same number of rows and scrolls to where it was (`historyView.shown`, `historyView.scrollY`; tested). **Back from the list** (`closeHistory()`) goes to the screen the History was opened from (`historyView.from`: a menu screen or the results screen; the results are built again, the language may have changed). **Ways in:** the **History button** in the top bar (between the Word list and the tree) and the quiet link "See your history" on the results screen. On the History screens the History button is pressed and the tree shows Main menu and History (`treeSteps()`), the screens use the neutral accent, and `showScreen()` keeps `state.nextHint` when going to them so the "Next" mark on the Difficulty screen is still there on the way back. A language switch on a History screen builds it again in place (`refreshHistoryScreen()`, called by `setLanguage()`). The screens are not part of the quiz: they are not in `SCREEN_DEPTH`, and their Back buttons have no `data-back` (the one exception to "Back buttons go to a fixed parent screen"). The history is not kept across a reload (a reload goes to the main menu, with the reload notice).
-- **The view pill (owner, 2026-11-12; `SHOW_ALL_KEY`, `showAllQuestions()`, `updateViewPill()`, `allCorrectCard()`, `toggleViewPill()`, `initViewPills()`, `renderResultsList()` in `js/results.js`; `.view-bar`, `.view-pill` in `css/results.css`; the ids `results-view`, `history-view` and their pills; mock-ups shown in the chat):** a pill button above the cards of the results page (`#results-view-pill`) and of one History play (`#history-view-pill`). **One remembered choice for both pages** (`localStorage` `lg-show-all`: `'1'` = every question, anything else or a blocked storage = only the questions that were not fully correct; read with `loadPref` every time a page is built). The **first view is only the missed questions**, in the order they were asked, each with its play number (so the gaps show where the correct ones were); the pill switches to **all questions** in that order, the correct cards blended in (a green stripe on the results page, a green "Correct" tag in the History). It is a **plain button, not a toggle** (no `aria-pressed`): its label says what a tap shows ("Show all questions" / "Tüm soruları göster", then "Show only my mistakes" / "Sadece yanlışlarımı göster") and its round **count chip** is how many cards that view has (the total, then the number of missed ones). It is updated in place (the keyboard focus stays on it) and a tap keeps the page where it is. Eye icon (`ICONS.eye`, `ICONS.eyeOff`); quiet in the first view, accent-tinted when all questions are shown. **Always shown** (owner, 2026-11-12), also when no question was fully correct, so the pages look the same; with all questions chosen on such a play a short line under it says `noRightYet` (No right answers yet. / Henüz doğru cevap yok., owner's choice among four softer sentences). When the first view has no card (a perfect play) it shows the card "All answers correct". The History heading above the cards is "Questions to review" in the first view and "All questions" ("Tüm sorular") in the other. A play saved before the `correct` list existed shows the note "The questions you got right weren't saved for this play." ("Doğru yaptığın sorular bu oyun için kaydedilmedi.") above its missed questions when all questions are chosen. Tests: the play-through section "view pill: which questions the cards show".
-- **Quit plays: a quiz cut short by a reload, a closed tab or a closed browser** (owner's request, 2026-11-07; **changed 2026-11-13 by the owner: a closed tab or browser is noticed too** (before, only a reload was tracked), see Roadmap item 20; **Play again always starts the quiz from the beginning, it never continues where the player stopped**; `saveQuizRun()`, `clearQuizRun()`, `quizRunKeys()`, `addQuitPlay()`, `recordInterruptedQuiz()`, `buildQuitRecord()` in `js/history.js`, `historyQuitRow()` and `historyPlayAgain()` in `js/history-screen.js`): every game gets an identity when it starts (`state.quiz.playId`, made in `startQuiz()`); when the player presses **Start** on the words pop-up (the first question is shown; just opening the pop-up saves nothing), `renderQuestion()` writes a small note for that game to **`localStorage`** under the name `lg-quiz-run:` + the identity (the quiz's place and settings and the question number it is at) and updates it at every question (once per question, no continuous writing). A tab removes **only its own note** (`ownQuizRunKey`), whenever the quiz screen is left (`showScreen()`: finished, Quit, game over), so another open tab never removes it. At **every start-up**, `init.js` calls `recordInterruptedQuiz()`: a page that has just started has no game running, so every note it finds is a game that was cut short (a reload, a closed tab, a closed browser, a crash), or a game in another open tab, which cannot be told apart. Each valid note (of the expected shape, for a real quiz: `quizIsReal`) becomes a **quit play** (`end: 'quit'`, the same `id` as the game, `quitIn` = the question it was left at, `at` = the time that question started, `total`, the place and settings, no score, no counts, no missed questions), put in the list by its time (not always on top) through the same load and save rules as a finished play; a damaged note, a note of the wrong shape and a note of a lorem quiz are just removed; a note stays when the history cannot be saved (the next start-up tries again). **The same game never gets two quit plays:** a later note of the same game updates its quit play; a note of a game that is already in the history as a finished play is dropped; and when a game finishes (`recordPlay()`), its finished record **replaces** a quit play with the same identity, so a mistaken quit (made by another tab while this game was still running) corrects itself. A quit on question 1 is recorded too (owner: empty rows are fine). In the History a quit play is a card (`.history-row.is-quit`) with a small "Quit" tag instead of a score, the line "Quit in question n of total", and a **Play again** button (`historyPlayAgain()`: the same quiz, with the same-duration setting as it is now; hidden when the quiz or its topic no longer exists); it is not pressable and has no detail. "Quit: n" under the subtitle counts the quit plays in the list. **Quit plays are never part of any calculation** (owner's rule; the overall calculation skips `end: 'quit'`). **Play again starts a new quiz from the first question**: nothing of the cut-short play (answers, score, timer) is kept or resumed; "Quit in question n of total" only says where it was left. Limits: a game whose last answer was given but whose results were never opened is a quit at that question (the player never reached the results screen); a storage that refuses the note (a blocked or full browser storage) means nothing is tracked; an automatic reload (for example an offline-app update) would also leave a quit play. Tests: the play-through section "History: a quiz cut short (a reload, a closed tab or browser)"; the real closed tab was tried by hand on 2026-11-13 (a quiz left at question 3 gave "Quit in question 3 of 8" in a new tab).
-- **"How your history works" panel** (owner's request and choice from mock-ups, 2026-11-07; `<div class="history-how" id="history-how">` in `#screen-history`, `css/history.css`): a block under the "More" button, always visible, with a small title and short notes (three from the start; since the overall result, step 2, a fourth: "Quit plays are not counted in your overall result."): "Only your last 500 plays are kept." (`#history-note`, the old separate note line), "If you leave a quiz without finishing it (you close the tab or the browser, or you reload the page), it is saved as Quit when you open the game again." (changed 2026-11-13, owner-approved, English and Turkish) and "Play again starts the quiz from the beginning." (the owner's two statements about quit plays). It is **always visible**: the owner wanted to see it always (an earlier version was a closed line that opened on a press; changed the same day). It shows whenever the history can be read (also when it is empty) and is hidden when the storage is blocked. `renderHistoryList()` rewrites the 500-play text; the other texts are `data-i18n`.
-- **Decided for the next steps (owner, 2026-11-06 and 2026-11-07; the list, More, detail and buttons are built, see above):** a **History screen** with a list, newest first: date, path, type and difficulty, the score out of 100 and the results-page counts as pills; "Showing x of y" and a **More** button that shows 10 more each time (one number in `CONFIG`); an always visible block **"How your history works"** at the bottom with three notes (the 500-play note, "a quiz you leave is saved as Quit", "Play again starts from the beginning"; built 2026-11-07, the second note reworded 2026-11-13, see below); opening a play shows a detail screen with the summary and the missed questions as cards, each with a tag (Incorrect, Partly correct or Misspelled, Skipped, Not answered, Time ran out / Süre doldu) and the same fields as the results page; a perfect play is not pressable and says "All answers correct"; **Back returns to the same list with the same rows and the same scroll position**; the button goes in the top bar next to Tree and Settings (a history icon) and on the results page; only **"clear all"**, no removal of single plays; every play counts (repeats too); an import (later) merges and skips plays already there. **Later, not decided or built:** a comment on each play (an idea only). The overall result and the tips are built (their own sections). See `docs/ROADMAP.md`.
+### Where it is saved
+- `localStorage` key `lg-history`: the text `{ "v": 1, "plays": [ ... ] }`, newest first.
+- At most `CONFIG.HISTORY_MAX` (500) plays; the oldest are dropped first.
+
+### What is recorded
+
+| Play | Recorded? |
+|---|---|
+| A finished, real quiz (`quizIsReal(nav)` in `questions.js`: the bank holds enough questions for this exact quiz) | yes |
+| A game over | yes, it is a finished play |
+| Retry | yes, as a new play |
+| A quiz cut short by a reload, a closed tab or a closed browser | yes, as a **quit play** (see "Quit plays") |
+| A quiz quit with the Quit button or the back arrow of the words pop-up | no |
+| A lorem ipsum quiz, even inside a part that has real quizzes | no |
+
+- A language switch on the results screen never records again (`quiz.recorded`).
+
+### The record
+Built by `buildPlayRecord()`.
+
+| Field | Meaning |
+|---|---|
+| `id` | unique |
+| `at` | milliseconds since 1970 |
+| `end` | `'finished'`, or `'quit'` for a quit play |
+| `level`, `category`, `topic`, `topicName` | the place; `topic` is its position |
+| `type`, `difficulty` | the quiz |
+| `seconds`, `sameDuration` | seconds per question, and the switch |
+| `graded`, `score`, `max` | `score` is clamped, as on the results screen |
+| `counts` | `correct`, `partial`, `incorrect`, `skipped`, `unanswered` |
+| `total` | number of questions |
+| `extensions` | questions that used extra time |
+| `over` | game over |
+| `missed`, `correct` | two lists of questions, below |
+
+- `missed`: one item for every question that was **not fully correct** (partly correct, incorrect, skipped, not answered, timed out).
+- `correct` (owner; optional, older records do not have it): the fully correct questions. So `missed` and `correct` together are the whole play. The History screens can show both; the tips read only `missed`.
+- Both lists are in the order the questions were asked, and every item has: `n` (its place in that order), `type`, `status`, `timedOut`, `question`, `userAnswer`, `correctAnswer`, `note` (`{ key, params }`, not a sentence, so it can be shown in either language), `points`, `penalty`, `extensionUsed`, `explanation`.
+- The question, answers and explanation are English.
+- 500 plays of 8 questions are well inside the browser's storage.
+- The SmartBoard setting is **not** stored (owner).
+
+### Saving rules
+`loadHistory()`, `saveHistory()`.
+- Every save reads the saved list first, so two open tabs do not overwrite each other.
+- Storage full: the oldest plays are dropped one by one until the new list fits.
+- Storage blocked (a private window): nothing is saved and the game goes on.
+- A damaged list is copied to `lg-history-backup` (one slot) and a fresh list starts.
+- A list with a **newer** version number is left alone.
+- `recordPlay()` never throws: the results screen always shows.
+
+### Limits
+- The history belongs to one browser on one device and one web address (the folder and a website have separate histories).
+- Clearing the browser's data empties it.
+- A quiz cut short is saved as Quit (see "Quit plays").
+- The player is told some of this in the "How your history works" panel (below). The rest is only in these notes.
+
+### The History screens
+`js/history-screen.js`, `css/history.css`.
+
+**Ways in:** the **History button** in the top bar (between the Word list and the tree) and the quiet link "See your history" on the results screen.
+
+**The list** (`openHistory()`, `#screen-history`):
+- It reads the saved plays (`readHistoryPlays()`; records of the wrong shape are skipped).
+- A blocked storage or a list of a newer version shows "The history can't be shown in this browser."
+- The first `CONFIG.HISTORY_PAGE_SIZE` (10) rows, newest first, each with its date, place, type and difficulty, score and count pills.
+- "Showing x of y" is a polite live region.
+- **More** adds the next 10 below the rows already there (`showMoreHistory()`: nothing is redrawn, the page does not move). It disappears when all are shown, and the keyboard focus then goes to the count line.
+
+**One play** (`openHistoryPlay()`, `#screen-history-detail`):
+- A play with saved questions is a button (`.history-row`). That includes a perfect play, whose row keeps the line "✓ All answers correct". An old perfect play with no saved questions is a plain box.
+- The detail shows the summary, then cards in the style of the results page, each with a tag (`historyTag()`: Correct, Incorrect, Partly correct / Misspelled, Skipped, Not answered, Time ran out).
+- Points are saved but not shown.
+- Which cards: see "The view pill".
+
+**Back:**
+- From the detail (`backToHistoryList()`): the list is built again with the same number of rows and scrolls to where it was (`historyView.shown`, `historyView.scrollY`).
+- From the list (`closeHistory()`): to the screen History was opened from (`historyView.from`). The results screen is built again, because the language may have changed.
+
+**While on these screens:**
+- The History button is pressed, the tree shows Main menu and History (`treeSteps()`), and the accent is neutral.
+- `showScreen()` keeps `state.nextHint`, so the "Next" mark on the Difficulty screen is still there on the way back.
+- A language switch builds the screen again in place (`refreshHistoryScreen()`, called by `setLanguage()`).
+- They are not part of the quiz: not in `SCREEN_DEPTH`, and their Back buttons have no `data-back`.
+- A reload does not come back here: it goes to the main menu, with the reload notice.
+
+**Decided** (owner):
+- Only "clear all": no removal of single plays.
+- Every play counts, repeats too.
+- Not built: an import, which would merge and skip plays already there.
+- Not decided or built: a comment on each play (an idea only). See `docs/ROADMAP.md`.
+
+### The view pill
+Owner. `SHOW_ALL_KEY`, `showAllQuestions()`, `updateViewPill()`, `allCorrectCard()`, `toggleViewPill()`, `initViewPills()`, `renderResultsList()` in `js/results.js`; `.view-bar`, `.view-pill` in `css/results.css`.
+
+A pill button above the cards of the results page (`results-view`, `#results-view-pill`) and of one History play (`history-view`, `#history-view-pill`).
+- **One remembered choice for both pages:** `localStorage` `lg-show-all`. `'1'` = every question; anything else, or a blocked storage, = only the questions that were not fully correct. Read with `loadPref` every time a page is built.
+- The **first view is only the missed questions**, in the order they were asked, each with its play number, so the gaps show where the correct ones were.
+- The pill switches to **all questions** in that order, with the correct cards blended in (a green stripe on the results page, a green "Correct" tag in History).
+- It is a **plain button, not a toggle** (no `aria-pressed`). Its label says what a tap shows: "Show all questions" / "Tüm soruları göster", then "Show only my mistakes" / "Sadece yanlışlarımı göster".
+- Its round **count chip** is how many cards that view has: the total, then the number of missed ones.
+- It is updated in place (keyboard focus stays on it), and a tap keeps the page where it is.
+- Eye icon (`ICONS.eye`, `ICONS.eyeOff`); quiet in the first view, accent-tinted when all questions are shown.
+- **Always shown** (owner), also when no question was fully correct, so the pages look the same.
+
+| Case | What shows |
+|---|---|
+| First view has no card (a perfect play) | the card "All answers correct" |
+| All questions chosen, no right answer | a short line `noRightYet`: No right answers yet. / Henüz doğru cevap yok. (owner's choice) |
+| All questions chosen, a play saved without the `correct` list | the note "The questions you got right weren't saved for this play." / "Doğru yaptığın sorular bu oyun için kaydedilmedi." above its missed questions |
+
+- The History heading above the cards is "Questions to review" in the first view and "All questions" ("Tüm sorular") in the other.
+- Tests: the play-through section "view pill: which questions the cards show".
+
+### Quit plays
+A quiz cut short by a reload, a closed tab or a closed browser (owner; `docs/ROADMAP.md` item 20). `saveQuizRun()`, `clearQuizRun()`, `quizRunKeys()`, `addQuitPlay()`, `recordInterruptedQuiz()`, `buildQuitRecord()` in `js/history.js`; `historyQuitRow()`, `historyPlayAgain()` in `js/history-screen.js`.
+
+**The note while a quiz runs:**
+- Every game gets an identity when it starts (`state.quiz.playId`, made in `startQuiz()`).
+- When the player presses **Start** on the words pop-up and the first question shows, `renderQuestion()` writes a small note to **`localStorage`** under `lg-quiz-run:` + the identity: the quiz's place and settings and the question number. Opening the pop-up alone saves nothing.
+- It is updated once per question, with no continuous writing.
+- A tab removes **only its own note** (`ownQuizRunKey`), whenever the quiz screen is left (`showScreen()`: finished, Quit, game over). So another open tab never removes it.
+
+**At every start-up** `init.js` calls `recordInterruptedQuiz()`:
+- A page that has just started has no game running, so every note it finds is a game that was cut short (a reload, a closed tab or browser, a crash), or a game in another open tab, which cannot be told apart.
+- Each valid note (the expected shape, a real quiz by `quizIsReal`) becomes a **quit play**: `end: 'quit'`, the same `id` as the game, `quitIn` = the question it was left at, `at` = the time that question started, `total`, the place and settings. No score, no counts, no missed questions.
+- It is put in the list by its time (not always on top), through the same load and save rules as a finished play.
+- A damaged note, a note of the wrong shape and a note of a lorem quiz are just removed.
+- A note stays when the history cannot be saved; the next start-up tries again.
+
+**The same game never gets two quit plays:**
+- A later note of the same game updates its quit play.
+- A note of a game already in the history as a finished play is dropped.
+- When a game finishes (`recordPlay()`), its record **replaces** a quit play with the same identity. So a mistaken quit, made by another tab while the game was running, corrects itself.
+
+**In History:**
+- A quit play is a card (`.history-row.is-quit`) with a small "Quit" tag instead of a score, the line "Quit in question n of total", and a **Play again** button.
+- It is not pressable and has no detail.
+- "Quit: n" under the subtitle counts the quit plays in the list.
+- A quit on question 1 is recorded too (owner: empty rows are fine).
+- **Quit plays are never part of any calculation** (owner).
+
+**Play again** (owner; `historyPlayAgain()`):
+- It **always starts the quiz from the first question**: nothing of the cut-short play (answers, score, timer) is kept or resumed.
+- It uses the same quiz, with the same-duration setting as it is now.
+- Hidden when the quiz or its topic no longer exists.
+
+**Limits:**
+- A game whose last answer was given but whose results were never opened is a quit at that question.
+- A storage that refuses the note (blocked or full) means nothing is tracked.
+- An automatic reload (for example an offline-app update) would also leave a quit play.
+
+Tests: the play-through section "History: a quiz cut short (a reload, a closed tab or browser)".
+
+### "How your history works" panel
+Owner; `<div class="history-how" id="history-how">` in `#screen-history`, `css/history.css`. A block under the "More" button with a small title and four notes:
+
+1. "Only your last 500 plays are kept." (`#history-note`; `renderHistoryList()` writes it)
+2. "If you leave a quiz without finishing it (you close the tab or the browser, or you reload the page), it is saved as Quit when you open the game again." (approved by the owner, English and Turkish)
+3. "Play again starts the quiz from the beginning."
+4. "Quit plays are not counted in your overall result." (`overallQuitNote`)
+
+- It is **always visible** (owner: not a line that opens on a press).
+- It shows whenever the history can be read, also when it is empty, and is hidden when the storage is blocked.
+- Texts 2 to 4 are `data-i18n`.
+
 ## Overall result
 
-The overall result (owner's request, 2026-11-06; design agreed 2026-11-07): one number out of 100 that sums up all the finished plays, plus a comment. **Step 1 (the totals and the maths, `js/overall.js`) and step 2 (the block with its comment and switch on the History screen, `js/history-screen.js`) are built (2026-11-07). Step 3 (the two buttons Clear history and Reset calculation) is built too (2026-11-08).**
+Owner. One number out of 100 that sums up all the finished plays, plus a comment. The totals and the maths are in `js/overall.js`; the block on the History screen is in `js/history-screen.js`.
 
-- **Where:** `localStorage` key `lg-stats`, the text `{ "v": 2, "byDifficulty": { "easy": { "plays": n, "sum": s, "best": b }, ... }, "byType": { "mc": n, "fill": n, "tf": n, "match": n }, "recent": [ { "d": "easy", "p": 85 }, ... ], "last": { "at", "level", "category", "topic", "topicName", "type", "d", "p", "newBest" } }` (version 2 since 2026-11-08, made for the tips) for the four difficulties of `CONFIG.DIFFICULTIES`: how many finished plays of that difficulty, and the sum of their scores as **percents of the maximum** (`score / max * 100`, kept between 0 and 100); `recent` holds the newest `CONFIG.OVERALL_RECENT_COUNT` (10) finished plays, newest first, as difficulty and percent, for the "Recent plays" view (`overallResult(stats, true)`; a new play goes first and the oldest drops off). **For the tips (step 4, built 2026-11-08):** `best` is the best score (percent) of that difficulty; `byType` counts the finished plays per question type (plays only, no scores: the "lowest question type" tip was dropped; a play of an unknown type still counts for its difficulty); `last` is the newest finished play: where it was played (`level`, `category`, `topic` and `topicName`, `type`), its difficulty `d` and percent `p`, its time `at`, and `newBest`, which is true when it beat the best of its difficulty by **at least 1 point** and that difficulty already had **at least 2 earlier plays** (decided when the play is recorded, not worked out later). `last` and `recent[0]` describe the same play and must agree (tested). The retry button of the tip will use `last`: before it is shown the card checks that `getTopics()[topic] === topicName` and that the quiz still exists (`quizIsReal`), the same guard as Play again; the rules themselves stay pure. It is a **store of its own**, not worked out from the history list, so **clearing the history, or the 500-play limit, never changes it** (owner's wish: "Clear history" must not reset the calculation).
-- **What counts:** only a finished, graded play of a known difficulty (`addToStats()`: `end: 'finished'`, `graded` not false, a finite score and a maximum above 0). **Quit plays never count** (owner's rule), lorem quizzes are not recorded at all, and a language switch or Retry on the results screen counts like in the history (once per play).
-- **The maths** (`overallResult(stats)`): every play counts as many times as the **weight** of its difficulty (`CONFIG.DIFFICULTIES[].weight`: Easy 1, Medium 2, Hard 3, Very Hard 4; owner's choice): `overall = sum(weight x sum) / sum(weight x plays)`. Example: Easy 100, Medium 70, Hard 40 gives 60 (a plain average would give 70, and hide the weak hard result). It also returns the average of each difficulty (`null` where there are no plays) for the small pills the screen will show, and `null` when there is nothing to average. The values are not rounded; the screen will round the overall number to a whole number.
-- **When it is saved:** `recordPlay()` (`js/history.js`) builds the history record, then calls `recordStats(play)` **first and on its own**, so the totals do not depend on the history being readable or saved, and the other way round. Like the history, `recordStats()` never throws, a blocked storage means nothing is saved, and totals of a **newer version** are left alone (`loadStats()` returns `null`).
-- **The first time, and damaged totals:** when no totals are saved yet, `loadStats()` builds them **once** from the plays in the history (quit plays and records of the wrong shape are skipped), so the owner's existing plays count (owner's choice). Because `recordStats()` runs before the new play is put in the history, that play is not counted twice. Totals of the wrong shape or damaged text are copied to `lg-stats-backup` (one slot) and built again from the history (a reset followed by damage would bring the history back in: accepted, very rare). **A reset (`resetStats()`) saves empty totals instead of removing the key**, otherwise the next load would build them again from the history. **The build goes oldest to newest** (`statsFromPlays()` walks the list backwards; the position in the list decides what is newest, not the date), so `best`, `newBest`, `recent` and `last` come out right. **Versions:** totals of version 1 (the first format) count as damaged and are built again from the history (harmless now, because nobody has real data); **from version 2 on, a change of the format needs a proper upgrade, not a rebuild, so the format must be final before the game is published** (a rebuild would bring plays back after a "Reset calculation"). Totals of a newer version are left alone.
-- **The design (owner, 2026-11-07; mock-ups shown and liked; the block and the two buttons are built):** a block at the **top of the History screen**: "Your overall result" with the big number out of 100, a **comment** for the score band (0 to 39, 40 to 59, 60 to 79, 80 to 94, 95 to 100; five texts, English and Turkish, approved), the small **pills per difficulty** ("Easy 82", a dash where there are no plays), a line that says how results are weighted ("Harder quizzes count more: Easy x1, Medium x2, Hard x3, Very Hard x4", built from `CONFIG`), the line "Play a few more quizzes for a fairer picture." while there are fewer than **3** finished plays, and "Finish a quiz and your overall result will show up here." when there are none. A new note in the "How your history works" block: "Quit plays are not counted in your overall result." **Built (step 3, 2026-11-08; see the bullet below):** at the very bottom, quiet red text buttons **"Clear history"** and **"Reset calculation"**, each with an "are you sure" pop-up that says what goes and what stays and that it can't be undone; neither touches the other's data. The block must also show when the history can't be read, from its own totals. Texts are approved in docs/DESIGN_STATUS.md when they are built. **A switch "All plays / Recent plays"** (owner, 2026-11-07, a clean designed switch in the block): "All plays" is shown first and the student's last choice is remembered like a setting; "Recent plays" uses only the last **10** finished plays (one number in `CONFIG`; same weights; the pills follow the switch). To make that possible without the history, the totals also keep the last 10 plays (difficulty and percent only), so "Clear history" does not empty the recent view and "Reset calculation" clears both. **Status: built.** The texts are approved: "All plays" / "Tüm oyunlar", "Recent plays" / "Son oyunlar"; the line under the pills shows the real number of plays the view uses, up to 10 (owner, 2026-11-07): "Your last 4 plays." / "Son 4 oyunun.", and for exactly one play "Your last play." / "Son oyunun."; a mock-up was shown and liked. Not decided or built: export and import.
-- **The block on the History screen (step 2, built 2026-11-07; `renderOverall()`, `overallView()`, `setOverallView()` in `js/history-screen.js`, `#overall` in `#screen-history`, `css/history.css`):** a card (`.card.overall`) between the "Quit: n" line and the list: the muted title, the **switch** (the same `.segmented` control as the theme choice in Settings: two buttons, `aria-pressed`, a group labelled by the title), then the number out of 100 (`Math.round`, accent color), the comment (**hidden while the shown view has fewer than `CONFIG.OVERALL_MIN_PLAYS` (3) plays**: one or two plays can't say whether to try harder quizzes, so a first good play no longer hears "Try the harder quizzes"; owner's fix, 2026-11-10; the "few plays" line shows instead), the pills (`.history-pills`: "Easy 82", an en dash where a difficulty has no plays), under them in the Recent view the line "Your last n plays." / "Your last play.", the weights line and, when the view has fewer than `CONFIG.OVERALL_MIN_PLAYS` (3) plays, the "few plays" line. The weights line is built from `CONFIG.DIFFICULTIES` (names and `weight`). **The comment** is chosen by `overallBand(score)` (`js/overall.js`) from the **rounded** score that is shown (so 39.6, shown as 40, gets the comment of 40), with the limits in `CONFIG.OVERALL_COMMENT_BANDS` ([40, 60, 80, 95]: below 40, 40 to 59, 60 to 79, 80 to 94, 95 and up); the texts are `overallComment0` to `overallComment4`. **The last choice** of the switch is saved with `savePref()` under `lg-overall-view` (`'all'` or `'recent'`; anything else means All plays). `renderOverall()` is called by `renderHistoryList()` (opening the History, Back from a play, a language switch) and by the switch itself; it **updates the block in place** (the switch keeps the keyboard focus) and the result area is a polite live region. **When it shows:** hidden when the totals can't be read (blocked storage, totals of a newer version) and on a **brand-new History** (nothing counted and nothing in the list: the list message already says it); when there are plays in the list but none counted (after "Reset calculation") only the empty text "Finish a quiz and your overall result will show up here." shows; it shows from its own totals even when the history can't be read. The History panel got a fourth note: "Quit plays are not counted in your overall result." (`overallQuitNote`).
-- **The two buttons (step 3, built 2026-11-08; `updateHistoryResets()`, `askHistoryReset()`, `showHistoryAfterReset()`, `askClearHistory()`, `askResetCalculation()` in `js/history-screen.js`, `clearHistory()` in `js/history.js`, `resetStats()` in `js/overall.js`, `#history-resets` in `#screen-history`, `css/history.css`):** two quiet red text buttons (`.link-btn.history-danger`) at the very bottom of the History screen, under "How your history works". **"Clear history"** (`clearHistory()`) removes the saved list (`lg-history`) and the backup of a damaged list (`lg-history-backup`) and leaves the overall result totals alone; the list is removed, not saved empty, because `saveHistory([])` writes nothing for an empty list. **"Reset calculation"** (`resetStats()`) saves empty totals (also an empty recent list; the key stays, so it is not built again from the history) and removes `lg-stats-backup`; it leaves the history alone. Each button is shown only when there is something to remove (Clear history: the history can be read and has plays; Reset calculation: the totals can be read and count at least one play; the whole row is hidden when both are hidden), and each **asks first** in a pop-up with the approved texts: **Cancel is the main button** (the same pattern as the Quit pop-up), the action is the second button, and Escape or a click outside cancels. After an action, the list, the overall block and the buttons are built again (`showHistoryAfterReset()`), the page goes to the top and the keyboard focus goes to the title (the pressed button is gone). The Clear history pop-up says the overall result stays; the Reset calculation pop-up says the saved plays stay; both say it can't be undone. **The Reset calculation text also says that the tips start again (owner), and the achievements (idea) are never touched by either button (owner, 2026-11-08).**
-- **Tests:** play-through sections "Overall result: totals, weights, seeding, resets", "Overall result: the numbers for the tips (version 2)", "Overall result: the block on the History screen" and "History: Clear history and Reset calculation".
+### Where the totals are saved
+`localStorage` key `lg-stats`:
+
+```
+{ "v": 2,
+  "byDifficulty": { "easy": { "plays": n, "sum": s, "best": b }, ... },
+  "byType": { "mc": n, "fill": n, "tf": n, "match": n },
+  "recent": [ { "d": "easy", "p": 85 }, ... ],
+  "last": { "at", "level", "category", "topic", "topicName", "type", "d", "p", "newBest" } }
+```
+
+| Part | Meaning |
+|---|---|
+| `byDifficulty` | for each of the four `CONFIG.DIFFICULTIES`: finished plays, the sum of their scores as **percents of the maximum** (`score / max * 100`, kept between 0 and 100), and `best`, the best percent |
+| `byType` | finished plays per question type, counts only; a play of an unknown type still counts for its difficulty |
+| `recent` | the newest `CONFIG.OVERALL_RECENT_COUNT` (10) finished plays, newest first, as difficulty and percent, for the "Recent plays" view (`overallResult(stats, true)`) |
+| `last` | the newest finished play: where, its difficulty `d`, percent `p`, time `at`, and `newBest` |
+
+- `newBest` is true when the play beat the best of its difficulty by **at least 1 point** and that difficulty already had **at least 2 earlier plays**. It is decided when the play is recorded.
+- `last` and `recent[0]` describe the same play and must agree.
+- The tips use `best`, `byType` and `last`.
+- It is a **store of its own**, not worked out from the history list, so **clearing the history, or the 500-play limit, never changes it** (owner).
+
+### What counts
+- Only a finished, graded play of a known difficulty (`addToStats()`: `end: 'finished'`, `graded` not false, a finite score and a maximum above 0).
+- **Quit plays never count** (owner), and lorem quizzes are not recorded at all.
+- A Retry counts as a new play; a language switch on the results screen does not count again.
+
+### The maths
+`overallResult(stats)`.
+- Every play counts as many times as the **weight** of its difficulty (`CONFIG.DIFFICULTIES[].weight`: Easy 1, Medium 2, Hard 3, Very Hard 4; owner): `overall = sum(weight x sum) / sum(weight x plays)`.
+- Example: Easy 100, Medium 70, Hard 40 gives 60. A plain average would give 70 and hide the weak hard result.
+- It also returns the average of each difficulty (`null` where there are no plays), and `null` overall when there is nothing to average.
+- The values are not rounded; the screen rounds.
+
+### Saving, first time and damaged totals
+- `recordPlay()` (`js/history.js`) builds the history record, then calls `recordStats(play)` **first and on its own**, so the totals do not depend on the history being readable or saved, and the other way round.
+- `recordStats()` never throws. A blocked storage means nothing is saved. Totals of a **newer version** are left alone (`loadStats()` returns `null`).
+- When no totals are saved yet, `loadStats()` builds them **once** from the plays in the history, so existing plays count (owner). Quit plays and records of the wrong shape are skipped.
+- Because `recordStats()` runs before the new play is put in the history, that play is not counted twice.
+- Totals of the wrong shape, damaged text, or version 1 are copied to `lg-stats-backup` (one slot) and built again from the history. A reset followed by damage would bring the history back in: accepted, very rare.
+- **A reset (`resetStats()`) saves empty totals instead of removing the key**, otherwise the next load would build them again from the history.
+- The build goes **oldest to newest** (`statsFromPlays()` walks the list backwards; the position in the list decides what is newest, not the date), so `best`, `newBest`, `recent` and `last` come out right.
+- **From version 2 on, a change of the format needs a proper upgrade, not a rebuild.** The game is published, and a rebuild would bring plays back after a "Reset calculation".
+
+### The block on the History screen
+`renderOverall()`, `overallView()`, `setOverallView()` in `js/history-screen.js`; `#overall` in `#screen-history`; `css/history.css`. A card (`.card.overall`) at the top of the History screen, under the "Quit: n" line.
+
+In order:
+1. The muted title "Your overall result".
+2. A **switch "All plays" / "Recent plays"** ("Tüm oyunlar" / "Son oyunlar"): the same `.segmented` control as the theme choice in Settings (two buttons, `aria-pressed`, a group labelled by the title).
+3. The number out of 100 (`Math.round`, accent color).
+4. The comment.
+5. The **pills per difficulty** (`.history-pills`: "Easy 82", an en dash where there are no plays).
+6. In the Recent view only: "Your last 4 plays." / "Son 4 oyunun." (the real number of plays used, up to 10; for one: "Your last play." / "Son oyunun.").
+7. The weights line, built from `CONFIG.DIFFICULTIES`: "Harder quizzes count more: Easy ×1, Medium ×2, Hard ×3, Very Hard ×4."
+8. While the shown view has fewer than `CONFIG.OVERALL_MIN_PLAYS` (3) plays: "Play a few more quizzes for a fairer picture."
+
+**The switch:**
+- "All plays" is shown first. The last choice is saved with `savePref()` under `lg-overall-view` (`'all'` or `'recent'`; anything else means All plays).
+- "Recent plays" uses only the last 10 finished plays, with the same weights; the pills follow the switch.
+- The totals keep those plays themselves, so "Clear history" does not empty the recent view and "Reset calculation" clears both.
+
+**The comment:**
+- Chosen by `overallBand(score)` (`js/overall.js`) from the **rounded** score that is shown, so 39.6, shown as 40, gets the comment of 40.
+- Limits: `CONFIG.OVERALL_COMMENT_BANDS` (`[40, 60, 80, 95]`: below 40, 40 to 59, 60 to 79, 80 to 94, 95 and up). Texts `overallComment0` to `overallComment4`, English and Turkish, approved.
+- **Hidden while the shown view has fewer than 3 plays** (owner): one or two plays can't say whether to try harder quizzes.
+
+**When it shows:**
+
+| Case | The block |
+|---|---|
+| Totals can't be read (blocked storage, a newer version) | hidden |
+| Brand-new History (nothing counted, nothing in the list) | hidden: the list message already says it |
+| Plays in the list but none counted (after "Reset calculation") | only "Finish a quiz and your overall result will show up here." |
+| History can't be read, totals can | shown, from its own totals |
+
+- `renderOverall()` is called by `renderHistoryList()` (opening History, Back from a play, a language switch) and by the switch itself.
+- It **updates the block in place** (the switch keeps the keyboard focus), and the result area is a polite live region.
+
+Not decided or built: export and import. Approved texts: `docs/DESIGN_STATUS.md`.
+
+### Clear history and Reset calculation
+`updateHistoryResets()`, `askHistoryReset()`, `showHistoryAfterReset()`, `askClearHistory()`, `askResetCalculation()` in `js/history-screen.js`; `clearHistory()` in `js/history.js`; `resetStats()` in `js/overall.js`; `#history-resets` in `#screen-history`; `css/history.css`.
+
+Two quiet red text buttons (`.link-btn.history-danger`) at the very bottom of the History screen, under "How your history works". Neither touches the other's data.
+
+| Button | Removes | Leaves alone | Shown when |
+|---|---|---|---|
+| **Clear history** | `lg-history` and `lg-history-backup`. The list is removed, not saved empty, because `saveHistory([])` writes nothing | the overall result totals | the history can be read and has plays |
+| **Reset calculation** | saves empty totals (the recent list too; the key stays) and removes `lg-stats-backup` | the history | the totals can be read and count at least one play |
+
+- The whole row is hidden when both are hidden.
+- Each **asks first** in a pop-up with approved texts. **Cancel is the main button** (like the Quit pop-up); Escape or a click outside cancels.
+- Both texts say it can't be undone. Clear history says the overall result stays. Reset calculation says the saved plays stay, and that the tips start again (owner).
+- Achievements (an idea) are never touched by either button (owner).
+- Afterwards the list, the block and the buttons are built again (`showHistoryAfterReset()`), the page goes to the top, and the keyboard focus goes to the title.
+
+Tests: play-through sections "Overall result: totals, weights, seeding, resets", "Overall result: the numbers for the tips (version 2)", "Overall result: the block on the History screen" and "History: Clear history and Reset calculation".
 
 ## Tips
 
-The tips ("Tips for you", the owner's "recommendations", agreed 2026-11-08): a small card on the History screen with at most **two** short, friendly tips. **Step 4 (the numbers in the totals, see "Overall result") and step 5 (the rules, `js/tips.js`, 2026-11-10) and step 6 (the texts and the sentence of a tip, 2026-11-10) and step 7 (the card on the History screen and the tip on the results screen, 2026-11-10) are built. The tips are complete.**
+Owner. "Tips for you": a small card on the History screen with at most **two** short, friendly tips, and one tip on the results screen. The rules and sentences are in `js/tips.js`.
 
-- **The rules are pure** (`tipsFor({ stats, reviewCount, now })` in `js/tips.js`): the totals of the overall result, the number of plays with questions to review (`countPlaysToReview(plays)` on the history list) and the time now go in; every tip that applies comes out as `{ kind, params, seed }`, best priority first. `pickTips()` keeps the first `CONFIG.TIPS_MAX` (2). Nothing is stored for the tips: the same totals always give the same tips. `seed` is the number of finished plays; the texts will use it to choose a sentence version (about 3 per tip), so the card changes after each new play and **not** when the History is opened again. All numbers are in `CONFIG` (`TIPS_*`, see Configuration).
-- **The kinds, in priority order, with the owner's approved numbers (2026-11-08):**
+### The rules
+- **The rules are pure:** `tipsFor({ stats, reviewCount, now, canRetry })` takes the overall totals, the number of plays with questions to review (`countPlaysToReview(plays)`) and the time now. It returns every tip that applies as `{ kind, params, seed }`, best priority first.
+- `pickTips()` keeps the first `CONFIG.TIPS_MAX` (2).
+- Nothing is stored for the tips: the same totals always give the same tips.
+- `seed` is the number of finished plays. The sentence version follows it, so the card changes after each new play and **not** when History is opened again.
+- All numbers are in `CONFIG` (`TIPS_*`; see README "Configuration").
+
+### The kinds, in priority order
+The numbers are approved by the owner.
 
 | Kind | Shown when | Params |
 |---|---|---|
 | `newBest` | the last play beat the best of its difficulty (`last.newBest`) and is less than 3 days old | difficulty, whole score |
 | `welcomeBack` | the last play was 3 or more days ago | none |
-| `retry` | at least 3 earlier plays of the last play's difficulty, and the last play is at least 25 points below their average (the last play itself is left out) | the quiz (level, category, topic, topicName, type, difficulty) |
+| `retry` | at least 3 earlier plays of the last play's difficulty, and the last play is at least 25 points below their average (itself left out) | the quiz (level, category, topic, topicName, type, difficulty) |
 | `review` | at least 3 history plays have questions to review | the number |
 | `difficulty` | at least 10 plays, 70% or more in one difficulty that is not Very Hard, and an average of at least 70 in it | from, to (the next harder one) |
-| `type` | at least 10 plays and 60% or more in one question type | from, to (the type played least; counts only) |
+| `type` | at least 10 plays and 60% or more in one question type | from, to (the type played least) |
 | `trend` | at least 20 plays and the recent score at least 8 points above the all-plays score | none |
 
-- **Decisions behind them (owner, 2026-11-08):** the trend is **good news only** (it never says the student is doing worse: a student who moves up to Harder quizzes would be punished); a new best is decided when the play is recorded (`last.newBest`) and is not shown when it is 3 days old or older (welcome back takes over); retry compares with the same difficulty only; the question type tip uses **counts, not scores**, because the scores of the types are not comparable (Matching has no penalty, True or False can be guessed; so a "lowest question type" tip was dropped); **milestones (the 10th play and so on) are achievements, not tips** (achievements come later, see `docs/ROADMAP.md`). Dropped: "you quit a lot" (only reloads are recorded and quit plays never count in a calculation), lowest question type, time-outs, skipping, "stuck on a quiz", topic tips (they need fixed topic ids), words you keep missing.
-- **`currentTips(now)`** (`js/tips.js`, 2026-11-10) reads the saved totals and the saved history and returns the picked tips (`pickTips(tipsFor(...))`, with the number of plays to review taken from the history). **The card in step 7 and the test panel of the temporary test buttons both call it**, so what the panel shows is what the card will show. It reads the storage (it may build the totals from the history), so unlike the rules it is not pure.
-- **The retry check (step 7, 2026-11-10):** the retry rule is given a check function, `canRetry` (`tipsFor({ ..., canRetry })`, default "always"), and `currentTips()` and `resultsTips()` pass `tipQuizExists`: a real quiz (`quizIsReal`) whose topic still has the same name at the same position (the same guard as Play again). A retry tip for a quiz that is gone is **never picked**, so the next tip takes its place and the card and the test panel always agree; the rules themselves stay pure.
-- **Empty totals (step 7):** after "Reset calculation" the rules no longer stop: only the review tip can apply (it reads the History), and its seed is the number of plays to review. A brand-new History still shows no tip.
-- **The card (step 7, built 2026-11-10; mock-up A approved 2026-11-08; `renderTips()`, `tipWithAction()` in `js/history-screen.js`, `#tips`, `css/history.css`):** a card (`.card.tips`) between the overall result block and the list, titled "Tips for you" / "Sana özel ipuçları": `currentTips()` gives at most 2 tips, and each is a row from `tipElement()` (`js/tips.js`): a round icon (`TIP_LOOK`: trophy for a new best, star for the trend, smile for welcome back, arrow for difficulty, puzzle piece for question type, refresh arrow for retry, clock for review; six new icons in `ICONS`) in a tone (`is-good` green, `is-try` blue, `is-quiet` gray; **never red**) and one sentence. The review tip is a sentence only (owner, 2026-11-12: its link "See the list" was removed, because it only scrolled down the same page); the retry tip adds a button "Try this quiz again" (`.history-again.tip-button`) that starts the same quiz like Play again (`historyPlayAgain()`). The card is hidden when no tip applies (also on a brand-new History) and is built again whenever the list is (`renderHistoryList()`: opening, Back from a play, a language switch, after the two buttons). It is the same call, `currentTips()`, as the test panel of the temporary test buttons.
-- **The tip on the results screen (step 7, built 2026-11-10; owner's choice: a new best, or retry as a sentence only; `renderResultsTip()` in `js/results.js`, `resultsTips()` in `js/tips.js`, `#results-tip`):** a small card under the score card with **one** tip about the play just finished: a new best, else a retry tip (priority order). The retry tip has **no button** there, because the results screen already has Retry. It shows only when the last play of the totals is the one just recorded: `recordPlay()` saves its time in `quiz.playAt` and `resultsTips(playAt)` compares it with `stats.last.at`, so a quiz that is not recorded (a lorem quiz) never shows a tip of an older play. Written again on a language switch and when the results are rebuilt after the History.
-- **Tests:** play-through sections "Tips: the rules", "Tips: the texts" and "Tips: the card and the results tip".
-- **The texts (step 6, built 2026-11-10; approved by the owner, who also corrected the Turkish; the draft is the private file `.gitignore/drafts/old/TIPS_TEXTS_DRAFT.md`):** `js/texts.js` has 3 sentence versions per kind in both languages under the keys `tip.<kind>.1` to `tip.<kind>.3` (21 sentences), plus `tipsTitle` ("Tips for you" / "Sana özel ipuçları"), and `tipRetryButton` ("Try this quiz again" / "Bu alıştırmayı tekrar dene"). In `js/tips.js`: `TIP_VERSIONS` (3), `tipKey(tip)` (the version is `seed % 3 + 1`, so the sentence changes after each new play and stays the same when the History is opened again), `tipParams(tip)` (the values as words in the language now: difficulty and question type names come from the game's own texts) and `tipText(tip)` (the finished sentence). In Turkish, **a name never gets an ending**: a fixed noun carries it ("Zor seviyede yeni rekor: 87!", "Boşluk Doldurma türünü denemeye ne dersin?"); the test checks that every `{d}`, `{from}` and `{to}` is followed by " seviye" or " tür". Placeholders: `{d}`, `{p}` (new best), `{from}`, `{to}` (difficulty and type), `{n}` (review, 2nd version). The test "Tips: the texts" checks that every kind has all 3 versions in both languages, that both languages use the same placeholders, that no sentence is left with a hole, and exact finished sentences in English and Turkish. The English texts were approved as written; the Turkish ones with the owner's changes ("...deneyebilirsin", "...harika olabilir", "...tutacaktır", "...yoludur", "Oynadıklarının çoğu ...").
+### Decisions behind them (owner)
+- The trend is **good news only**. It never says the student is doing worse: a student who moves up to harder quizzes would be punished.
+- A new best is not shown when it is 3 days old or older; welcome back takes over.
+- Retry compares with the same difficulty only.
+- The question type tip uses **counts, not scores**: the scores of the types are not comparable (Matching has no penalty, True or False can be guessed).
+- **Milestones (the 10th play and so on) are achievements, not tips** (`docs/ROADMAP.md`).
+- Dropped: "you quit a lot" (quit plays never count in a calculation), lowest question type, time-outs, skipping, "stuck on a quiz", topic tips (they need fixed topic ids), words you keep missing.
+
+### Reading the tips
+- `currentTips(now)` reads the saved totals and history and returns the picked tips (`pickTips(tipsFor(...))`). It reads the storage (it may build the totals from the history), so it is not pure.
+- The History card and the test panel of the temporary test buttons both call it, so the panel shows what the card will show.
+- **The retry check:** `currentTips()` and `resultsTips()` pass `tipQuizExists` as `canRetry` (default "always"): a real quiz (`quizIsReal`) whose topic still has the same name at the same position, the same guard as Play again. A retry tip for a quiz that is gone is **never picked**, so the next tip takes its place.
+- **Empty totals** (after "Reset calculation"): only the review tip can apply (it reads the history), and its seed is the number of plays to review. A brand-new History shows no tip.
+
+### The card on the History screen
+`renderTips()`, `tipWithAction()` in `js/history-screen.js`; `#tips`; `css/history.css`. Mock-up approved by the owner.
+- A card (`.card.tips`) between the overall result block and the list, titled "Tips for you" / "Sana özel ipuçları".
+- Each tip is a row from `tipElement()` (`js/tips.js`): a round icon and one sentence.
+- Icons (`TIP_LOOK`, in `ICONS`): trophy (new best), star (trend), smile (welcome back), arrow (difficulty), puzzle piece (question type), refresh arrow (retry), history clock (review).
+- Tones: `is-good` green, `is-try` blue, `is-quiet` gray. **Never red.**
+- The review tip is a sentence only (owner). The retry tip adds a button "Try this quiz again" (`.history-again.tip-button`) that starts the same quiz like Play again (`historyPlayAgain()`).
+- Hidden when no tip applies. Built again whenever the list is (`renderHistoryList()`).
+
+### The tip on the results screen
+`renderResultsTip()` in `js/results.js`; `resultsTips()` in `js/tips.js`; `#results-tip`.
+- A small card under the score card with **one** tip about the play just finished: a new best, else a retry tip (owner).
+- The retry tip has **no button** there: the results screen already has Retry.
+- It shows only when the last play of the totals is the one just recorded: `recordPlay()` saves its time in `quiz.playAt`, and `resultsTips(playAt)` compares it with `stats.last.at`. So a quiz that is not recorded (a lorem quiz) never shows a tip of an older play.
+- Written again on a language switch and when the results are rebuilt after History.
+
+### The texts
+Approved by the owner, who also corrected the Turkish. The draft is the private file `.gitignore/drafts/old/TIPS_TEXTS_DRAFT.md`.
+- `js/texts.js`: 3 sentence versions per kind in both languages, keys `tip.<kind>.1` to `tip.<kind>.3` (21 sentences), plus `tipsTitle` and `tipRetryButton` ("Try this quiz again" / "Bu alıştırmayı tekrar dene").
+- In `js/tips.js`: `TIP_VERSIONS` (3); `tipKey(tip)` (the version is `seed % 3 + 1`); `tipParams(tip)` (values as words in the language now: difficulty and type names come from the game's own texts); `tipText(tip)` (the finished sentence).
+- In Turkish, **a name never gets an ending**: a fixed noun carries it ("Zor seviyede yeni rekor: 87!", "Boşluk Doldurma türünü denemeye ne dersin?").
+- Placeholders: `{d}`, `{p}` (new best), `{from}`, `{to}` (difficulty and type), `{n}` (review, 2nd version).
+
+Tests: play-through sections "Tips: the rules", "Tips: the texts" and "Tips: the card and the results tip". "Tips: the texts" checks that:
+- every kind has all 3 versions in both languages, with the same placeholders;
+- no sentence is left with a hole;
+- every `{d}`, `{from}` and `{to}` in Turkish is followed by " seviye" or " tür";
+- exact finished sentences in both languages.

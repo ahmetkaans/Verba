@@ -395,6 +395,7 @@ Built: `docs/GAME_SCREENS.md`, "Screen flow". First text: `docs/archive/ROADMAP_
 | Teacher mode and test maker (10) | **Open:** the "Still to ask" list at the end of item 10 |
 | Storage (3 to 6) | **Open:** see below |
 | Design (all) | new screens or pop-ups and their texts need the owner's approved names (docs/DESIGN_STATUS.md) |
+| Tap target size (owner: remind me) | **Open:** docs/DESIGN.md "Layout and tap targets" says at least 44px, but the results view button, "Play again" in History and the welcome pop-up's word chips are 40px. Change the sentence or the buttons? |
 
 **Storage question.** Everything is saved in the browser (`localStorage`), like the Settings choices, so it belongs to one device and one browser, and clearing browser data deletes it. Ask whether that is enough, or whether students need it on several devices (that needs accounts and a server, against AGENTS.md rule 2: the game works from the folder, offline).
 

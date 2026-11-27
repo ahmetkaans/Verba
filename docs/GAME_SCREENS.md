@@ -13,35 +13,268 @@ Level (A1 A2 B1 B2 C1)
                      └─ Results
 ```
 
-- Every screen is a `<section id="screen-NAME" class="screen">`; `showScreen(name)` shows one and hides the others.
-- Back buttons use `data-back="NAME"` (fixed parent screen, not a history stack). The level screen is the root and has no back button. **Exception: the History screens** (`#history-back`, `#history-detail-back`) have their own handlers: Back goes to the screen the History was opened from, or to the list. See "History".
-- **"Words in this game" pop-up** (`openWordPreview()`, called by `startQuiz()`): every time a quiz starts, including Retry, a pop-up lists the quiz's tested words **in alphabetical order, not in the order of the questions** (`quizTargetWords()`, owner 2026-11-12: Multiple Choice answers, Fill answers, True or False `target`s, Matching left words; the rule "which word does this question test" is `questionTargets()`, which also works on a question as stored in the bank, and each row is built by `wordRow()`; `questionTargets()` is shared with the Word list, which has its own row builder `vocabRow()`, Roadmap item 17, 2026-11-17), each with **all of its meanings at that level** (one for each word type, and more than one for a type when different quizzes test different meanings of the word), from the level's glossary (`glossarySenses()`; lorem placeholders when a word has no entry). **For a word with more than one meaning, the meaning this quiz tests comes first among that word's meanings and ends with ` *`** (owner, 2026-11-21; `testedSenseIndex(senses, used, key)` picks it: among the senses of the word type the questions name, the one whose `for` tag matches the quiz key most exactly, an untagged sense fits every quiz); a word with one meaning has no `*`. **When any word shows a `*`, the last line of the pop-up** (`.word-note`, in the language setting) **says "* The meaning tested in this game." / "* Bu oyunda test edilen anlam."** (text `wordsStarNote`). The `*` replaced the underline of the word type (`.word-type.is-used`, removed 2026-11-21). Meanings are shown in every question type, Matching too (owner's decision: it is practice, and pre-teaching helps). One button, **Start**, closes it and shows the first question; the timer starts only then. A **back arrow** left of the title (`onBack` in `openModal`; owner's request, 2026-11-01; the owner did not like a second Back button in the button row) leaves before the quiz begins, to the Difficulty screen, like Quit (nothing was answered yet; `state.quiz` is cleared). A former second **Skip** button was removed because it did the same job as Start. The pop-up can't be dismissed by Escape or clicking outside. Every pop-up opens scrolled to its top (`openModal` resets the scroll and focuses its main button without scrolling), so a long word list starts at its first word. **Grammar quizzes** show the grammar pop-up instead (`openGrammarPopup()`, `js/grammar-popup.js`; title = the topic name; the same Start, arrow and Back behaviour), see `docs/QUESTION_BANK.md`, "Content (questions)".
-- **Starting a quiz while the Halloween walker is on screen** (Trick or Treat only; `startQuiz()` begins with `if (sinkWalker(startQuiz)) return;`): the quiz does **not** start at once. The walker sinks into the ground first (`CONFIG.HALLOWEEN_WALKER_SINK_SECONDS`, 2.2 s), and then `startQuiz()` runs again by itself (only if the player is still on the same screen; a timer is the fallback if the browser pauses animation frames). When the walker is not on screen (not yet started, already gone, Halloween off, reduce motion), `sinkWalker` answers false and the quiz starts at once. See "Theme, sound and confetti".
-- **Level screen** (`#level-buttons`, built by `renderMenus()`, which `initMenus()` calls and which runs again when the language changes): the five levels are shown in three headed groups taken from `CONFIG.LEVEL_GROUPS` (A: A1, A2; B: B1, B2; C: C1). The group headings (`levelGroup.A` … in `I18N`: A - Basic user, B - Independent user, C - Proficient user) and the level names under the codes (`levelName.A1` … : Beginner, Elementary, Intermediate, Upper Intermediate, Advanced) are texts in `I18N`, in both languages. `CONFIG.LEVELS` stays the ordered list of codes used everywhere else (accent, Next exercise, tree). To add a level (for example C2), add it to `LEVELS` and a group in `LEVEL_GROUPS`, add its name `levelName.C2` to both languages of `I18N`, and give it a `--lvl-` color.
-- **Vocabulary screen** (owner's plan, decided 2026-11-16, built 2026-11-17; Roadmap item 17; `js/vocab-list.js`, `#screen-vocab`, the button `#vocab-btn` **in the top bar since 2026-11-19** (a long pill with a book icon, first of the right-hand buttons (left of History) on computers and alone on a second row under them on phones; shown on every screen with the top bar (on the Word list itself the pill looks pressed and does nothing; the bar is the same full bar as everywhere, see "Top bar"); the old card under the level buttons was removed); its text is **"Word list" / "Kelime Listesi"**, owner's choice 2026-11-17: "Vocabulary" is already the category name and "Glossary / Sözlük" would be a hard word for beginners and sounds like a dictionary): it shows the words that the game tests, without starting a quiz. **One screen with two steps** (topic, the list; **since 2026-11-19 there is no separate Level step: the owner disliked that it looked like the main menu, and chose five level tabs on the right edge of the notebook page from mock-ups**), its own state `state.vocab = { step, level, theme, tab }` (it never touches `state.nav`, so the quiz path, the menu tree, Next exercise and the History are not disturbed): Topic (the Word list button opens it on A1; **five level tabs** A1 to C1 on the right edge of the page, `vocabLevelTabs()`: the chosen tab is solid in its level color, the others pale with a hint of theirs, and a level with no real vocabulary quizzes is **softly grayed**; a tab only switches the level, with **no "Go back / Go there" question** (owner's decision for the tabs, 2026-11-19: nothing is lost by looking); an unfinished level shows "There are no words here yet." with the "Not finished" tag instead of its placeholder topics; the topics of a finished level are plain rows with the number of the topic's words, `getTopics()` and `renderVocabTopics()`, and a gray topic still asks "Go back / Go there" as in the main menu; the tabs are a `role=tablist` with Up / Down / Home / End) -> **the list**: every word of the topic (all question types together) under one tab for each difficulty. (Until 2026-11-24 a button at the end of the list, "Separate words by question type", showed four question type buttons that filtered the list; **the owner removed it on 2026-11-24 as not necessary**, with its texts `vocabSeparate` and `vocabShowAll`, its css and `state.vocab.type` / `showTypes`. `vocabularyWords()` still accepts `only = { type, difficulty }` because the "Words in this game" pop-up uses it.) **There is no switch and no remembered setting** (the first plan had the switch "Show all words of the topic together", `lg-vocab-all`; it was removed on 2026-11-17, and an old `lg-vocab-all` left in the storage is ignored). A topic opened again always starts clean: the first tab. The Category step is skipped (Grammar has no word lists). **The list is built when it is shown, from `QUESTION_BANK` and the glossary** by `vocabularyWords(level, category, theme, only)`: the real questions only (never lorem ipsum), read as stored; the rule "which word does this question test" is `questionTargets()` (shared with the words pop-up); words in alphabetical order; a word appears once, in the easiest difficulty that tests it; each row is `vocabRow()` (the word, then one line for each of its **meanings** (since 2026-11-21 a word type may have several), in stored order: the type in italics in the accent color, a dot, the meaning; nothing underlined, no `*`, no label: the list shows every meaning of the word, not the one a quiz tests). **The look (owner's design from mock-ups, 2026-11-17; it replaced the first plan of the main menu's look and of four stacked blocks):** every step sits on a notebook page: six spiral rings above a `.vocab-page` card, a ribbon with the level code (`#vocab-ribbon`, in the level color, shown on the list only; on the topic step the level tabs `#vocab-levels` show the level; `#screen-vocab` carries `data-step` for the css), the title "Word list" (on the topic step) or the topic's name (on the list) and a small muted line under it (`vocabSub()`: what to choose, or on the list "Word list · 55 words"). The topic step is a list of plain rows with the number of the topic's words on the right (a gray topic has the "Not finished" tag instead of a number); the list has **one folder tab for each difficulty that has words** (`vocabTabs()`: `role=tablist`, arrow keys, Home and End; the first tab is open; the open one is `state.vocab.tab`) and the open tab shows its words. A part with no real questions shows "There are no words here yet." Nothing is written by hand and nothing is stored, so **a new topic shows up by itself**. Back goes one step back (from the list: to the topics) and from the first step to the main menu; the Main menu, History and Settings buttons work as everywhere; the top bar is the full bar here too (the Word list pill pressed; the menu tree shows Main menu + Word list, see "Menu tree") and `showScreen('vocab')` sets the level accent from `state.vocab.level` (`vocabAccent()`). The language switch changes the screen in place (`refreshVocab()`). The meanings stay in English (like the questions); the screen's own texts (`vocabButton`, `vocabLevelTitle`, `vocabWords`, `vocabWordsOne`, `vocabEmpty`) are in both languages. A reload returns to the main menu, as everywhere.
-- **Unfinished parts** (owner's request, 2026-11-02; `hasRealQuizzes()` and `isInUnfinished()` in `questions.js`, the `unfinished` flag of `renderButtons()` in `navigation.js`, `openUnfinishedConfirm()` in `dialogs.js`): a menu button whose part has no real questions yet is **grayed** (`.is-unfinished`: softer colors, no shadow, a small tag "Not finished" / "Henüz bitmedi"; a level button keeps its own level color, only paler) but stays a normal clickable button. A click opens the pop-up "Not finished yet" ("The part you want to go to is not finished yet. Do you still want to go there?"): **Go back** (the main button) stays, **Go there** continues as before. **Only the first button that leads to lorem ipsum is gray:** a level button when the level has no real quiz at all (B1 to C1 today), a category button when its level has some but the category has none (A1 Grammar), a topic button when its category has some but that topic has none (for example the A2 themes that have no questions yet). Inside a gray part nothing is gray and nothing asks. The gray follows the data by itself: `hasRealQuizzes(level, category, topic)` is true when `QUESTION_BANK` holds a key below that part, so the day a theme's questions are added its button stops being gray (nothing to edit). The category and topic grids are built each time the screen is shown (`showScreen()`), because they depend on the chosen level and category. The pop-up shows every time (no memory). The menu tree and the Back buttons never ask: they only return to screens already visited.
-- **Reload notice** (owner's request, 2026-11-03; `wasReloaded()` and `openReloadNotice()` in `dialogs.js`, called from `init.js`; not shown while the welcome pop-up is due, because `init.js` opens the welcome pop-up instead, 2026-11-24): the game does not keep where the player was, so a reload always ends on the main menu. When the browser says the page was reloaded (`performance.getEntriesByType('navigation')[0].type === 'reload'`; a first visit, a link or a typed address say something else), a small pop-up opens on top of the main menu: "Oops, you reloaded the page. When you reload the page, you go back to the main menu." / "Hay aksi, sayfayı yeniden yükledin. Sayfayı yeniden yüklediğinde ana menüye dönersin." with one button OK / Tamam (texts `reloadedBody`, `ok`). It has **no title**: `openModal()` without `title` hides the title row and names the pop-up by its sentence (`aria-labelledby` points to `#modal-body`). Escape and clicking outside close it. It is opened in `init.js` **before** `initTheme()`, so with Trick or Treat on the Halloween walker sees an open pop-up and waits for it to close (`startWalker`). If the browser can't tell (no navigation record), nothing is shown and nothing breaks. **The browser's Back and Forward buttons work since 2026-11-21** (every screen, pop-up and the menu tree is a step in the browser's history; see "BROWSER HISTORY" in the file map and Roadmap item 15); a reload still ends on the main menu with this notice, and Back on the main menu leaves the game.
-- The quiz screen's Back button opens a "Quit quiz?" confirm (timer paused). Quit → difficulty screen, progress lost. Cancel → timer resumes.
-- Results screen (the cards show only the questions that were not fully correct until the student switches the view pill, see "The view pill" in History): Back (→ difficulty), **Next exercise** (primary), Retry (same settings), Main menu (→ level).
-- **Next exercise** (`getNextExercise()`, `openNextExercise()`, `goToNextExercise()`; button `#results-next`, on every results page, hidden after the very last quiz): opens the **Difficulty screen of the next quiz with that quiz marked "Next"** (accent outline and a small tag; `state.nextHint`), and the student presses it to start. Order: next difficulty (Easy → Very Hard); after Very Hard the next question type (Multiple Choice, Fill in the Blanks, True or False, Matching) at Easy; after the last type the next topic (Multiple Choice, Easy). After the last topic of a category, a pop-up "End of {level} {category}" tells the situation and lets the student choose: the next category of the same level (Vocabulary → Grammar), the first category of the next level, or Main menu. Placeholder (lorem) quizzes are included, so it can lead to one: **when the next quiz is in a part without real questions and the one just played is not** (finished → unfinished, `goToNextExerciseAsking()` with `isInUnfinished()`), the same "Not finished yet" pop-up asks first (Go back stays on the results screen; this holds for the options of the end-of-category pop-up too); from one unfinished part to another it does not ask again. `state.nav` is set to the next quiz (so Back and Quit work from there) and `sameDuration` is untouched; the mark disappears as soon as any other screen is shown. The last quiz is C1 Grammar, last topic, Matching, Very Hard.
-- Breadcrumb (`.breadcrumb` in each screen) is built from `state.nav` up to the screen's depth (`SCREEN_DEPTH`).
-- **Credits**: footer link on every screen except the quiz screen (results included). Next to it sits the **What's new?** button (Roadmap item 29, `js/versions.js`), which opens the version list. Opens a modal listing `CREDITS` (Ahmet Kaan Sarılarlı, Claude, Enes Miraç Ateş, in that order since 2026-11-19), each name with a **tagline** under it (owner's wording, 2026-11-19: "The creator of Verba", "Coding and design", "A friend of mine who shared many ideas for the game"; the Turkish versions are in `I18N` under `credits.ahmet`, `credits.claude`, `credits.enes`; names are not translated). The pop-up has a second button, **About voice** (owner, 2026-11-22; `aboutVoice` in `I18N`), that opens the voice credit pop-up (`openVoiceCredit()` in `js/dialogs.js`, title `voice.title`, paragraphs `voice.p1` to `voice.p3`, the four links of `VOICE_LINKS` in `js/topics.js`); its left arrow goes back to Credits. See "Word audio" under "Theme, sound and confetti".
-- **Top bar** (`#topbar`; the **Main menu** button is first, alone at the left; the **Word list** pill `#vocab-btn` is the first of the buttons on the right, see "Vocabulary screen"): five buttons (Main menu, Word list, History, menu tree, Settings), hidden on the quiz screen. **Every button stays on every screen that has the top bar** (owner, 2026-11-21: buttons that vanished on their own page made the menu style confusing); `markTopbarButton()` in `showScreenRaw()` gives the button of the page you are on `disabled`, `aria-current="page"` and the class `is-current` (a pressed look in `layout.css`: accent outline and tint, full strength, no hover, lift or ripple). **The bar looks the same on every screen** (owner, 2026-11-21, after a first "short bar" idea was dropped as a misunderstanding): the menu tree is **never** current, it always opens, and on the screens without a quiz path it shows the same two steps, Main menu and the page (see "Menu tree"). The buttons are **Main menu** (house), **Word list** (pill), **History**, the **menu tree** (pine-tree icon) and **Settings** (gear). The gear opens the **Settings page** (`openSettings()` shows `#screen-settings`; since 2026-11-21 it is a page of its own, not a pop-up: the owner found the pop-up too long and boxed on a phone and chose mock-up B, three grouped cards under small headings **Language / Look / Play**, texts `settingsGroupLanguage`, `settingsGroupLook`, `settingsGroupPlay`; its Back button `closeSettings()` returns to the screen it was opened from, like History; the Settings button is pressed on it and the menu tree shows Main menu and Settings; neutral accent). The cards hold: Language (the English / Türkçe toggle; see "Language (English / Turkish)"), Theme (Auto / Light / Dark; grayed out while Halloween is on), **Trick or Treat** (the Halloween theme switch), Sound, the same-duration switch and a **SmartBoard mode** switch (built, see `docs/QUESTION_TYPES.md`, "SmartBoard Fill in the Blanks"), each with a short explanation, and a "Work in Progress" note. Credits stays in the footer.
-- **Main menu button** (`#home-btn`, `openHomeConfirm()`): a house icon **in the upper left corner of the top bar** (the first button, moved from the middle of the right group on 2026-11-21 at the owner's request; in the Halloween theme the ghost sits right next to it), shown on the level screen too, as the "current" button that does nothing (since 2026-11-21 `showScreen()` no longer hides it). It opens a pop-up "Go to the main menu?" ("You will go back to the level selection screen.", buttons No and Yes); Yes calls `goHome()` (clears `state.quiz`, shows the level screen), No, Escape or a click outside close it. `state.nav` is kept, as with the other ways home.
-- **Pop-ups and keyboard focus** (`openModal()`, `closeModal()`, `updateInert()`): while a pop-up or the menu tree is open, `#topbar`, `#app` and `#credits-footer` are `inert`, so Tab and Shift+Tab (and screen readers) cannot reach the page behind it. Before this, a keyboard user could answer a question behind the "Time out" pop-up and then pay the 10-point extension for an answered question (found in the 2026-11-01 test). `closeModal()` returns focus to the control that opened the pop-up (`modalState.opener`); `closeTree()` returns it to the tree button. **Rule (owner, 2026-11-01): every pop-up, now and in the future, must behave like this.** Build new pop-ups with `openModal()` (it does all of the above by itself); an overlay that cannot use it must call `updateInert()` when it opens and when it closes, and return focus to its opener.
-- **Menu tree** (`#tree-btn`, `openTree()`, `renderTree()`, `closeTree()`; panel `#tree-overlay` > `.tree-panel`): shows the student's path through the five menu steps (Level, Category, Topic, Question type, Difficulty) as a vertical tree. Steps already chosen on the current screen show their value and are clickable: a click opens that step's menu screen, so the student can change it (it does not clear `state.nav`, like the Back buttons); steps not chosen yet are dimmed and disabled; the step being chosen is highlighted with "You are here" (on the results screen, the Difficulty step). The depth comes from `SCREEN_DEPTH[state.screen]` (`state.screen` is set by `showScreen()`), the values from `breadcrumbParts()`. On screens 600px and wider it is a drawer that slides in from the right; on phones it is a bottom sheet (max 75% of the screen height). Closes with Close, Escape, a click on the dim backdrop or a step; focus returns to the tree button. Closing uses a timer (`CONFIG.TREE_CLOSE_MS`), so it also hides with "reduce motion". The button and tree use the level accent, not green (green is only for answers). **Short trees (owner, 2026-11-21; `treeSteps()` in `js/menu-tree.js`):** the tree opens on every screen with the top bar. **The Word list, the Settings page and the History screens all show the same two steps** (owner, 2026-11-22: "nobody can memorize every different page style"): "Main menu" (a click calls `showScreen('level')`) and then the page's own name (Word list / Settings / History, "You are here"; a click only closes the tree). The Back buttons stay as they are. (An earlier version of 2026-11-21 had different steps on each page, "Opened from", "A play", Level + Topic; the owner did not want that.)
-- **Welcome pop-up on the first visit** (`js/welcome.js`, `css/dialogs.css` "Welcome pop-up"): Five pages in one pop-up (`js/welcome.js`; css in `css/dialogs.css`, "Welcome pop-up"; `init.js` opens it before the reload notice): 1 Welcome and Language; 2 Theme as three preview tiles (Auto / Light / Dark; grayed out with the Halloween note while Trick or Treat is on); 3 SmartBoard mode (the switch and a small working demo); 4 What you can do (levels, four question types, difficulties and a Word list row with its sound button, each with a small sample); 5 Before you start (what is finished and where the History is kept). It has a step counter, a progress bar, a round Back arrow and a wide Next button that says "Let's go" on the last page. The Language, Theme and SmartBoard controls are the real settings, saved at once like in Settings (`setLanguage`, `setTheme`, `setSmartBoard`; the Settings page's texts are set again after every language change). **No Skip button, and it cannot be closed with Escape, a click outside or the browser's Back button** (like the Time out pop-up): the only way out is "Let's go". **Saved in localStorage:** `lg-welcome-seen` = `1` once "Let's go" is pressed (then it never shows again) and `lg-welcome-page` = the page reached, 0 to 4 (the pop-up continues there after a reload or a new visit; set to 0 at the end). A player of an earlier version has neither, so sees it once. A browser that cannot save (private mode) never shows it (`welcomeStorageWorks()`), because it could not remember. While it is open the reload notice is not shown (the welcome wins) and the Halloween walker waits, as for any pop-up. **No contact line** (the owner will not create an e-mail address for now) and **no button to open it again** (owner). Texts: the `welcome*` keys in `I18N` (the Turkish is for the owner's review); the Language, Theme and SmartBoard names and helps are the Settings texts, except the shorter SmartBoard sentence `welcomeSmartBoardHelp`. The "only A1 is finished" note is the text `welcomeNoteFinished` and the solid level codes come from `CONFIG.WELCOME_FINISHED_LEVELS`: change both when another level is finished. New colour tokens for firm controls: `--ctrl-fill`, `--ctrl-line`, `--shadow-ctrl` (`css/colors.css`, `css/halloween.css`).
-- **Locked levels and parts** (`js/dev-lock.js`, `CONFIG.LOCKED_LEVELS`, `CONFIG.LOCKED_PARTS`, `CONFIG.DEV_PASSWORD_HASH`): a locked level (A2 to C1) or part (A1 Grammar) opens the "Not ready yet" pop-up instead, with "Go back" (the main button) or the developer password. The full decision is in `docs/DECISIONS.md`, "Locked levels".
-- **Level accent**: `showScreen()` sets `document.body.dataset.level` to the chosen level on every screen except the level screen (where it is removed → neutral accent). CSS maps it to `--accent`.
+### Screens, Back and the quiz screen
+- Every screen is a `<section id="screen-NAME" class="screen">`. `showScreen(name)` shows one and hides the others.
+- Back buttons use `data-back="NAME"`: a fixed parent screen, not a history stack. The level screen is the root and has no Back button.
+- **Screens with their own Back handlers:**
+  - History (`#history-back`, `#history-detail-back`): Back goes to the screen History was opened from, or to the list. See `docs/GAME_RESULTS.md`, "History".
+  - The Word list (`#vocab-back`): see "Vocabulary screen".
+  - The Settings page (`#settings-back`): see "Top bar".
+- The quiz screen's Back button opens a "Quit quiz?" confirm, with the timer paused. Quit goes to the Difficulty screen and the progress is lost. Cancel resumes the timer.
+- Breadcrumb (`.breadcrumb` in each screen): built from `state.nav` up to the screen's depth (`SCREEN_DEPTH`).
+- **Level accent:** `showScreen()` sets `document.body.dataset.level`, and CSS maps it to `--accent`.
+  - Neutral (removed) on the level screen, the History screens and the Settings page.
+  - The Word list uses the level of its chosen tab (`state.vocab.level`).
+  - Every other screen uses the chosen level.
+
+### "Words in this game" pop-up
+`openWordPreview()`, called by `startQuiz()`. It opens every time a quiz starts, Retry included.
+- It lists the quiz's tested words **in alphabetical order, not in the order of the questions** (owner; `quizTargetWords()`).
+- Tested words: Multiple Choice answers, Fill answers, True or False `target`s, Matching left words.
+- The rule "which word does this question test" is `questionTargets()`. It also works on a question as stored in the bank, and the Word list uses it too.
+- Each row is built by `wordRow()`. The Word list has its own row builder, `vocabRow()` (`docs/ROADMAP.md` item 17).
+- Each word shows **all of its meanings at that level**, from the level's glossary (`glossarySenses()`): one for each word type, and more than one for a type when different quizzes test different meanings.
+- A word with no glossary entry gets a lorem placeholder.
+- Meanings are shown for every question type, Matching too (owner: it is practice, and pre-teaching helps).
+
+**The `*` mark (owner):**
+- For a word with more than one meaning, the meaning this quiz tests comes first among that word's meanings and ends with ` *`. A word with one meaning has no `*`.
+- `testedSenseIndex(senses, used, key)` picks it. Among the senses of the word type the questions name, the one whose `for` tag matches the quiz key most exactly wins. An untagged sense fits every quiz.
+- When any word shows a `*`, the last line of the pop-up (`.word-note`, text `wordsStarNote`, in the language setting) says "* The meaning tested in this game." / "* Bu oyunda test edilen anlam."
+
+**Buttons and behavior:**
+- One button, **Start**, closes the pop-up and shows the first question. The timer starts only then.
+- A **back arrow** left of the title (`onBack` in `openModal`; owner) leaves before the quiz begins, to the Difficulty screen, like Quit: `state.quiz` is cleared. The browser's Back button does the same.
+- There is no Skip button (it did the same job as Start) and no second Back button in the button row (the owner did not like one).
+- The pop-up can't be dismissed by Escape or by a click outside.
+- Every pop-up opens scrolled to its top (`openModal` resets the scroll and focuses its main button without scrolling), so a long word list starts at its first word.
+- **Grammar quizzes** show the grammar pop-up instead (`openGrammarPopup()`, `js/grammar-popup.js`). The title is the topic name; Start, the arrow and Back work the same. See `docs/QUESTION_BANK.md`, "Content (questions)".
+
+### Starting a quiz while the Halloween walker is on screen
+- Trick or Treat only. `startQuiz()` begins with `if (sinkWalker(startQuiz)) return;`, so the quiz does **not** start at once.
+- The walker sinks into the ground first (`CONFIG.HALLOWEEN_WALKER_SINK_SECONDS`, 2.2 s). Then `startQuiz()` runs again by itself, only if the player is still on the same screen.
+- A timer is the fallback if the browser pauses animation frames.
+- When the walker is not on screen (not yet started, already gone, Halloween off, reduce motion), `sinkWalker` answers false and the quiz starts at once.
+- See `docs/GAME_LANGUAGE_AND_LOOK.md`, "Theme, sound and confetti".
+
+### Level screen
+- `#level-buttons` is built by `renderMenus()`, which `initMenus()` calls and which runs again when the language changes.
+- The five levels are shown in three headed groups from `CONFIG.LEVEL_GROUPS` (A: A1, A2; B: B1, B2; C: C1).
+- The group headings (`levelGroup.A` …: A - Basic user, B - Independent user, C - Proficient user) and the level names under the codes (`levelName.A1` …: Beginner, Elementary, Intermediate, Upper Intermediate, Advanced) are `I18N` texts, in both languages.
+- `CONFIG.LEVELS` stays the ordered list of codes used everywhere else (accent, Next exercise, tree).
+- To add a level (for example C2): add it to `LEVELS` and to a group in `LEVEL_GROUPS`, add `levelName.C2` to both languages of `I18N`, and give it a `--lvl-` color.
+
+### Vocabulary screen
+The **Word list** (owner; `docs/ROADMAP.md` item 17; `js/vocab-list.js`, `#screen-vocab`). It shows the words that the game tests, without starting a quiz.
+
+**The button:**
+- `#vocab-btn` is in the top bar: a long pill with a book icon, first of the right-hand buttons (left of History) on computers, alone on a second row under them on phones.
+- It is shown on every screen with the top bar. On the Word list itself it looks pressed and does nothing.
+- Its text is **"Word list" / "Kelime Listesi"** (owner). "Vocabulary" is already the category name, and "Glossary / Sözlük" would be a hard word for beginners and sounds like a dictionary.
+
+**One screen, two steps** (the topics, then the list):
+- Its own state, `state.vocab = { step, level, theme, tab }`. It never touches `state.nav`, so the quiz path, the menu tree, Next exercise and History are not disturbed.
+- The Category step is skipped: Grammar has no word lists.
+- There is no separate Level step (owner: it looked like the main menu); five level tabs do that job.
+- There is no switch and no remembered setting. An old `lg-vocab-all` left in the storage is ignored. A topic opened again starts clean, on the first tab.
+- Back goes one step back (from the list to the topics) and from the first step to the main menu.
+
+**Topic step:**
+- The Word list button opens it on A1.
+- **Five level tabs**, A1 to C1, on the right edge of the notebook page (`vocabLevelTabs()`). The chosen tab is solid in its level color; the others are pale with a hint of theirs.
+- A level with no real vocabulary quizzes has a **softly grayed** tab.
+- A tab only switches the level, with **no "Go back / Go there" question** (owner: nothing is lost by looking). A locked level asks for the developer password first (see "Locked levels and parts").
+- An unfinished level shows "There are no words here yet." with the "Not finished" tag instead of its placeholder topics.
+- The topics of a finished level are plain rows with the number of the topic's words on the right (`renderVocabTopics()`, `getTopics()`).
+- A gray topic has the "Not finished" tag instead of a number, and still asks "Go back / Go there" as in the main menu.
+- The tabs are a `role=tablist` with Up, Down, Home and End.
+
+**The list:**
+- Every word of the topic (all question types together), under one **folder tab for each difficulty that has words** (`vocabTabs()`: `role=tablist`, arrow keys, Home and End).
+- The first tab is open; the open one is `state.vocab.tab`.
+- There is no filter by question type (the owner removed it as not necessary). `vocabularyWords()` still accepts `only = { type, difficulty }`, but no screen passes it.
+- A part with no real questions shows "There are no words here yet."
+
+**What is in it:**
+- Built when it is shown, from `QUESTION_BANK` and the glossary, by `vocabularyWords(level, category, theme, only)`. Nothing is written by hand or stored, so **a new topic shows up by itself**.
+- Real questions only (never lorem ipsum), read as stored. The tested word is found with `questionTargets()`, shared with the words pop-up.
+- Words are in alphabetical order. A word appears once, in the easiest difficulty that tests it.
+- Each row is `vocabRow()`: the word, then one line for each of its **meanings** (a word type may have several), in stored order: the type in italics in the accent color, a dot, the meaning.
+- Nothing is underlined, no `*`, no label: the list shows every meaning of the word, not the one a quiz tests.
+
+**The look** (owner's design from mock-ups):
+- Every step sits on a notebook page: six spiral rings above a `.vocab-page` card.
+- A ribbon with the level code (`#vocab-ribbon`, in the level color) is shown on the list only. On the topic step the level tabs `#vocab-levels` show the level. `#screen-vocab` carries `data-step` for the CSS.
+- The title is "Word list" on the topic step, or the topic's name on the list.
+- A small muted line under it (`vocabSub()`): the level code and name on the topic step; "Word list · 55 words" on the list.
+
+**Other:**
+- The Main menu, History and Settings buttons work as everywhere. The top bar is the full bar; the menu tree shows Main menu + Word list (see "Menu tree").
+- `showScreen('vocab')` sets the level accent from `state.vocab.level` (`vocabAccent()`).
+- The language switch changes the screen in place (`refreshVocab()`).
+- The meanings stay in English, like the questions. The screen's own texts (`vocabButton`, `vocabWords`, `vocabWordsOne`, `vocabEmpty`) are in both languages.
+- A reload returns to the main menu, as everywhere.
+
+### Unfinished parts
+Owner; `hasRealQuizzes()` and `isInUnfinished()` in `questions.js`, the `unfinished` flag of `renderButtons()` in `navigation.js`, `openUnfinishedConfirm()` in `dialogs.js`.
+- A menu button whose part has no real questions yet is **grayed** (`.is-unfinished`: softer colors, no shadow, a small tag "Not finished" / "Henüz bitmedi"). A level button keeps its own level color, only paler. It stays a normal, clickable button.
+- A click opens the pop-up "Not finished yet" ("The part you want to go to is not finished yet. Do you still want to go there?"). **Go back** (the main button) stays; **Go there** continues as before. It shows every time (no memory).
+- **Only the first button that leads to lorem ipsum is gray:**
+
+| Button | Gray when |
+|---|---|
+| level | the level has no real quiz at all |
+| category | its level has some, but the category has none |
+| topic | its category has some, but that topic has none (for example the A2 themes with no questions yet) |
+
+- Inside a gray part nothing is gray and nothing asks.
+- A locked level or part shows its lock instead (see "Locked levels and parts").
+- The gray follows the data by itself: `hasRealQuizzes(level, category, topic)` is true when `QUESTION_BANK` holds a key below that part. The day a theme's questions are added, its button stops being gray; nothing to edit.
+- The category and topic grids are built each time the screen is shown (`showScreen()`), because they depend on the chosen level and category.
+- The menu tree and the Back buttons never ask: they only return to screens already visited.
+
+### Reload notice
+Owner; `wasReloaded()` and `openReloadNotice()` in `dialogs.js`, called from `init.js`.
+- The game does not keep where the player was, so a reload always ends on the main menu.
+- When the browser says the page was reloaded (`performance.getEntriesByType('navigation')[0].type === 'reload'`; a first visit, a link or a typed address say something else), a small pop-up opens over the main menu, with one button OK / Tamam (texts `reloadedBody`, `ok`):
+  - "Oops, you reloaded the page. When you reload the page, you go back to the main menu."
+  - "Hay aksi, sayfayı yeniden yükledin. Sayfayı yeniden yüklediğinde ana menüye dönersin."
+- Not shown while the welcome pop-up is due: `init.js` opens the welcome pop-up instead.
+- It has **no title**: `openModal()` without `title` hides the title row and names the pop-up by its sentence (`aria-labelledby` points to `#modal-body`).
+- Escape and a click outside close it.
+- It is opened **before** `initTheme()`, so with Trick or Treat on, the Halloween walker sees an open pop-up and waits for it to close (`startWalker`).
+- If the browser can't tell (no navigation record), nothing is shown and nothing breaks.
+- **The browser's Back and Forward buttons work:** every screen, pop-up and the menu tree is a step in the browser's history ("BROWSER HISTORY" in the file map; `docs/ROADMAP.md` item 15). Back on the main menu leaves the game.
+
+### Results screen and Next exercise
+- The result cards show only the questions that were not fully correct, until the student switches the view pill (`docs/GAME_RESULTS.md`, "History").
+- Buttons: Back (to the Difficulty screen), **Next exercise** (primary), Retry (same settings), Main menu (to the level screen).
+
+**Next exercise** (`getNextExercise()`, `openNextExercise()`, `goToNextExercise()`; button `#results-next`, on every results page, hidden after the very last quiz):
+- It opens the **Difficulty screen of the next quiz, with that quiz marked "Next"** (accent outline and a small tag; `state.nextHint`). The student presses it to start.
+- Order: the next difficulty (Easy → Very Hard). After Very Hard, the next question type (Multiple Choice, Fill in the Blanks, True or False, Matching) at Easy. After the last type, the next topic (Multiple Choice, Easy).
+- After the last topic of a category, a pop-up "End of {level} {category}" tells the situation. The student chooses the next category of the same level (Vocabulary → Grammar), the first category of the next level, or Main menu.
+- Placeholder (lorem) quizzes are included, so it can lead to one. **From a finished part into an unfinished one**, the "Not finished yet" pop-up asks first (`goToNextExerciseAsking()` with `isInUnfinished()`).
+  - Go back stays on the results screen. This holds for the options of the end-of-category pop-up too.
+  - From one unfinished part to another it does not ask again.
+- Into a locked level or part it asks for the developer password instead.
+- `state.nav` is set to the next quiz, so Back and Quit work from there. `sameDuration` is untouched.
+- The mark disappears when another screen is shown; the History screens keep it for the way back.
+- The last quiz is C1 Grammar, last topic, Matching, Very Hard.
+
+### Credits
+- A footer link on every screen except the quiz screen (results included). Next to it is the **What's new?** button (`docs/ROADMAP.md` item 29, `js/versions.js`), which opens the version list.
+- Opens a pop-up listing `CREDITS` in this order (names are not translated), each name with a **tagline** under it (owner's wording; Turkish in `I18N` under `credits.ahmet`, `credits.claude`, `credits.enes`):
+
+| Name | Tagline |
+|---|---|
+| Ahmet Kaan Sarılarlı | "The creator of Verba" |
+| Claude | "Coding and design" |
+| Enes Miraç Ateş | "A friend of mine who shared many ideas for the game" |
+
+- A second button, **About voice** (owner; `aboutVoice` in `I18N`), opens the voice credit pop-up (`openVoiceCredit()` in `js/dialogs.js`): title `voice.title`, paragraphs `voice.p1` to `voice.p3`, and the links of `VOICE_LINKS` in `js/topics.js`. Its left arrow goes back to Credits.
+- See "Word audio" in `docs/GAME_LANGUAGE_AND_LOOK.md`, "Theme, sound and confetti".
+
+### Top bar
+`#topbar`. Five buttons, hidden on the quiz screen:
+
+| Button | Where, and what it looks like |
+|---|---|
+| **Main menu** (house) | first, alone at the left (see "Main menu button") |
+| **Word list** (pill) | first of the buttons on the right (see "Vocabulary screen") |
+| **History** | |
+| **Menu tree** (pine-tree icon) | see "Menu tree" |
+| **Settings** (gear) | |
+
+- **Every button stays on every screen that has the top bar** (owner: buttons that vanished on their own page made the menu style confusing).
+- `markTopbarButton()` in `showScreenRaw()` gives the button of the page you are on `disabled`, `aria-current="page"` and the class `is-current`: a pressed look in `layout.css` (accent outline and tint, full strength, no hover, lift or ripple).
+- **The bar looks the same on every screen** (owner). The menu tree is **never** current and always opens.
+
+**Settings page** (`openSettings()` shows `#screen-settings`):
+- A page of its own, not a pop-up (owner: the pop-up was too long and boxed on a phone).
+- Three cards under small headings **Language / Look / Play** (texts `settingsGroupLanguage`, `settingsGroupLook`, `settingsGroupPlay`), each setting with a short explanation, then a "Work in Progress" note.
+- Language: the English / Türkçe toggle (`docs/GAME_LANGUAGE_AND_LOOK.md`, "Language (English / Turkish)").
+- Theme (Auto / Light / Dark; grayed out while Halloween is on).
+- **Trick or Treat**, the Halloween theme switch.
+- Sound, the same-duration switch, and a **SmartBoard mode** switch (`docs/QUESTION_TYPES.md`, "SmartBoard Fill in the Blanks").
+- Its Back button (`closeSettings()`) returns to the screen it was opened from, like History. Its top bar button is pressed, the menu tree shows Main menu and Settings, and the accent is neutral.
+- Credits stays in the footer.
+
+### Main menu button
+`#home-btn`, `openHomeConfirm()`.
+- A house icon in the upper left corner of the top bar. In the Halloween theme the ghost sits right next to it.
+- Shown on the level screen too, as the "current" button that does nothing.
+- It opens the pop-up "Go to the main menu?" ("You will go back to the level selection screen.", buttons No and Yes).
+- Yes calls `goHome()` (clears `state.quiz`, shows the level screen). No, Escape or a click outside close it.
+- `state.nav` is kept, as with the other ways home.
+
+### Pop-ups and keyboard focus
+`openModal()`, `closeModal()`, `updateInert()`.
+- While a pop-up or the menu tree is open, `#topbar`, `#app` and `#credits-footer` are `inert`, so Tab, Shift+Tab and screen readers cannot reach the page behind it. Otherwise a keyboard user could answer a question behind the "Time out" pop-up and then pay for extra time on an answered question.
+- `closeModal()` returns focus to the control that opened the pop-up (`modalState.opener`). `closeTree()` returns it to the tree button.
+- **Rule (owner): every pop-up, now and in the future, must behave like this.** Build new pop-ups with `openModal()`, which does all of the above by itself. An overlay that cannot use it must call `updateInert()` when it opens and closes, and return focus to its opener.
+
+### Menu tree
+`#tree-btn`, `openTree()`, `renderTree()`, `closeTree()`; panel `#tree-overlay` > `.tree-panel`.
+- It shows the student's path through the five menu steps (Level, Category, Topic, Question type, Difficulty) as a vertical tree.
+- Steps already chosen on the current screen show their value and are clickable: a click opens that step's menu screen so the student can change it. It does not clear `state.nav`, like the Back buttons.
+- Steps not chosen yet are dimmed and disabled. The step being chosen is highlighted with "You are here" (on the results screen, the Difficulty step).
+- The depth comes from `SCREEN_DEPTH[state.screen]` (`state.screen` is set by `showScreen()`), the values from `breadcrumbParts()`.
+- On screens 600px and wider it is a drawer that slides in from the right; on phones a bottom sheet (max 75% of the screen height).
+- Closes with Close, Escape, a click on the dim backdrop or a step. Focus returns to the tree button.
+- Closing uses a timer (`CONFIG.TREE_CLOSE_MS`), so it also hides with "reduce motion".
+- The button and the tree use the level accent, not green (green is only for answers).
+
+**Short trees** (owner; `treeSteps()` in `js/menu-tree.js`):
+- The tree opens on every screen with the top bar.
+- **The Word list, the Settings page and the History screens all show the same two steps** (owner: "nobody can memorize every different page style"): "Main menu", then the page's own name (Word list / Settings / History, "You are here").
+- "Main menu" calls `showScreen('level')`. The page's own name only closes the tree.
+- The Back buttons stay as they are. The owner did not want different steps on each page.
+
+### Welcome pop-up on the first visit
+`js/welcome.js`; CSS in `css/dialogs.css`, "Welcome pop-up". `init.js` opens it before the reload notice.
+
+Five pages in one pop-up:
+
+| Page | Content |
+|---|---|
+| 1 | Welcome and Language |
+| 2 | Theme as three preview tiles (Auto / Light / Dark; grayed out with the Halloween note while Trick or Treat is on) |
+| 3 | SmartBoard mode (the switch and a small working demo) |
+| 4 | What you can do: levels, four question types, difficulties and a Word list row with its sound button, each with a small sample |
+| 5 | Before you start: what is finished, and where History is kept |
+
+- A step counter, a progress bar, a round Back arrow and a wide Next button that says "Let's go" on the last page.
+- The Language, Theme and SmartBoard controls are the real settings, saved at once as in Settings (`setLanguage`, `setTheme`, `setSmartBoard`). The Settings page's texts are set again after every language change.
+- **No Skip button, and it cannot be closed** with Escape, a click outside or the browser's Back button (like the Time out pop-up). The only way out is "Let's go".
+- **Saved in localStorage:**
+  - `lg-welcome-seen` = `1` once "Let's go" is pressed. Then it never shows again.
+  - `lg-welcome-page` = the page reached, 0 to 4. The pop-up continues there after a reload or a new visit. Set to 0 at the end.
+- A player of an earlier version has neither, so sees it once.
+- A browser that cannot save (private mode) never shows it (`welcomeStorageWorks()`), because it could not remember.
+- While it is open, the reload notice is not shown and the Halloween walker waits, as for any pop-up.
+- **No contact line** (the owner will not create an e-mail address for now) and **no button to open it again** (owner).
+- Texts: the `welcome*` keys in `I18N` (the Turkish is for the owner's review). The Language, Theme and SmartBoard names and helps are the Settings texts, except the shorter SmartBoard sentence `welcomeSmartBoardHelp`.
+- The "only A1 is finished" note is the text `welcomeNoteFinished`, and the solid level codes come from `CONFIG.WELCOME_FINISHED_LEVELS`. Change both when another level is finished.
+- Color tokens for firm controls: `--ctrl-fill`, `--ctrl-line`, `--shadow-ctrl` (`css/colors.css`, `css/halloween.css`).
+
+### Locked levels and parts
+`js/dev-lock.js`, `CONFIG.LOCKED_LEVELS`, `CONFIG.LOCKED_PARTS`, `CONFIG.DEV_PASSWORD_HASH`.
+- A locked level (A2 to C1) or part (A1 Grammar) opens the "Not ready yet" pop-up instead, with "Go back" (the main button) or the developer password.
+- The full decision is in `docs/DECISIONS.md`, "Locked levels".
 
 ## State
 
 ```js
 state.nav  = { level, category, topic /* index */, type, difficulty, sameDuration }   // sameDuration is remembered: localStorage "lg-same-duration"
-state.screen = 'level'   // the screen being shown (set by showScreen); the menu tree reads it with SCREEN_DEPTH
-state.nextHint = null   // { difficulty }: the quiz "Next exercise" marks on the Difficulty screen; cleared as soon as any other screen is shown
-state.vocab = { step, level, theme, tab }   // the Word list screen (see "Screen flow"); its own path, never state.nav; step = theme or list; tab = the open difficulty tab (nothing is remembered)
+state.lang = 'en'          // language of menus, buttons and pop-ups: 'en' or 'tr'; remembered ("lg-lang")
+state.smartBoard = false   // SmartBoard mode (Settings); remembered ("lg-smartboard")
+state.screen = 'level'     // the screen being shown (set by showScreen); the menu tree reads it with SCREEN_DEPTH
+state.nextHint = null      // { difficulty }: the quiz "Next exercise" marks on the Difficulty screen; cleared on any other screen except History
+state.vocab = { step, level, theme, tab }   // the Word list (see "Vocabulary screen"): its own path, never state.nav; step = theme or list; tab = the open difficulty tab (nothing is remembered)
 state.quiz = {
+  seed,           // this play's question order
+  playId,         // the game's identity in the history
   questions, index,
   score,          // raw running score, can go negative mid-quiz
   graded,         // false for UNGRADED_TYPES
@@ -50,46 +283,61 @@ state.quiz = {
   answered,       // current question is locked (answered / skipped / game over)
   over,           // game over happened
   recorded,       // true once recordPlay() has saved this play in the history
+  playAt,         // the time of that saved play
   ui,             // renderer-specific state for the current question
 }
 record = { status: 'correct'|'partial'|'incorrect'|'skipped'|'unanswered', userAnswer, note, points, penalty, extensionUsed, timedOut }
-// partial = misspelled Fill answer, or a Matching question with 1–3 correct pairs; note = { key, params } of a text (spellingWarning "Check your spelling…" / pairsCorrect "2 of 4 pairs are correct." / alsoCorrect "Also correct: …", given with a correct answer typed in an accepted form), turned into a sentence by noteText() in the chosen language
 ```
+
+- `partial` = a misspelled Fill answer, or a Matching question with 1–3 correct pairs.
+- `note` = `{ key, params }` of a text, turned into a sentence by `noteText()` in the chosen language: `spellingWarning` ("Check your spelling…"), `pairsCorrect` ("2 of 4 pairs are correct.") or `alsoCorrect` ("Also correct: …", given with a correct answer typed in an accepted form).
 
 ## Scoring algorithm
 
 - **Multiple Choice, True or False, Fill in the Blanks:** correct `+12.5`, incorrect `−6`, skipped `0`.
-- **Fill in the Blanks misspelled** (see `docs/QUESTION_TYPES.md`, "Typed Fill in the Blanks"): half points (`+6.25`), **no penalty**, status `partial`.
+- **Fill in the Blanks misspelled** (`docs/QUESTION_TYPES.md`, "Typed Fill in the Blanks"): half points (`+6.25`), **no penalty**, status `partial`.
 - **Matching:**
-  - A Matching question is worth **100 ÷ the number of questions** in that Matching quiz (Matching quizzes have a variable length, see `docs/QUESTION_METHOD.md`, "Question content method"), so the maximum is still 100.
+  - A Matching question is worth **100 ÷ the number of questions** in that Matching quiz, so the maximum is still 100. Matching quizzes have a variable length (`docs/QUESTION_METHOD.md`, "Question content method").
   - **Partial points:** each correct pair earns a quarter of the question's points. Example: 2 questions → 50 points each → 12.5 per pair; 2 of 4 pairs right = 25 points (status `partial`).
-  - **No penalty:** wrong pairs take no points away (not −6): one mistake usually breaks two pairs at once, and with only 2–4 questions a penalty would swing the score too much.
+  - **No penalty:** wrong pairs take no points away (not −6). One mistake usually breaks two pairs at once, and with only 2–4 questions a penalty would swing the score too much.
 - **Time extension:** `−10` in every question type.
-- Renderers compute the points and call `submitAnswer(outcome, userAnswer, points, note)`; `choicePoints()` gives +12.5 / −6.
-- The score is kept exact (3 × 33.33… = 100); `fmt()` removes float noise and shows at most 2 decimals (6.25, 33.33; in Turkish with a comma, 6,25 and 33,33, display only).
+- Renderers compute the points and call `submitAnswer(outcome, userAnswer, points, note)`. `choicePoints()` gives +12.5 / −6.
+- The score is kept exact (3 × 33.33… = 100). `fmt()` removes float noise and shows at most 2 decimals (6.25, 33.33; in Turkish with a comma, 6,25 and 33,33, display only).
 - The running score is **not** clamped during the quiz (it may be shown as negative).
-- Final score = `clamp(score, 0, 100)` — `clampScore()` in `showResults()` only.
-- `UNGRADED_TYPES` is empty now; a type listed there would give and take no points and show "not graded".
+- Final score = `clamp(score, 0, 100)`: `clampScore()`, used only once the quiz is over (the results screen and the saved history).
+- `UNGRADED_TYPES` is empty now. A type listed there would give and take no points and show "not graded".
 
 ## Timer and time-out algorithm
 
-- Timer is time-based (`performance.now()` deltas every `TIMER_TICK_MS`), so pausing preserves exact remaining ms.
+- The timer is time-based (`performance.now()` deltas every `TIMER_TICK_MS`), so pausing keeps the exact remaining milliseconds.
 - Functions: `startTimer(seconds, extension)`, `pauseTimer()`, `resumeTimer()`, `stopTimer()`, `tick()`, `renderTimer()`.
-- Duration per question = `getQuestionSeconds()` → `SAME_DURATION_SECONDS` if the switch is ON, else the difficulty's `seconds`.
-- The timer stops when the question is answered and is paused while the quit modal is open. The time-out/game-over modals open with the timer already stopped.
-- Time reaches 0 (`onTimeUp()`):
-  1. First time on this question → **Time out** modal: `+10 seconds (−10 points)` or `Skip question`.
-     - The numbers come from `CONFIG` (`EXTENSION_SECONDS`, `EXTENSION_PENALTY`); `tick()` calls `onTimeUp()` each time the time reaches 0. The texts are in `I18N`, both languages: Time out `timeOutTitle`, body `timeOutBodyPts` (graded quiz) or `timeOutBody` (not graded), buttons `plusSecondsPts` / `plusSeconds` and `skipQuestion`; Game over `gameOverTitle`, `gameOverBody`, `retry`, `seeResults`.
-     - Extension (`useExtension()`): penalty applied (if graded), timer restarts at 10 s in "extension" mode (striped orange bar, "Extra time" label). Only once per question.
-     - Skip (`skipQuestion()`): record = skipped, go straight to the next question (or results if last).
-  2. Extension also reaches 0 → `gameOver()`: the quiz ends. **Game over** modal: `Retry` (same level/category/topic/type/difficulty/switch) or `See results`. The current question is marked `timedOut`, it and all later questions are "Not answered".
-- Ticks: in `tick()`, `secondsLeft = ceil(remainingMs / 1000)`; when `secondsLeft ≤ TICK_LAST_SECONDS` and it differs from `timer.lastTickSecond`, play `'tick'` once (so 5, 4, 3, 2, 1). `startTimer()` resets `lastTickSecond`, so the extra time ticks too.
+- Duration per question = `getQuestionSeconds()`: `SAME_DURATION_SECONDS` if the switch is ON, else the difficulty's `seconds`.
+- The timer stops when the question is answered and is paused while the quit pop-up is open. The time-out and game-over pop-ups open with the timer already stopped.
+- When the time reaches 0 (`onTimeUp()`; `tick()` calls it each time):
+  1. First time on this question: the **Time out** pop-up, `+10 seconds (−10 points)` or `Skip question`.
+     - **Extension** (`useExtension()`): the penalty applies (if graded), and the timer restarts at 10 s in "extension" mode (striped orange bar, "Extra time" label). Only once per question.
+     - **Skip** (`skipQuestion()`): the record is `skipped`; go straight to the next question, or to the results if it was the last.
+  2. The extension also reaches 0: `gameOver()`, the quiz ends. **Game over** pop-up: `Retry` (same level, category, topic, type, difficulty and switch) or `See results`. The current question is marked `timedOut`; it and all later questions are "Not answered".
+- The numbers come from `CONFIG` (`EXTENSION_SECONDS`, `EXTENSION_PENALTY`).
+- The texts are in `I18N`, both languages:
+
+| Pop-up | Text keys |
+|---|---|
+| Time out | `timeOutTitle`; body `timeOutBodyPts` (graded) or `timeOutBody` (not graded); buttons `plusSecondsPts` / `plusSeconds` and `skipQuestion` |
+| Game over | `gameOverTitle`, `gameOverBody`, `retry`, `seeResults` |
+
+- Ticks: in `tick()`, `secondsLeft = ceil(remainingMs / 1000)`. When `secondsLeft ≤ TICK_LAST_SECONDS` and it differs from `timer.lastTickSecond`, play `'tick'` once (so 5, 4, 3, 2, 1). `startTimer()` resets `lastTickSecond`, so the extra time ticks too.
 
 ## Answer feedback
 
-`submitAnswer(outcome, userAnswer, points, note)` locks the question, stops the timer, updates score, plays a sound and shows feedback (with the points earned):
-- Correct (`.feedback.ok`, green) → "Correct!" + the answer.
-- Partial (`.feedback.partial`, level-color tint, soft one-note sound) → Fill: "Almost!" + "Check your spelling: "coffee", not "cofee"."; Matching: "Partly correct." + "2 of 4 pairs are correct." Then the correct answer + explanation. A **correct** Fill answer typed in an accepted form (`accept`, see `docs/QUESTION_TYPES.md`, "Typed Fill in the Blanks") shows "Correct!" + `Also correct: "blond".` (the other form) and **no "Answer:" line**, because the note already names the answer (see `docs/DECISIONS.md`: say each fact once).
-- Incorrect (`.feedback.bad`, red) → "Incorrect." + correct answer + explanation.
-- Results: summary shows "Misspelled" / "Partly correct" counts when there are any; partial result cards have a level-color left border (`st-partial`) and a "Note" line.
-- Then a **Next** button (labelled **See results** on the last question). No auto-advance. No voluntary skip (skip only exists in the time-out modal).
+`submitAnswer(outcome, userAnswer, points, note)` locks the question, stops the timer, updates the score, plays a sound and shows the feedback with the points earned.
+
+| Outcome | Feedback |
+|---|---|
+| Correct (`.feedback.ok`, green) | "Correct!" + the answer |
+| Partial (`.feedback.partial`, level-color tint, soft one-note sound) | Fill: "Almost!" + "Check your spelling: "coffee", not "cofee"." Matching: "Partly correct." + "2 of 4 pairs are correct." Then the correct answer and the explanation |
+| Incorrect (`.feedback.bad`, red) | "Incorrect." + the correct answer and the explanation |
+
+- A **correct** Fill answer typed in an accepted form (`accept`; `docs/QUESTION_TYPES.md`, "Typed Fill in the Blanks") shows "Correct!" + `Also correct: "blond".` (the other form) and **no "Answer:" line**, because the note already names the answer (`docs/DECISIONS.md`: say each fact once).
+- Results: the summary shows "Misspelled" / "Partly correct" counts when there are any. Partial result cards have a level-color left border (`st-partial`) and a "Note" line.
+- Then a **Next** button (labelled **See results** on the last question). No auto-advance. No voluntary skip: skip exists only in the time-out pop-up.

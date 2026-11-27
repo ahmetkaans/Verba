@@ -61,6 +61,9 @@ History only: never read for a task.
 | `docs/archive/README_HISTORY.md` | from README: text that is no longer true or current |
 | `docs/archive/FILE_MAP_HISTORY.md` | from the file map docs: the folder split step, a dated incident, old wording |
 | `docs/archive/DESIGN_HISTORY.md` | from the DESIGN docs: superseded design text |
+| `docs/archive/GAME_SCREENS_HISTORY.md` | docs/GAME_SCREENS.md as it was before the rewrite, word for word (dates, removed features) |
+| `docs/archive/GAME_RESULTS_HISTORY.md` | docs/GAME_RESULTS.md as it was before the rewrite, word for word (dates, build steps) |
+| `docs/archive/GAME_LANGUAGE_AND_LOOK_HISTORY.md` | docs/GAME_LANGUAGE_AND_LOOK.md as it was before the rewrite, word for word (dates, build rounds, test reports) |
 | `docs/archive/DECISIONS_HISTORY.md` | docs/DECISIONS.md as it was before the rewrite, word for word (dates, the stories behind decisions) |
 | `docs/archive/ROADMAP_HISTORY.md` | docs/ROADMAP.md as it was before the rewrite, word for word (dates, measurements) |
 | `docs/archive/ROADMAP_DONE.md` | the BUILT Roadmap items, exactly as they were in README (owner) |

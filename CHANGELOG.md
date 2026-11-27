@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-27
 
+### Rewrite the game and design docs (documentation only)
+The game screens, results, language and look, design, components and design status docs now use short sections, lists and tables, with history moved to docs/archive/. A few statements that no longer matched the game were corrected. This finishes the documentation rewrite.
+
 ### Rewrite the file map of other files (documentation only)
 The table of docs, tools and private files is now grouped by topic, with short cells and the details under each table. The old text is kept in the history file, and three facts were corrected.
 
