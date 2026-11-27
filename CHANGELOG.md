@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-27
 
+### Rewrite the question types doc (documentation only)
+docs/QUESTION_TYPES.md has shorter lines, a table for the extra question fields and a result table for typed Fill in the Blanks; dates and old wording moved to docs/archive/QUESTION_TYPES_HISTORY.md. It now says the stored shapes shown are the vocabulary ones.
+
 ### Rewrite the question workflow doc (documentation only)
 docs/QUESTION_WORKFLOW.md has shorter lines and a heading for each step and checklist group; dates and finished work moved to docs/archive/QUESTION_WORKFLOW_HISTORY.md. Four checklist lines now state their level or quiz kind, to match the question method and the grammar method.
 
