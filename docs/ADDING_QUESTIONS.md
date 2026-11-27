@@ -29,7 +29,7 @@ Add `--file` for another file. `--list` lists the headings; `--find <word>` find
    **No approved plan for this theme yet?**
    - First read `"Target-word plans"` (it has "How to make a plan") and write the plan.
    - Show it to the owner and save it with "Status: approved by the owner (date)". Do not draft questions before that.
-   - A note for the theme in `docs/QUESTION_CONTENT.md`, "Theme notes", goes into its plan as a `Notes:` line.
+   - A note for the theme in `docs/QUESTION_METHOD.md`, "Theme notes", goes into its plan as a `Notes:` line.
 4. What already exists in the theme: `python -I .gitignore/tools/bank_index.py --only '<LEVEL>|vocabulary|<N>|'`.
    Where one word is used (questions and glossary): `... bank_index.py --word banana`.
 5. **Once at the start:** the level's drafting kit, `.gitignore/tools/questions/draft_kit_<LEVEL>.md`.
@@ -37,7 +37,7 @@ Add `--file` for another file. `--list` lists the headings; `--find <word>` find
    - A script makes it from `ORG_<LEVEL>_WORDS.md`.
 6. **At plan time:** `python -I .gitignore/tools/questions/multi_meaning_report.py --out <file> --level <LEVEL>`.
    - For every word in two or more themes, decide whether they test different meanings.
-   - Such a word gets tagged meanings in the glossary draft (`docs/QUESTION_CONTENT.md`, "Writing the questions"; `docs/DECISIONS.md`, "Confirmed decisions").
+   - Such a word gets tagged meanings in the glossary draft (`docs/QUESTION_METHOD.md`, "Writing the questions"; `docs/DECISIONS.md`, "Confirmed decisions").
 7. **A new level** (for example when the owner gives a new `ORG_<LEVEL>_WORDS.md`):
    - First compare its layout with `ORG_A1_WORDS.md`: headings, the "Words" lines, the full word-type list.
    - `python -I .gitignore/tools/check_questions.py --show-level <LEVEL>` shows how the script reads it.
@@ -46,7 +46,7 @@ Add `--file` for another file. `--list` lists the headings; `--find <word>` find
    - Every rule and tool here is for every level; a rule that is only for A1 says so.
 
 **New question work at any level** (A2 to C1, and new A1 work such as grammar; owner): also read `docs/QUESTION_METHOD.md`.
-It has the level rule, the level settings, the blueprint step and "Grammar topics".
+It has the level rule, the level settings and the blueprint step. Grammar topics: `docs/QUESTION_GRAMMAR.md`.
 Its section "The tools" lists `pool_check.py`, `draft_check.py`, `risk_table.py` and `theme_gate.py`.
 
 ## Do not read
@@ -62,7 +62,7 @@ The Edit tool cannot change a file it may not read. If `playthrough.js` must cha
 
 ## Shapes (the correct answer is always FIRST; the game shuffles)
 These are the shapes of **vocabulary** questions.
-A grammar topic differs (number of options, bank, Matching instruction): `docs/QUESTION_METHOD.md`, "Grammar topics".
+A grammar topic differs (number of options, bank, Matching instruction): `docs/QUESTION_GRAMMAR.md`, "Grammar topics".
 - `mc`: `{ "type": "mc", "prompt": "… ___ …", "options": [correct, w1, w2, w3], "explanation": "…" }`
   - **A1 only**, Hard and Very Hard: if all 3 wrong options are from other themes, the audit names the closer option you considered and why you rejected it.
   - A closer option that could be right is never used.
@@ -77,7 +77,7 @@ A grammar topic differs (number of options, bank, Matching instruction): `docs/Q
   - `accept: [...]` (fill).
 - Key: `"A1|vocabulary|<N>|<mc|tf|fill|match>|<easy|medium|hard|veryhard>"`, with N as in the topics list (no leading zero: `|4|`, not `|04|`).
 - A theme has 16 quizzes. mc, fill and tf quizzes have 8 questions.
-  Matching quizzes have a variable length (`docs/QUESTION_CONTENT.md`, "Matching quizzes have a variable length").
+  Matching quizzes have a variable length (`docs/QUESTION_METHOD.md`, "Matching quizzes have a variable length").
 - Each question is **one line** (a matching question has its pairs on extra lines).
 - The file part between `Object.assign(GAME_DATA.questions, ` and `);` must stay valid JSON.
 
@@ -186,7 +186,7 @@ Never read the questions in this chat. `review_sheet.py` does the rest (its head
 
 ## Traps
 - **Do not split `glossary/a1.js` into several files.** The data files are joined with `Object.assign`, which is shallow: a second file with the key `"A1"` would replace the first.
-- **Do not trust a plain `^## ` search of a doc.** A code fence can hold such a line (`## Food and Drink` in `docs/QUESTION_CONTENT.md`, "Target-word plans"). `show_section.py` skips code fences.
+- **Do not trust a plain `^## ` search of a doc.** A code fence can hold such a line (`## Food and Drink` in `docs/QUESTION_METHOD.md`, "Target-word plans"). `show_section.py` skips code fences.
 - **One theme per fresh chat** (the owner opens it), the drafting kit read once, the check after every file, the multi-meaning table at plan time.
 
 ## Risks the checks do not catch

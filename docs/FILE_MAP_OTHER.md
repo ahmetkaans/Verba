@@ -21,14 +21,16 @@
 | `docs/archive/AGENTS_HISTORY.md` | history text removed from AGENTS.md and docs/RULES_FULL.md (how they began, the old reading rule, rule dates); history only |
 | `docs/archive/ADDING_QUESTIONS_HISTORY.md` | history text removed from docs/ADDING_QUESTIONS.md (dates, helper review measurements, why the guide was made); history only |
 | `docs/archive/AUDIT_2026-11-25.md` | the efficiency and consistency audit of 2026-11-25 (11 ranked findings, wording of the root-cause rule); a dated report, history only (not checked) |
-| `docs/QUESTION_METHOD.md` | the question method for every level (A2 to C1 and new A1 work): the level rule, the level settings, the step order with the blueprint step; read it after ADDING_QUESTIONS.md for A2 and higher (owner, 2026-11-23) |
+| `docs/QUESTION_METHOD.md` | the question method for every level (A2 to C1 and new A1 work): the content rules for every question (targets, wrong options, plans, writing), the level rule, the level settings, the step order with the blueprint step; read it after ADDING_QUESTIONS.md for A2 and higher (owner, 2026-11-23) |
 | `docs/CHECK_SCRIPT.md` | the guide of the question check script: commands, the checks, reading the report, known warnings, changing the script |
 | `docs/GAME_SCREENS.md` | screens and pop-ups, state, scoring, the timer, answer feedback |
 | `docs/GAME_RESULTS.md` | the saved plays, the overall result and the tips |
 | `docs/GAME_LANGUAGE_AND_LOOK.md` | the two languages; theme, sound, saved settings, confetti, word audio |
 | `docs/QUESTION_TYPES.md` | the question shapes, typed and SmartBoard Fill in the Blanks, Matching, shuffling, dialogues |
 | `docs/QUESTION_BANK.md` | the question bank and glossary, the word lists, question repetition, the closeness check |
-| `docs/QUESTION_CONTENT.md` | the content method of the vocabulary themes: targets, plans, writing, theme notes |
+| `docs/QUESTION_GRAMMAR.md` | the method for grammar topics: planning, writing, testing, fixing faults, the steps |
+| `docs/QUESTION_LESSONS.md` | lessons learned while writing questions, numbered (other docs name them by number) |
+| `docs/archive/QUESTION_CONTENT_HISTORY.md` | the old content method doc as it was before its rules moved into docs/QUESTION_METHOD.md; history only |
 | `docs/QUESTION_WORKFLOW.md` | draft, review and write; the Review checklist; the open questions of the method |
 | `.gitignore/tools/show_section.py` | Python port (2026-11-25) of `show_section.ps1`, which is frozen as the oracle in `.gitignore/archive/tools/ps_oracles/`: prints one section by its heading; it searches README.md and `docs/*.md` (`--file` names one file, also a plan or word file); `--list` shows the headings with their line number and size (use the line for a `Read` with `offset`/`limit`); `--find <word>` shows the headings that contain a word and the sections whose text uses it; never changes a file; output byte for byte as the original |
 | `.gitignore/tools/test_show_section.py` | golden test of `show_section.py`: 15 cases made by the old `.ps1` on `golden/show_section/fixture.md` (CRLF, fences, duplicate headings, accents, emoji) plus a `--find` case |

@@ -26,7 +26,7 @@ Verba/
 ├── docs/QUESTION_METHOD.md   the question method for every level: level rule, level settings, step order
 ├── docs/CHECK_SCRIPT.md      the guide of the question check script
 ├── docs/GAME_*.md            three docs: screens and play rules; history and results; language, theme and sound
-├── docs/QUESTION_*.md        four docs: question types, question bank, content method, review workflow
+├── docs/QUESTION_*.md        five docs: question types, question bank, grammar method, lessons, review workflow
 ├── docs/DECISIONS.md         the owner's confirmed decisions
 ├── docs/ROADMAP.md           what is planned, built or still open
 ├── docs/             RULES_FULL.md: the full text of the working rules
@@ -50,7 +50,7 @@ Sections that left this page keep their headings. A pointer or code comment that
 | Language (English / Turkish); Theme, sound and confetti (with Word audio) | `docs/GAME_LANGUAGE_AND_LOOK.md` |
 | Question types (typed and SmartBoard Fill, Matching, shuffling) | `docs/QUESTION_TYPES.md` |
 | Content (questions): question bank, glossary, word lists, repetition | `docs/QUESTION_BANK.md` |
-| Question content method: targets, plans, writing, theme notes | `docs/QUESTION_CONTENT.md` |
+| Question content method: targets, plans, writing, theme notes | `docs/QUESTION_METHOD.md` |
 | Workflow: draft → review → write; Review checklist; Open questions of the method | `docs/QUESTION_WORKFLOW.md` |
 | Confirmed decisions | `docs/DECISIONS.md` |
 | Roadmap (with its Open questions and later ideas) | `docs/ROADMAP.md` |

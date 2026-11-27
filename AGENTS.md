@@ -8,7 +8,7 @@ Don't change AGENTS.md or `docs/RULES_FULL.md` unless asked. When a rule changes
 
 ### Reading lists by task
 - **Questions or glossary meanings** (writing, checking, reviewing): read `docs/ADDING_QUESTIONS.md` first and nothing else. It lists the few doc sections you need.
-- **New question work at any level** (A2 to C1, and new A1 work such as grammar): also read `docs/QUESTION_METHOD.md` (level rule, level settings, step order). It wins over the recipe where they differ, and a disagreement goes to the owner (rule 10).
+- **New question work at any level** (A2 to C1, and new A1 work such as grammar): also read `docs/QUESTION_METHOD.md` (level rule, level settings, step order); grammar: also `docs/QUESTION_GRAMMAR.md`. It wins over the recipe where they differ, and a disagreement goes to the owner (rule 10).
 - **Changing the game** (code, css, data, a text, a number):
   1. Read `docs/FILE_MAP.md`, "File map", **section A only**, and find your task's row.
   2. Read the README / `docs/` sections that row points to.
@@ -128,7 +128,7 @@ The script judges: don't re-check by hand; read only the failing lines.
 2. **Natural collocations and native-speaker English:** the answer sits in a natural pairing; read the finished sentence aloud (step 6).
 3. **Word type and grammar at the level:** the word is used in the tested type; no grammar above the level (the scripts see only the listed patterns).
 4. **Fresh contexts across modes:** the same target word in Multiple Choice and Fill gets different settings, actors and frames (step 4; check 22 sees only identical sentences).
-5. **Sentence variety:** moods mixed, the colon shortcut rare, True or False Easy grounded in situations (lesson 15).
+5. **Sentence variety:** moods mixed, the colon shortcut rare, True or False Easy grounded in situations (QUESTION_LESSONS 15).
 6. **Suitable for learners, no second bad reading** (kids, teens, adults; rude or sensitive readings, stereotypes).
 7. **The difficulty is real** at its level, and options get closer from Easy to Very Hard.
 8. **Synonym clusters:** near words get a collocation clue that only the answer fits, one per question (swap test).

@@ -9,7 +9,7 @@
 - **Current line ranges** of every banner and `##` heading: `powershell -ExecutionPolicy Bypass -File .gitignore/tools/check_filemap.ps1 -Lines`. The same script, run without `-Lines`, checks that this map matches the files (see F).
 - **Editing files safely (this machine runs Windows PowerShell 5.1).** Change text files with the Edit tool (or Write), **never by pushing text through PowerShell strings or here-strings.** Three things go wrong there: a script saved without a byte-order mark is read in the old Windows code page, so every non-ASCII character (Turkish letters, arrows, dashes, the check mark) comes out garbled; a backtick followed by `n`, `r`, `t` or a space is an escape, so a Markdown code span such as `noRightYet` silently turns into a new line or a carriage return (this broke two README lines on 2026-11-12); and a replacement needs the exact old text, so a table row can be merged with the next one or split. If a script is the only way, keep it ASCII (write special characters as character codes, or as `\u` escapes inside JavaScript strings), and after every scripted edit look at the changed lines with `git diff` and run `check_filemap.ps1`.
 
-**Do not read whole:** the data files; `index.html`, the code files of `game/js/` and the CSS files in `game/css/` may be read whole; the data files in `game/data/` (the theme files of `data/questions/` and the glossary files) are large: search a key, for example `A1|vocabulary|1|mc|easy`, and read around it; `docs/QUESTION_CONTENT.md`, `docs/QUESTION_WORKFLOW.md` and `docs/QUESTION_BANK.md` unless you work on questions; the private word lists in `.gitignore/` (10,000 to 40,000 characters each).
+**Do not read whole:** the data files; `index.html`, the code files of `game/js/` and the CSS files in `game/css/` may be read whole; the data files in `game/data/` (the theme files of `data/questions/` and the glossary files) are large: search a key, for example `A1|vocabulary|1|mc|easy`, and read around it; `docs/QUESTION_METHOD.md`, `docs/QUESTION_WORKFLOW.md` and `docs/QUESTION_BANK.md` unless you work on questions; the private word lists in `.gitignore/` (10,000 to 40,000 characters each).
 **Always read:** this map. **Before you change something, also read** `docs/DECISIONS.md`, "Confirmed decisions", and the "Change together" row (E) for your task; for a plain question about how things work you may skip those two. **When unsure, read more, not less.**
 
 Parts of this map in other files: **B** (the page, css, data and code files) is `docs/FILE_MAP_GAME.md`; **D** (other files) is `docs/FILE_MAP_OTHER.md`.
@@ -30,8 +30,8 @@ Parts of this map in other files: **B** (the page, css, data and code files) is 
 | Change the overall result (the totals, the weights, the maths) | `OVERALL RESULT`, `HISTORY` (where `recordStats()` is called), `CONFIG` (`DIFFICULTIES[].weight`) | `docs/GAME_RESULTS.md` Overall result, History |
 | Change the tips (which tips show, the thresholds) | `TIPS`, `OVERALL RESULT` (`last`, `best`, `byType`), `CONFIG` (`TIPS_*`) | `docs/GAME_RESULTS.md` Tips, Overall result |
 | Change the look (colors, spacing, motion) | CSS anchors (B), in `game/css/` | DESIGN or DESIGN_COMPONENTS (the matching sections) |
-| Write or review questions or glossary meanings (a change task: also read `docs/DECISIONS.md` and row E; **start with `docs/ADDING_QUESTIONS.md`**, it lists the few sections to read) | the theme files of `game/data/questions/` and the level file of `game/data/glossary/` (search keys), the check script (its commands: `--draft`, `--worksheet`; `docs/CHECK_SCRIPT.md`, "Commands"), and the private files `.gitignore/plans/questions/PLAN_<LEVEL>_<CATEGORY>.md` (the theme's approved plan) and `.gitignore/words/ORG_<LEVEL>_WORDS.md` (only that theme's lines) | `docs/QUESTION_BANK.md`, `docs/QUESTION_CONTENT.md` and `docs/QUESTION_WORKFLOW.md` ("Workflow: draft → review → write", "Review checklist"; AGENTS.md rule 9) |
-| Add a vocabulary theme | `TOPICS AND DATA`, a new file in `game/data/questions/` with its script tag in the page | `docs/QUESTION_BANK.md`; `docs/QUESTION_CONTENT.md`, "Next theme, step by step" |
+| Write or review questions or glossary meanings (a change task: also read `docs/DECISIONS.md` and row E; **start with `docs/ADDING_QUESTIONS.md`**, it lists the few sections to read) | the theme files of `game/data/questions/` and the level file of `game/data/glossary/` (search keys), the check script (its commands: `--draft`, `--worksheet`; `docs/CHECK_SCRIPT.md`, "Commands"), and the private files `.gitignore/plans/questions/PLAN_<LEVEL>_<CATEGORY>.md` (the theme's approved plan) and `.gitignore/words/ORG_<LEVEL>_WORDS.md` (only that theme's lines) | `docs/QUESTION_BANK.md`, `docs/QUESTION_METHOD.md` (grammar: `docs/QUESTION_GRAMMAR.md`) and `docs/QUESTION_WORKFLOW.md` ("Workflow: draft → review → write", "Review checklist"; AGENTS.md rule 9) |
+| Add a vocabulary theme | `TOPICS AND DATA`, a new file in `game/data/questions/` with its script tag in the page | `docs/QUESTION_BANK.md`; `docs/ADDING_QUESTIONS.md`, "Steps" |
 | Plan something new, or check what is decided or still open | none | `docs/ROADMAP.md` (with its "Open questions"), `docs/QUESTION_WORKFLOW.md` ("Open questions"), `docs/DECISIONS.md`; AGENTS.md rule 4 |
 | Commit | none | AGENTS.md rule 7, README Changelog, CHANGELOG.md |
 
@@ -73,7 +73,16 @@ Parts of this map in other files: **B** (the page, css, data and code files) is 
 | `Tips` | `docs/GAME_RESULTS.md` | the tips ("Tips for you"): the kinds, the thresholds, the priority, what is decided and what is still to build |
 | `Question types` | `docs/QUESTION_TYPES.md` | stored question shapes, typed and SmartBoard Fill, Matching, shuffling |
 | `Content (questions)` | `docs/QUESTION_BANK.md` | question bank, glossary, A1 word lists, organized word files |
-| `Question content method` | `docs/QUESTION_CONTENT.md` | planning and writing questions |
+| `Grammar topics (owner, 2026-11-24 and 2026-11-26)` | `docs/QUESTION_GRAMMAR.md` | any grammar topic |
+| `Lessons from the first A2 themes (owner and writer, 2026-11-24)` | `docs/QUESTION_LESSONS.md` | before writing or reviewing questions |
+| `Question content method` | `docs/QUESTION_METHOD.md` | planning and writing questions |
+| `The tools (private, in `.gitignore/tools/`; run every command from the project folder)` | `docs/QUESTION_METHOD.md` | running a question tool |
+| `The level rule (owner, 2026-11-23)` | `docs/QUESTION_METHOD.md` | wrong options and word levels at A2 and higher |
+| `The two word rules (owner, 2026-11-23)` | `docs/QUESTION_METHOD.md` | wrong options and word levels at A2 and higher |
+| `Level settings` | `docs/QUESTION_METHOD.md` | sentence length, grammar words, closeness numbers |
+| `Steps (one theme per fresh window; the owner opens it)` | `docs/QUESTION_METHOD.md` | the order of work on a theme |
+| `Dual working principle (owner, 2026-11-24; AGENTS.md rules 15 and 16)` | `docs/QUESTION_METHOD.md` | a change that touches code and teaching |
+| `What each step prevents (A1 mistakes)` | `docs/QUESTION_METHOD.md` | why a step exists |
 | `Workflow: draft → review → write (AGENTS.md rule 9)` | `docs/QUESTION_WORKFLOW.md` | drafting, reviewing and writing |
 | `Review checklist` | `docs/QUESTION_WORKFLOW.md` | reviewing questions |
 | `Open questions (ask the owner; do not decide)` | `docs/QUESTION_WORKFLOW.md` | what the method leaves open |
@@ -82,7 +91,7 @@ Parts of this map in other files: **B** (the page, css, data and code files) is 
 | `Roadmap` | `docs/ROADMAP.md` | planning, owner's ideas, history design, the file split |
 
 Sub-sections (`###`) you may need, inside the sections above (the map check does not list them, so check the name when you search): under `Theme, sound and confetti`: "Word audio"; under `Question types`: "Typed Fill in the Blanks", "How to add an optional part to a question (recipe)", "SmartBoard Fill in the Blanks", "Matching"; under `Content (questions)`: "A1 word lists", "Building an organized word file for a level";
-under `Question content method`: "Target-word plans", "Writing the questions", "Next theme, step by step", "Theme notes"; under `Roadmap`: "Open questions (ask the owner before building)", "Draft design: history, overall calculation, resets, recommendations", "Later, not planned yet: splitting the file".
+under `Question content method`: "Target-word plans", "Writing the questions", "Theme notes"; under `Roadmap`: "Open questions (ask the owner before building)", "Draft design: history, overall calculation, resets, recommendations", "Later, not planned yet: splitting the file".
 
 ### E. Change together (AGENTS.md rule 11 as a lookup)
 

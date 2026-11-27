@@ -56,7 +56,7 @@ Use this the way an experienced English teacher checks coursebook material, and 
 **2. Level and word list**
 - [ ] **Every word** is in the level's list (or a lower level's): the sentence, every option, the explanation, the Matching meanings and the glossary meanings. **Explanations and meanings are where above-level words slip in** (pilot: *rest, truth, happiness, polite, loud, surprised, shout*).
 - [ ] **Every word is used in an allowed word type.** The word can be in the list but not in that type: *fun* (noun only; "fun things" is A2), *ride* (verb only; "a ride" is A2), *all right* (*all* as an adverb is A2), *close* (verb only), *kind* (noun "type" only), *book* (noun only), *like* (verb / preposition, not noun), *past* (only "half past"). Check the "Watch out" list and the full word-type list.
-- [ ] **Digits.** Each digit is there because the situation needs it (an age, a time, a price), not as decoration. Digits appear only in the sentence, the explanation or a Matching meaning, never in the tested part. Ordinals have the right ending (1st, 2nd, 3rd, 4th, 11th, 12th, 13th, 21st). A sum appears only when no real-life context works (see `docs/QUESTION_CONTENT.md`, "Theme notes").
+- [ ] **Digits.** Each digit is there because the situation needs it (an age, a time, a price), not as decoration. Digits appear only in the sentence, the explanation or a Matching meaning, never in the tested part. Ordinals have the right ending (1st, 2nd, 3rd, 4th, 11th, 12th, 13th, 21st). A sum appears only when no real-life context works (see `docs/QUESTION_METHOD.md`, "Theme notes").
 - [ ] **Grammar in the sentence is at the level.** At A1: no present perfect (*have* is not an auxiliary), no past continuous (*was looking*), no *after / before* + clause, no conditionals beyond very simple *if + present*, no passive (*is known by*, *is made of*), no *so … that* (*so well known that…*), no *must be* for guessing. Normal forms (*-s, -ed, -ing*, past simple, comparatives, contractions) are fine, and so is a defining *who* clause (*a man who has a child*; the approved pilot uses it; owner's review, 2026-11-12). Language names (*English, Spanish, French*) are allowed where they are natural, never forced.
 - [ ] **Tested part** (answer, wrong options, bank, Matching words) only from the quiz's own category or Both.
 
@@ -106,7 +106,7 @@ Use this the way an experienced English teacher checks coursebook material, and 
 
 **6. Difficulty**
 - [ ] The question really is at its difficulty: Easy = simple, direct situation and clearly different options; Very Hard = closer options, finer meaning differences, set phrases (*-ed / -ing*, *a bad feeling about*, *miss the bus*).
-- [ ] Wrong options get **more similar** from Easy to Very Hard (`docs/QUESTION_CONTENT.md`, "How similar the wrong options are").
+- [ ] Wrong options get **more similar** from Easy to Very Hard (`docs/QUESTION_METHOD.md`, "How similar the wrong options are").
 - [ ] **Roughly equal coverage of the theme's words:** in each difficulty, every word is tested about equally often across the four question types (at most 1 time more than the least tested word), and every word appears in the pop-up list of at least one quiz. Compare with the plan's "Times tested" line (check 25).
 
 **7. Explanations**
@@ -148,7 +148,7 @@ Use this the way an experienced English teacher checks coursebook material, and 
 
 ## Open questions (ask the owner; do not decide)
 
-1. **Grammar topics**: the method is decided (2026-11-26; `docs/QUESTION_METHOD.md`, "Grammar topics") and the game supports it. No grammar questions or pop-up texts are in the game yet; the first trial is A1 "To be", still a draft. Open: Turkish for the grammar pop-up and the True or False line.
+1. **Grammar topics**: the method is decided (2026-11-26; `docs/QUESTION_GRAMMAR.md`, "Grammar topics") and the game supports it. No grammar questions or pop-up texts are in the game yet; the first trial is A1 "To be", still a draft. Open: Turkish for the grammar pop-up and the True or False line.
 2. **Spelling tolerance for very short answers: decided (owner, 2026-11-01).** Answers of 1 to 3 letters must be typed exactly (`SPELL_EXACT_MAX_LENGTH` = 3); longer answers keep the old rule (1 wrong letter up to 5 letters, 2 above). Seen in the pilot: typing *he* for *hey* got half points; this is now incorrect. The check script follows the same number.
 3. **Matching meaning vs pop-up meaning:** the Review checklist asks for a Matching meaning that is not identical to the pop-up meaning, so Matching does not only test memory of the pop-up. The owner noted (2026-11-01) that seeing the same wording again can help students memorize, and chose to keep the rule as it is. The middle path discussed: the same wording is fine at Easy and Medium, a fresh wording is preferred at Hard and Very Hard. Revisit if the owner wants.
 

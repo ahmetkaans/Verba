@@ -49,7 +49,7 @@ What to read for each kind of task: AGENTS.md, "What to read (and what not)".
    - Show the owner a readable draft and remind the owner to ask you to review it against `docs/QUESTION_WORKFLOW.md`, "Review checklist".
    - The review is done by reading, item by item, with a quote as evidence for every hard item; a script result is evidence, never approval.
    - Change the files only after that review and the owner's go-ahead. The steps are in `docs/QUESTION_WORKFLOW.md`, "Workflow: draft → review → write".
-   - For new question work at any level (A2 to C1, and new A1 work), the order of the steps, the level rule and the level settings are in `docs/QUESTION_METHOD.md` (owner).
+   - For new question work at any level (A2 to C1, and new A1 work), the order of the steps, the level rule and the level settings are in `docs/QUESTION_METHOD.md`; grammar topics are in `docs/QUESTION_GRAMMAR.md` (owner).
 10. **Check for inconsistencies first.** Check only the files you have read. If two of them disagree, quote both lines, tell the owner, and wait (owner's wording).
     - Before doing anything the owner asks, check whether something in what you have read stands in its way or doesn't fit together: two rules that contradict each other, a rule that contradicts the request, docs that don't match the code (or the code and `CONFIG`), or anything else inconsistent (for example a target-word plan and its questions, or `docs/DESIGN.md` and the page).
     - If you find something, tell the owner what it is and where, suggest a fix, and wait for the answer before you continue.
@@ -95,7 +95,7 @@ What to read for each kind of task: AGENTS.md, "What to read (and what not)".
 
 | Lesson | Its place |
 |---|---|
-| method or pedagogy | `docs/QUESTION_METHOD.md` ("Lessons ...") and, for a review rule, `docs/QUESTION_WORKFLOW.md`, "Review checklist" |
+| method or pedagogy | `docs/QUESTION_METHOD.md`, `docs/QUESTION_LESSONS.md` and, for a review rule, `docs/QUESTION_WORKFLOW.md`, "Review checklist" |
 | a word or option limit or exception | `plans/questions/word_groups.txt`, `level_share_exceptions.txt`, `glossary_exceptions.txt`, `option_settings.txt` |
 | a mistake a script could catch | a new check in `check_questions.py` (or the tool's own check) plus a self-test (rule 13) |
 | a working rule | AGENTS.md AND this file (rule 11) |
@@ -151,7 +151,7 @@ These rules are checked by a script, so a session runs the command and reads onl
 Script: `.gitignore/tools/questions/theme_gate.py` (owner). Self-test: `questions/test_theme_gate.py` (a step of `run_all_tests.py`).
 - `--tier fast` (a few seconds) runs the whole-bank question check, `sync_check.py`, `set_versions.py --check` and `check_filemap.ps1`; with `--prefix <Prefix>`, `draft_check.py` first.
 - `--tier full` runs the draft check (with `--prefix`) and `run_all_tests.py` without `--quick` (the suite already contains the bank, sync, versions and file-map steps, so they are not run twice).
-- Every stage must report an item count above zero (quizzes, links, rows, suite steps, draft questions): a check that read nothing never passes (`docs/QUESTION_METHOD.md`, lesson 9).
+- Every stage must report an item count above zero (quizzes, links, rows, suite steps, draft questions): a check that read nothing never passes (`docs/QUESTION_LESSONS.md`, lesson 9).
 - The output is one verdict line, one counts line and only the failing lines.
 
 ## Appendix B: Reader-only checklist (what no script can check)
@@ -160,7 +160,7 @@ The writer and the reviewer read, with a quote as evidence (rule 9); a script re
 2. **Natural collocations and native-speaker English:** the answer sits in a natural pairing (*measure height*, not *a big height*); read the finished sentence aloud (step 6).
 3. **Word type and grammar at the level:** the word is used in the tested type; no grammar above the level (the scripts see only the listed patterns, checks 29 and 36 to 40).
 4. **Fresh contexts across modes:** the same target word in Multiple Choice and Fill gets different settings, actors and sentence frames (step 4); check 22 sees only identical sentences.
-5. **Sentence variety:** moods mixed, the colon shortcut rare, True or False Easy grounded in situations (lesson 15).
+5. **Sentence variety:** moods mixed, the colon shortcut rare, True or False Easy grounded in situations (`docs/QUESTION_LESSONS.md`, lesson 15).
 6. **Suitable for learners, no second bad reading:** kids, teens and adults; rude or sensitive readings; stereotypes (`docs/QUESTION_WORKFLOW.md`, "Review checklist", section 4).
 7. **The difficulty is real** at its level, and options get closer from Easy to Very Hard.
 8. **Synonym clusters:** near words get a collocation clue that only the answer fits, one per question (swap test).

@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-27
 
+### Move the old content method into the question method (documentation only)
+The rules of docs/QUESTION_CONTENT.md now live in docs/QUESTION_METHOD.md, grammar topics in docs/QUESTION_GRAMMAR.md and lessons in docs/QUESTION_LESSONS.md. The old doc is kept in docs/archive/, and pointers and the file map are updated. No rule changed.
+
 ### Rewrite the question guide for reading (documentation only)
 docs/ADDING_QUESTIONS.md now has shorter lines and clearer sections, and its stale pointers are corrected. Its dates and measurements moved to docs/archive/ADDING_QUESTIONS_HISTORY.md, which has a new file map row.
 

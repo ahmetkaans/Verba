@@ -61,7 +61,7 @@ record = { status: 'correct'|'partial'|'incorrect'|'skipped'|'unanswered', userA
 - **Multiple Choice, True or False, Fill in the Blanks:** correct `+12.5`, incorrect `−6`, skipped `0`.
 - **Fill in the Blanks misspelled** (see `docs/QUESTION_TYPES.md`, "Typed Fill in the Blanks"): half points (`+6.25`), **no penalty**, status `partial`.
 - **Matching:**
-  - A Matching question is worth **100 ÷ the number of questions** in that Matching quiz (Matching quizzes have a variable length, see `docs/QUESTION_CONTENT.md`, "Question content method"), so the maximum is still 100.
+  - A Matching question is worth **100 ÷ the number of questions** in that Matching quiz (Matching quizzes have a variable length, see `docs/QUESTION_METHOD.md`, "Question content method"), so the maximum is still 100.
   - **Partial points:** each correct pair earns a quarter of the question's points. Example: 2 questions → 50 points each → 12.5 per pair; 2 of 4 pairs right = 25 points (status `partial`).
   - **No penalty:** wrong pairs take no points away (not −6): one mistake usually breaks two pairs at once, and with only 2–4 questions a penalty would swing the score too much.
 - **Time extension:** `−10` in every question type.
