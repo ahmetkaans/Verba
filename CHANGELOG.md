@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-27
 
+### Split the design document into three files
+docs/DESIGN.md keeps the design language; Components moved to docs/DESIGN_COMPONENTS.md and Status (fixed names and approved texts) to docs/DESIGN_STATUS.md, word for word. Pointers, the file map and the private check tools follow; one code comment in game/css/dialogs.css was updated, so its version number changed, and the game behaves the same.
+
 ### Move two history documents to docs/archive (documentation only)
 The 2026-11-25 audit and the finished Roadmap items now live in docs/archive, and the README points to them there. One broken pointer in the finished items was corrected. The README file map also lists the new private document check. The game itself did not change.
 

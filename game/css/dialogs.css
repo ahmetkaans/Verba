@@ -87,7 +87,7 @@
   .settings-note { margin: 20px 0 0; text-align: center; font-size: 0.85rem; color: var(--muted); }
   .setting-head.can-wrap { flex-wrap: wrap; }
 
-  /* Language toggle (Settings): a sliding pill, both names always shown (DESIGN.md "Language toggle").
+  /* Language toggle (Settings): a sliding pill, both names always shown (DESIGN_COMPONENTS.md "Language toggle").
      Plain elements, not buttons: a tap on a half picks that side, arrow keys pick a side, Space / Enter switch. */
   .lang-toggle {
     position: relative;
