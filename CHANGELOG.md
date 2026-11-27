@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-27
 
+### Move the game docs out of README into docs/GAME_*.md (documentation only)
+The screen, scoring, history, results, tips, language and theme sections move word for word into three docs; only pointers change. The file map check reads the new docs. Step 5.6 of the documentation split.
+
 ### Move the question docs out of README (documentation only)
 The question types, question bank, content method and review workflow sections now live in four docs/QUESTION_*.md files. Pointers are updated and the README has a new Where things are table. No file in game/ changed.
 

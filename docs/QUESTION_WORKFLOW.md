@@ -158,7 +158,7 @@ All built and tested with lorem questions (see the sections above for how each w
 1. Difficulty in the quiz key (`docs/QUESTION_BANK.md`, "Content (questions)").
 2. Variable-length Matching quizzes (`docs/QUESTION_TYPES.md`, "Question types" → "Matching").
 3. Matching confetti at a final score ≥ 75 (`CONFETTI_MIN_MATCH_SCORE`).
-4. Matching points with partial points and no penalty (README "Scoring algorithm").
+4. Matching points with partial points and no penalty (`docs/GAME_SCREENS.md` "Scoring algorithm").
 5. Typed Fill in the Blanks (`docs/QUESTION_TYPES.md`, "Typed Fill in the Blanks").
 6. Balanced shuffling of Multiple Choice options (`docs/QUESTION_TYPES.md`, "Question types" → "Mindful shuffling").
 7. Check script (`docs/CHECK_SCRIPT.md`, "Check script").
