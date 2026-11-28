@@ -24,7 +24,22 @@ Object.assign(GAME_DATA.glossary, {
       {"type": "verb", "meaning": "to clean something with a tool that has thin hairs, for example your hair or your jacket"},
       {"type": "noun", "meaning": "a tool with many thin hairs on it that you use to clean things"}
     ],
-    "button": {"type": "noun", "meaning": "a small round thing on a shirt or coat that you push through a hole to close it"},
+    "button": [
+      {
+        "type": "noun",
+        "meaning": "a small round thing on a shirt or coat that you push through a hole to close it",
+        "for": [
+          "5"
+        ]
+      },
+      {
+        "type": "noun",
+        "meaning": "a thing that you push to start a machine",
+        "for": [
+          "13"
+        ]
+      }
+    ],
     "can": {"type": "noun", "meaning": "a metal container for food or drinks"},
     "candy": {"type": "noun", "meaning": "a small, sweet thing that you eat, made with sugar"},
     "carpet": {"type": "noun", "meaning": "a thick, soft cover for a floor"},
@@ -32,7 +47,22 @@ Object.assign(GAME_DATA.glossary, {
     "charity": {"type": "noun", "meaning": "a group that helps people who need help, for example with money or food"},
     "check": {"type": "noun", "meaning": "the paper that shows how much you must pay in a restaurant"},
     "chef": {"type": "noun", "meaning": "a person who cooks food in a restaurant"},
-    "chip": {"type": "noun", "meaning": "a thin piece of potato that people eat from a bag"},
+    "chip": [
+      {
+        "type": "noun",
+        "meaning": "a thin piece of potato that people eat from a bag",
+        "for": [
+          "3"
+        ]
+      },
+      {
+        "type": "noun",
+        "meaning": "a very small part that makes a computer work",
+        "for": [
+          "13"
+        ]
+      }
+    ],
     "clerk": [
       {
         "type": "noun",
@@ -286,10 +316,22 @@ Object.assign(GAME_DATA.glossary, {
         "meaning": "to think that a person or a thing is important to you"
       }
     ],
-    "cell": {
-      "type": "noun",
-      "meaning": "a very small living part of a person, an animal or a plant"
-    },
+    "cell": [
+      {
+        "type": "noun",
+        "meaning": "a very small living part of a person, an animal or a plant",
+        "for": [
+          "6"
+        ]
+      },
+      {
+        "type": "noun",
+        "meaning": "a phone that you carry with you",
+        "for": [
+          "13"
+        ]
+      }
+    ],
     "cigarette": {
       "type": "noun",
       "meaning": "a thin white thing that people smoke"
@@ -391,11 +433,24 @@ Object.assign(GAME_DATA.glossary, {
     "rest": [
       {
         "type": "noun",
-        "meaning": "a time when you stop work or sport and do nothing"
+        "meaning": "a time when you stop work or sport and do nothing",
+        "for": [
+          "6"
+        ]
       },
       {
         "type": "verb",
-        "meaning": "to stop work or sport and sit or lie down for a time"
+        "meaning": "to stop work or sport and sit or lie down for a time",
+        "for": [
+          "6"
+        ]
+      },
+      {
+        "type": "noun",
+        "meaning": "the part that is left",
+        "for": [
+          "14"
+        ]
       }
     ],
     "shoulder": {
@@ -690,10 +745,22 @@ Object.assign(GAME_DATA.glossary, {
       "type": "noun",
       "meaning": "the book or place where you found a fact"
     },
-    "speaker": {
-      "type": "noun",
-      "meaning": "a person who gives a talk to a group of people"
-    },
+    "speaker": [
+      {
+        "type": "noun",
+        "meaning": "a person who gives a talk to a group of people",
+        "for": [
+          "7"
+        ]
+      },
+      {
+        "type": "noun",
+        "meaning": "the thing that the sound comes out of, for example on a computer",
+        "for": [
+          "13"
+        ]
+      }
+    ],
     "speech": {
       "type": "noun",
       "meaning": "a talk that a person gives to a group of people"
@@ -806,10 +873,22 @@ Object.assign(GAME_DATA.glossary, {
       "type": "noun",
       "meaning": "the machines and tools that you need for a job or a sport"
     },
-    "experience": {
-      "type": "noun",
-      "meaning": "what you learn from doing a job for some time"
-    },
+    "experience": [
+      {
+        "type": "noun",
+        "meaning": "what you learn from doing a job for some time",
+        "for": [
+          "8"
+        ]
+      },
+      {
+        "type": "noun",
+        "meaning": "something that happens to you",
+        "for": [
+          "14"
+        ]
+      }
+    ],
     "expert": [
       {
         "type": "noun",
@@ -982,10 +1061,22 @@ Object.assign(GAME_DATA.glossary, {
       "type": "verb",
       "meaning": "to ride a bicycle"
     },
-    "direct": {
-      "type": "adjective",
-      "meaning": "going straight to a place, without a stop"
-    },
+    "direct": [
+      {
+        "type": "adjective",
+        "meaning": "going straight to a place, without a stop",
+        "for": [
+          "9"
+        ]
+      },
+      {
+        "type": "adjective",
+        "meaning": "saying clearly what you think",
+        "for": [
+          "14"
+        ]
+      }
+    ],
     "distance": {
       "type": "noun",
       "meaning": "how far it is from one place to another"
@@ -1443,6 +1534,1342 @@ Object.assign(GAME_DATA.glossary, {
     "war": {
       "type": "noun",
       "meaning": "a time when countries or groups fight each other"
+    },
+    "bear": {
+      "type": "noun",
+      "meaning": "a big, strong, heavy animal with thick hair"
+    },
+    "climate": {
+      "type": "noun",
+      "meaning": "the weather that a place usually has"
+    },
+    "cloud": {
+      "type": "noun",
+      "meaning": "a white or gray thing in the sky that can bring rain"
+    },
+    "coast": {
+      "type": "noun",
+      "meaning": "the land next to the sea"
+    },
+    "danger": {
+      "type": "noun",
+      "meaning": "when something bad can happen to someone"
+    },
+    "dark": {
+      "type": "noun",
+      "meaning": "a time or a place with no light"
+    },
+    "deep": {
+      "type": "adjective",
+      "meaning": "going a long way down from the top"
+    },
+    "desert": {
+      "type": "noun",
+      "meaning": "a large, dry piece of land with very little rain"
+    },
+    "destroy": {
+      "type": "verb",
+      "meaning": "to break or hurt something completely, so it is gone"
+    },
+    "disaster": {
+      "type": "noun",
+      "meaning": "something very bad that happens and hurts many people"
+    },
+    "earth": {
+      "type": "noun",
+      "meaning": "the planet that we live on"
+    },
+    "energy": {
+      "type": "noun",
+      "meaning": "the power that makes machines work and gives light and heat"
+    },
+    "environment": {
+      "type": "noun",
+      "meaning": "the air, water and land around us"
+    },
+    "farm": {
+      "type": "verb",
+      "meaning": "to grow food or keep animals on land"
+    },
+    "field": [
+      {
+        "type": "noun",
+        "meaning": "a piece of land on a farm where food grows or animals eat",
+        "for": [
+          "11"
+        ]
+      },
+      {
+        "type": "noun",
+        "meaning": "a piece of ground where people play a sport",
+        "for": [
+          "12"
+        ]
+      }
+    ],
+    "fly": {
+      "type": "noun",
+      "meaning": "a small black insect that often comes into houses"
+    },
+    "forest": {
+      "type": "noun",
+      "meaning": "a large place with very many trees"
+    },
+    "frog": {
+      "type": "noun",
+      "meaning": "a small animal that lives near water and jumps"
+    },
+    "grass": {
+      "type": "noun",
+      "meaning": "the short green plant that covers fields and parks"
+    },
+    "ground": {
+      "type": "noun",
+      "meaning": "the land that you walk on outside"
+    },
+    "heat": [
+      {
+        "type": "noun",
+        "meaning": "the feeling of something very hot"
+      },
+      {
+        "type": "verb",
+        "meaning": "to make something hot"
+      }
+    ],
+    "hill": {
+      "type": "noun",
+      "meaning": "a high piece of land, smaller than a mountain"
+    },
+    "insect": {
+      "type": "noun",
+      "meaning": "a very small animal with six legs"
+    },
+    "lake": {
+      "type": "noun",
+      "meaning": "a large area of water with land all around it"
+    },
+    "monkey": {
+      "type": "noun",
+      "meaning": "an animal with hands that can climb trees very well"
+    },
+    "moon": {
+      "type": "noun",
+      "meaning": "the big round thing that you see in the sky at night"
+    },
+    "nature": {
+      "type": "noun",
+      "meaning": "animals, plants, rivers and everything that people did not make"
+    },
+    "pet": {
+      "type": "noun",
+      "meaning": "an animal that you keep at home"
+    },
+    "planet": {
+      "type": "noun",
+      "meaning": "a very large round thing that goes around a sun"
+    },
+    "plant": {
+      "type": "verb",
+      "meaning": "to put a flower or a tree in the ground so that it can grow"
+    },
+    "pollution": {
+      "type": "noun",
+      "meaning": "dirty things in the air, water or land"
+    },
+    "protect": {
+      "type": "verb",
+      "meaning": "to keep someone or something safe"
+    },
+    "recycle": {
+      "type": "verb",
+      "meaning": "to use old things again to make new ones"
+    },
+    "reduce": {
+      "type": "verb",
+      "meaning": "to make something smaller in size, number or amount"
+    },
+    "rock": [
+      {
+        "type": "noun",
+        "meaning": "a very big, hard piece of stone",
+        "for": [
+          "11"
+        ]
+      },
+      {
+        "type": "noun",
+        "meaning": "a kind of loud music with electric guitars",
+        "for": [
+          "12"
+        ]
+      }
+    ],
+    "sea": {
+      "type": "noun",
+      "meaning": "the large area of water with salt in it"
+    },
+    "season": {
+      "type": "noun",
+      "meaning": "one of the four parts of the year, for example summer"
+    },
+    "sky": {
+      "type": "noun",
+      "meaning": "the space above the earth where you see the sun and the stars"
+    },
+    "spider": {
+      "type": "noun",
+      "meaning": "a small animal with eight legs"
+    },
+    "stone": {
+      "type": "noun",
+      "meaning": "a small, hard thing that you often find on the ground"
+    },
+    "storm": {
+      "type": "noun",
+      "meaning": "very bad weather with strong wind and a lot of rain"
+    },
+    "temperature": {
+      "type": "noun",
+      "meaning": "how hot or cold something is"
+    },
+    "valley": {
+      "type": "noun",
+      "meaning": "low land between hills or mountains"
+    },
+    "wave": {
+      "type": "noun",
+      "meaning": "water that moves up and down on the sea"
+    },
+    "wet": {
+      "type": "adjective",
+      "meaning": "with water on it or in it"
+    },
+    "wild": {
+      "type": "adjective",
+      "meaning": "living in nature, not with people"
+    },
+    "wind": {
+      "type": "noun",
+      "meaning": "air that moves"
+    },
+    "act": {
+      "type": "verb",
+      "meaning": "to play a part in a play or a movie"
+    },
+    "athlete": {
+      "type": "noun",
+      "meaning": "a person who is very good at sports"
+    },
+    "audience": {
+      "type": "noun",
+      "meaning": "the people who watch or listen to a show"
+    },
+    "award": {
+      "type": "noun",
+      "meaning": "a prize for very good work"
+    },
+    "camp": [
+      {
+        "type": "verb",
+        "meaning": "to sleep outside, for example in a forest"
+      },
+      {
+        "type": "noun",
+        "meaning": "a place where people stay outside for a short time"
+      }
+    ],
+    "camping": {
+      "type": "noun",
+      "meaning": "sleeping outside on a trip, often close to nature"
+    },
+    "cartoon": {
+      "type": "noun",
+      "meaning": "a movie made with drawings that move"
+    },
+    "celebrate": {
+      "type": "verb",
+      "meaning": "to do something special on a happy day"
+    },
+    "celebrity": {
+      "type": "noun",
+      "meaning": "a famous person"
+    },
+    "character": {
+      "type": "noun",
+      "meaning": "a person in a story, a movie or a play"
+    },
+    "classical": {
+      "type": "adjective",
+      "meaning": "about old, serious music, from long ago"
+    },
+    "collect": {
+      "type": "verb",
+      "meaning": "to get and keep many things of one kind"
+    },
+    "comedy": {
+      "type": "noun",
+      "meaning": "a funny movie or play"
+    },
+    "compete": {
+      "type": "verb",
+      "meaning": "to try to win against other people"
+    },
+    "competition": {
+      "type": "noun",
+      "meaning": "an event where people try to win"
+    },
+    "drama": {
+      "type": "noun",
+      "meaning": "a serious story that people watch in a theater or on TV"
+    },
+    "drawing": {
+      "type": "noun",
+      "meaning": "a picture that you make with a pencil or a pen"
+    },
+    "ending": {
+      "type": "noun",
+      "meaning": "the last part of a story or a movie"
+    },
+    "fan": {
+      "type": "noun",
+      "meaning": "a person who loves a team, a band or a star very much"
+    },
+    "fiction": {
+      "type": "noun",
+      "meaning": "stories about people and things that are not real"
+    },
+    "film": [
+      {
+        "type": "noun",
+        "meaning": "a movie"
+      },
+      {
+        "type": "verb",
+        "meaning": "to make a movie of something"
+      }
+    ],
+    "final": {
+      "type": "noun",
+      "meaning": "the last game of a competition, which decides who wins"
+    },
+    "finish": {
+      "type": "noun",
+      "meaning": "the end of a race, or the place where it ends"
+    },
+    "fish": {
+      "type": "verb",
+      "meaning": "to try to catch animals that live in water"
+    },
+    "fun": {
+      "type": "adjective",
+      "meaning": "that you enjoy"
+    },
+    "goal": {
+      "type": "noun",
+      "meaning": "a point that you get in a game when the ball goes in"
+    },
+    "golf": {
+      "type": "noun",
+      "meaning": "a game where you hit a small ball into holes"
+    },
+    "hero": {
+      "type": "noun",
+      "meaning": "a person who does something great to help others"
+    },
+    "hike": [
+      {
+        "type": "verb",
+        "meaning": "to walk a long way in the country"
+      },
+      {
+        "type": "noun",
+        "meaning": "a long walk in the country"
+      }
+    ],
+    "hockey": {
+      "type": "noun",
+      "meaning": "a team game where players hit a small thing with long pieces of wood"
+    },
+    "instrument": {
+      "type": "noun",
+      "meaning": "a thing that you use to play music, like a piano"
+    },
+    "jazz": {
+      "type": "noun",
+      "meaning": "a kind of music in which players often make up new parts"
+    },
+    "joke": [
+      {
+        "type": "noun",
+        "meaning": "a short, funny story that makes people laugh"
+      },
+      {
+        "type": "verb",
+        "meaning": "to say funny things"
+      }
+    ],
+    "jump": [
+      {
+        "type": "verb",
+        "meaning": "to push yourself up from the ground"
+      },
+      {
+        "type": "noun",
+        "meaning": "when you push yourself up from the ground"
+      }
+    ],
+    "loud": [
+      {
+        "type": "adjective",
+        "meaning": "with a very big sound"
+      },
+      {
+        "type": "adverb",
+        "meaning": "with a very big sound"
+      }
+    ],
+    "musical": {
+      "type": "adjective",
+      "meaning": "good at music, or about music"
+    },
+    "musician": {
+      "type": "noun",
+      "meaning": "a person who plays or writes music"
+    },
+    "novel": {
+      "type": "noun",
+      "meaning": "a long book that tells a story"
+    },
+    "perform": {
+      "type": "verb",
+      "meaning": "to sing, dance, act or play music for people"
+    },
+    "photograph": {
+      "type": "verb",
+      "meaning": "to take a picture of someone or something"
+    },
+    "pop": [
+      {
+        "type": "noun",
+        "meaning": "popular music with easy songs"
+      },
+      {
+        "type": "adjective",
+        "meaning": "about popular music"
+      }
+    ],
+    "prize": {
+      "type": "noun",
+      "meaning": "something that you get when you win"
+    },
+    "race": [
+      {
+        "type": "noun",
+        "meaning": "a competition to see who is the fastest"
+      },
+      {
+        "type": "verb",
+        "meaning": "to try to be faster than others"
+      }
+    ],
+    "run": {
+      "type": "noun",
+      "meaning": "when you move fast on your feet for exercise"
+    },
+    "runner": {
+      "type": "noun",
+      "meaning": "a person who moves fast on foot, often in races"
+    },
+    "running": {
+      "type": "noun",
+      "meaning": "the sport of moving fast on foot"
+    },
+    "sail": {
+      "type": "verb",
+      "meaning": "to travel on water in a boat that uses the wind"
+    },
+    "sailing": {
+      "type": "noun",
+      "meaning": "the sport of traveling in a boat that uses the wind"
+    },
+    "scene": {
+      "type": "noun",
+      "meaning": "one part of a play, a movie or a book"
+    },
+    "score": [
+      {
+        "type": "verb",
+        "meaning": "to get a point in a game"
+      },
+      {
+        "type": "noun",
+        "meaning": "the number of points in a game"
+      }
+    ],
+    "singing": {
+      "type": "noun",
+      "meaning": "making music with your voice"
+    },
+    "ski": [
+      {
+        "type": "verb",
+        "meaning": "to move on snow with long, thin things on your feet"
+      },
+      {
+        "type": "noun",
+        "meaning": "one of the two long, thin things for moving on snow"
+      },
+      {
+        "type": "adjective",
+        "meaning": "used for moving on snow"
+      }
+    ],
+    "skiing": {
+      "type": "noun",
+      "meaning": "the sport of moving on snow on two long, thin things"
+    },
+    "soccer": {
+      "type": "noun",
+      "meaning": "a team game where players move a ball with their feet"
+    },
+    "stage": {
+      "type": "noun",
+      "meaning": "the high floor where actors or singers stand in a theater"
+    },
+    "star": {
+      "type": "verb",
+      "meaning": "to have the main part in a movie or a play"
+    },
+    "toy": [
+      {
+        "type": "noun",
+        "meaning": "a thing that a child plays with"
+      },
+      {
+        "type": "adjective",
+        "meaning": "made as a small thing to play with"
+      }
+    ],
+    "train": {
+      "type": "verb",
+      "meaning": "to practice a sport to get better"
+    },
+    "voice": {
+      "type": "noun",
+      "meaning": "the sound that you make when you speak or sing"
+    },
+    "wedding": {
+      "type": "noun",
+      "meaning": "the day when two people marry, with a party"
+    },
+    "winner": {
+      "type": "noun",
+      "meaning": "the person or team that wins"
+    },
+    "app": {
+      "type": "noun",
+      "meaning": "a small program on a phone or a tablet"
+    },
+    "audio": [
+      {
+        "type": "noun",
+        "meaning": "the sound of a video, a movie or a program"
+      },
+      {
+        "type": "adjective",
+        "meaning": "about sound"
+      }
+    ],
+    "background": [
+      {
+        "type": "noun",
+        "meaning": "the part behind the main people or things in a picture",
+        "for": [
+          "13"
+        ]
+      },
+      {
+        "type": "noun",
+        "meaning": "where a person comes from and what they did before",
+        "for": [
+          "14"
+        ]
+      }
+    ],
+    "chat": [
+      {
+        "type": "verb",
+        "meaning": "to talk or write to someone in a friendly way"
+      },
+      {
+        "type": "noun",
+        "meaning": "a friendly talk"
+      }
+    ],
+    "code": {
+      "type": "noun",
+      "meaning": "numbers or letters that you need to open or use something"
+    },
+    "comment": {
+      "type": "noun",
+      "meaning": "a few words that say what you think about something"
+    },
+    "communicate": {
+      "type": "verb",
+      "meaning": "to share information with other people"
+    },
+    "connect": {
+      "type": "verb",
+      "meaning": "to join two things so that they work together"
+    },
+    "connected": {
+      "type": "adjective",
+      "meaning": "joined to something"
+    },
+    "data": {
+      "type": "noun",
+      "meaning": "facts and numbers, often on a computer"
+    },
+    "device": {
+      "type": "noun",
+      "meaning": "a small machine that does a job"
+    },
+    "digital": {
+      "type": "adjective",
+      "meaning": "using computers"
+    },
+    "document": {
+      "type": "noun",
+      "meaning": "a paper or a computer text with information"
+    },
+    "download": [
+      {
+        "type": "verb",
+        "meaning": "to get something from the internet and save it"
+      },
+      {
+        "type": "noun",
+        "meaning": "something that you get from the internet and save"
+      }
+    ],
+    "electronic": {
+      "type": "adjective",
+      "meaning": "using electricity and small computer parts"
+    },
+    "image": {
+      "type": "noun",
+      "meaning": "a picture, for example on a screen"
+    },
+    "invent": {
+      "type": "verb",
+      "meaning": "to make something new for the first time"
+    },
+    "invention": {
+      "type": "noun",
+      "meaning": "a new thing that someone makes for the first time"
+    },
+    "laptop": {
+      "type": "noun",
+      "meaning": "a small computer that you can carry"
+    },
+    "link": [
+      {
+        "type": "noun",
+        "meaning": "words or a picture on a web page that take you to another page"
+      },
+      {
+        "type": "verb",
+        "meaning": "to join two things"
+      }
+    ],
+    "listener": {
+      "type": "noun",
+      "meaning": "a person who listens, for example to the radio"
+    },
+    "mail": [
+      {
+        "type": "noun",
+        "meaning": "letters and other things that people send to you"
+      },
+      {
+        "type": "verb",
+        "meaning": "to send a letter"
+      }
+    ],
+    "media": {
+      "type": "noun",
+      "meaning": "television, radio, newspapers and the internet"
+    },
+    "network": {
+      "type": "noun",
+      "meaning": "computers or phones that are joined and can share things"
+    },
+    "print": {
+      "type": "verb",
+      "meaning": "to put words or pictures on paper with a machine"
+    },
+    "printer": {
+      "type": "noun",
+      "meaning": "a machine that puts words or pictures on paper"
+    },
+    "profile": {
+      "type": "noun",
+      "meaning": "a page with facts about you on a website"
+    },
+    "publish": {
+      "type": "verb",
+      "meaning": "to make a book or a story ready for people to buy or read"
+    },
+    "record": [
+      {
+        "type": "verb",
+        "meaning": "to save sound or pictures so that you can use them later"
+      },
+      {
+        "type": "noun",
+        "meaning": "facts that someone writes down and keeps"
+      }
+    ],
+    "recording": {
+      "type": "noun",
+      "meaning": "sound or pictures that someone saved"
+    },
+    "reply": [
+      {
+        "type": "verb",
+        "meaning": "to answer"
+      },
+      {
+        "type": "noun",
+        "meaning": "an answer"
+      }
+    ],
+    "report": {
+      "type": "verb",
+      "meaning": "to tell people about news or about something that happened"
+    },
+    "reporter": {
+      "type": "noun",
+      "meaning": "a person who tells the news on TV or in a newspaper"
+    },
+    "respond": {
+      "type": "verb",
+      "meaning": "to answer"
+    },
+    "response": {
+      "type": "noun",
+      "meaning": "an answer"
+    },
+    "review": [
+      {
+        "type": "noun",
+        "meaning": "a text that says if a book or a movie is good"
+      },
+      {
+        "type": "verb",
+        "meaning": "to say what you think about a book or a movie"
+      }
+    ],
+    "ring": [
+      {
+        "type": "verb",
+        "meaning": "to make the sound of a telephone"
+      },
+      {
+        "type": "noun",
+        "meaning": "the sound that a telephone makes",
+        "for": [
+          "13"
+        ]
+      },
+      {
+        "type": "noun",
+        "meaning": "a circle shape, or a round thing that you wear on a finger",
+        "for": [
+          "14"
+        ]
+      }
+    ],
+    "screen": {
+      "type": "noun",
+      "meaning": "the part of a TV, a phone or a computer where you see things"
+    },
+    "search": [
+      {
+        "type": "verb",
+        "meaning": "to look for something"
+      },
+      {
+        "type": "noun",
+        "meaning": "when you look for something"
+      }
+    ],
+    "series": {
+      "type": "noun",
+      "meaning": "several things of the same kind, like TV programs about the same people"
+    },
+    "site": {
+      "type": "noun",
+      "meaning": "a group of pages on the internet"
+    },
+    "smartphone": {
+      "type": "noun",
+      "meaning": "a phone that can use the internet and apps"
+    },
+    "stamp": {
+      "type": "noun",
+      "meaning": "a small piece of paper that you put on a letter before you mail it"
+    },
+    "system": {
+      "type": "noun",
+      "meaning": "a group of things or rules that work together"
+    },
+    "tablet": {
+      "type": "noun",
+      "meaning": "a small, thin computer that you hold in your hands"
+    },
+    "talk": {
+      "type": "noun",
+      "meaning": "when one person speaks to a group about a subject"
+    },
+    "technology": {
+      "type": "noun",
+      "meaning": "new machines and the science that people use to make them"
+    },
+    "text": {
+      "type": "verb",
+      "meaning": "to send a written message with a phone"
+    },
+    "user": {
+      "type": "noun",
+      "meaning": "a person who uses something"
+    },
+    "web": {
+      "type": "noun",
+      "meaning": "the part of the internet with pages of words and pictures"
+    },
+    "ability": {
+      "type": "noun",
+      "meaning": "being able to do something"
+    },
+    "advantage": {
+      "type": "noun",
+      "meaning": "something that helps you do better than others"
+    },
+    "affect": {
+      "type": "verb",
+      "meaning": "to change someone or something"
+    },
+    "ah": {
+      "type": "exclamation",
+      "meaning": "a word that you say when you understand or are surprised"
+    },
+    "alternative": {
+      "type": "noun",
+      "meaning": "a different thing that you can choose"
+    },
+    "appear": {
+      "type": "verb",
+      "meaning": "to start to be seen"
+    },
+    "average": [
+      {
+        "type": "adjective",
+        "meaning": "usual, or in the middle"
+      },
+      {
+        "type": "noun",
+        "meaning": "the number in the middle of a group of numbers"
+      }
+    ],
+    "avoid": {
+      "type": "verb",
+      "meaning": "to stay away from something"
+    },
+    "awful": {
+      "type": "adjective",
+      "meaning": "very bad"
+    },
+    "based": {
+      "type": "adjective",
+      "meaning": "using something as its start"
+    },
+    "belong": {
+      "type": "verb",
+      "meaning": "to be someone's thing"
+    },
+    "benefit": {
+      "type": "noun",
+      "meaning": "a good thing that you get from something"
+    },
+    "brilliant": {
+      "type": "adjective",
+      "meaning": "very good or very smart"
+    },
+    "careful": {
+      "type": "adjective",
+      "meaning": "thinking about what you do, so nothing bad happens"
+    },
+    "case": {
+      "type": "noun",
+      "meaning": "a problem or a situation that someone works on"
+    },
+    "cause": [
+      {
+        "type": "verb",
+        "meaning": "to make something happen"
+      },
+      {
+        "type": "noun",
+        "meaning": "the reason why something happens"
+      }
+    ],
+    "certain": {
+      "type": "adjective",
+      "meaning": "very sure"
+    },
+    "chance": {
+      "type": "noun",
+      "meaning": "when something can happen"
+    },
+    "choice": {
+      "type": "noun",
+      "meaning": "when you can choose, or the thing that you choose"
+    },
+    "circle": [
+      {
+        "type": "noun",
+        "meaning": "a round shape"
+      },
+      {
+        "type": "verb",
+        "meaning": "to draw a round line around something"
+      }
+    ],
+    "clear": {
+      "type": "adjective",
+      "meaning": "easy to understand or see"
+    },
+    "condition": {
+      "type": "noun",
+      "meaning": "how good or bad something is"
+    },
+    "consider": {
+      "type": "verb",
+      "meaning": "to think about something carefully"
+    },
+    "contain": {
+      "type": "verb",
+      "meaning": "to have something inside"
+    },
+    "control": [
+      {
+        "type": "verb",
+        "meaning": "to make someone or something do what you want"
+      },
+      {
+        "type": "noun",
+        "meaning": "the power to make someone or something do what you want"
+      }
+    ],
+    "cover": {
+      "type": "verb",
+      "meaning": "to put something over a thing"
+    },
+    "decision": {
+      "type": "noun",
+      "meaning": "what you choose after you think"
+    },
+    "depend": {
+      "type": "verb",
+      "meaning": "to need someone or something"
+    },
+    "develop": {
+      "type": "verb",
+      "meaning": "to grow or change into something bigger or better"
+    },
+    "disagree": {
+      "type": "verb",
+      "meaning": "to think that someone is not right"
+    },
+    "disappear": {
+      "type": "verb",
+      "meaning": "to go away, so that people can't see it"
+    },
+    "discover": {
+      "type": "verb",
+      "meaning": "to find something for the first time"
+    },
+    "discovery": {
+      "type": "noun",
+      "meaning": "when someone finds something for the first time"
+    },
+    "discussion": {
+      "type": "noun",
+      "meaning": "when people talk about a subject"
+    },
+    "dream": [
+      {
+        "type": "noun",
+        "meaning": "what you see in your head when you sleep"
+      },
+      {
+        "type": "verb",
+        "meaning": "to see things in your head when you sleep"
+      }
+    ],
+    "drop": {
+      "type": "verb",
+      "meaning": "to let something fall"
+    },
+    "effect": {
+      "type": "noun",
+      "meaning": "a change that happens because of something"
+    },
+    "enormous": {
+      "type": "adjective",
+      "meaning": "very, very big"
+    },
+    "exact": {
+      "type": "adjective",
+      "meaning": "completely right, to the smallest detail"
+    },
+    "excellent": {
+      "type": "adjective",
+      "meaning": "very, very good"
+    },
+    "exist": {
+      "type": "verb",
+      "meaning": "to be real"
+    },
+    "express": {
+      "type": "verb",
+      "meaning": "to show a feeling or an idea with words"
+    },
+    "expression": {
+      "type": "noun",
+      "meaning": "the look on your face, or words that you use"
+    },
+    "extreme": {
+      "type": "adjective",
+      "meaning": "much more than usual"
+    },
+    "fair": {
+      "type": "adjective",
+      "meaning": "right and the same for everyone"
+    },
+    "figure": {
+      "type": "noun",
+      "meaning": "a number"
+    },
+    "focus": [
+      {
+        "type": "verb",
+        "meaning": "to give all your attention to something"
+      },
+      {
+        "type": "noun",
+        "meaning": "the thing that gets the most attention"
+      }
+    ],
+    "following": {
+      "type": "adjective",
+      "meaning": "that comes next"
+    },
+    "future": {
+      "type": "adjective",
+      "meaning": "that will happen later"
+    },
+    "gap": {
+      "type": "noun",
+      "meaning": "an empty space between two things"
+    },
+    "general": {
+      "type": "adjective",
+      "meaning": "about most things or people"
+    },
+    "god": {
+      "type": "noun",
+      "meaning": "a being that some people believe in and that has great power"
+    },
+    "good": {
+      "type": "noun",
+      "meaning": "what is right and helps people"
+    },
+    "hope": {
+      "type": "noun",
+      "meaning": "the feeling that something good can happen"
+    },
+    "huge": {
+      "type": "adjective",
+      "meaning": "very, very big"
+    },
+    "ideal": {
+      "type": "adjective",
+      "meaning": "the best possible"
+    },
+    "impossible": {
+      "type": "adjective",
+      "meaning": "that nobody can do"
+    },
+    "increase": [
+      {
+        "type": "verb",
+        "meaning": "to become bigger, or to make something bigger"
+      },
+      {
+        "type": "noun",
+        "meaning": "when something becomes bigger"
+      }
+    ],
+    "incredible": {
+      "type": "adjective",
+      "meaning": "very hard to believe"
+    },
+    "introduction": {
+      "type": "noun",
+      "meaning": "the first part of a book or a talk"
+    },
+    "involve": {
+      "type": "verb",
+      "meaning": "to have something as a part"
+    },
+    "last": {
+      "type": "verb",
+      "meaning": "to go on for a time"
+    },
+    "likely": {
+      "type": "adjective",
+      "meaning": "that will probably happen"
+    },
+    "low": [
+      {
+        "type": "adjective",
+        "meaning": "close to the ground"
+      },
+      {
+        "type": "adverb",
+        "meaning": "close to the ground"
+      }
+    ],
+    "major": {
+      "type": "adjective",
+      "meaning": "very important or big"
+    },
+    "matter": [
+      {
+        "type": "verb",
+        "meaning": "to be important"
+      },
+      {
+        "type": "noun",
+        "meaning": "a subject or a problem"
+      }
+    ],
+    "mind": [
+      {
+        "type": "verb",
+        "meaning": "to not like something, or to feel that it is a problem"
+      },
+      {
+        "type": "noun",
+        "meaning": "the part of you that thinks"
+      }
+    ],
+    "missing": {
+      "type": "adjective",
+      "meaning": "not there, when it should be there"
+    },
+    "necessary": {
+      "type": "adjective",
+      "meaning": "that you really need"
+    },
+    "need": {
+      "type": "noun",
+      "meaning": "when you must have something"
+    },
+    "option": {
+      "type": "noun",
+      "meaning": "something that you can choose"
+    },
+    "original": {
+      "type": "adjective",
+      "meaning": "the first one, not a copy"
+    },
+    "own": {
+      "type": "verb",
+      "meaning": "to have something that is yours"
+    },
+    "particular": {
+      "type": "adjective",
+      "meaning": "one special thing, not just any"
+    },
+    "permission": {
+      "type": "noun",
+      "meaning": "when someone says that you can do something"
+    },
+    "position": {
+      "type": "noun",
+      "meaning": "the place where someone or something is"
+    },
+    "possession": {
+      "type": "noun",
+      "meaning": "a thing that you have"
+    },
+    "possibility": {
+      "type": "noun",
+      "meaning": "something that can happen"
+    },
+    "prevent": {
+      "type": "verb",
+      "meaning": "to stop something before it happens"
+    },
+    "promise": [
+      {
+        "type": "verb",
+        "meaning": "to say that you will really do something"
+      },
+      {
+        "type": "noun",
+        "meaning": "when you say that you will really do something"
+      }
+    ],
+    "provide": {
+      "type": "verb",
+      "meaning": "to give people what they need"
+    },
+    "raise": {
+      "type": "verb",
+      "meaning": "to move something to a higher place"
+    },
+    "react": {
+      "type": "verb",
+      "meaning": "to do or say something because of what happened"
+    },
+    "recommend": {
+      "type": "verb",
+      "meaning": "to say that something is good"
+    },
+    "refuse": {
+      "type": "verb",
+      "meaning": "to say no to something"
+    },
+    "remove": {
+      "type": "verb",
+      "meaning": "to take something away"
+    },
+    "replace": {
+      "type": "verb",
+      "meaning": "to put a new thing or person where the old one was"
+    },
+    "request": {
+      "type": "noun",
+      "meaning": "when you ask for something in a polite way"
+    },
+    "safe": {
+      "type": "adjective",
+      "meaning": "away from danger"
+    },
+    "secret": [
+      {
+        "type": "adjective",
+        "meaning": "that other people must not know"
+      },
+      {
+        "type": "noun",
+        "meaning": "something that you don't tell other people"
+      }
+    ],
+    "sense": {
+      "type": "noun",
+      "meaning": "a good reason or meaning, or one of the ways that you see, hear or feel"
+    },
+    "separate": {
+      "type": "adjective",
+      "meaning": "not together"
+    },
+    "shape": {
+      "type": "noun",
+      "meaning": "the form of a thing, like a square or a circle"
+    },
+    "simple": {
+      "type": "adjective",
+      "meaning": "easy to understand or do"
+    },
+    "society": {
+      "type": "noun",
+      "meaning": "all the people who live together in a country"
+    },
+    "sort": {
+      "type": "noun",
+      "meaning": "a kind or type"
+    },
+    "specific": {
+      "type": "adjective",
+      "meaning": "clear and exact"
+    },
+    "step": {
+      "type": "noun",
+      "meaning": "one movement of your foot when you walk"
+    },
+    "strange": {
+      "type": "adjective",
+      "meaning": "not usual, and hard to understand"
+    },
+    "suggestion": {
+      "type": "noun",
+      "meaning": "an idea that you give to others"
+    },
+    "support": [
+      {
+        "type": "verb",
+        "meaning": "to help someone and agree with them"
+      },
+      {
+        "type": "noun",
+        "meaning": "help that you give to someone"
+      }
+    ],
+    "surprising": {
+      "type": "adjective",
+      "meaning": "that you did not think would happen"
+    },
+    "tradition": {
+      "type": "noun",
+      "meaning": "something that people do in the same way for many years"
+    },
+    "traditional": {
+      "type": "adjective",
+      "meaning": "done in the same way for many years"
+    },
+    "trouble": {
+      "type": "noun",
+      "meaning": "problems or difficult things"
+    },
+    "unusual": {
+      "type": "adjective",
+      "meaning": "that does not happen often"
+    },
+    "use": {
+      "type": "noun",
+      "meaning": "what you can do with a thing"
+    },
+    "variety": {
+      "type": "noun",
+      "meaning": "many different kinds"
+    },
+    "view": {
+      "type": "noun",
+      "meaning": "what you think about something, or what you can see from a place"
+    },
+    "whole": {
+      "type": "adjective",
+      "meaning": "complete, with every part"
+    },
+    "wow": {
+      "type": "exclamation",
+      "meaning": "a word that you say when something is very good or surprising"
     }
   }
 });

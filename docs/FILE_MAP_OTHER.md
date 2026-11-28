@@ -193,6 +193,7 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 | `.gitignore/tools/questions/blueprint_check.py` | checks a theme's blueprint before any sentence is written (`--file <blueprint> --level A2 [--detail]`) |
 | `.gitignore/tools/questions/blueprint_check_selftest.py` | 31 cases for `blueprint_check.py`, in one process (`RESULT: 31 passed, 0 failed`) |
 | `.gitignore/tools/questions/make_draft_kit.ps1` | writes `draft_kit_<LEVEL>.md` from the `ORG_<LEVEL>_WORDS.md` files (`-Level A2`) |
+| `.gitignore/tools/questions/pick_options.py` | chooses the wrong options of one theme from hand-vetted candidates (`<N> [--write] [--view]`); lists what it cannot fill |
 | `.gitignore/tools/questions/draft_check.py` | ONE command for the whole draft check of a theme (owner), one PASS / FAIL line per stage and a verdict |
 | `.gitignore/tools/questions/test_draft_check.py` | regression test: `draft_check.py` reports what the single tools report, for every draft theme |
 | `.gitignore/tools/questions/build_theme_file.ps1` | builds the game data file of ONE vocabulary theme from its four draft files (dry run with `-OutDir`, `-Apply` writes) |

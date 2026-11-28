@@ -241,6 +241,7 @@ The tools run in Python (standard library only, always `python -I`). Never copy 
 | Self-tests of the check | `python -I .gitignore/tools/test_check_questions.py` | run after any change to the script |
 | Table of a theme, wrong options | `python -I .gitignore/tools/questions/blueprint_solve.py --level A2 --theme "<name>"` | vocabulary themes only |
 | Check that table | `python -I .gitignore/tools/questions/blueprint_check.py --file <blueprint file> --level A2` | vocabulary themes only |
+| Choose wrong options from vetted candidates | `python -I .gitignore/tools/questions/pick_options.py <N> --level A2 [--write]` (`--view` prints the questions) | repeat limits and closeness at once; lists what it cannot fill |
 | Closeness of wrong options | `python -I .gitignore/tools/questions/option_check.py --theme <N> --level A2 --detail` (or `--file <draft>`) | needs rows in `option_settings.txt` |
 | Repetition inside a theme | `python -I .gitignore/tools/questions/repetition_report.py --files a.json b.json` (`--draft <N>`, `--theme <N>`: A1 only) | no option = one line per written theme (A1 only); A2 and higher: `--files` or `draft_check.py` |
 | Repetition of every theme / a fix proposal | `repetition_overview.py [--limit 4]`, `repetition_propose.py --theme <N> --limit 4` | the proposal and its applying script `repetition_fix.ps1` are A1 only; the proposal only writes a sheet |

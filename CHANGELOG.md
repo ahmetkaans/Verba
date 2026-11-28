@@ -4,7 +4,10 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-28
 
-### A2 themes 9 and 10: Travel and Transport, Places and Directions
+### A2 themes 11 to 14: Weather, Free Time, Media, Opinions
+Added 437 A2 questions in 64 quizzes with their word meanings, and listed the recordings in the audio index; A2 stays locked and the new quizzes have not been played in a browser. The unused pop-up entry for expect was removed, the multiple-meanings test snapshot was frozen again with the owner's approval because the glossary grew, and the docs name the new tool that picks wrong options.
+
+### A2 themes 9 and 10: Travel and Transport, Places and Directions (`eb6a761`)
 Added 212 A2 questions in 32 quizzes and the word meanings for both themes; A2 stays locked and the new quizzes have not been played in a browser. The question check now allows flat when it is the tested adjective, and two saved test outputs were frozen again with the owner's approval (the readable-file header and the A2 multiple-meanings report, which grew with the glossary).
 
 ### Changelog commit ID (documentation only)

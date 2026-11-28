@@ -36,6 +36,10 @@ Everything not listed here is still lorem ipsum. Every Multiple Choice, Fill in 
 | A2 | 8 | Work and Careers | 108 | 3-3-3-3 |
 | A2 | 9 | Travel and Transport | 104 | 2-2-2-2 |
 | A2 | 10 | Places and Directions | 108 | 3-3-3-3 |
+| A2 | 11 | Weather, Nature and Environment | 105 | 2-2-2-3 |
+| A2 | 12 | Free Time and Entertainment | 112 | 4-4-4-4 |
+| A2 | 13 | Media, Technology and Communication | 108 | 3-3-3-3 |
+| A2 | 14 | Opinions, Ideas and Experiences | 112 | 4-4-4-4 |
 
 - The 15 A2 theme names are in `TOPICS_BY_SECTION['A2|vocabulary']`.
 - A word shared by two themes of a level keeps one glossary entry. The five words A2 Shopping and Money shares with Food and Cooking keep their Food meanings.
