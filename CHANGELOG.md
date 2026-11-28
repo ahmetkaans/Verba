@@ -4,7 +4,10 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-29
 
-### Check that Matching explanations use all four words
+### Natural writing rule and four rewritten Matching explanations
+A new rule asks that every written text read like something a person would say, and four forced A1 and A2 Matching explanations were rewritten. The docs also describe unattended bulk drafting and the review packet's new explanation pass.
+
+### Check that Matching explanations use all four words (`877b450`)
 A new question check (43, an error) requires a Matching explanation to use all four words of its question; six A1 and A2 explanations that did not were rewritten. Two golden outputs were rebaselined for it, with the owner's yes, and two docs now name the word lists only as the 3000 and 5000 word lists.
 
 ## 2026-11-28

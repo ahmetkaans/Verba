@@ -195,6 +195,8 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 | `.gitignore/tools/questions/make_draft_kit.ps1` | writes `draft_kit_<LEVEL>.md` from the `ORG_<LEVEL>_WORDS.md` files (`-Level A2`) |
 | `.gitignore/tools/questions/build_org_words.py` | builds `ORG_<LEVEL>_WORDS.md` from the raw list, an assignment file and a template; stops on any gap or double; `--prove <ORG file>` rebuilds an existing one |
 | `.gitignore/tools/questions/pick_options.py` | chooses the wrong options of one theme from hand-vetted candidates (`<N> [--write] [--view]`); lists what it cannot fill |
+| `.gitignore/tools/questions/bulk.py` | unattended bulk drafting of vocabulary themes, any level (`run`, `capacity`, `build`, `pick`, `check`, `recheck`, `view`, `fix`, `packet`) |
+| `.gitignore/tools/questions/test_bulk.py` | self-tests of `bulk.py` on a made-up theme in a temporary folder |
 | `.gitignore/tools/questions/draft_check.py` | ONE command for the whole draft check of a theme (owner), one PASS / FAIL line per stage and a verdict |
 | `.gitignore/tools/questions/test_draft_check.py` | regression test: `draft_check.py` reports what the single tools report, for every draft theme |
 | `.gitignore/tools/questions/build_theme_file.ps1` | builds the game data file of ONE vocabulary theme from its four draft files (dry run with `-OutDir`, `-Apply` writes) |
@@ -248,6 +250,7 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 - `make_readable.py`: the `.md` is byte for byte that of the frozen original (word types in the by-word table are sorted in both); the `.json` has the same content.
 - It is also imported by `draft_check.py`. Grammar drafts show "Correct or Incorrect" with Yes / No, the pop-up of `<Prefix>_popup.json`, and no glossary line.
 - `review_sheet.py`: for vocabulary the sheet, prompt, planted questions' places, score text and exit code are those of the frozen original.
+- `--packet` goes further (not in the original): the SENSE pass and one more planted question (`docs/ADDING_QUESTIONS.md`, "Helper review").
 - Grammar drafts have their own rubric and planted questions (written for "To be"; a new topic needs its own) and show the Matching instruction and `accept`.
 - They add the writer's notes `<Prefix>_review.txt` (rival forms, mistake list, acceptable forms) and the pop-up (findings `P | ...`).
 - `blind_sheet.ps1`: `<Prefix>_BLIND.md` (questions and options shuffled, no answers or explanations, reader instructions) and `<Prefix>_BLIND_KEY.json` (writer only).

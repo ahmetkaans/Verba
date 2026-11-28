@@ -137,6 +137,7 @@ If a script is the only way:
 | `The two word rules (owner)` | `docs/QUESTION_METHOD.md` | wrong options and word levels at A2 and higher |
 | `Level settings` | `docs/QUESTION_METHOD.md` | sentence length, grammar words, closeness numbers |
 | `Steps (one theme per fresh window; the owner opens it)` | `docs/QUESTION_METHOD.md` | the order of work on a theme |
+| `Unattended bulk runs (owner)` | `docs/QUESTION_METHOD.md` | drafting several themes in one run |
 | `Dual working principle (owner; AGENTS.md rules 15 and 16)` | `docs/QUESTION_METHOD.md` | a change that touches code and teaching |
 | `What each step prevents (A1 mistakes)` | `docs/QUESTION_METHOD.md` | why a step exists |
 | `Workflow: draft → review → write (AGENTS.md rule 9)` | `docs/QUESTION_WORKFLOW.md` | drafting, reviewing and writing |

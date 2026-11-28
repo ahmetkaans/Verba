@@ -131,13 +131,13 @@ Object.assign(GAME_DATA.questions, {
       {"left": "pilot", "right": "the person at the front of a plane who flies it"},
       {"left": "book", "right": "to get your ticket before the day you travel"},
       {"left": "parking", "right": "a place where you can leave your car"}
-    ], "explanation": "You can book a ticket for a ship or a plane online. The pilot flies the plane. If you drive to the airport, you need parking." },
+    ], "explanation": "We want to book a trip by plane and ship. We leave our car in the airport parking, and the pilot flies us away." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "motorcycle", "right": "you ride it, and it has two wheels and an engine"},
       {"left": "subway", "right": "city trains that go below the streets"},
       {"left": "seat", "right": "you sit on it in a bus or on a plane"},
       {"left": "lost", "right": "not knowing which way to go"}
-    ], "explanation": "In a new city, you can get lost on a motorcycle. Take the subway and find a seat instead." }
+    ], "explanation": "I got lost on my motorcycle in the new city. The next day, I took the subway and found a seat." }
   ],
   "A2|vocabulary|9|match|medium": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [

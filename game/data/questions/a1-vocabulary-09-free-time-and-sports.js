@@ -195,7 +195,7 @@ Object.assign(GAME_DATA.questions, {
       { "left": "reading", "right": "what you do with a book, in bed or on a bus" },
       { "left": "singer", "right": "a person who sings for other people as a job" },
       { "left": "hobby", "right": "the word for things like swimming, dancing or cooking that you like to do in your free time" }
-    ], "explanation": "You can join a club at school. Reading a book on the bus is nice, and a singer sings for other people. Swimming, dancing and cooking are hobbies." },
+    ], "explanation": "Anna joins a club at school for her hobby, reading. Her friend there is a singer." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "dancing", "right": "what people do at a party when the music is on" },
       { "left": "pool", "right": "a place where you can swim, at a hotel or at a gym" },

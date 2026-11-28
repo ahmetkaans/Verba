@@ -208,6 +208,11 @@ Owner decisions. A word already has 2 or 3 tests in its difficulty, in different
   - Which ones each level allows is in "Level settings". None at A1: an absolute beginner may not know *noun* or *verb*. Quoted word endings such as "-teen" are fine at A1.
   - The "Words in this game" pop-up keeps its small word type labels at every level, including A1, because they show which meaning is used.
 - **Names**: a small, international set of first names (e.g. Anna, Tom, Ali, Maria, Ken) and well-known cities (e.g. London, Paris, Tokyo, New York), so names never distract from the tested word.
+- **Say it like a person** (owner; every sentence, explanation and meaning, any level). No script can check this.
+  - One believable scene or a clear contrast: each part follows from the part before it. Never a sentence made only to hold words.
+  - If the words do not fit one scene, choose another scene or a list of things that belong together (Sunday jobs), not unrelated halves.
+  - Read every new or changed text again on its own, as spoken words, before reporting it done. A passing check is not a reading.
+  - Never write many texts in one go and run only the checks: write a few, read them back, then go on.
 - **Matching explanations use all four words** (owner; check 43, an ERROR), each in its tested meaning.
 - **Matching explanations are synthesized** (owner): never copy the four meanings as "X means ...; Y means ...".
   Tie the 4 words together in 2 or 3 natural sentences (a shared scene or a contrast), in fresh wording, not the text of the `right` column.
@@ -344,6 +349,22 @@ Three working rules (owner):
    - **Natural collocations (owner):** also check that the answer sits in a natural English pairing (*measure height*, *lose weight*, *take care of*), never an awkward one like *a big height*; read the finished sentence aloud as a native speaker would.
 7. **Helper review**, once per theme (`docs/ADDING_QUESTIONS.md`, "Helper review"); verify every finding; report kept and rejected.
 8. **Owner's review.** Write into `game/` only after the owner's go-ahead; then the whole-bank check, `set_versions.py --check`, the browser load.
+
+## Unattended bulk runs (owner)
+
+Bulk drafting of several vocabulary themes runs without stops. The owner acts only at the end: gets ALL the packets together for another AI, and answers the collected questions.
+Tool: `python -I .gitignore/tools/questions/bulk.py <command> --level <LEVEL> <N> ...` (commands and source format: the top of the file).
+
+1. Plans approved (or approved in advance) before the run. `capacity` runs first: a short word type borrows words of other themes by itself.
+   List the borrowed words for the owner, and read each one for a second right answer.
+2. Batches of 3 or 4 themes. `run` rechecks every waiting draft first and last, so a new rule or veto shows on older drafts.
+3. Each Matching line of the source carries its own four words and its explanation.
+4. Read all four question types (`view`), then write one note per quiz in `<Prefix>_audit.md`: `read mc easy: ...` (16 lines).
+   `packet` builds nothing without all 16. A note proves only that it was written: read before writing it.
+5. Self-check after the first theme of a run: a fault in 3 or more questions is traced to the tool or the instructions and fixed before the next theme.
+6. Never wait for the owner: after 3 failed fix rounds on one question, log it for the owner and go on (rule 18).
+7. After `pick` or any edit the JSON files are the source. Review fixes go through `fix --edits`; no new one-off scripts.
+8. End: give the owner every packet together, plus the borrowed words and open questions. Then stop.
 
 ## Dual working principle (owner; AGENTS.md rules 15 and 16)
 

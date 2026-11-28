@@ -164,6 +164,8 @@ A grammar topic differs (number of options, bank, Matching instruction): `docs/Q
 ## Helper review (drafts of a new theme, and written themes; owner)
 One helper agent reads one sheet file and returns only findings. It is the one allowed use of a helper agent (owner).
 **Bulk runs (owner, 2026-11-28): an external review packet replaces the internal helper** (`review_sheet.py --packet <file>`; the owner pastes it into another AI and brings the reply back for `--score`).
+A packet adds an explanation pass (**SENSE**: would a person say it?) with its own 40 lines, and a fourth planted question, a senseless
+explanation. `--score` says NOT TRUSTED FOR EXPLANATIONS when it is not reported as SENSE (owner, 2026-11-29). The internal sheet is unchanged.
 Never read the questions in this chat. `review_sheet.py` does the rest (its header is the full usage).
 
 1. **Make the sheet:** `--draft <Prefix>_ALL.json [--draft-glossary <Prefix>_glossary.json] --out-dir <scratchpad folder>` for a new theme, or `--theme <N>` for a written one. It writes:

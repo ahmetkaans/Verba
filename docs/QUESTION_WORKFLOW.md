@@ -43,7 +43,7 @@ The eight points (all come from real mistakes):
 4. **Harder words:** does the clue use a word the student may not know yet at this level or difficulty (a clue word harder than the tested word)?
 5. **Numbers:** could a digit look like another answer? (A house number 25 next to the word *age*.)
 6. **Grammar giveaway:** does an article (*a / an*), a singular or plural, or *is / are* leave only one option that fits? And is the **correct** sentence grammatical (*a piece of paper*, not *a paper*; *some bread*, not *a bread*)?
-7. **Explanations and glossary meanings:** no grammar above the level (passive, *so … that*, *must be* for guessing, conditionals; a defining *who* clause is fine). No meaning that is too narrow (*family* is not only "a mother, a father and their children").
+7. **Explanations and glossary meanings:** would a person say it (`docs/QUESTION_METHOD.md`, "Say it like a person")? no grammar above the level (passive, *so … that*, *must be* for guessing, conditionals; a defining *who* clause is fine). No meaning that is too narrow (*family* is not only "a mother, a father and their children").
 8. **Repeated frames:** the same ending ("He is very ___") or opening in many questions of a quiz.
 
 The audit comes before the owner sees the draft. It does not replace the review (step 4).
