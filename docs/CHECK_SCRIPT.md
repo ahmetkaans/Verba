@@ -85,7 +85,7 @@ Checks 16 and 19 are done by a reader, and 27 was removed.
 |---|---|---|
 | A. Structure | 1 | valid quiz key |
 | | 2 | question count, and the plan's Matching count |
-| | 3 | required fields (a `target` must be a form of the answer) |
+| | 3 | required fields (a `target` must be a form of the answer; a list note in brackets, as in "bank (river)", is not part of the word, also in checks 11, 12 and 25) |
 | | 4 | shapes, and the optional `accept` list of a Fill question |
 | | 5 | True or False 4 / 4 |
 | | 6 | explanation 1–3 sentences |
@@ -102,7 +102,7 @@ Checks 16 and 19 are done by a reader, and 27 was removed.
 | | 17 | no duplicate or near-duplicate questions |
 | E. Variety | 18 | at most 2 questions start with the same two words |
 | | 20 | a name or city in at most 2 questions per quiz (*Anna's* counts as *Anna*) |
-| | 21 | each sentence at most about 12 words at A1 and 15 at A2 (`$MAX_WORDS`; a prompt may have several sentences; B1 to C1 when the owner decides) |
+| | 21 | each sentence at most about 12 words at A1, 15 at A2 and 18 at B1 (`$MAX_WORDS`; a prompt may have several sentences; B2 and C1 when the owner decides) |
 | | 22 | no sentence reused in another quiz of the theme. It compares the words only: a Multiple Choice prompt and a Fill sentence that differ only in blank, spacing or punctuation are the same |
 | E2. Balance (owner) | 25 | coverage: once all 4 quizzes of a difficulty exist, the most tested word is tested at most `$COVERAGE_MAX_GAP` (1) time more than the least tested (warning) |
 | | 26 | in one Multiple Choice or Fill quiz no word is a wrong option in more than `$MAX_WRONG_PER_QUIZ` (3) questions, and no two questions have exactly the same options (warning) |

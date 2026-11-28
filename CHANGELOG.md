@@ -4,7 +4,10 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-28
 
-### B1 word file listed and IT told apart from it (documentation only)
+### B1 theme names and level settings
+The 18 B1 vocabulary theme names are in the game; B1 stays locked and has no questions yet. The docs record the B1 sentence length, grammar and closeness numbers, and two check rules: a list note in brackets is not part of the word, and a question never asks for more close words than it has wrong options.
+
+### B1 word file listed and IT told apart from it (documentation only) (`0a7f283`)
 The file map lists the private B1 word file, with its 18 themes, and the script that builds it. The check guide says that only IT in capitals counts as the B1 word, not the pronoun it.
 
 ### External review packets for bulk runs (documentation only)

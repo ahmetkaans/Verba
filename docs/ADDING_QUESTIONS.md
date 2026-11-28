@@ -157,7 +157,7 @@ A grammar topic differs (number of options, bank, Matching instruction): `docs/Q
    - the plan, and the names list in `docs/DESIGN_STATUS.md` (`docs/FILE_MAP.md`, row "A vocabulary theme");
    - "Written so far" under `docs/QUESTION_BANK.md`, "Content (questions)".
 
-   The theme's name is already in `TOPICS_BY_SECTION` (`js/topics.js`; the A1 and A2 vocabulary names exist): look, and add one only for a brand-new topic.
+   The theme's name is already in `TOPICS_BY_SECTION` (`js/topics.js`; the A1, A2 and B1 vocabulary names exist): look, and add one only for a brand-new topic.
    Then `powershell -ExecutionPolicy Bypass -File .gitignore/tools/check_filemap.ps1` (must say OK).
 9. **Commit** only when asked, with a `CHANGELOG.md` entry (AGENTS.md rule 7).
 

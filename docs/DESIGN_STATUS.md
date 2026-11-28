@@ -337,6 +337,14 @@ Sports; Body and Health; Nature and Animals; Travel and the World; Jobs and Tech
 Personality and Relationships; Daily Life and Habits; Home and Household; Food and Cooking; Shopping and Money; Clothes and Appearance; Health and Body; School and Learning; Work and Careers; Travel
 and Transport; Places and Directions; Weather, Nature and Environment; Free Time and Entertainment; Media, Technology and Communication; Opinions, Ideas and Experiences.
 
+### B1 Vocabulary themes
+
+18, in this order; stored in `TOPICS_BY_SECTION['B1|vocabulary']`; names approved by the owner:
+
+Personality and Feelings; Relationships and Life Events; Home and Cooking; Shopping and Money; Clothes and Appearance; Health and Body; School and Learning; Work and Business; Travel and Places;
+Nature and Environment; Sport and Free Time; Arts and Entertainment; Media and Technology; Crime, Safety and Conflict; Society, Politics and Beliefs; Opinions and Communication; Describing Things;
+Ideas, Facts and Change.
+
 ### A1 Grammar topics
 
 21, in this order; stored in `TOPICS_BY_SECTION['A1|grammar']`:

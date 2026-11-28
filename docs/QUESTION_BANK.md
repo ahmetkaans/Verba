@@ -41,7 +41,7 @@ Everything not listed here is still lorem ipsum. Every Multiple Choice, Fill in 
 | A2 | 13 | Media, Technology and Communication | 108 | 3-3-3-3 |
 | A2 | 14 | Opinions, Ideas and Experiences | 112 | 4-4-4-4 |
 
-- The 15 A2 theme names are in `TOPICS_BY_SECTION['A2|vocabulary']`.
+- The 15 A2 theme names are in `TOPICS_BY_SECTION['A2|vocabulary']`, and the 18 B1 theme names in `TOPICS_BY_SECTION['B1|vocabulary']` (no B1 questions are in the game yet).
 - A word shared by two themes of a level keeps one glossary entry. The five words A2 Shopping and Money shares with Food and Cooking keep their Food meanings.
 - A1 School and Classroom has glossary meanings for 45 of its plan's words: the hardest ones were left out on purpose (owner).
 
@@ -252,6 +252,7 @@ It reads two private files in `.gitignore/plans/questions/`:
 - "-ed / -ing" pair questions are skipped (the pair is the point).
 - **A level with no rows in the settings file stops the tool; the numbers of another level are never used.** The owner decides the rows of B1 to C1 when each level starts (at C1 even Easy may need tight options). Make the groups finer at B2 and C1 (e.g. near-synonyms with different shades).
 - From A2 on there is no "a weak option is fine" fallback.
+- A question never asks for more close words than it has wrong options: a Fill bank of 3 asks for 2 at most (owner).
 - **Limits:** a script cannot prove that a sentence has exactly one right answer; it only finds where the closeness is wrong and where a `must:` pair sits. A reader still checks every tight option (`docs/QUESTION_WORKFLOW.md`, "Review checklist").
 - The groups are the assistant's draft that the owner skims once per theme.
 - No meaning is judged. `repetition_propose.py` picks new words; it will be given the same groups when the owner approves.

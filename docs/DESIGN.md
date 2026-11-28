@@ -290,5 +290,5 @@ For dialogue questions (`questionNodes()` in `js/core.js`, `.speaker` in `css/qu
 
 ## Open design work
 
-- Topic names for B1–C1 (still lorem placeholders; A2 is named).
+- Topic names for B2–C1, and B1 grammar (still lorem placeholders; A2 and B1 vocabulary are named).
 - Illustrations or icons for topics / question types (if wanted).
