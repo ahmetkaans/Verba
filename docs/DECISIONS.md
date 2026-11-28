@@ -52,7 +52,7 @@ Owner; `js/dev-lock.js`, `CONFIG.LOCKED_LEVELS`, `CONFIG.LOCKED_PARTS`, `CONFIG.
 - **A curtain against casual players, not security:** the game is plain files, so anyone who opens the developer tools can read the code and the scrambled password (and a short password is easy to guess from its scramble). Real protection would need the levels left out of the public site.
 - Not built: a "developer mode is on" note after unlocking (it was in the mock-up).
 
-### History
+### History decisions
 - Every finished real play is recorded with its results-page numbers and the missed questions (owner).
 - At most 500 plays, the oldest dropped first. Every play counts.
 - A quit quiz is not recorded (for now).

@@ -85,7 +85,7 @@ Checks 36 and 37 are for vocabulary quizzes only.
   - A topic with too few realistic mistakes for four options uses fewer options, never an unlikely one.
   - A reader checks "Realistic mistakes only"; no script can.
 
-##### Question types
+##### Grammar question types
 
 - **All four in every topic.**
 - **Multiple Choice:** 2 or 3 options only where no fair fourth exists.

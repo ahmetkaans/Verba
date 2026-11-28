@@ -4,7 +4,10 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-28
 
-### Tidy code comments, search noise and tool notes
+### Rename two repeated doc headings (documentation only)
+Two heading names were used in two documents each, so a section could not be printed by name. The history list in the decisions doc is now called History decisions, and the grammar method's list is now Grammar question types. The commit ID of the previous entry was also added.
+
+### Tidy code comments, search noise and tool notes (`eb55a1f`)
 Code comments now point to the docs that hold each topic and name the current tools, an unused text was removed and one old fallback sentence in the page was updated; the questions, meanings and the way the game behaves are unchanged. A new .ignore file keeps old history out of searches, and the README and file map describe the faster tests and repaired tools.
 
 ## 2026-11-27
