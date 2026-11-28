@@ -193,6 +193,7 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 | `.gitignore/tools/questions/blueprint_check.py` | checks a theme's blueprint before any sentence is written (`--file <blueprint> --level A2 [--detail]`) |
 | `.gitignore/tools/questions/blueprint_check_selftest.py` | 31 cases for `blueprint_check.py`, in one process (`RESULT: 31 passed, 0 failed`) |
 | `.gitignore/tools/questions/make_draft_kit.ps1` | writes `draft_kit_<LEVEL>.md` from the `ORG_<LEVEL>_WORDS.md` files (`-Level A2`) |
+| `.gitignore/tools/questions/build_org_words.py` | builds `ORG_<LEVEL>_WORDS.md` from the raw list, an assignment file and a template; stops on any gap or double; `--prove <ORG file>` rebuilds an existing one |
 | `.gitignore/tools/questions/pick_options.py` | chooses the wrong options of one theme from hand-vetted candidates (`<N> [--write] [--view]`); lists what it cannot fill |
 | `.gitignore/tools/questions/draft_check.py` | ONE command for the whole draft check of a theme (owner), one PASS / FAIL line per stage and a verdict |
 | `.gitignore/tools/questions/test_draft_check.py` | regression test: `draft_check.py` reports what the single tools report, for every draft theme |
@@ -294,9 +295,10 @@ The Python question tools are ports of PowerShell scripts. The originals are ret
 |---|---|
 | `.gitignore/words/ORG_A1_WORDS.md` | A1 word lists, about 40,000 characters: read only the theme or topic you need |
 | `.gitignore/words/ORG_A2_WORDS.md` | the new A2 words only, organized like `ORG_A1_WORDS.md`: read only the theme or topic you need |
+| `.gitignore/words/ORG_B1_WORDS.md` | the new B1 words only, organized the same way (18 themes): read only the theme or topic you need |
 | `.gitignore/words/A1_WORDS.md` | the original A1 list, never changed, almost never read |
 | `.gitignore/words/A2_WORDS.md` | the A2 list (871 entries: only words and word types new at A2) |
-| `.gitignore/words/B1_WORDS.md` | the B1 list (809 entries new at B1); no organized B1 file yet |
+| `.gitignore/words/B1_WORDS.md` | the B1 list (809 entries new at B1), the source of `ORG_B1_WORDS.md` |
 | `.gitignore/words/B2_WORDS.md` | the B2 list (1,430 entries new at B2); no organized B2 file yet |
 | `.gitignore/words/C1_WORDS.md` | the C1 list (1,310 entries new at C1); no organized C1 file yet |
 | `.gitignore/words/GRAMMAR_LIST.md` | CEFR grammar points per level and the Grammar topics (not described elsewhere) |
@@ -310,6 +312,7 @@ The Python question tools are ports of PowerShell scripts. The originals are ret
 - `ORG_A2_WORDS.md`: 15 vocabulary themes (approved by the owner, now in `topics.js`), the 24 grammar topics of `GRAMMAR_LIST.md`, "Both" words.
 - It also has a "Watch out" list and the full A2 word-type list. `check_questions.py --show-level A2` says OK.
 - B1: from the Oxford 3000, plus the one B1 word of the Oxford 5000, *specialize*. B1 questions may also use all A1 and A2 words.
+- `ORG_B1_WORDS.md`: 18 vocabulary themes (owner, 2026-11-28; not in `topics.js` yet), built by `build_org_words.py`; its assignment, template and audit notes are in `.gitignore/drafts/words/`.
 - B2: from the B2 entries of the Oxford 3000 and 5000. C1: from the C1 entries of the Oxford 5000; its column 3 is always "-".
 - Each level may also use all lower-level words.
 

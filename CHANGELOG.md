@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-28
 
+### B1 word file listed and IT told apart from it (documentation only)
+The file map lists the private B1 word file, with its 18 themes, and the script that builds it. The check guide says that only IT in capitals counts as the B1 word, not the pronoun it.
+
 ### External review packets for bulk runs (documentation only)
 The question recipe now says that a bulk run makes review packets for another AI instead of starting a helper agent. The file list names the new packet option of the review sheet tool.
 

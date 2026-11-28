@@ -212,6 +212,7 @@ Every level (owner). Vocabulary quizzes are unchanged. A grammar question's `tar
 #### How words are read
 
 - **Inflected words:** a word is read both as written and as a form of another word (*thanks* = the noun / exclamation, or *thank* + s). Check 13 passes an option if any reading has the answer's word type.
+- **IT** (information technology, B1) is not the pronoun *it*: only *IT* written in capitals counts as that word (`$_CAPITAL_RE`; findings show it as `it-abbr`). Capitals do not matter for any other word.
 - Curly and straight apostrophes are the same (*o’clock* = *o'clock*). A typed answer *oclock* also counts for *o'clock* (Fill; `docs/QUESTION_TYPES.md`, "Typed Fill in the Blanks").
 - A word written the same in two categories (*like*: "like (similar)" is Grammar, "like (find sb/sth pleasant)" is Both) counts as both, so check 8 accepts it in either.
 - **Digits** (the rules: `docs/QUESTION_BANK.md`, "A1 word lists"): a number in digits is one word for the script (`12`, `3rd`, `10:30`, `1,000`, `555-0123`).
