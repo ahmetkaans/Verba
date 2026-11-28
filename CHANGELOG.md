@@ -2,6 +2,11 @@
 
 What changed in Verba, in plain language. The newest change is at the top. Every commit adds one entry here: its date, a short title and two or three sentences about what was added or changed. The code in brackets is the commit's ID on GitHub, so you can open that exact version.
 
+## 2026-11-29
+
+### Reword the word list sources in the README (documentation only)
+Four README rows that describe the private word files now name the lists only as the 3000 and 5000 word lists. The game itself did not change.
+
 ## 2026-11-25
 
 ### Lock the A1 Grammar part behind the developer password
