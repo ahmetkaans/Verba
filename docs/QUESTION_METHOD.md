@@ -208,6 +208,8 @@ Owner decisions. A word already has 2 or 3 tests in its difficulty, in different
   - Which ones each level allows is in "Level settings". None at A1: an absolute beginner may not know *noun* or *verb*. Quoted word endings such as "-teen" are fine at A1.
   - The "Words in this game" pop-up keeps its small word type labels at every level, including A1, because they show which meaning is used.
 - **Names**: a small, international set of first names (e.g. Anna, Tom, Ali, Maria, Ken) and well-known cities (e.g. London, Paris, Tokyo, New York), so names never distract from the tested word.
+- **Matching explanations are synthesized** (owner): never copy the four meanings as "X means ...; Y means ...".
+  Tie the 4 words together in 2 or 3 natural sentences (a shared scene or a contrast), in fresh wording, not the text of the `right` column.
 
 #### Checking a quiz
 
@@ -319,6 +321,9 @@ Three working rules (owner):
    - A row marked `## FILLER` has an unrelated option (allowed at Easy and Medium) and needs your eye first. Rows you fixed by hand can be kept with `--pin <file>` while the rest is solved again.
    - Run `blueprint_check.py` on the result (closeness, level share, repeated wrong options; command in "The tools").
    - **Quick semantic scan (about 1 minute):** the script does not judge meaning, so read every row and ask whether a natural clue can rule out each close option; swap a doubtful option now, while it is only a table row. Free-slot options at Easy and Medium are often unrelated lower-level words, and words with a second meaning, like *present* or *light*, need a look.
+   - **Varied openers (owner):** for each `mc`, `fill` and `tf` quiz, assign a sentence opener or mood to each of the 8 rows before drafting: a question, an imperative, *I / we / you*, a time or place phrase, a named person, a short dialogue. Write it as a note at the end of the row (`## opener: question`; `blueprint_check.py` ignores the note).
+   - `tf` rows use statement-style openers only (owner): a bare question or command cannot be judged true or false.
+   - Never start 3 or more questions of the same 8-question quiz with the same word or the same [Article + Noun] pattern.
    - Fix the table, not the sentences.
 4. **Sentences**, one question type at a time, with a new scene for each word in each type.
    - **Distinct contexts across modes (owner):** when the same target word is tested in both Multiple Choice and Fill in the Blanks, the two items use different settings, actors and sentence frames. Never the same opening clause or the same scenario for one word in two modes (for example "The shop has a large ___ of ..." in both).

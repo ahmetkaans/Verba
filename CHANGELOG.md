@@ -4,7 +4,10 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-28
 
-### Rename two repeated doc headings (documentation only)
+### Two question writing rules (documentation only)
+Added varied sentence openers per quiz, with statement-style openers for True or False, and synthesized Matching explanations. The rules are in the question lessons, method and workflow docs; no script checks them.
+
+### Rename two repeated doc headings (documentation only) (`2348db7`)
 Two heading names were used in two documents each, so a section could not be printed by name. The history list in the decisions doc is now called History decisions, and the grammar method's list is now Grammar question types. The commit ID of the previous entry was also added.
 
 ### Tidy code comments, search noise and tool notes (`eb55a1f`)
