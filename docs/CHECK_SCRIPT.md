@@ -197,6 +197,16 @@ Warnings (owner; `docs/QUESTION_METHOD.md`, "Steps", 3, and "Explanations and na
 - **41:** in one Multiple Choice, Fill or True or False quiz, `$SAME_OPENER_MIN` (3) or more questions start with the same word, or start with an article (*a / an / the* + a word, whatever the word). A sentence that starts with the blank is not counted. It does not judge the mood (question, imperative and so on): a reader does.
 - **42:** vocabulary Matching quizzes only. The explanation holds the whole `right` text of a pair, or says *means* `$COPIED_MEANS_MIN` (2) or more times. It cannot see a meaning copied with a word changed: a reader does.
 
+#### Check 43: all the words in a Matching explanation
+
+ERROR (owner); vocabulary Matching quizzes only, every level. The explanation uses all four words of its own question. A missing word means the explanation does not teach it, or belongs to another question.
+
+- A simple form counts: plural, *-s*, *-ed*, *-ing*, *-er*, *-est*, the listed irregular forms, and *leaf / leaves*.
+- Another word does not count (*read* for the noun *reading*; *retired* for *retire* when the question tests both).
+- A phrase needs all its parts in order, with up to 2 words between them (*put her coat on*). A list note in brackets is not part of the word.
+- It cannot see the sense: a reader checks that the word is used in its tested meaning.
+- If a real form is not recognized, use the base form in the sentence. Do not weaken the check.
+
 #### Grammar quizzes: checks 4, 12, 14, 23 and 26
 
 Every level (owner). Vocabulary quizzes are unchanged. A grammar question's `target` is the tested form (*am*, *is*, *are*).

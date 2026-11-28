@@ -145,7 +145,7 @@ Object.assign(GAME_DATA.questions, {
       { "left": "hungry", "right": "you need food" },
       { "left": "sad", "right": "how you feel when something bad happens" },
       { "left": "welcome", "right": "you say it when someone comes to your home", "type": "exclamation" }
-    ], "explanation": "\"Hey\" gets a friend to look at you. Hungry people need food, and we say \"welcome\" to people who come to our home." },
+    ], "explanation": "\"Hey\" gets a friend to look at you. Hungry people need food, and sad people need a friend. We say \"welcome\" to people at our home." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "yeah", "right": "\"yes\" when you talk to friends" },
       { "left": "oh", "right": "you say it before \"no!\" when you hear bad news" },
@@ -173,7 +173,7 @@ Object.assign(GAME_DATA.questions, {
       { "left": "exciting", "right": "it makes people feel excited" },
       { "left": "believe", "right": "to think that someone's words are true" },
       { "left": "miss", "right": "to feel sad because a person is far away" }
-    ], "explanation": "\"-ing\" words describe the thing: a boring lesson makes people bored. We believe true words, and we miss people who are far away." },
+    ], "explanation": "\"-ing\" words describe the thing: a boring lesson makes people bored, and an exciting game makes them excited. We believe true words, and we miss people who are far away." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "interesting", "right": "a book like this makes you want to read more" },
       { "left": "hope", "right": "to want a good result, for example in a test" },

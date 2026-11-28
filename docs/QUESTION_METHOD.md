@@ -208,6 +208,7 @@ Owner decisions. A word already has 2 or 3 tests in its difficulty, in different
   - Which ones each level allows is in "Level settings". None at A1: an absolute beginner may not know *noun* or *verb*. Quoted word endings such as "-teen" are fine at A1.
   - The "Words in this game" pop-up keeps its small word type labels at every level, including A1, because they show which meaning is used.
 - **Names**: a small, international set of first names (e.g. Anna, Tom, Ali, Maria, Ken) and well-known cities (e.g. London, Paris, Tokyo, New York), so names never distract from the tested word.
+- **Matching explanations use all four words** (owner; check 43, an ERROR), each in its tested meaning.
 - **Matching explanations are synthesized** (owner): never copy the four meanings as "X means ...; Y means ...".
   Tie the 4 words together in 2 or 3 natural sentences (a shared scene or a contrast), in fresh wording, not the text of the `right` column.
 

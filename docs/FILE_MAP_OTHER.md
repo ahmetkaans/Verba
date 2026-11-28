@@ -308,12 +308,12 @@ The Python question tools are ports of PowerShell scripts. The originals are ret
 | `.gitignore/drafts/` | private, never committed: question drafts, generators, proposals, mock-ups |
 
 **Word lists**
-- A2: made from the Oxford 3000 in the style of `A1_WORDS.md`. A2 questions may also use all A1 words.
+- A2: made from the 3000 word list in the style of `A1_WORDS.md`. A2 questions may also use all A1 words.
 - `ORG_A2_WORDS.md`: 15 vocabulary themes (approved by the owner, now in `topics.js`), the 24 grammar topics of `GRAMMAR_LIST.md`, "Both" words.
 - It also has a "Watch out" list and the full A2 word-type list. `check_questions.py --show-level A2` says OK.
-- B1: from the Oxford 3000, plus the one B1 word of the Oxford 5000, *specialize*. B1 questions may also use all A1 and A2 words.
+- B1: from the 3000 word list, plus the one B1 word of the 5000 word list, *specialize*. B1 questions may also use all A1 and A2 words.
 - `ORG_B1_WORDS.md`: 18 vocabulary themes (owner, 2026-11-28; not in `topics.js` yet), built by `build_org_words.py`; its assignment, template and audit notes are in `.gitignore/drafts/words/`.
-- B2: from the B2 entries of the Oxford 3000 and 5000. C1: from the C1 entries of the Oxford 5000; its column 3 is always "-".
+- B2: from the B2 entries of the 3000 and 5000 word lists. C1: from the C1 entries of the 5000 word list; its column 3 is always "-".
 - Each level may also use all lower-level words.
 
 **Exceptions file**
