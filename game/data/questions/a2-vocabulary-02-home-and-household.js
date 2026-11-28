@@ -82,7 +82,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "fill", "before": "Be careful! There is a toy on the top", "after": "and someone may fall.", "answer": "stair", "bank": ["stair", "door", "hall", "roof"], "explanation": "A stair is one step of the stairs. A toy on a stair can make people fall."},
     {"type": "fill", "before": "That shop sells", "after": "goods, like lamps, radios and fans.", "answer": "electrical", "bank": ["electrical", "comfortable", "empty", "wooden"], "explanation": "Electrical means working with electricity. Lamps and radios are electrical things."},
     {"type": "fill", "before": "Put the milk back in the", "after": ", or it will go bad.", "answer": "refrigerator", "bank": ["refrigerator", "knife", "stove", "lamp"], "explanation": "A refrigerator keeps food cold. Milk stays good there."},
-    {"type": "fill", "before": "Dad does the", "after": "every Saturday, and Mom does the shopping.", "answer": "washing", "bank": ["washing", "towel", "sheet", "soap"], "explanation": "The washing is the clothes that you clean in water. Dad does it on Saturdays."},
+    {"type": "fill", "before": "Your jeans are very dirty. They need", "after": ".", "answer": "washing", "bank": ["washing", "furniture", "electricity", "garbage"], "explanation": "Dirty clothes need washing. We clean them with water and soap."},
     {"type": "fill", "before": "The lights went out because there was no", "after": "in the house.", "answer": "electricity", "bank": ["electricity", "furniture", "refrigerator", "oven"], "explanation": "Electricity is the power that makes lights work. Without it, the lights go out."}
   ],
   "A2|vocabulary|2|tf|easy": [
@@ -122,7 +122,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "tf", "prompt": "A stair is a kind of room in a house.", "answer": false, "target": "stair", "explanation": "False. A stair is one step of the stairs. A room is a different thing."},
     {"type": "tf", "prompt": "A radio is an electrical machine.", "answer": true, "target": "electrical", "explanation": "True. Electrical means using electricity. A radio needs electricity to work."},
     {"type": "tf", "prompt": "You use a refrigerator to make food hot.", "answer": false, "target": "refrigerator", "explanation": "False. A refrigerator keeps food cold. You use an oven or a stove to make food hot."},
-    {"type": "tf", "prompt": "Dirty shirts and socks that you want to clean are your washing.", "answer": true, "target": "washing", "explanation": "True. The washing is the clothes that you need to clean in water."},
+    {"type": "tf", "prompt": "When your clothes are dirty, they need washing.", "answer": true, "target": "washing", "explanation": "True. Washing makes dirty clothes clean."},
     {"type": "tf", "prompt": "Electricity is a hard material, like metal and wood.", "answer": false, "target": "electricity", "explanation": "False. Electricity is power, not a material. You cannot hold it in your hand."}
   ],
   "A2|vocabulary|2|match|easy": [
@@ -172,8 +172,8 @@ Object.assign(GAME_DATA.questions, {
       {"left": "oven", "right": "a hot box in the kitchen where you cook a cake"},
       {"left": "electric", "right": "working with power from the wall", "type": "adjective"},
       {"left": "poster", "right": "a big picture that you put on a wall"},
-      {"left": "washing", "right": "dirty shirts and socks that you will clean in water"}
-    ], "explanation": "An oven cooks a cake. Electric things work with power. A poster is a big picture, and the washing is dirty clothes." },
+      {"left": "washing", "right": "what dirty clothes need, with water and soap"}
+    ], "explanation": "An oven cooks a cake. Electric things work with power. A poster is a big picture, and washing makes dirty clothes clean." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "stove", "right": "the hot top of the kitchen machine where you put your soup"},
       {"left": "furniture", "right": "tables, chairs and beds in a house"},

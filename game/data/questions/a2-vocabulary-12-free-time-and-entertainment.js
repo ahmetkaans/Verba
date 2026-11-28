@@ -27,7 +27,7 @@ Object.assign(GAME_DATA.questions, {
   ],
   "A2|vocabulary|12|mc|hard": [
     {"type": "mc", "prompt": "She wants to ___ in a play at the theater one day.", "options": ["act", "collect", "photograph", "sail"], "targetType": "verb", "explanation": "To act is to play a part in a play or a movie."},
-    {"type": "mc", "prompt": "The singer climbed up onto the ___ of the theater and started to sing.", "options": ["stage", "ending", "field", "scene"], "explanation": "The stage is the high place where singers and actors stand."},
+    {"type": "mc", "prompt": "The singer climbed up onto the ___ of the theater and started to sing.", "options": ["stage", "ending", "field", "scene"], "explanation": "The stage is where singers and actors stand in a theater."},
     {"type": "mc", "prompt": "A famous actor will ___ in this new movie as a police officer.", "options": ["star", "compete", "hike", "jump"], "targetType": "verb", "explanation": "To star in a movie is to have the main part."},
     {"type": "mc", "prompt": "He saved a child from a fire, and now people call him a ___.", "options": ["hero", "director", "musician", "runner"], "explanation": "A hero does something great to help others."},
     {"type": "mc", "prompt": "Our school has a singing ___ every year, and the best singer wins.", "options": ["competition", "goal", "holiday", "race"], "explanation": "In a competition, people try to win."},
@@ -191,7 +191,7 @@ Object.assign(GAME_DATA.questions, {
       {"left": "instrument", "right": "a piano or a guitar, for example"}
     ], "explanation": "In my favorite scene, one character takes an old instrument and starts to perform for the whole village." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "stage", "right": "the high floor where actors stand in a theater"},
+      {"left": "stage", "right": "actors stand on it and act in a theater"},
       {"left": "audience", "right": "the people who watch a show"},
       {"left": "comedy", "right": "a funny movie or play"},
       {"left": "rock", "right": "loud music with electric guitars", "type": "noun"}

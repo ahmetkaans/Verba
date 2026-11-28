@@ -268,7 +268,7 @@ Object.assign(GAME_DATA.glossary, {
     "trash": {"type": "noun", "meaning": "things that you do not want and throw away"},
     "uniform": {"type": "noun", "meaning": "the same clothes that all people in a school or a job wear"},
     "upstairs": {"type": "adjective", "meaning": "on the higher floor of a house"},
-    "washing": {"type": "noun", "meaning": "clothes that you need to wash or that you have washed"},
+    "washing": {"type": "noun", "meaning": "the job of making clothes clean with water"},
     "weight": {"type": "noun", "meaning": "how heavy something is"},
     "wide": {"type": "adjective", "meaning": "big from one side to the other, not narrow"},
     "wood": {"type": "noun", "meaning": "the hard material that comes from a tree"},
@@ -1863,7 +1863,7 @@ Object.assign(GAME_DATA.glossary, {
     },
     "fun": {
       "type": "adjective",
-      "meaning": "that you enjoy"
+      "meaning": "making you have a good time"
     },
     "goal": {
       "type": "noun",
@@ -2035,7 +2035,7 @@ Object.assign(GAME_DATA.glossary, {
     },
     "stage": {
       "type": "noun",
-      "meaning": "the high floor where actors or singers stand in a theater"
+      "meaning": "the part of a theater where actors or singers stand to perform"
     },
     "star": {
       "type": "verb",
