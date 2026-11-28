@@ -4,7 +4,10 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-28
 
-### Two question writing rules (documentation only)
+### Two question writing checks (documentation only)
+The private question check now warns about repeated sentence openers (check 41) and copied Matching explanations (check 42). Its 26 frozen expected outputs were saved again for the new warnings, and the two rules in the lessons were shortened without changing their meaning.
+
+### Two question writing rules (documentation only) (`359f0d2`)
 Added varied sentence openers per quiz, with statement-style openers for True or False, and synthesized Matching explanations. The rules are in the question lessons, method and workflow docs; no script checks them.
 
 ### Rename two repeated doc headings (documentation only) (`2348db7`)
