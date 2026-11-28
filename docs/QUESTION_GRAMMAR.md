@@ -64,8 +64,11 @@ Checks 36 and 37 are for vocabulary quizzes only.
   - `target` = the tested form. One form is the target of at most 4 of 8 questions (Matching not counted).
   - A form may come back in a new sentence with a different subject and setting (a "recast": good).
   - The same sentence frame with one word swapped is not allowed.
+  - Vary the clue structure (owner): one time word, or one [Pronoun + be + noun] frame, appears at most twice in a quiz.
+  - Openers (owner): plan them and read them down as in `docs/QUESTION_METHOD.md`, "Steps", 3 and 4.
   - No glossary.
 - **Explanations (A1):** concrete, about the pattern, no heavy grammar words.
+- **Matching explanations** (owner): tie the pairs together in natural sentences, never list them one by one (`docs/QUESTION_METHOD.md`, "Explanations and names").
 
 ##### Right and wrong answers
 

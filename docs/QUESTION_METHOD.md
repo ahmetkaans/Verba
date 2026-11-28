@@ -328,6 +328,7 @@ Three working rules (owner):
 4. **Sentences**, one question type at a time, with a new scene for each word in each type.
    - **Distinct contexts across modes (owner):** when the same target word is tested in both Multiple Choice and Fill in the Blanks, the two items use different settings, actors and sentence frames. Never the same opening clause or the same scenario for one word in two modes (for example "The shop has a large ___ of ..." in both).
    - Before the self-audit, list every word with its items of all types side by side and compare their openings.
+   - **Read down the openers (owner):** after drafting each `mc`, `fill` or `tf` file, read the first two words of all 8 prompts of each quiz from top to bottom. Rewrite any repeated pattern before moving on.
    - Run the check script after every file (`check_brief.py`), small Edit calls only.
 5. **Repetition and closeness checks** on the finished files (`repetition_report.py`, `option_check.py`; commands in "The tools"). Fix what they report before the audit, because a fix changes options the audit must read.
 6. **Self-audit**, one full pass: for every wrong option the best argument that it could also be right (a quoted option, not "looks fine"); every sentence read twice, once for a bad reading.

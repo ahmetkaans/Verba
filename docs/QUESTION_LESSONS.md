@@ -24,6 +24,6 @@ Written after A2 themes 0 and 1. Each lesson names the mistake it prevents.
    (a) **Mix the sentence moods inside each quiz.** Do not write eight plain statements like "The X is very ___" in a row. Mix statements with everyday questions ("Can you ...?", "Why is ...?"), polite imperatives ("Check ...", "Put ...", "Don't forget ...") and varied subjects (*I, we, you*, names, everyday places). In Fill the blank can sit in a question or a command too.
    (b) **Go easy on the colon shortcut.** A "Clause: explanation" sentence is allowed at most once or twice per quiz. Otherwise use *because, so, when, if*, or two short natural sentences.
    (c) **True or False, Easy: situations, not templates.** Avoid bare dictionary or category sentences ("X is a kind of Y", "X is a [color] Y"). At least half of the `tf|easy` items are grounded in a simple everyday action or situation (what someone does, where something is, what happens).
-   (d) **Varied openers per quiz (owner).** Before drafting, give each of the 8 blueprint rows of an `mc`, `fill` or `tf` quiz an opener or mood: question, imperative, *I / we / you*, time or place, named person, short dialogue (`tf`: statement style only). Never start 3 or more of the 8 with the same word or [Article + Noun] pattern.
-   (e) **Synthesized Matching explanations (owner).** Never copy the meanings as "X means ...; Y means ...". Tie the 4 words together in 2 or 3 natural sentences (a scene or a contrast), not the text of the `right` column.
-   How to check yourself: after writing a type file, read its 8 prompts in a row; if they all start and end alike, change some before the next type.
+   (d) **Varied openers (owner):** `docs/QUESTION_METHOD.md`, "Steps", 3.
+   (e) **Synthesized Matching explanations (owner):** `docs/QUESTION_METHOD.md`, "Explanations and names".
+   How to check yourself: `docs/QUESTION_METHOD.md`, "Steps", 4.

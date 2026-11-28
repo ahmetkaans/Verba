@@ -47,6 +47,7 @@ What to read for each kind of task: AGENTS.md, "What to read (and what not)".
 9. **Draft, validate, review, then write.** Don't add questions (or explanations, glossary meanings or target-word plans) to the files right after you write them.
    - Write the draft in a draft file in `.gitignore/drafts/`, run the check script on it (`docs/CHECK_SCRIPT.md`, "Check script") and fix what it reports.
    - Show the owner a readable draft and remind the owner to ask you to review it against `docs/QUESTION_WORKFLOW.md`, "Review checklist".
+   - The quality bar is the textbook tier of rule 15.
    - The review is done by reading, item by item, with a quote as evidence for every hard item; a script result is evidence, never approval.
    - Change the files only after that review and the owner's go-ahead. The steps are in `docs/QUESTION_WORKFLOW.md`, "Workflow: draft → review → write".
    - For new question work at any level (A2 to C1, and new A1 work), the order of the steps, the level rule and the level settings are in `docs/QUESTION_METHOD.md`; grammar topics are in `docs/QUESTION_GRAMMAR.md` (owner).
@@ -56,6 +57,12 @@ What to read for each kind of task: AGENTS.md, "What to read (and what not)".
     - **Root cause first (owner).** When a script fails, a check catches an error, or a step costs extra effort, find the cause before patching. A small, needed fix of that cause is made and reported (rule 17).
     - A backward-compatible guard that stops the whole class of error (a new check plus a self-test (rule 13), a tightened rule, a structural guard) is proposed, and waits for the owner's go-ahead.
     - Never weaken a check, a cap or a CEFR ceiling to make something pass.
+    - **Guard what you touch (owner; with rule 16).** When you create or change a file (code, docs, data, private tools), check the parts you touch:
+      - they stay modular and in the folder layout of rule 16(a), repeat no fact and stay within the line, section and file limits (`doc_check.py`);
+      - they hardcode no level or theme count and add no context-token bloat or search noise.
+    - Flag also: `game/data/` near 1 MB (`docs/ROADMAP.md`, "Later, not planned yet: splitting the file"), and a game change that affects the Turkish strings in `game/js/texts.js`.
+    - Flag also a change to phone tap targets (`docs/DESIGN.md`, "Layout and tap targets", which lists the allowed smaller buttons).
+    - Leave the rest to the scripts. A tiny, obvious fault in a part you already change: fix and report it (rule 17). Structural, architectural or risky: stop, explain in plain words and ask for the owner's opinion.
     - **Spotted while working (owner).** While reading files the task already needs (no extra exploratory reads), note any stale path or doc, inconsistency, or clear token or speed gain in a short "Spotted while working" note at handoff. Touch nothing outside the active task until the owner approves.
 11. **Change a rule everywhere.** When you change a rule, a decision, a name, a number or any other fact, find every place it appears and change it in all of them:
     - the docs: AGENTS.md, `docs/RULES_FULL.md`, `docs/ADDING_QUESTIONS.md`, README.md, `docs/FILE_MAP*.md`, `docs/GAME_*.md`, `docs/QUESTION_*.md`, `docs/DESIGN*.md`;
@@ -80,8 +87,11 @@ What to read for each kind of task: AGENTS.md, "What to read (and what not)".
 
 ## Rules 15 and 16: two hats and four habits
 15. **Two hats, always.** Work as a software engineer (modular, fast, deterministic, regression-free scripts, code, data and files) and as an experienced EFL teacher (every word split, wrong option, collocation, hint and game mechanic is pedagogical, fair and clear for that CEFR level).
+    - **Textbook tier (owner; with rule 9).** A "passable" sentence or a mechanical template is not enough. Every sentence, wrong option and explanation meets published CEFR coursebook quality:
+      - natural native collocations; varied openers, moods and clue structures; no subtle repetition.
+    - It applies to the items you write or review. Quote each one that falls short, tell the owner, and list them together at the end of the task. No script can prove this.
     - Never sacrifice teaching quality for a quick code hack, and never write fragile or bloated code for a narrow teaching edge case. When they pull apart, say so and ask (owner; `docs/QUESTION_METHOD.md`, "Dual working principle").
-16. **Four habits, in every folder (owner).** They apply to the whole project folder and every subfolder, on top of rule 15.
+16. **Four habits, in every folder (owner).** They apply to the whole project folder and every subfolder, on top of rule 15. The guard of rule 10 applies to all four.
     - **(a) Keep every folder tidy and modular.** The layout (never mix these):
       - `game/` = the production game only (`index.html`, `css/`, `js/`, `data/`, `audio/`); `docs/` = documentation;
       - `.gitignore/` = private, never uploaded: `tools/` (daily tools; `questions/` = question-writing helpers and their tests; `lib/` = helper library), `plans/` (`questions/` plans and word-limit lists, `audio/`), `words/` (word lists and the frequency list), `exports/` (generated copies);

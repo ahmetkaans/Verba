@@ -10,7 +10,7 @@ The order is: draft, self-audit, show a readable draft, review, write.
 ### 1. Draft
 
 - Write the quizzes, with explanations, as draft files in the private folder `.gitignore/drafts/`, never in the game files.
-- **Varied openers (owner):** before drafting, assign in the blueprint a sentence opener or mood to each of the 8 rows of every `mc`, `fill` and `tf` quiz: a question, an imperative, *I / we / you*, a time or place phrase, a named person, a short dialogue. `tf` rows use statement-style openers only (`docs/QUESTION_METHOD.md`, "Steps", 3).
+- **Varied openers (owner):** plan them in the blueprint before drafting (`docs/QUESTION_METHOD.md`, "Steps", 3 and 4).
 - New glossary meanings go in a glossary draft.
 - Run the check script on the drafts (`--draft` and `--draft-glossary`; `docs/CHECK_SCRIPT.md`, "Check script").
 - Fix every error and read every warning, so the owner is not shown mechanical mistakes.
@@ -209,7 +209,7 @@ It also covers the mistakes language models typically make (section 10).
 ### 7. Explanations
 
 - [ ] 1–3 short sentences, at the level, in American English.
-- [ ] **Matching (owner):** 2 or 3 natural sentences that tie the 4 words together (a shared scene or a contrast), in fresh wording. Never the four meanings copied as "X means ...; Y means ...", and never the text of the `right` column.
+- [ ] **Matching (owner):** the explanation is synthesized, not a list of the meanings (`docs/QUESTION_METHOD.md`, "Explanations and names").
 - [ ] They **teach**: say why the answer is right and, when useful, why a tempting wrong option is wrong ("We say 'bye' when we leave; 'hello' is for when we arrive").
 - [ ] For a false statement: give the right fact, not just "No."
 - [ ] They match the question: same word, same meaning, same type; no contradiction with the answer.
@@ -224,7 +224,8 @@ It also covers the mistakes language models typically make (section 10).
 ### 9. The quiz and the theme as a whole
 
 - [ ] The quiz's targets are **exactly the approved plan's**, no word twice in one quiz.
-- [ ] **Variety**: not the same frame again and again ("X says, '___'", "We say ___ when…", "If you…"); at most 2 questions start with the same two words; in an `mc`, `fill` or `tf` quiz, never 3 or more questions start with the same word or the same [Article + Noun] pattern (owner); no sentence reused from another quiz of the theme (also not with only the tested word changed).
+- [ ] **Variety**: not the same frame again and again ("X says, '___'", "We say ___ when…", "If you…"); at most 2 questions start with the same two words; openers vary as in `docs/QUESTION_METHOD.md`, "Steps", 3 (owner);
+  no sentence reused from another quiz of the theme (also not with only the tested word changed).
 - [ ] Sentences are short: at A1 about 12 words per sentence at most (A2: about 15; `docs/QUESTION_METHOD.md`, "Level settings").
 - [ ] Each time a word appears in another question type, the **context is new**. The by-word table of the readable draft puts all the tests of a word side by side, so you can see it.
 - [ ] **A word with several meanings** follows `docs/QUESTION_METHOD.md`, "A word with several meanings":

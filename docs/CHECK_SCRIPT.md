@@ -192,7 +192,7 @@ A warning, because a question that needs a very plain sentence may still be righ
 
 #### Checks 41 and 42: varied openers and Matching explanations
 
-Warnings (owner; lesson 15 d and e of `docs/QUESTION_LESSONS.md`). Every level; quizzes written before 2026-11-28 may show them.
+Warnings (owner; `docs/QUESTION_METHOD.md`, "Steps", 3, and "Explanations and names"). Every level; quizzes written before 2026-11-28 may show them.
 
 - **41:** in one Multiple Choice, Fill or True or False quiz, `$SAME_OPENER_MIN` (3) or more questions start with the same word, or start with an article (*a / an / the* + a word, whatever the word). A sentence that starts with the blank is not counted. It does not judge the mood (question, imperative and so on): a reader does.
 - **42:** vocabulary Matching quizzes only. The explanation holds the whole `right` text of a pair, or says *means* `$COPIED_MEANS_MIN` (2) or more times. It cannot see a meaning copied with a word changed: a reader does.

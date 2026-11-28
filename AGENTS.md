@@ -67,6 +67,7 @@ Rules a script checks fully (12, 13, 16 c, 16 d) are in Appendix A; their number
     - **Root cause first:** when a script fails, a check catches an error or a step costs extra effort, find the cause before patching.
     - Small, needed fix: do and report (rule 17). A new guard (check plus self-test, tighter rule): propose and wait.
     - Never weaken a check, cap or CEFR ceiling to pass.
+    - **Guard what you touch (also rule 16):** check changed parts for modularity, layout, duplicate facts, size limits, hardcoded level/theme counts, token bloat; scripts check the rest. Tiny fix there: do and report (17). Structural or risky: ask first.
     - **Spotted while working:** note stale paths or docs, inconsistencies and clear token or speed gains seen in files the task already needs (no extra reads). Report them in a short note of that name at handoff; touch nothing outside the task until the owner approves.
 11. **Change a rule everywhere.** Grep for every place a rule, name, number or fact appears:
     - AGENTS.md, `docs/RULES_FULL.md`, `docs/ADDING_QUESTIONS.md`, README, `docs/FILE_MAP*.md`, `docs/GAME_*.md`, `docs/QUESTION_*.md`, `docs/DESIGN*.md`;
@@ -86,6 +87,7 @@ Rules a script checks fully (12, 13, 16 c, 16 d) are in Appendix A; their number
 15. **Two hats, always** (owner; `docs/QUESTION_METHOD.md`, "Dual working principle").
     - Software engineer: modular, fast, deterministic, regression-free scripts, code, data and files.
     - Experienced EFL teacher: every word split, wrong option, collocation, hint and game mechanic is pedagogical, fair and clear for that CEFR level.
+    - **Textbook tier (also rule 9):** sentences, wrong options and explanations you write or review match a published CEFR coursebook. Quote any that fall short and tell the owner.
     - Never trade teaching quality for a quick code hack, nor write fragile or bloated code for a narrow teaching edge case. When they pull apart, say so and ask.
 16. **Four habits, in every folder (owner).**
     - (a) **Tidy and modular:** `game/` is production only, `docs/` documentation, `.gitignore/` private (layout: RULES_FULL rule 16). No temp files or `__pycache__` in the tree.
@@ -121,7 +123,7 @@ The script judges: don't re-check by hand; read only the failing lines.
 | 13 | the question check, its guide, `--checks` list and self-tests agree; the real bank's report is compared before and after | `python -I .gitignore/tools/test_check_questions.py`, inside `run_all_tests.py` |
 | 16 (c) | registration, data files, script tags, glossary, recordings, `index.json`, doc paths agree | `python -I .gitignore/tools/sync_check.py` |
 | 16 (d) | zero regressions after any script, data or game-code change | `python -I .gitignore/tools/run_all_tests.py` (`--quick` while working only) |
-| 7 gate | **fast** = whole bank + sync + versions + file map (+ draft check with `--prefix`); **full** = the whole suite; a stage that read nothing fails | `python -I .gitignore/tools/questions/theme_gate.py --tier fast\|full [--prefix <Prefix>]`; **full before every merge to `main`** |
+| 7 gate | **fast** = whole bank + sync + versions + file map (+ draft check with `--prefix`); **full** = the whole suite; a stage that read nothing fails | `python -I .gitignore/tools/questions/theme_gate.py --tier fast\|full [--prefix <Prefix>]` |
 
 ## Reader-only checklist (no script can check these; writer and reviewer read, with a quote as evidence)
 1. **One right answer:** every wrong option argued against, a quote each; `risk_table.py` shows where to look (`docs/QUESTION_METHOD.md` steps 3 and 6).
@@ -139,20 +141,15 @@ The script judges: don't re-check by hand; read only the failing lines.
 - Short view for chat: `python -I .gitignore/tools/questions/check_brief.py --only 'A1|vocabulary|4|'`.
 - Same arguments and exit code as `check_questions.py`; prints the summary, every error, warnings per check and what is new. Full report: `%TEMP%\check_brief_full.txt`.
 - Full report: `python -I .gitignore/tools/check_questions.py [--only ...]` (no option: the whole bank). Options: `docs/CHECK_SCRIPT.md`, "Check script".
-- Self-tests: `python -I .gitignore/tools/test_check_questions.py`.
 
 ### Other tools
 - Changelog entry (rule 7): `python -I .gitignore/tools/changelog_add.py --title "Short title (documentation only)" --body "Two or three plain sentences."`
   - Options `--date YYYY-MM-DD`, `--dry-run`. It writes under the newest date or makes a new date heading. Add the commit ID by hand after the commit.
 - Bank index (counts, line of each quiz, where a word is used): `.gitignore/tools/bank_index.py`.
-- File map: `.gitignore/tools/check_filemap.ps1`. Versions: `python -I .gitignore/tools/set_versions.py --check`.
 
-### New theme drafts (`docs/QUESTION_METHOD.md`, "The tools")
-- Before the plan is approved: `python -I .gitignore/tools/questions/pool_check.py --level A2 --theme "<name>"`.
-- Whole draft check: `python -I .gitignore/tools/questions/draft_check.py --prefix <Prefix>`.
-- Where a second answer is likely: `risk_table.py --prefix <Prefix>`.
+### New theme drafts
+- `pool_check.py`, `draft_check.py`, `risk_table.py`: `docs/QUESTION_METHOD.md`, "The tools".
 
-### Audio (read `AUDIO_GUIDE.md` first)
-- New level words: `.gitignore/audio/piper15/venv/Scripts/python.exe .gitignore/audio/piper15/make_audio.py --level <LEVEL> --stage N --dry-run` (drop `--dry-run` to make them).
-- Takes for a wrong word: `... piper15/make_fixes.py --level <LEVEL> --words a,b`.
+### Audio
+- Making and fixing words: the commands are in `AUDIO_GUIDE.md` (read it first).
 - Copy approved files to the game: `.gitignore/audio/tools/publish_audio.ps1 -DryRun`.
