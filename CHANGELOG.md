@@ -4,7 +4,10 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-28
 
-### 27 A2 word recordings and a tidier audio workflow
+### Changelog commit ID (documentation only)
+Added the commit ID of the A2 recordings entry.
+
+### 27 A2 word recordings and a tidier audio workflow (`ce429c6`)
 Added 26 missing A2 word recordings and replaced the recording of downstairs, so every A2 word in the game now has audio. New recordings are cut from a short carrier sentence for better intonation, and finished audio files now go to the private archive. Also recorded that three small secondary buttons are 40px on purpose.
 
 ### Hygiene and textbook quality rules (documentation only) (`da2c8cb`)
