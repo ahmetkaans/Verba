@@ -92,7 +92,7 @@ Checks 16 and 19 are done by a reader, and 27 was removed.
 | B. Word rules | 7 | every word in the lists, or a normal form, or a name; unknown forms are listed for a hand check |
 | | 8 | tested words only from the quiz's category or Both (a grammar quiz of A2 and higher may also test Vocabulary words), never written in digits |
 | | 9 | exception words only in their own grammar topic |
-| | 10 | no British spellings |
+| | 10 | no British spellings (*flat* is allowed in a question that tests it as the adjective: `targetType`, or the pair's `type` in Matching) |
 | | 24 | an ordinal in digits has the right ending: 1st, 2nd, 3rd, 4th, 11th–13th, 21st |
 | C. Plan match | 11 | targets = the approved plan |
 | | 12 | no target twice in a quiz, and every planned word tested |

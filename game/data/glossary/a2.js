@@ -111,7 +111,22 @@ Object.assign(GAME_DATA.glossary, {
     "fresh": {"type": "adjective", "meaning": "new, not old, like bread that someone made today"},
     "furniture": {"type": "noun", "meaning": "tables, chairs, beds and other big things in a home"},
     "garbage": {"type": "noun", "meaning": "things that you do not want and throw away"},
-    "gas": {"type": "noun", "meaning": "something that burns in a stove to cook food"},
+    "gas": [
+      {
+        "type": "noun",
+        "meaning": "something that burns in a stove to cook food",
+        "for": [
+          "2"
+        ]
+      },
+      {
+        "type": "noun",
+        "meaning": "what you put in a car to make it go",
+        "for": [
+          "9"
+        ]
+      }
+    ],
     "gift": {"type": "noun", "meaning": "something nice that you give to a person"},
     "gold": [
       {"type": "noun", "meaning": "a yellow metal that costs a lot"},
@@ -119,7 +134,22 @@ Object.assign(GAME_DATA.glossary, {
     ],
     "grocery": {"type": "noun", "meaning": "a store that sells food and other things for the home"},
     "guest": {"type": "noun", "meaning": "a person who visits or stays at your home"},
-    "hall": {"type": "noun", "meaning": "the space just inside the front door of a house"},
+    "hall": [
+      {
+        "type": "noun",
+        "meaning": "the space just inside the front door of a house",
+        "for": [
+          "2"
+        ]
+      },
+      {
+        "type": "noun",
+        "meaning": "a big room or building for meetings or concerts",
+        "for": [
+          "10"
+        ]
+      }
+    ],
     "heavy": {"type": "adjective", "meaning": "hard to carry or to pick up because it has a lot of weight"},
     "height": {"type": "noun", "meaning": "how tall or how high something is"},
     "home": {"type": "adjective", "meaning": "of the place where you live, like your town or your team"},
@@ -921,6 +951,498 @@ Object.assign(GAME_DATA.glossary, {
     "working": {
       "type": "adjective",
       "meaning": "to do with your job, for example the days or the hours when you work"
+    },
+    "adventure": {
+      "type": "noun",
+      "meaning": "something new and exciting that you do, sometimes a little dangerous"
+    },
+    "airline": {
+      "type": "noun",
+      "meaning": "a company that takes people to places by plane"
+    },
+    "book": {
+      "type": "verb",
+      "meaning": "to buy a ticket or keep a room before you need it"
+    },
+    "continent": {
+      "type": "noun",
+      "meaning": "one of the very large parts of land in the world, with many countries"
+    },
+    "cross": [
+      {
+        "type": "verb",
+        "meaning": "to go from one side of something to the other"
+      },
+      {
+        "type": "noun",
+        "meaning": "a mark made of two lines, one over the other"
+      }
+    ],
+    "cycle": {
+      "type": "verb",
+      "meaning": "to ride a bicycle"
+    },
+    "direct": {
+      "type": "adjective",
+      "meaning": "going straight to a place, without a stop"
+    },
+    "distance": {
+      "type": "noun",
+      "meaning": "how far it is from one place to another"
+    },
+    "drive": {
+      "type": "noun",
+      "meaning": "a trip in a car"
+    },
+    "driving": {
+      "type": "noun",
+      "meaning": "the act of making a car or a truck go"
+    },
+    "engine": {
+      "type": "noun",
+      "meaning": "the part of a car or a plane that makes it move"
+    },
+    "flying": [
+      {
+        "type": "noun",
+        "meaning": "going from place to place by plane"
+      },
+      {
+        "type": "adjective",
+        "meaning": "able to move through the air"
+      }
+    ],
+    "foreign": {
+      "type": "adjective",
+      "meaning": "from another country"
+    },
+    "gate": [
+      {
+        "type": "noun",
+        "meaning": "the door at an airport where you go to get on your plane",
+        "for": [
+          "9"
+        ]
+      },
+      {
+        "type": "noun",
+        "meaning": "a door in a garden wall or another wall outside",
+        "for": [
+          "10"
+        ]
+      }
+    ],
+    "guide": [
+      {
+        "type": "noun",
+        "meaning": "a person who shows visitors a place and tells them about it"
+      },
+      {
+        "type": "verb",
+        "meaning": "to show someone the way"
+      }
+    ],
+    "holiday": {
+      "type": "noun",
+      "meaning": "a special day when many people do not work or go to school"
+    },
+    "international": {
+      "type": "adjective",
+      "meaning": "to do with two or more countries"
+    },
+    "kilometer": {
+      "type": "noun",
+      "meaning": "a distance of 1,000 meters"
+    },
+    "land": {
+      "type": "verb",
+      "meaning": "to come down to the ground after flying"
+    },
+    "lost": {
+      "type": "adjective",
+      "meaning": "not knowing where you are or how to find the way"
+    },
+    "motorcycle": {
+      "type": "noun",
+      "meaning": "a vehicle with two wheels and an engine"
+    },
+    "overseas": {
+      "type": "adverb",
+      "meaning": "in or to a country across the ocean"
+    },
+    "pack": {
+      "type": "verb",
+      "meaning": "to put clothes and things into a bag before a trip"
+    },
+    "parking": {
+      "type": "noun",
+      "meaning": "a place where you can leave a car"
+    },
+    "passenger": {
+      "type": "noun",
+      "meaning": "a person who travels in a car, bus or plane but does not drive it"
+    },
+    "platform": {
+      "type": "noun",
+      "meaning": "the place in a station where you wait for a train"
+    },
+    "railroad": {
+      "type": "noun",
+      "meaning": "the system of tracks and trains that carries people and things"
+    },
+    "ride": {
+      "type": "noun",
+      "meaning": "a trip on a bike or a horse, or in a car"
+    },
+    "route": {
+      "type": "noun",
+      "meaning": "the way that you go from one place to another"
+    },
+    "seat": {
+      "type": "noun",
+      "meaning": "a place to sit, for example in a bus or a theater"
+    },
+    "ship": {
+      "type": "noun",
+      "meaning": "a very big boat"
+    },
+    "speed": {
+      "type": "noun",
+      "meaning": "how fast something moves"
+    },
+    "stay": {
+      "type": "noun",
+      "meaning": "the time that you spend in a place, such as a hotel"
+    },
+    "subway": {
+      "type": "noun",
+      "meaning": "a train that goes under the ground in a city"
+    },
+    "tour": {
+      "type": "noun",
+      "meaning": "a visit to see many places or the parts of a building"
+    },
+    "tourism": {
+      "type": "noun",
+      "meaning": "the business of giving visitors places to stay and things to do"
+    },
+    "track": {
+      "type": "noun",
+      "meaning": "the two long metal lines that a train moves on"
+    },
+    "transportation": {
+      "type": "noun",
+      "meaning": "ways to move people or things, such as buses and trains"
+    },
+    "traveler": {
+      "type": "noun",
+      "meaning": "a person who is on a trip or often goes on trips"
+    },
+    "underground": [
+      {
+        "type": "adjective",
+        "meaning": "below the ground"
+      },
+      {
+        "type": "adverb",
+        "meaning": "below the ground"
+      }
+    ],
+    "vehicle": {
+      "type": "noun",
+      "meaning": "a machine that takes people or things on roads, such as a car or a truck"
+    },
+    "wheel": {
+      "type": "noun",
+      "meaning": "a round thing that turns and helps a car or a bike move"
+    },
+    "architecture": {
+      "type": "noun",
+      "meaning": "the art of planning buildings, or the way buildings look"
+    },
+    "army": {
+      "type": "noun",
+      "meaning": "a very large group of people who protect their country or fight for it"
+    },
+    "attack": [
+      {
+        "type": "verb",
+        "meaning": "to try to hurt someone or to get a place by fighting"
+      },
+      {
+        "type": "noun",
+        "meaning": "an act of trying to hurt someone or to get a place by fighting"
+      }
+    ],
+    "back": {
+      "type": "adjective",
+      "meaning": "behind, not at the front"
+    },
+    "block": {
+      "type": "noun",
+      "meaning": "the part of a city between one street and the next"
+    },
+    "bottom": [
+      {
+        "type": "noun",
+        "meaning": "the lowest part of something"
+      },
+      {
+        "type": "adjective",
+        "meaning": "in the lowest place"
+      }
+    ],
+    "bridge": {
+      "type": "noun",
+      "meaning": "a thing over a river or a road that you use to cross it"
+    },
+    "church": {
+      "type": "noun",
+      "meaning": "a building where people go to sing and to think about God"
+    },
+    "close": {
+      "type": "adjective",
+      "meaning": "near, not far away"
+    },
+    "closed": {
+      "type": "adjective",
+      "meaning": "not open"
+    },
+    "community": {
+      "type": "noun",
+      "meaning": "all the people who live in one place or share an interest"
+    },
+    "corner": {
+      "type": "noun",
+      "meaning": "the place where two streets, walls or sides meet"
+    },
+    "crime": {
+      "type": "noun",
+      "meaning": "something bad that the law does not allow"
+    },
+    "criminal": {
+      "type": "noun",
+      "meaning": "a person who does something that the law does not allow"
+    },
+    "crowd": {
+      "type": "noun",
+      "meaning": "a very large group of people in one place"
+    },
+    "crowded": {
+      "type": "adjective",
+      "meaning": "full of people"
+    },
+    "direction": {
+      "type": "noun",
+      "meaning": "the way that someone or something goes"
+    },
+    "downtown": [
+      {
+        "type": "adverb",
+        "meaning": "in or to the center of a city"
+      },
+      {
+        "type": "noun",
+        "meaning": "the center of a city"
+      },
+      {
+        "type": "adjective",
+        "meaning": "in the center of a city"
+      }
+    ],
+    "elevator": {
+      "type": "noun",
+      "meaning": "a machine that takes people up and down inside a building"
+    },
+    "fight": [
+      {
+        "type": "verb",
+        "meaning": "to hit someone or to try hard to win against someone"
+      },
+      {
+        "type": "noun",
+        "meaning": "a time when people hit or hurt each other"
+      }
+    ],
+    "flat": {
+      "type": "adjective",
+      "meaning": "level, with no hills or high parts"
+    },
+    "forward": {
+      "type": "adverb",
+      "meaning": "in the direction that is in front of you"
+    },
+    "further": {
+      "type": "adjective",
+      "meaning": "more, or extra"
+    },
+    "gallery": {
+      "type": "noun",
+      "meaning": "a building or room where people look at art"
+    },
+    "government": {
+      "type": "noun",
+      "meaning": "the group of people who control a country"
+    },
+    "gun": {
+      "type": "noun",
+      "meaning": "a thing that soldiers carry and that can kill"
+    },
+    "hole": {
+      "type": "noun",
+      "meaning": "an empty space or an opening in something"
+    },
+    "kill": {
+      "type": "verb",
+      "meaning": "to make a person, an animal or a plant die"
+    },
+    "king": {
+      "type": "noun",
+      "meaning": "a man who is the leader of a country because of his family"
+    },
+    "law": {
+      "type": "noun",
+      "meaning": "a rule that everyone in a country must follow"
+    },
+    "mayor": {
+      "type": "noun",
+      "meaning": "the person who is the leader of a town or city"
+    },
+    "middle": [
+      {
+        "type": "noun",
+        "meaning": "the part that is the same distance from both ends or all sides"
+      },
+      {
+        "type": "adjective",
+        "meaning": "in the center, between two others"
+      }
+    ],
+    "narrow": {
+      "type": "adjective",
+      "meaning": "small from one side to the other"
+    },
+    "national": {
+      "type": "adjective",
+      "meaning": "to do with a whole country"
+    },
+    "noise": {
+      "type": "noun",
+      "meaning": "a loud sound, often one that you do not like"
+    },
+    "noisy": {
+      "type": "adjective",
+      "meaning": "making a lot of loud sound"
+    },
+    "palace": {
+      "type": "noun",
+      "meaning": "a very large house where a king or a queen lives"
+    },
+    "peace": {
+      "type": "noun",
+      "meaning": "a time when there is no war"
+    },
+    "population": {
+      "type": "noun",
+      "meaning": "the number of people who live in a place"
+    },
+    "president": {
+      "type": "noun",
+      "meaning": "the leader of a country or a big organization"
+    },
+    "prison": {
+      "type": "noun",
+      "meaning": "a building where people must stay because they did something against the law"
+    },
+    "public": [
+      {
+        "type": "adjective",
+        "meaning": "for everyone to use, not just for one person"
+      },
+      {
+        "type": "noun",
+        "meaning": "people in general"
+      }
+    ],
+    "queen": {
+      "type": "noun",
+      "meaning": "a woman who is the leader of a country, or the wife of a king"
+    },
+    "region": {
+      "type": "noun",
+      "meaning": "a large part of a country or of the world"
+    },
+    "side": {
+      "type": "noun",
+      "meaning": "one of the left or right parts of something, or one of its outside parts"
+    },
+    "sign": [
+      {
+        "type": "noun",
+        "meaning": "a board with words or pictures that gives information"
+      },
+      {
+        "type": "verb",
+        "meaning": "to write your name on something"
+      }
+    ],
+    "soldier": {
+      "type": "noun",
+      "meaning": "a person who is in an army"
+    },
+    "square": [
+      {
+        "type": "noun",
+        "meaning": "an open place in a town with buildings around it"
+      },
+      {
+        "type": "adjective",
+        "meaning": "having four sides that are the same size"
+      }
+    ],
+    "state": {
+      "type": "noun",
+      "meaning": "one of the parts of a country that has some of its own laws"
+    },
+    "straight": [
+      {
+        "type": "adverb",
+        "meaning": "in one direction, without turning"
+      },
+      {
+        "type": "adjective",
+        "meaning": "not curly and not turning"
+      }
+    ],
+    "thief": {
+      "type": "noun",
+      "meaning": "a person who takes things that are not theirs"
+    },
+    "top": [
+      {
+        "type": "noun",
+        "meaning": "the highest part of something"
+      },
+      {
+        "type": "adjective",
+        "meaning": "in the highest place"
+      }
+    ],
+    "tower": {
+      "type": "noun",
+      "meaning": "a tall, narrow building or part of a building"
+    },
+    "united": {
+      "type": "adjective",
+      "meaning": "joined together as one group"
+    },
+    "village": {
+      "type": "noun",
+      "meaning": "a very small town in the country"
+    },
+    "war": {
+      "type": "noun",
+      "meaning": "a time when countries or groups fight each other"
     }
   }
 });

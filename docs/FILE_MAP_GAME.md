@@ -151,6 +151,8 @@ They are in `game/data/`. The page loads them with script tags, in this order, b
 | `data/questions/a2-vocabulary-06-health-and-body.js` | A2 Vocabulary, theme 6 (Health and Body): 16 quizzes (4 types x 4 difficulties), 104 questions; 43 glossary entries in `data/glossary/a2.js` |
 | `data/questions/a2-vocabulary-07-school-and-learning.js` | A2 Vocabulary, theme 7 (School and Learning): 16 quizzes (4 types x 4 difficulties), 111 questions; 63 glossary entries in `data/glossary/a2.js` |
 | `data/questions/a2-vocabulary-08-work-and-careers.js` | A2 Vocabulary, theme 8 (Work and Careers): 16 quizzes (4 types x 4 difficulties), 108 questions; 52 glossary entries in `data/glossary/a2.js` |
+| `data/questions/a2-vocabulary-09-travel-and-transport.js` | A2 Vocabulary, theme 9 (Travel and Transport): 16 quizzes (4 types x 4 difficulties), 104 questions; 42 glossary entries in `data/glossary/a2.js`, and *gas* has two meanings tagged by theme |
+| `data/questions/a2-vocabulary-10-places-and-directions.js` | A2 Vocabulary, theme 10 (Places and Directions): 16 quizzes (4 types x 4 difficulties), 108 questions; 56 new glossary entries in `data/glossary/a2.js`, and *gate* and *hall* have two meanings tagged by theme |
 | `data/glossary/a1.js` | the word meanings of level A1 (shown in the "Words in this game" pop-up); search a word |
 | `data/glossary/a2.js` | the word meanings of level A2 (*comfortable* has two meanings tagged by theme); same shape as `a1.js`, key `"A2"` |
 | `data/grammar/a1.js` | the grammar pop-ups of level A1, key `"A1\|grammar\|<topic index>"`; empty until a text is approved |
