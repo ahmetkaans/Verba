@@ -338,8 +338,9 @@ The Python question tools are ports of PowerShell scripts. The originals are ret
 | `.gitignore/plans/audio/audio_pronunciation_log.md` | private: every pronunciation problem so far; read before making audio, add every new mistake |
 | `.gitignore/plans/audio/PLAN_audio_words.md` | private: decisions, licence facts and the credit text of the word audio (history; the workflow is in the guide) |
 | `.gitignore/audio/piper15/` | private: the new Piper in `venv/` with our scripts |
-| `.gitignore/audio/tools/publish_audio.ps1` | private: copies the approved recordings from the theme folders to `game/audio/` and rebuilds `index.json` |
-| `.gitignore/audio/recordings/` | private: all the audio work, one `<LEVEL>_VOICES/` folder per level, `_candidates/`, the settings tests |
+| `.gitignore/audio/tools/publish_audio.ps1` | private: copies the waiting recordings from the theme folders to `game/audio/` and rebuilds `index.json` |
+| `.gitignore/audio/recordings/` | private: all the audio work, one `<LEVEL>_VOICES/` folder per level, holding what is not published yet |
+| `.gitignore/archive/audio/` | private, history only: the old settings tests, A1 takes and problem words, the A1 remake round and blind tests |
 | `.gitignore/audio/voices/amy/` | private, not ours: the Amy voice; its licence is NOT settled |
 | `.gitignore/audio/licence_evidence/` | private: copies of what the voice credit rests on; its README says what each is |
 | `.gitignore/audio/third_party/piper1-gpl_docs/` | private, not ours: the docs of the new Piper project, trimmed; read a named file only |
@@ -351,12 +352,12 @@ The Python question tools are ports of PowerShell scripts. The originals are ret
 **`piper15/`** (piper-tts 1.8.0)
 - `make_audio.py` makes the recordings of a level's vocabulary themes in stages (first used for A2, into `recordings/A2_VOICES/`).
 - `wav_to_mp3.ps1` converts them. `make_fixes.py` (with `audiolib.py`) makes variants of reported words into `recordings/<LEVEL>_VOICES/_variants/<word>/`.
-- `make_batch.py`, `make_variants.py`, `make_pairs.py`, `make_steady.py`, `to_mp3.ps1` and `play_pairs.ps1` were for the A1 round and the tests.
-- None of them plays anything unless asked. `round1/` has the 54 remade words, `MAP.txt` and `VARIANTS.txt`; `tests/` has the three blind tests.
+- `make_variants.py`, `make_steady.py`, `to_mp3.ps1` and `play_pairs.ps1` were for the A1 round and the tests.
+- None of them plays anything unless asked. The A1 round (`round1/`, the 54 remade words) and the blind tests (`tests/`) are in `.gitignore/archive/audio/piper15/`.
 
 **Other audio folders**
 - `publish_audio.ps1` stops on two takes of one word and lists existing different files for the owner to decide.
-- `recordings/`: `A1_VOICES/NN-theme/` and `A2_VOICES/`, `_candidates/` (numbered takes), `01_` to `08_` (old settings tests), `README_VOICE.md` (index and status).
+- `recordings/`: `A1_VOICES/` (empty: all published) and `A2_VOICES/` (waiting words and takes), `README_VOICE.md` (index and status).
 - `voices/amy/`: `en_US-amy-medium.onnx` and its json, the helper json copies made for the old Piper, a copy of the model card. Shared by both Pipers; licence: plan, decision 7.
 - `licence_evidence/`: the model card, Piper's licence pages and fingerprints of the voice files.
 - `old_piper/`: also its two voice helper files and the record of its per-word fixes, each under its old path.

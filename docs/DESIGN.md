@@ -55,7 +55,7 @@ The shared look is "Warm paper" (owner):
 ### Layout and tap targets
 
 - Works on phones and computers: a single centered column (`max-width: 760px`, 16px side gutter).
-- All tap targets are at least 44–48px tall.
+- Tap targets are at least 44–48px tall. Three smaller secondary buttons are 40px on purpose (owner): the results view pill, "Play again" in History and the welcome pop-up's word chips.
 - Menu grids are 2 columns on phones and auto-fill on wider screens.
 - Primary actions are full width on phones.
 

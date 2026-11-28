@@ -79,7 +79,9 @@ Rules a script checks fully (12, 13, 16 c, 16 d) are in Appendix A; their number
     - **Never regenerate an approved recording** (Piper is random: a remake is a different take).
     - Use only the new Piper: `.gitignore/audio/piper15/make_audio.py`, and `make_fixes.py` for a wrong word. The old Piper is retired and never used again (owner).
     - A theme is made only into its folder in `.gitignore/audio/recordings/<LEVEL>_VOICES/`, never into `game/audio/`. Only `publish_audio.ps1` copies approved files there.
-    - One word, one file, kept in the folder of every theme that needs it. `publish_audio.ps1` never overwrites a different file silently: the owner decides.
+    - One word, one file. While unpublished it is in the folder of every theme that needs it; once published, `game/audio/` holds it.
+    - Finished audio files (chosen takes, published copies) go to `.gitignore/archive/audio/` without asking (owner).
+    - `publish_audio.ps1` never overwrites a different file silently: the owner decides.
     - A word with several pronunciations uses the one of the theme's meaning (not built: ask the owner first).
     - Log every new mispronunciation, and learn from the log for the next theme.
 

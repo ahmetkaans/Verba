@@ -154,7 +154,7 @@ One `.mp3` per word in `game/audio/` (owner). The pronunciation buttons are buil
 | Level | Recordings |
 |---|---|
 | A1 | all 653 words have one |
-| A2 | 668 recordings of the A2 vocabulary-theme words are in `game/audio/`. A2 themes 2 to 8 are in the game; 15 of their words have no recording yet, and 27 words the owner reported wait for the owner's choice |
+| A2 | 694 recordings of the A2 vocabulary-theme words are in `game/audio/`. A2 themes 2 to 8 are in the game, and each of their words has a recording |
 | B1 to C1 | none |
 
 #### Pronunciation button
@@ -194,8 +194,8 @@ No statement may overclaim (owner).
 The guide is `.gitignore/plans/audio/AUDIO_GUIDE.md` (AGENTS.md rule 14). Only the new Piper is used (owner).
 1. `piper15/make_audio.py` makes the words of a level into the theme folders of `.gitignore/audio/recordings/<LEVEL>_VOICES/`. It copies an existing file instead of making a word again, and never writes into `game/audio/`.
 2. The owner listens. For a wrong word, `piper15/make_fixes.py` makes takes to choose from, and the word gets a row in `audio_pronunciation_log.md`.
-3. `publish_audio.ps1` copies the approved files to `game/audio/` and rebuilds `index.json`. It never overwrites a different file silently: it says it already exists, and the owner decides.
+3. `publish_audio.ps1` copies the approved files to `game/audio/` and rebuilds `index.json`. It never overwrites a different file silently: it says it already exists, and the owner decides. It also moves the published copies and their takes to `.gitignore/archive/audio/` by itself.
 
-- Every word is said with a dot at the end (a falling tone, owner).
+- Since 2026-11-28 a new recording is cut from the end of "Next word: <word>." (owner: better intonation). Older ones are the word alone with a dot (a falling tone).
 - An approved recording is never regenerated (Piper is random).
 - A word with two pronunciations uses the one of the theme's meaning: not built, ask the owner.

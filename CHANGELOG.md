@@ -4,7 +4,10 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-28
 
-### Hygiene and textbook quality rules (documentation only)
+### 27 A2 word recordings and a tidier audio workflow
+Added 26 missing A2 word recordings and replaced the recording of downstairs, so every A2 word in the game now has audio. New recordings are cut from a short carrier sentence for better intonation, and finished audio files now go to the private archive. Also recorded that three small secondary buttons are 40px on purpose.
+
+### Hygiene and textbook quality rules (documentation only) (`da2c8cb`)
 Added a rule to check each changed part for size, duplicates and token cost, and a textbook quality bar for English content, plus grammar clue variety. The opener and Matching rules now live in the question method, with pointers elsewhere; a few repeated command lines left AGENTS.md.
 
 ### Two question writing checks (documentation only) (`f0bd552`)

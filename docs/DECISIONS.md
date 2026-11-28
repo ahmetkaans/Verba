@@ -115,7 +115,7 @@ Why: drafting cost far more than planned when words turned out to be above the l
 - It plays even when the Settings sound is off.
 - Every word has the button; a word with no recording shows it muted with "No audio yet" / "Henüz ses yok" next to it.
 - The audio folder is set only in `CONFIG.AUDIO_FOLDER` (it will move later).
-- Recordings: never regenerate an approved one; one file for a word in every theme that tests it; a word with several pronunciations uses the one of the theme's meaning (not built).
+- Recordings: never regenerate an approved one; one file for a word, and published copies leave the theme folders for the archive; a word with several pronunciations uses the one of the theme's meaning (not built).
 - Details and the workflow: `docs/GAME_LANGUAGE_AND_LOOK.md`, "Word audio", and `.gitignore/plans/audio/AUDIO_GUIDE.md`.
 
 ### Trick or Treat (owner)
