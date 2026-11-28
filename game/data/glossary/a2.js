@@ -1,8 +1,8 @@
 /* Glossary for the "Words in this game" pop-up and the Word list: the meanings of every tested word, written once per level.
    A word type may have SEVERAL meanings (2026-11-21), each with "for": [quiz-key prefixes after "A2|vocabulary|"]; the pop-up shows the
-   meaning of the quiz first, with a *, and the Word list shows every meaning (README "Confirmed decisions"). Shape: { "A2": { "banana": [ { "type": "noun", "meaning": "a long yellow fruit" } ] } }.
+   meaning of the quiz first, with a *, and the Word list shows every meaning (docs/DECISIONS.md, "Confirmed decisions"). Shape: { "A2": { "banana": [ { "type": "noun", "meaning": "a long yellow fruit" } ] } }.
    Keys are lower case. The part between "Object.assign(GAME_DATA.glossary, " and the closing ");" must stay valid
-   JSON: it is read by .gitignore/tools/check_questions.ps1. One file per level. */
+   JSON: it is read by .gitignore/tools/check_questions.py. One file per level. */
 Object.assign(GAME_DATA.glossary, {
   "A2": {
     "advertise": {"type": "verb", "meaning": "to tell people about a product so that they want to buy it"},

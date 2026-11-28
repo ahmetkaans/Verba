@@ -216,7 +216,7 @@ A name used only as an object key, or inside a string or comment, does not count
 
 The docs read this way: README.md, AGENTS.md, the section docs (`docs/FILE_MAP*.md`, `docs/DESIGN*.md`, `docs/GAME_*.md`, `docs/QUESTION_*.md`, `docs/DECISIONS.md`, `docs/ROADMAP.md`) and `docs/CHECK_SCRIPT.md`.
 
-CSS words that look like calls (`rgba`, `scale` …) and names the docs mention on purpose (such as the removed `THEME_LABELS`) are in two lists at the top of the script, `$DOC_ALLOWED_CALLS` and `$DOC_REMOVED_NAMES`. Add to them when the check gives a false alarm.
+CSS words that look like calls (`rgba`, `scale` …) and names the docs mention on purpose (such as the removed `THEME_LABELS`) are in two lists at the top of the script, `$DOC_ALLOWED_CALLS` and `$DOC_REMOVED_NAMES`. Add to them when the check gives a false alarm. Names of the private question tools that the docs mention are in `$DOC_PRIVATE_NAMES`: the check looks for their definition in those tools.
 
 #### What the map check does not do
 

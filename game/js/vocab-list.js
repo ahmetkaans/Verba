@@ -4,7 +4,7 @@
           quizTargetWords, openUnfinishedConfirm, wordAudioButton, stopWordAudio, isLevelLocked, openLockedLevel */
 'use strict';
 /* =========================================================================
- * VOCAB LIST  (README.md, Roadmap item 17; decided 2026-11-16. The lists come first, the screen (the Vocabulary button) is below.)
+ * VOCAB LIST  (docs/ROADMAP.md, Roadmap item 17; decided 2026-11-16. The lists come first, the screen (the Vocabulary button) is below.)
  * vocabularyWords() builds the words that a part of the game tests, from the REAL questions and the glossary, when it is asked.
  * Nothing is written by hand and nothing is stored: a new theme (its question file and its glossary meanings) shows up by itself.
  * It never reads the lorem ipsum questions, so a placeholder word can never be listed.

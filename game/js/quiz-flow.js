@@ -79,7 +79,7 @@ function glossarySenses(level, word) {
   return [{ type: L.words(1)[0], meaning: L.sentence(3, 6, '') }];
 }
 
-// The meaning of a word that THIS quiz tests (owner, 2026-11-21; README "Confirmed decisions"): among the senses of the used word type, the one
+// The meaning of a word that THIS quiz tests (owner, 2026-11-21; docs/DECISIONS.md "Confirmed decisions"): among the senses of the used word type, the one
 // whose "for" tag matches the quiz key most exactly. A tag is a key prefix after "<LEVEL>|vocabulary|" ("3" = a theme, "3|tf" = its True or False
 // quizzes, "3|tf|easy" = one quiz); a sense without a tag fits every quiz. Returns the index in senses (the first sense of that type when no tag
 // matches; the check script reports such a quiz as an error). used = the word type the question names, or null.
@@ -207,7 +207,7 @@ function submitAnswer(outcome, userAnswer, points, note = null) {
   // The answer and the explanation are English content: they carry lang="en" inside the (maybe Turkish) line.
   const labelled = (key, value) => el('p', {}, [`${t(key)}: `, englishText(value)]);
   if (outcome === 'correct') {
-    // Say each fact once (README "Confirmed decisions", owner 2026-11-11): the note "Also correct: ..." already names
+    // Say each fact once (docs/DECISIONS.md "Confirmed decisions", owner 2026-11-11): the note "Also correct: ..." already names
     // the answer, so a correct answer with that note has no "Answer" line.
     if (!(note && note.key === 'alsoCorrect')) lines.push(labelled('answer', correctAnswerText(q)));
   } else {

@@ -1,9 +1,9 @@
 /* Questions: A1 Vocabulary, theme 00 "Greetings and Feelings" (16 quizzes). One entry per quiz.
    Key: "level|category|topicIndex|type|difficulty" (e.g. "A1|vocabulary|0|mc|easy"). Value: an array of question
-   objects; shapes in README.md "Question types". The correct answer is stored first (options[0], bank[0]); the
+   objects; shapes in docs/QUESTION_TYPES.md, "Question types". The correct answer is stored first (options[0], bank[0]); the
    game shuffles. A key that is missing gets lorem ipsum questions.
    The part between "Object.assign(GAME_DATA.questions, " and the closing ");" must stay valid JSON: it is read by
-   .gitignore/tools/check_questions.ps1. The file name is level, category, topic number and topic name in lower case. */
+   .gitignore/tools/check_questions.py. The file name is level, category, topic number and topic name in lower case. */
 Object.assign(GAME_DATA.questions, {
   "A1|vocabulary|0|mc|easy": [
     { "type": "mc", "prompt": "Ken sees Anna at school in the morning. He says, \"___, Anna! How are you?\"", "options": ["Hello", "Bye", "Please", "No"], "target": "hello", "targetType": "exclamation", "explanation": "We say \"hello\" when we meet someone. \"Bye\" is for when we leave." },

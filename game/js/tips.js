@@ -5,7 +5,7 @@
    Needs: CONFIG, overallResult, loadStats, loadHistory, quizIsReal, getTopics, el, ICONS, t */
 'use strict';
 /* =========================================================================
- * TIPS  (the rules, the sentence of a tip and one tip on the screen; the card is in js/history-screen.js; README.md, "Tips")
+ * TIPS  (the rules, the sentence of a tip and one tip on the screen; the card is in js/history-screen.js; docs/GAME_RESULTS.md, "Tips")
  * tipsFor() reads the totals (js/overall.js), the number of plays with questions to review and the time now, and returns every
  * tip that applies as { kind, params, seed }, best priority first. pickTips() keeps the first CONFIG.TIPS_MAX. Nothing is stored:
  * the same totals always give the same tips, and seed (the number of finished plays) is what the texts use to choose a sentence

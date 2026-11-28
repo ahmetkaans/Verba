@@ -196,7 +196,7 @@ function normalizeAnswer(text) {
 }
 
 // The forms of a Fill answer that count as correct, normalized: the answer itself, then the optional "accept"
-// list of the question (for example "blond" with accept ["blonde"]). See README.md "Typed Fill in the Blanks".
+// list of the question (for example "blond" with accept ["blonde"]). See docs/QUESTION_TYPES.md "Typed Fill in the Blanks".
 function fillAnswers(q) {
   return [q.answer, ...(q.accept || [])].map(normalizeAnswer);
 }
@@ -209,7 +209,7 @@ function alsoCorrectForms(input, q) {
   return [q.answer, ...(q.accept || [])].filter((form) => normalizeAnswer(form) !== typed);
 }
 
-// Typed fill answer → 'correct' | 'misspelled' | 'incorrect' (see README.md "Typed Fill in the Blanks").
+// Typed fill answer → 'correct' | 'misspelled' | 'incorrect' (see docs/QUESTION_TYPES.md "Typed Fill in the Blanks").
 function judgeFill(input, q) {
   const typed = normalizeAnswer(input);
   const answers = fillAnswers(q);

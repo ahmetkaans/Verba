@@ -2,6 +2,11 @@
 
 What changed in Verba, in plain language. The newest change is at the top. Every commit adds one entry here: its date, a short title and two or three sentences about what was added or changed. The code in brackets is the commit's ID on GitHub, so you can open that exact version.
 
+## 2026-11-28
+
+### Tidy code comments, search noise and tool notes
+Code comments now point to the docs that hold each topic and name the current tools, an unused text was removed and one old fallback sentence in the page was updated; the questions, meanings and the way the game behaves are unchanged. A new .ignore file keeps old history out of searches, and the README and file map describe the faster tests and repaired tools.
+
 ## 2026-11-27
 
 ### Rewrite the game and design docs (documentation only)

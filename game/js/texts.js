@@ -5,7 +5,7 @@
 /* =========================================================================
  * TEXTS (English / Turkish). t(key, params) gives a text in the chosen language; {name} is replaced from params.
  * Not translated, on purpose: topic names, questions, answer options and bank words, the game name, level codes,
- * the True / False answer buttons and people's names. See README.md "Language (English / Turkish)".
+ * the True / False answer buttons and people's names. See docs/GAME_LANGUAGE_AND_LOOK.md "Language (English / Turkish)".
  * ========================================================================= */
 const LANGS = ['en', 'tr'];
 const LANG_NAMES = { en: 'English', tr: 'Türkçe' }; // always shown in their own language
@@ -81,7 +81,7 @@ const I18N = {
     'difficulty.easy': 'Easy', 'difficulty.medium': 'Medium', 'difficulty.hard': 'Hard', 'difficulty.veryhard': 'Very Hard',
     nextTag: 'Next', secondsShort: '{n}s',
     sameDuration: 'Same duration per question across all difficulty settings',
-    vocabButton: 'Word list', vocabLevelTitle: 'Choose a level',
+    vocabButton: 'Word list',
     vocabWords: '{n} words', vocabWordsOne: '1 word', vocabEmpty: 'There are no words here yet.', audioListen: 'Listen to {word}', audioMissing: 'No audio yet',
 
     homeTitle: 'Go to the main menu?', homeBody: 'You will go back to the level selection screen.', no: 'No', yes: 'Yes',
@@ -223,7 +223,7 @@ const I18N = {
     'difficulty.easy': 'Kolay', 'difficulty.medium': 'Orta', 'difficulty.hard': 'Zor', 'difficulty.veryhard': 'Çok Zor',
     nextTag: 'Sıradaki', secondsShort: '{n} sn',
     sameDuration: 'Tüm zorluk seviyelerinde soru başına aynı süre',
-    vocabButton: 'Kelime Listesi', vocabLevelTitle: 'Bir seviye seç',
+    vocabButton: 'Kelime Listesi',
     vocabWords: '{n} kelime', vocabWordsOne: '1 kelime', vocabEmpty: 'Burada henüz kelime yok.', audioListen: '{word} kelimesini dinle', audioMissing: 'Henüz ses yok',
 
     homeTitle: 'Ana menüye gitmek istiyor musun?', homeBody: 'Seviye seçim ekranına geri döneceksin.', no: 'Hayır', yes: 'Evet',

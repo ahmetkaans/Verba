@@ -4,7 +4,7 @@
    Needs: CONFIG, loadHistory */
 'use strict';
 /* =========================================================================
- * OVERALL RESULT  (README.md, "Overall result")
+ * OVERALL RESULT  (docs/GAME_RESULTS.md, "Overall result")
  * Saved in localStorage "lg-stats" (version 2) as
  *   { v, byDifficulty: { easy: { plays, sum, best }, ... }, byType: { mc: plays, ... }, recent: [ { d, p }, ... ], last }
  * plays and sum: how many finished plays of each difficulty and the sum of their scores as percents of the maximum; best: the best

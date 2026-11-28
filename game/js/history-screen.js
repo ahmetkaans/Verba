@@ -11,7 +11,7 @@
 'use strict';
 /* =========================================================================
  * HISTORY SCREEN  (list newest first, "More" shows CONFIG.HISTORY_PAGE_SIZE rows each press; a row opens that play;
- * Back returns to the same rows at the same scroll position; README.md, "History")
+ * Back returns to the same rows at the same scroll position; docs/GAME_RESULTS.md, "History")
  * ========================================================================= */
 const HISTORY_SCREENS = ['history', 'history-detail'];
 const OVERALL_VIEW_KEY = 'lg-overall-view'; // 'all' or 'recent': the last choice of the switch in the overall result block

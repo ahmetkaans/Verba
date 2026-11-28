@@ -3,7 +3,7 @@
    Needs: CONFIG, ICONS, el, t, state */
 'use strict';
 /* =========================================================================
- * WORD AUDIO  (owner, 2026-11-22; README "Word audio")
+ * WORD AUDIO  (owner, 2026-11-22; docs/GAME_LANGUAGE_AND_LOOK.md "Word audio")
  * One small round speaker button after a word, in the Word list and in the "Words in this game" pop-up.
  * - Where the recordings are: CONFIG.AUDIO_FOLDER + wordAudioFile(word). Nothing else in the game knows the folder, so moving the
  *   recordings (another folder, a web address) means changing that one CONFIG line.
@@ -15,7 +15,7 @@
  * - It plays when the Settings sound switch is off (owner: a direct tap on a pronunciation button always plays).
  * ========================================================================= */
 
-// The file name of a word (the same rule as the private tool .gitignore/audio/make_audio.ps1): lower case, apostrophes removed,
+// The file name of a word (the same rule as the private tool .gitignore/audio/piper15/make_audio.py): lower case, apostrophes removed,
 // every other character that is not a letter or a digit becomes "-" (o'clock -> oclock.mp3, t-shirt -> t-shirt.mp3).
 function wordAudioFile(word) {
   return word.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]/g, '-') + CONFIG.AUDIO_EXTENSION;

@@ -209,7 +209,7 @@ The box sits in the bottom right corner of every screen, marked "TEST ONLY":
 Start the test server with the same command as above and open the address with `?playtest` at the end. `-Root <folder>` serves another folder. The server adds the test (`.gitignore/tools/playthrough.js`) to the page; the files on disk are never changed.
 
 - About 6 seconds after the page loads, `window.__playtest.summary` holds the result. There should be no errors in the browser console.
-- **Today the test does not pass:** 1152 checks pass and 11 about locked and gray buttons fail. They are probably out of date (not confirmed); the repair is planned.
+- Every check should pass. A failure is looked into before anything else; an outdated check is updated only when the new behavior is wanted.
 - The number of checks changes a little when a theme is written, and grows with new tests.
 - Known timing flake, not a bug: the Halloween walker timing check can fail by a few milliseconds ("2.989 s instead of 3 s"). It happens when the Browser pane of the desktop app is hidden, because a hidden page runs its timers slower: show the pane and run the test again.
 - The test finds the first theme that is still lorem ipsum by itself (the name LOREM at the top of the test file), so writing a new theme needs no change to it.
