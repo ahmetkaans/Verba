@@ -144,6 +144,8 @@ They are in `game/data/`. The page loads them with script tags, in this order, b
 | `data/questions/a1-vocabulary-12-travel-and-the-world.js` | A1 Vocabulary, theme 12: 16 quizzes (4 types x 4 difficulties) |
 | `data/questions/a1-vocabulary-13-jobs-and-technology.js` | A1 Vocabulary, theme 13: 16 quizzes (4 types x 4 difficulties) |
 | `data/questions/a1-vocabulary-14-learning-and-ideas.js` | A1 Vocabulary, theme 14: 16 quizzes (4 types x 4 difficulties) |
+| `data/questions/a2-vocabulary-00-personality-and-relationships.js` | A2 Vocabulary, theme 0 (Personality and Relationships): 16 quizzes (4 types x 4 difficulties), 104 questions |
+| `data/questions/a2-vocabulary-01-daily-life-and-habits.js` | A2 Vocabulary, theme 1 (Daily Life and Habits): 16 quizzes (4 types x 4 difficulties), 104 questions |
 | `data/questions/a2-vocabulary-02-home-and-household.js` | A2 Vocabulary, theme 2 (Home and Household): 16 quizzes (4 types x 4 difficulties), 104 questions |
 | `data/questions/a2-vocabulary-03-food-and-cooking.js` | A2 Vocabulary, theme 3 (Food and Cooking): 16 quizzes (4 types x 4 difficulties), 104 questions |
 | `data/questions/a2-vocabulary-04-shopping-and-money.js` | A2 Vocabulary, theme 4 (Shopping and Money): 16 quizzes (4 types x 4 difficulties), 104 questions. Its two Very Hard Fill rows *quality* and *quantity* have a bank of 3, not 4 (owner) |

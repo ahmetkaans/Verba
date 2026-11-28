@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-28
 
+### A2 themes 0 and 1 (Personality and Relationships, Daily Life and Habits)
+Both themes are in the game with 16 quizzes each, so all 15 A2 vocabulary themes are written; A2 stays locked. The pop-up meanings of fight, organize, character and washing now cover the new uses, and the recording index lists the new words (no recording was made or changed). The private saved report of shared words differs by these glossary changes and still needs the owner's approval.
+
 ### B1 theme names and level settings
 The 18 B1 vocabulary theme names are in the game; B1 stays locked and has no questions yet. The docs record the B1 sentence length, grammar and closeness numbers, and two check rules: a list note in brackets is not part of the word, and a question never asks for more close words than it has wrong options.
 

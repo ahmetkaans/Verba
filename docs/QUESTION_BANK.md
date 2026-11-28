@@ -27,6 +27,8 @@ Everything not listed here is still lorem ipsum. Every Multiple Choice, Fill in 
 | A1 | 12 | Travel and the World | 107 | 3-3-3-2 |
 | A1 | 13 | Jobs and Technology | 107 | 3-3-3-2 |
 | A1 | 14 | Learning and Ideas | 107 | 3-3-3-2 |
+| A2 | 0 | Personality and Relationships | 104 | 2-2-2-2 |
+| A2 | 1 | Daily Life and Habits | 104 | 2-2-2-2 |
 | A2 | 2 | Home and Household | 104 | 2-2-2-2 |
 | A2 | 3 | Food and Cooking (the pilot of `docs/QUESTION_METHOD.md`) | 104 | 2-2-2-2 |
 | A2 | 4 | Shopping and Money (the first theme made with the blueprint solver) | 104 | 2-2-2-2 |

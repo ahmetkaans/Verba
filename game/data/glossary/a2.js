@@ -268,7 +268,7 @@ Object.assign(GAME_DATA.glossary, {
     "trash": {"type": "noun", "meaning": "things that you do not want and throw away"},
     "uniform": {"type": "noun", "meaning": "the same clothes that all people in a school or a job wear"},
     "upstairs": {"type": "adjective", "meaning": "on the higher floor of a house"},
-    "washing": {"type": "noun", "meaning": "the job of making clothes clean with water"},
+    "washing": [{"type": "noun", "meaning": "the job of making clothes clean with water", "for": ["2"]}, {"type": "noun", "meaning": "clothes that you wash", "for": ["1"]}],
     "weight": {"type": "noun", "meaning": "how heavy something is"},
     "wide": {"type": "adjective", "meaning": "big from one side to the other, not narrow"},
     "wood": {"type": "noun", "meaning": "the hard material that comes from a tree"},
@@ -955,10 +955,7 @@ Object.assign(GAME_DATA.glossary, {
       "type": "noun",
       "meaning": "a big group of people who work together, such as a company or a school"
     },
-    "organize": {
-      "type": "verb",
-      "meaning": "to plan something and make everything ready"
-    },
+    "organize": { "type": "verb", "meaning": "to put things in good order, or to plan and prepare an event" },
     "painter": {
       "type": "noun",
       "meaning": "a person whose job is to paint walls, houses or pictures"
@@ -1345,16 +1342,7 @@ Object.assign(GAME_DATA.glossary, {
       "type": "noun",
       "meaning": "a machine that takes people up and down inside a building"
     },
-    "fight": [
-      {
-        "type": "verb",
-        "meaning": "to hit someone or to try hard to win against someone"
-      },
-      {
-        "type": "noun",
-        "meaning": "a time when people hit or hurt each other"
-      }
-    ],
+    "fight": [{"type": "verb", "meaning": "to hit or shout at someone because you are angry, or to try hard to win against someone"}, {"type": "noun", "meaning": "a time when people are angry and hit or shout at each other"}],
     "flat": {
       "type": "adjective",
       "meaning": "level, with no hills or high parts"
@@ -1795,10 +1783,7 @@ Object.assign(GAME_DATA.glossary, {
       "type": "noun",
       "meaning": "a famous person"
     },
-    "character": {
-      "type": "noun",
-      "meaning": "a person in a story, a movie or a play"
-    },
+    "character": [{"type": "noun", "meaning": "a person in a story, a movie or a play", "for": ["12"]}, {"type": "noun", "meaning": "the kind of person you are, for example kind or strong", "for": ["0"]}],
     "classical": {
       "type": "adjective",
       "meaning": "about old, serious music, from long ago"
@@ -2870,6 +2855,109 @@ Object.assign(GAME_DATA.glossary, {
     "wow": {
       "type": "exclamation",
       "meaning": "a word that you say when something is very good or surprising"
-    }
+    },
+    "adult": { "type": "adjective", "meaning": "grown up; not a child" },
+    "alone": [
+      { "type": "adjective", "meaning": "with no other people" },
+      { "type": "adverb", "meaning": "without other people" }
+    ],
+    "argue": { "type": "verb", "meaning": "to talk with someone who does not agree with you, in an angry way" },
+    "argument": { "type": "noun", "meaning": "an angry talk between people who do not agree" },
+    "behave": { "type": "verb", "meaning": "to act in a certain way, good or bad" },
+    "behavior": { "type": "noun", "meaning": "the way a person acts" },
+    "couple": { "type": "noun", "meaning": "two people who are together" },
+    "crazy": { "type": "adjective", "meaning": "very strange; not normal" },
+    "creative": { "type": "adjective", "meaning": "good at making new things and having new ideas" },
+    "cry": { "type": "verb", "meaning": "to let water come from your eyes because you are sad or hurt" },
+    "divorced": { "type": "adjective", "meaning": "no longer married because the husband and wife ended it" },
+    "fear": { "type": "noun", "meaning": "the feeling of being afraid" },
+    "female": [
+      { "type": "adjective", "meaning": "of a woman or a girl, not male" },
+      { "type": "noun", "meaning": "a woman or a girl" }
+    ],
+    "greet": { "type": "verb", "meaning": "to say hello when you meet someone" },
+    "guy": { "type": "noun", "meaning": "a man" },
+    "helpful": { "type": "adjective", "meaning": "ready to help other people" },
+    "human": [
+      { "type": "noun", "meaning": "a person" },
+      { "type": "adjective", "meaning": "of people, not of animals or machines" }
+    ],
+    "independent": { "type": "adjective", "meaning": "able to live without help from other people" },
+    "individual": [
+      { "type": "noun", "meaning": "one person, not a group" },
+      { "type": "adjective", "meaning": "for one person, not for a group" }
+    ],
+    "intelligent": { "type": "adjective", "meaning": "good at learning and understanding things" },
+    "invitation": { "type": "noun", "meaning": "a card or message that asks you to come to an event" },
+    "invite": { "type": "verb", "meaning": "to ask someone to come to an event" },
+    "kid": { "type": "noun", "meaning": "a child" },
+    "lady": { "type": "noun", "meaning": "a woman, often an older one" },
+    "laughter": { "type": "noun", "meaning": "the sound that people make when something is funny" },
+    "lazy": { "type": "adjective", "meaning": "not wanting to work or to do anything" },
+    "luck": { "type": "noun", "meaning": "good or bad things that happen to you by chance" },
+    "lucky": { "type": "adjective", "meaning": "having good things happen to you by chance" },
+    "male": [
+      { "type": "adjective", "meaning": "of a man or a boy, not female" },
+      { "type": "noun", "meaning": "a man or a boy" }
+    ],
+    "manner": { "type": "noun", "meaning": "the way you do something or act" },
+    "marry": { "type": "verb", "meaning": "to become husband and wife" },
+    "nervous": { "type": "adjective", "meaning": "a little afraid or worried about something that will happen" },
+    "personality": { "type": "noun", "meaning": "all the things that make a person special, for example kind or funny" },
+    "please": { "type": "verb", "meaning": "to make someone happy" },
+    "pleased": { "type": "adjective", "meaning": "happy about something" },
+    "polite": { "type": "adjective", "meaning": "kind and with good manners, for example saying please and thank you" },
+    "relationship": { "type": "noun", "meaning": "the way two people feel and act with each other" },
+    "rude": { "type": "adjective", "meaning": "not polite and not nice to other people" },
+    "scared": { "type": "adjective", "meaning": "afraid" },
+    "scary": { "type": "adjective", "meaning": "making you afraid" },
+    "serious": { "type": "adjective", "meaning": "not smiling or joking, or very important" },
+    "shout": [
+      { "type": "verb", "meaning": "to say something very loudly" },
+      { "type": "noun", "meaning": "a very loud word or sound from a person" }
+    ],
+    "single": [
+      { "type": "adjective", "meaning": "not married and with no partner" },
+      { "type": "noun", "meaning": "a person who is not married and has no partner" }
+    ],
+    "sir": { "type": "noun", "meaning": "a polite word that you use for a man" },
+    "social": { "type": "adjective", "meaning": "liking to be with other people" },
+    "stupid": { "type": "adjective", "meaning": "showing bad thinking; not a good idea" },
+    "surprise": [
+      { "type": "verb", "meaning": "to do something that a person does not expect" },
+      { "type": "noun", "meaning": "something that you did not expect" }
+    ],
+    "surprised": { "type": "adjective", "meaning": "feeling that something was not expected" },
+    "teenage": { "type": "adjective", "meaning": "of people who are between thirteen and nineteen years old" },
+    "twin": [
+      { "type": "noun", "meaning": "one of two children born to the same mother at the same time" },
+      { "type": "adjective", "meaning": "used for two things that match, for example two beds" }
+    ],
+    "unhappy": { "type": "adjective", "meaning": "not happy; sad" },
+    "welcome": { "type": "noun", "meaning": "the friendly way you greet people who arrive" },
+    "worried": { "type": "adjective", "meaning": "afraid that something bad will happen" },
+    "arrange": { "type": "verb", "meaning": "to plan something before it happens, or to put things in a certain order" },
+    "arrangement": { "type": "noun", "meaning": "a plan that you make with someone before something happens" },
+    "asleep": { "type": "adjective", "meaning": "sleeping" },
+    "century": { "type": "noun", "meaning": "a time of one hundred years" },
+    "daily": { "type": "adjective", "meaning": "happening every day" },
+    "diary": { "type": "noun", "meaning": "a book where you write about your days" },
+    "everyday": { "type": "adjective", "meaning": "used on normal days, not on special days" },
+    "first": { "type": "noun", "meaning": "the day number one of a month" },
+    "habit": { "type": "noun", "meaning": "something that you do again and again, often without thinking" },
+    "later": { "type": "adjective", "meaning": "coming after a certain time" },
+    "lifestyle": { "type": "noun", "meaning": "the way a person lives" },
+    "normal": { "type": "adjective", "meaning": "usual and not strange" },
+    "ordinary": { "type": "adjective", "meaning": "not special" },
+    "recent": { "type": "adjective", "meaning": "from a short time ago" },
+    "regular": { "type": "adjective", "meaning": "happening again and again at the same times" },
+    "schedule": { "type": "noun", "meaning": "a list of times when things happen" },
+    "sleep": { "type": "noun", "meaning": "the rest that you get when you close your eyes" },
+    "start": { "type": "noun", "meaning": "the first part of something" },
+    "third": { "type": "noun", "meaning": "the day number three of a month" },
+    "typical": { "type": "adjective", "meaning": "showing what something is usually like" },
+    "usual": { "type": "adjective", "meaning": "normal and happening most of the time" },
+    "wait": { "type": "noun", "meaning": "a time when you stay until something happens" },
+    "wash": { "type": "noun", "meaning": "the act of cleaning something with water" }
   }
 });
