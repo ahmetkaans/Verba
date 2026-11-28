@@ -4,7 +4,10 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-28
 
-### More natural A2 wording: washing, fun and stage
+### External review packets for bulk runs (documentation only)
+The question recipe now says that a bulk run makes review packets for another AI instead of starting a helper agent. The file list names the new packet option of the review sheet tool.
+
+### More natural A2 wording: washing, fun and stage (`5d8703b`)
 Reworded the washing lines of the A2 Home and Household theme in American English, and made the pop-up meanings of fun and stage and two stage lines of Free Time more natural. The saved A2 multiple-meanings test output was frozen again with the owner's approval because the meaning of washing changed.
 
 ### A2 themes 11 to 14: Weather, Free Time, Media, Opinions (`a0832bf`)

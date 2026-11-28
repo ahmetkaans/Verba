@@ -230,7 +230,7 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 | File | What and when |
 |---|---|
 | `.gitignore/tools/questions/make_readable.py` | writes `<Prefix>_READABLE.md` and `<Prefix>_ALL.json` of a draft (`--prefix`, `--title`, `--drafts-dir`; `-Prefix` works too) |
-| `.gitignore/tools/questions/review_sheet.py` | the review sheet of a draft: sheet, prompt, map, `--score` |
+| `.gitignore/tools/questions/review_sheet.py` | the review sheet of a draft: sheet, prompt, map, `--score`, `--packet` (for an outside reviewer) |
 | `.gitignore/tools/questions/blind_sheet.ps1` | the blind-solve sheet of a draft and its answer key; now only an optional extra for Matching quizzes |
 | `.gitignore/tools/questions/risk_table.py` | READ-ONLY table of second-answer risks in a draft; it says where to look, the reader judges |
 | `.gitignore/tools/questions/test_risk_table.py` | regression test of `risk_table.py` |
