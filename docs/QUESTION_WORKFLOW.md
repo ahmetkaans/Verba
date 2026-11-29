@@ -259,6 +259,8 @@ It also covers the mistakes language models typically make (section 10).
 - Report: the changes (problem → new version, and why), anything kept on purpose and why, and anything you are unsure about (ask the owner instead of guessing).
 - A review report lists, for each hard item, the checklist section, the **quoted** sentence or option, and what you found (fine, changed, or asked the owner).
 - Then wait for the owner's go-ahead (see "Workflow" above).
+- **After any later change to options, bank words, Matching meanings or sentences** (owner): argue every wrong option again, one by one, and show the reasons (AGENTS.md, "Reader-only checklist", item 1).
+  `review_tool.py try` lists the finished sentences to argue.
 - After writing: run the check script (no options), read **every warning** as a teacher, and play the quizzes in the browser.
 
 ## Open questions (ask the owner; do not decide)

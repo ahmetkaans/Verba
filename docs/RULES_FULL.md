@@ -169,6 +169,7 @@ Script: `.gitignore/tools/questions/theme_gate.py` (owner). Self-test: `question
 ## Appendix B: Reader-only checklist (what no script can check)
 The writer and the reviewer read, with a quote as evidence (rule 9); a script result is evidence, never approval.
 1. **One right answer:** every wrong option argued against, a quote each; `risk_table.py` points to where to look (`docs/QUESTION_METHOD.md` steps 3 and 6).
+   - **Again after every change (owner),** also a small fix: a new or moved option, bank word, Matching meaning or sentence. Put each wrong option into the finished sentence and write why it cannot be right. If you cannot, the change is not done. Show this list with the change. A script PASS says nothing about it.
 2. **Natural collocations and native-speaker English:** the answer sits in a natural pairing (*measure height*, not *a big height*); read the finished sentence aloud (step 6).
 3. **Word type and grammar at the level:** the word is used in the tested type; no grammar above the level (the scripts see only the listed patterns, checks 29 and 36 to 40).
 4. **Fresh contexts across modes:** the same target word in Multiple Choice and Fill gets different settings, actors and sentence frames (step 4); check 22 sees only identical sentences.

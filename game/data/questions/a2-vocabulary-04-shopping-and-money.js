@@ -42,7 +42,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "mc", "prompt": "We need a big ___ of rice for the party: thirty bags.", "options": ["quantity", "quality", "rate", "percent"], "explanation": "Quantity is how much or how many of something there is. Thirty bags of rice is a big quantity."},
     {"type": "mc", "prompt": "The world has about eight ___ people.", "options": ["billion", "five", "million", "zero"], "explanation": "A billion is a thousand million. About eight billion people live in the world."},
     {"type": "mc", "prompt": "Breakfast is ___ in the price of the room, so you do not pay extra.", "options": ["included", "busy", "open", "gold"], "targetType": "adjective", "explanation": "Included means part of the price. You do not pay more for it."},
-    {"type": "mc", "prompt": "Companies spend a lot of money on ___ on TV and the internet.", "options": ["advertising", "quality", "service", "quantity"], "explanation": "Advertising is the work of telling people about things to sell them."},
+    {"type": "mc", "prompt": "Companies pay a lot for the ___ that you watch between TV shows.", "options": ["advertising", "quality", "service", "quantity"], "explanation": "Advertising is the work of telling people about things to sell them."},
     {"type": "mc", "prompt": "The ___ on the side of the bus was a big photo of a new phone.", "options": ["advertisement", "tip", "website", "offer"], "explanation": "An advertisement tells people about something to sell. This one was a picture of a new phone."}
   ],
   "A2|vocabulary|4|fill|easy": [

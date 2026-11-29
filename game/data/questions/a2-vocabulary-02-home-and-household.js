@@ -41,7 +41,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "mc", "prompt": "Can you help me put this big ___ of my favorite band on the wall?", "options": ["poster", "trash", "furniture", "closet"], "explanation": "A poster is a big picture for a wall."},
     {"type": "mc", "prompt": "We bought new ___ for the house because we needed a table and chairs.", "options": ["furniture", "washing", "poster", "mirror"], "explanation": "Furniture means things like tables, chairs and beds. We say furniture, not furnitures."},
     {"type": "mc", "prompt": "Careful! The ___ is hot because the soup is on it.", "options": ["stove", "fork", "refrigerator", "lamp"], "explanation": "A stove is the top of a cooker. It gets hot when you cook."},
-    {"type": "mc", "prompt": "Dad built this ___ table from a tree.", "options": ["wooden", "silver", "electrical", "comfortable"], "explanation": "Wooden means from wood. Dad used a tree to build this table."},
+    {"type": "mc", "prompt": "Dad built this ___ table from a tree.", "options": ["wooden", "silver", "electrical", "soft"], "explanation": "Wooden means from wood. Dad used a tree to build this table."},
     {"type": "mc", "prompt": "Why is the small child sitting on the second ___? He is waiting for his mom.", "options": ["stair", "bathroom", "roof", "hall"], "explanation": "A stair is one step of the stairs in a house."},
     {"type": "mc", "prompt": "Never touch ___ machines with wet hands, because water and power are dangerous together.", "options": ["electrical", "dry", "old", "wooden"], "explanation": "Electrical means using electricity. Water and electricity together are dangerous."}
   ],

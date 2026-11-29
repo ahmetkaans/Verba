@@ -4,7 +4,10 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-29
 
-### Review follow-up fixes, a review tool and a repetition gate
+### Argue every wrong option again after a change
+The rules now say that after any change to an option or sentence, every wrong option is argued against again. Three A1 and A2 questions where a second answer could not be ruled out are fixed.
+
+### Review follow-up fixes, a review tool and a repetition gate (`0055365`)
 More A1 and A2 questions and pop-up meanings are fixed after the outside review, and the word pop-up now finds words written with capitals, such as IT. The commit gate also fails when a changed theme repeats an overused wrong option more than before. Two saved word-meaning reports were rebaselined with the owner's yes for the new pop-up wordings.
 
 ### External review fixes for A1 and A2 questions and pop-up meanings (`e16cbf9`)

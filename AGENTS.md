@@ -128,7 +128,7 @@ The script judges: don't re-check by hand; read only the failing lines.
 | 7 gate | **fast** = whole bank + sync + versions + file map + repetition (+ draft check with `--prefix`); **full** = the whole suite + repetition; a stage that read nothing fails | `python -I .gitignore/tools/questions/theme_gate.py --tier fast\|full [--prefix <Prefix>]` |
 
 ## Reader-only checklist (no script can check these; writer and reviewer read, with a quote as evidence)
-1. **One right answer:** every wrong option argued against, a quote each; `risk_table.py` shows where to look (`docs/QUESTION_METHOD.md` steps 3 and 6).
+1. **One right answer:** every wrong option argued against, a quote each, **again after every later change** (full: RULES_FULL, Appendix B).
 2. **Natural collocations and native-speaker English:** the answer sits in a natural pairing; read the finished sentence aloud (step 6).
 3. **Word type and grammar at the level:** the word is used in the tested type; no grammar above the level (the scripts see only the listed patterns).
 4. **Fresh contexts across modes:** the same target word in Multiple Choice and Fill gets different settings, actors and frames (step 4; check 22 sees only identical sentences).
