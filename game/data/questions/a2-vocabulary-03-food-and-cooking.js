@@ -157,11 +157,11 @@ Object.assign(GAME_DATA.questions, {
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "jam", "right": "a sweet food from fruit that you put on bread"},
       {"left": "nut", "right": "a hard food that you must break to eat"},
-      {"left": "recipe", "right": "words that tell you how to make a food"},
-      {"left": "serve", "right": "to bring food to people at a table", "type": "verb"}
+      {"left": "recipe", "right": "you read it to learn how to cook a new soup"},
+      {"left": "serve", "right": "what a waiter does with your plate of food", "type": "verb"}
     ], "explanation": "Jam comes from fruit. A nut is hard, a recipe tells you how to cook, and to serve is to bring food to the table." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "bean", "right": "a small food that grows in a long green plant"},
+      {"left": "bean", "right": "coffee comes from one kind, and you eat other kinds in soup"},
       {"left": "dessert", "right": "ice cream after dinner, for example"},
       {"left": "stove", "right": "the hot part of a kitchen machine where you cook"},
       {"left": "tip", "right": "extra money that you give to a waiter"}

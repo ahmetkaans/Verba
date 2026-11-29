@@ -156,7 +156,7 @@ Object.assign(GAME_DATA.questions, {
   "A2|vocabulary|11|match|hard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "wild", "right": "living free, not in a home or on a farm", "type": "adjective"},
-      {"left": "coast", "right": "the land that is next to the sea"},
+      {"left": "coast", "right": "where a country ends and the sea starts"},
       {"left": "deep", "right": "like water where your feet cannot touch the bottom", "type": "adjective"},
       {"left": "rock", "right": "a bird can sit on this big, hard thing by the sea"}
     ], "explanation": "On this coast, wild birds sit on every rock. Under them, the water is cold and deep." },
@@ -170,9 +170,9 @@ Object.assign(GAME_DATA.questions, {
   "A2|vocabulary|11|match|veryhard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "planet", "right": "the earth or Mars, for example"},
-      {"left": "energy", "right": "the power that makes machines work"},
+      {"left": "energy", "right": "the sun and the wind can give it to our homes"},
       {"left": "garbage", "right": "things that you throw away"},
-      {"left": "reduce", "right": "to make something smaller in number or amount", "type": "verb"}
+      {"left": "reduce", "right": "to use less water than before, for example", "type": "verb"}
     ], "explanation": "We can all help our planet: reduce garbage at home and use less energy." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "protect", "right": "what a coat does for you in a cold wind"},

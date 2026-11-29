@@ -208,6 +208,14 @@ ERROR (owner); vocabulary Matching quizzes only, every level. The explanation us
 - It cannot see the sense: a reader checks that the word is used in its tested meaning.
 - If a real form is not recognized, use the base form in the sentence. Do not weaken the check.
 
+#### Check 44: a Matching meaning copied from the pop-up
+
+Warning (owner, 2026-11-30); vocabulary Matching quizzes at Hard and Very Hard, every level. A pair's meaning is compared with every pop-up meaning of its word at that level.
+
+- It warns when the meaning is identical, has the same content words, is nearly the same, or is a piece cut from the pop-up meaning (the rules: `.gitignore/tools/lib/copied_clue.py`).
+- A meaning that is the pop-up meaning plus a situation or an example is not warned: `bulk.py` lists it for a reader.
+- It cannot see a copy made with other words (synonyms): a reader does.
+
 #### Grammar quizzes: checks 4, 12, 14, 23 and 26
 
 Every level (owner). Vocabulary quizzes are unchanged. A grammar question's `target` is the tested form (*am*, *is*, *are*).

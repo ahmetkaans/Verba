@@ -156,26 +156,26 @@ Object.assign(GAME_DATA.questions, {
   "A2|vocabulary|6|match|hard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "patient", "right": "a person that a doctor looks after", "type": "noun"},
-      {"left": "cell", "right": "a very small living part of a person or a plant"},
+      {"left": "cell", "right": "your body has millions of them, too small to see"},
       {"left": "birth", "right": "the time when a baby comes out of its mother"},
-      {"left": "stress", "right": "a worried feeling when you have too much to do", "type": "noun"}
+      {"left": "stress", "right": "how you feel before three exams in one day", "type": "noun"}
     ], "explanation": "A patient is a person that a doctor looks after. A cell is very small, birth is the time a baby comes, and stress is a worried feeling." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "bone", "right": "your leg has a long one inside it, and it can break"},
       {"left": "stomach", "right": "the part where food goes after you eat"},
-      {"left": "drug", "right": "a medicine that a doctor gives you", "type": "noun"},
-      {"left": "flu", "right": "an illness like a bad cold, with a fever"}
+      {"left": "drug", "right": "you take one with water when you want a pain to stop", "type": "noun"},
+      {"left": "flu", "right": "you have a fever, you feel very bad and you stay in bed for a week"}
     ], "explanation": "A bone is hard and white. The stomach is where food goes, a drug is a medicine from a doctor, and the flu is like a bad cold." }
   ],
   "A2|vocabulary|6|match|veryhard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "physical", "right": "like running and carrying things, not reading or thinking", "type": "adjective"},
       {"left": "disease", "right": "a serious illness that lasts a long time"},
-      {"left": "smoking", "right": "the habit of using cigarettes"},
+      {"left": "smoking", "right": "this is not allowed in a hospital, and it is bad for your heart"},
       {"left": "ankle", "right": "your foot turns here, under your leg"}
     ], "explanation": "Physical is about the body. A disease is a long, serious illness, smoking is taking the air of a cigarette in, and the ankle is above the foot." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "injury", "right": "what you have when an accident hurts a part of your body"},
+      {"left": "injury", "right": "a broken leg or a bad cut, for example"},
       {"left": "cigarette", "right": "a person lights it, and doctors say it is bad"},
       {"left": "virus", "right": "you cannot see it, but it can give you the flu"},
       {"left": "active", "right": "like a person who walks, swims and dances every week", "type": "adjective"}

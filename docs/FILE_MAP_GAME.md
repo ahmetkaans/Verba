@@ -50,7 +50,7 @@ A banner is the first uppercase words of a `/* ===` comment. A function belongs 
 
 More on single banners:
 - `VERSIONS` (owner): the list is newest first; each version has a number, a date, a tagline and a list, in English and Turkish.
-- `DEV LOCK` (owner): A2, B1, B2, C1 and the A1 Grammar part (`CONFIG.LOCKED_PARTS`) ask for a developer password until the tab is closed.
+- `DEV LOCK` (owner): B1, B2, C1 and the A1 and A2 Grammar parts (`CONFIG.LOCKED_PARTS`) ask for a developer password until the tab is closed.
 - `WELCOME` (owner): five pages in one pop-up: Welcome and Language; Theme as preview tiles; SmartBoard mode with a small demo; What you can do; Before you start.
   It has a step counter, a progress bar, a round Back arrow and a wide Next / "Let's go" button. Only "Let's go" closes it, and it remembers the page reached.
 

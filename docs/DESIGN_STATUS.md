@@ -189,7 +189,7 @@ Five pages (owner; the Turkish is for the owner's review). No Skip button and no
 **Page 5**
 
 - Title: "Before you start" / "Başlamadan önce".
-- "Only A1 Vocabulary is finished. All its words have audio. More is coming soon." / "Şimdilik yalnızca A1 Kelime Bilgisi hazır. Tüm kelimelerin sesi var. Yenileri yakında geliyor." This changes as levels are finished.
+- "A1 and A2 Vocabulary are finished. All their words have audio. More is coming soon." / "Şimdilik yalnızca A1 ve A2 Kelime Bilgisi hazır. Tüm kelimelerin sesi var. Yenileri yakında geliyor." This changes as levels are finished.
 - "Your History is saved in this browser only. If you clear your browser data, it is gone." / "Geçmişin yalnızca bu tarayıcıda saklanır. Tarayıcı verilerini silersen geçmişin de silinir."
 
 ### History screen texts

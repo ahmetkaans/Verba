@@ -200,7 +200,7 @@ Object.assign(GAME_DATA.questions, {
     ], "explanation": "Cooking is making food. A restaurant is a place to eat out. After a lot of food you feel full, and fruit and vegetables are healthy." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "cook", "right": "to make food hot in the kitchen" },
-      { "left": "waiter", "right": "the person who brings your food in a restaurant" },
+      { "left": "waiter", "right": "you tell this person what you want to eat in a restaurant" },
       { "left": "cut", "right": "to make bread or pizza into pieces" },
       { "left": "add", "right": "to put sugar into coffee" }
     ], "explanation": "You cook food in the kitchen. A waiter brings your food. To cut is to make something into pieces, and to add is to put one thing into another." }

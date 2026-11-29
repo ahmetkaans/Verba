@@ -43,8 +43,8 @@ What the owner has decided. Dates, old wording and the stories behind them: `doc
 
 ### Locked levels
 Owner; `js/dev-lock.js`, `CONFIG.LOCKED_LEVELS`, `CONFIG.LOCKED_PARTS`, `CONFIG.DEV_PASSWORD_HASH`.
-- A2, B1, B2 and C1 are not ready for players (A2 holds some questions the owner is not sure of).
-- A single part of an open level can be locked the same way: **A1 Grammar** is locked.
+- B1, B2 and C1 are not ready for players. A2 was opened by the owner (2026-11-30); its Grammar part stays locked.
+- A single part of an open level can be locked the same way: **A1 Grammar** and **A2 Grammar** are locked.
 - A level button, a Word list level tab and a "Next exercise" that leads into one of them open the **"Not ready yet" pop-up**: "Go back" (the main button) or the developer password. Escape, a click outside and the browser's Back mean "Go back".
 - The level buttons and tabs show a lock tag ("Locked" / "Kilitli").
 - For these levels the pop-up **replaces the "Not finished yet / Go there" question**. A level that is unlocked and has no real questions yet, such as B1, still uses the old question afterwards.

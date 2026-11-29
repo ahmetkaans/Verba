@@ -188,9 +188,9 @@ Object.assign(GAME_DATA.questions, {
   "A1|vocabulary|13|match|veryhard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "skill", "right": "cooking very well or speaking two languages, for example" },
-      { "left": "television", "right": "pictures and sound at home that show movies and the news" },
+      { "left": "television", "right": "you sit in your living room and watch shows on it" },
       { "left": "website", "right": "you open it on a computer to see a hotel's rooms and prices" },
-      { "left": "telephone", "right": "you use it to call and talk to a person far away", "type": "noun" }
+      { "left": "telephone", "right": "you say \"Hello?\" into it when a friend calls", "type": "noun" }
     ], "explanation": "A skill is something you learned to do well. Television shows movies, and a website is on the internet. A telephone lets you talk to a person far away." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "interview", "right": "you answer questions there before you get a job", "type": "noun" },

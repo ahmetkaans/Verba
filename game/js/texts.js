@@ -130,7 +130,7 @@ const I18N = {
     welcomeTour1: 'Choose your level, from A1 to C1.', welcomeTour2: 'Try four kinds of questions.',
     welcomeTour3: 'Pick a difficulty, from Easy to Very Hard.', welcomeTour4: 'Use the Word list to read meanings and hear each word.',
     welcomeGoodTitle: 'Before you start',
-    welcomeNoteFinished: 'Only A1 Vocabulary is finished. All its words have audio. More is coming soon.',
+    welcomeNoteFinished: 'A1 and A2 Vocabulary are finished. All their words have audio. More is coming soon.',
     welcomeNoteHistory: 'Your History is saved in this browser only. If you clear your browser data, it is gone.',
 
     treeTitle: 'Where you are',
@@ -272,7 +272,7 @@ const I18N = {
     welcomeTour1: 'Seviyeni seç, A1\'den C1\'e kadar.', welcomeTour2: 'Dört farklı soru türünü dene.',
     welcomeTour3: 'Bir zorluk seç, Kolay\'dan Çok Zor\'a kadar.', welcomeTour4: 'Anlamları okumak ve her kelimeyi dinlemek için Kelime Listesi\'ni kullan.',
     welcomeGoodTitle: 'Başlamadan önce',
-    welcomeNoteFinished: 'Şimdilik yalnızca A1 Kelime Bilgisi hazır. Tüm kelimelerin sesi var. Yenileri yakında geliyor.',
+    welcomeNoteFinished: 'Şimdilik yalnızca A1 ve A2 Kelime Bilgisi hazır. Tüm kelimelerin sesi var. Yenileri yakında geliyor.',
     welcomeNoteHistory: 'Geçmişin yalnızca bu tarayıcıda saklanır. Tarayıcı verilerini silersen geçmişin de silinir.',
 
     treeTitle: 'Bulunduğun yer',

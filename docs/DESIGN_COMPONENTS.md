@@ -324,8 +324,8 @@ The "Words in this game" pop-up keeps its own row look (see "Words pop-up rows")
 
 `js/dev-lock.js`, the "Locked-level pop-up" rules in `css/dialogs.css`, `.lock-tag` in `css/layout.css` (owner).
 
-- A locked level button (A2 to C1) has the soft look of an unfinished button (`.is-unfinished`, its own level color, paler) and the pill tag "Locked" with a small lock icon in front (`.lock-tag`, 12px icon).
-- A single part of an open level can be locked the same way (`CONFIG.LOCKED_PARTS`: A1 Grammar).
+- A locked level button (B1 to C1) has the soft look of an unfinished button (`.is-unfinished`, its own level color, paler) and the pill tag "Locked" with a small lock icon in front (`.lock-tag`, 12px icon).
+- A single part of an open level can be locked the same way (`CONFIG.LOCKED_PARTS`: A1 Grammar, A2 Grammar).
 - A locked Word list level tab is pale like a grayed one (`.is-locked`).
 - A tap opens the normal pop-up (`openModal()`, dismissible: Escape, a click outside and Back mean "Go back").
 

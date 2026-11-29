@@ -194,7 +194,7 @@ Object.assign(GAME_DATA.questions, {
       {"left": "future", "right": "next week, next year and the time after that", "type": "adjective"},
       {"left": "position", "right": "where a player stands on the field, for example"},
       {"left": "original", "right": "the painting that the artist made, and not a copy of it", "type": "adjective"},
-      {"left": "replace", "right": "to put a new one where the old one was"}
+      {"left": "replace", "right": "to take out an old light and put a new one in"}
     ], "explanation": "We want to replace the old sign, but the original position is the best. Future visitors will see it there." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "figure", "right": "\"250\" in a report, for example", "type": "noun"},

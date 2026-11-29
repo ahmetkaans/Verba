@@ -168,7 +168,7 @@ Object.assign(GAME_DATA.questions, {
   "A1|vocabulary|14|match|hard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "practice", "right": "the time you work again and again to get better, for example at spelling", "type": "noun" },
-      { "left": "possible", "right": "can happen, or you can do it" },
+      { "left": "possible", "right": "like a plan that you can really do" },
       { "left": "correct", "right": "with no mistakes, like a good answer", "type": "adjective" },
       { "left": "match", "right": "to draw a line from a word to its picture", "type": "verb" }
     ], "explanation": "Practice is time that helps you get better. Possible means that you can do it. Correct means no mistakes, and to match is to put two things together." },
@@ -180,7 +180,7 @@ Object.assign(GAME_DATA.questions, {
     ], "explanation": "A common name is in many places. A conversation is a talk. A complete game has all its pieces, and to form a line is to make a line." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "opinion", "right": "\"I think this movie is boring\" is one" },
-      { "left": "discuss", "right": "to talk about something with other people and say your ideas" },
+      { "left": "discuss", "right": "what a class does when students give their ideas about a book" },
       { "left": "perfect", "right": "like a test with no mistakes in it" },
       { "left": "situation", "right": "everything that is happening around a person at one time" }
     ], "explanation": "An opinion is what you think. To discuss is to talk with other people. Perfect is as good as it can be, and a situation is what is happening around you." }
@@ -196,7 +196,7 @@ Object.assign(GAME_DATA.questions, {
       { "left": "describe", "right": "to tell people what someone or something looks like" },
       { "left": "imagine", "right": "to close your eyes and think of a place that you are not in" },
       { "left": "improve", "right": "to do something better today than you did last week" },
-      { "left": "positive", "right": "good, like a happy word or a nice idea", "type": "adjective" }
+      { "left": "positive", "right": "like a person who says \"Yes, we can do it!\"", "type": "adjective" }
     ], "explanation": "To describe is to tell what something looks like. To imagine is to see it in your head. To improve is to get better, and positive means good." }
   ]
 });

@@ -182,7 +182,7 @@ Object.assign(GAME_DATA.questions, {
       { "left": "dollar", "right": "what a person in New York pays with, and 100 cents make one" },
       { "left": "free", "right": "you can have it without giving any money" },
       { "left": "card", "right": "a small thing from your bank that you show in a store to pay" },
-      { "left": "spend", "right": "to use your money to buy things" }
+      { "left": "spend", "right": "what you do with your money when you buy new shoes" }
     ], "explanation": "A person in New York pays with dollars. A free thing needs no money. You show a card in a store, and you spend money when you buy things." }
   ],
   "A1|vocabulary|8|match|veryhard": [

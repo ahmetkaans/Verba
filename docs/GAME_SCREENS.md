@@ -255,12 +255,12 @@ Five pages in one pop-up:
 - While it is open, the reload notice is not shown and the Halloween walker waits, as for any pop-up.
 - **No contact line** (the owner will not create an e-mail address for now) and **no button to open it again** (owner).
 - Texts: the `welcome*` keys in `I18N` (the Turkish is for the owner's review). The Language, Theme and SmartBoard names and helps are the Settings texts, except the shorter SmartBoard sentence `welcomeSmartBoardHelp`.
-- The "only A1 is finished" note is the text `welcomeNoteFinished`, and the solid level codes come from `CONFIG.WELCOME_FINISHED_LEVELS`. Change both when another level is finished.
+- The "A1 and A2 are finished" note is the text `welcomeNoteFinished`, and the solid level codes come from `CONFIG.WELCOME_FINISHED_LEVELS`. Change both when another level is finished.
 - Color tokens for firm controls: `--ctrl-fill`, `--ctrl-line`, `--shadow-ctrl` (`css/colors.css`, `css/halloween.css`).
 
 ### Locked levels and parts
 `js/dev-lock.js`, `CONFIG.LOCKED_LEVELS`, `CONFIG.LOCKED_PARTS`, `CONFIG.DEV_PASSWORD_HASH`.
-- A locked level (A2 to C1) or part (A1 Grammar) opens the "Not ready yet" pop-up instead, with "Go back" (the main button) or the developer password.
+- A locked level (B1 to C1) or part (A1 Grammar, A2 Grammar) opens the "Not ready yet" pop-up instead, with "Go back" (the main button) or the developer password.
 - The full decision is in `docs/DECISIONS.md`, "Locked levels".
 
 ## State

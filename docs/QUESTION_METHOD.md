@@ -212,11 +212,14 @@ Owner decisions. A word already has 2 or 3 tests in its difficulty, in different
 - **Say it like a person** (owner; every sentence, explanation and meaning, any level). No script can check this.
   - One believable scene or a clear contrast: each part follows from the part before it. Never a sentence made only to hold words.
   - If the words do not fit one scene, choose another scene or a list of things that belong together (Sunday jobs), not unrelated halves.
+    A Matching explanation has one more way out (next point but one).
   - Read every new or changed text again on its own, as spoken words, before reporting it done. A passing check is not a reading.
   - Never write many texts in one go and run only the checks: write a few, read them back, then go on.
 - **Matching explanations use all four words** (owner; check 43, an ERROR), each in its tested meaning.
 - **Matching explanations are synthesized** (owner): never copy the four meanings as "X means ...; Y means ...".
   Tie the 4 words together in 2 or 3 natural sentences (a shared scene or a contrast), in fresh wording, not the text of the `right` column.
+  - **When the four words share no natural scene** (owner, 2026-11-30): write two short, unrelated sentences, one for each pair of words.
+    Each sentence is still a believable thought of its own. Never force the four words into one strange story.
 
 #### Checking a quiz
 

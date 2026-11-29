@@ -186,18 +186,18 @@ Object.assign(GAME_DATA.questions, {
     ], "explanation": "My friend is a musician, but she also wants to act. She will compete for the part of the hero." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "scene", "right": "one short part of a play or a movie"},
-      {"left": "character", "right": "a person in a story"},
-      {"left": "perform", "right": "to sing, dance or play music for people", "type": "verb"},
+      {"left": "character", "right": "the hero of a movie, for example"},
+      {"left": "perform", "right": "what a band does on a stage on Saturday night", "type": "verb"},
       {"left": "instrument", "right": "a piano or a guitar, for example"}
     ], "explanation": "In my favorite scene, one character takes an old instrument and starts to perform for the whole village." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "stage", "right": "actors stand on it and act in a theater"},
       {"left": "audience", "right": "the people who watch a show"},
       {"left": "comedy", "right": "you laugh a lot when you watch this"},
-      {"left": "rock", "right": "loud music with electric guitars", "type": "noun"}
+      {"left": "rock", "right": "a band with loud guitars often plays it", "type": "noun"}
     ], "explanation": "The comedy started with rock music. Actors ran onto the stage, and the audience laughed." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "star", "right": "to have the main part in a movie", "type": "verb"},
+      {"left": "star", "right": "to be the most important actor in a new movie", "type": "verb"},
       {"left": "competition", "right": "ten teams play, and only one gets the prize"},
       {"left": "drama", "right": "a serious story about people and their problems"},
       {"left": "pop", "right": "new music with easy songs that many young people like", "type": "noun"}
@@ -207,17 +207,17 @@ Object.assign(GAME_DATA.questions, {
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "director", "right": "the person who tells the actors what to do"},
       {"left": "jazz", "right": "American music that people often play at night in small clubs"},
-      {"left": "sail", "right": "to travel on water in a boat that uses the wind", "type": "verb"},
+      {"left": "sail", "right": "to go across the sea in a boat with no engine", "type": "verb"},
       {"left": "classical", "right": "like the old, serious music of Mozart"}
     ], "explanation": "The director wants to sail to a small island and film a concert there with jazz and classical music." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "final", "right": "the last game that decides who wins", "type": "noun"},
       {"left": "award", "right": "something you get for very good work, for example in movies"},
       {"left": "celebrity", "right": "people on the street know this person from TV"},
-      {"left": "hike", "right": "to walk a long way in the country", "type": "verb"}
+      {"left": "hike", "right": "to spend a day on foot in the mountains", "type": "verb"}
     ], "explanation": "A celebrity will give an award after the final. Tomorrow she will hike in the hills, far from cameras." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "ending", "right": "the last part of a story"},
+      {"left": "ending", "right": "the part of a movie where you find out who did it"},
       {"left": "novel", "right": "you read hundreds of pages, and the people in it are not real"},
       {"left": "sailing", "right": "a sport with boats that the wind moves"},
       {"left": "athlete", "right": "someone who runs or swims in big races"}

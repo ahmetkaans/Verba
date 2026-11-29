@@ -170,14 +170,14 @@ Object.assign(GAME_DATA.questions, {
   "A1|vocabulary|5|match|veryhard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "break", "right": "ten minutes to drink tea between two lessons", "type": "noun" },
-      { "left": "lie", "right": "to put your body down on a bed" },
-      { "left": "quiet", "right": "with very little sound" },
+      { "left": "lie", "right": "to be on your back on a bed" },
+      { "left": "quiet", "right": "like a house at night when everyone is sleeping" },
       { "left": "upstairs", "right": "where you go when you walk up in your house" }
     ], "explanation": "A break is a short time when you do not work, and to lie is to put your body down on a bed. Quiet means with very little sound, and upstairs is on the floor above." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "move", "right": "to change where you live, or to take something to another place" },
       { "left": "keep", "right": "to have an old photo for many years" },
-      { "left": "relax", "right": "to feel good and not work" },
+      { "left": "relax", "right": "what you do at home with some music after a long day" },
       { "left": "downstairs", "right": "where you go when you walk down in your house" }
     ], "explanation": "To move is to go to a new place, and to keep is to have something and not give it away. To relax is to feel good and not work, and downstairs is on the floor below." }
   ]

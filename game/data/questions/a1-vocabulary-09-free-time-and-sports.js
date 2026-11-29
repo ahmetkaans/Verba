@@ -224,9 +224,9 @@ Object.assign(GAME_DATA.questions, {
     ], "explanation": "The final is the last one. A real thing is not only an idea. A lot of people want a popular thing, and something fantastic is very, very good." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "point", "right": "a number that a player gets in a game for doing something well" },
-      { "left": "terrible", "right": "very, very bad" },
+      { "left": "terrible", "right": "like a day when you are sick and you lose your bag" },
       { "left": "action", "right": "when people run and cars go very fast, a movie has a lot of this" },
-      { "left": "wonderful", "right": "very good, and it makes you happy" }
+      { "left": "wonderful", "right": "like a vacation with sun, good food and nice friends" }
     ], "explanation": "A player gets a point for doing well. Terrible is very, very bad. An action movie is fast and exciting, and something wonderful makes you happy." }
   ]
 });
