@@ -36,12 +36,12 @@ Object.assign(GAME_DATA.questions, {
     {"type": "mc", "prompt": "Mom covers the old chair with a big, thin, white ___ when we go away.", "options": ["sheet", "towel", "soap", "carpet"], "explanation": "A sheet is a big, thin cover. People use it on beds, and also over furniture."}
   ],
   "A2|vocabulary|2|mc|veryhard": [
-    {"type": "mc", "prompt": "Don't forget to take the cake out of the hot ___ after forty minutes.", "options": ["oven", "spoon", "computer", "refrigerator"], "explanation": "An oven is a hot box in the kitchen for cooking. A cake cooks inside it."},
+    {"type": "mc", "prompt": "Don't forget to take the cake out of the hot ___ after forty minutes.", "options": ["oven", "spoon", "towel", "refrigerator"], "explanation": "An oven is a hot box in the kitchen for cooking. A cake cooks inside it."},
     {"type": "mc", "prompt": "Many ___ bikes can go up a hill without much work from you.", "options": ["electric", "broken", "new", "wooden"], "explanation": "Electric things use electricity. An electric bike has a small machine that helps you go up a hill."},
     {"type": "mc", "prompt": "Can you help me put this big ___ of my favorite band on the wall?", "options": ["poster", "trash", "furniture", "closet"], "explanation": "A poster is a big picture for a wall."},
     {"type": "mc", "prompt": "We bought new ___ for the house because we needed a table and chairs.", "options": ["furniture", "washing", "poster", "mirror"], "explanation": "Furniture means things like tables, chairs and beds. We say furniture, not furnitures."},
     {"type": "mc", "prompt": "Careful! The ___ is hot because the soup is on it.", "options": ["stove", "fork", "refrigerator", "lamp"], "explanation": "A stove is the top of a cooker. It gets hot when you cook."},
-    {"type": "mc", "prompt": "Dad built this ___ table from a tree.", "options": ["wooden", "downstairs", "electrical", "comfortable"], "explanation": "Wooden means from wood. Dad used a tree to build this table."},
+    {"type": "mc", "prompt": "Dad built this ___ table from a tree.", "options": ["wooden", "silver", "electrical", "comfortable"], "explanation": "Wooden means from wood. Dad used a tree to build this table."},
     {"type": "mc", "prompt": "Why is the small child sitting on the second ___? He is waiting for his mom.", "options": ["stair", "bathroom", "roof", "hall"], "explanation": "A stair is one step of the stairs in a house."},
     {"type": "mc", "prompt": "Never touch ___ machines with wet hands, because water and power are dangerous together.", "options": ["electrical", "dry", "old", "wooden"], "explanation": "Electrical means using electricity. Water and electricity together are dangerous."}
   ],
@@ -67,7 +67,7 @@ Object.assign(GAME_DATA.questions, {
   ],
   "A2|vocabulary|2|fill|hard": [
     {"type": "fill", "before": "The tower walls have", "after": "inside because it is strong and does not burn or break.", "answer": "metal", "bank": ["metal", "glass", "plastic", "wood"], "explanation": "Metal is a strong material that does not burn easily. People use it inside walls."},
-    {"type": "fill", "before": "At home we eat our soup with a", "after": ".", "answer": "spoon", "bank": ["spoon", "bowl", "knife", "fork"], "explanation": "A spoon is the tool for eating soup. The soup is in a bowl, but Sam uses a spoon."},
+    {"type": "fill", "before": "At home we eat our soup with a", "after": ".", "answer": "spoon", "bank": ["spoon", "bowl", "knife", "fork"], "explanation": "A spoon is the tool for eating soup. The soup is in a bowl, but we use a spoon."},
     {"type": "fill", "before": "In winter, Mom is the first to", "after": "the stove with a match.", "answer": "light", "bank": ["light", "knock", "shut", "fix"], "targetType": "verb", "explanation": "To light something is to make it burn. Mom lights the stove with a match."},
     {"type": "fill", "before": "Please take off your wet shoes before you walk on the new", "after": ".", "answer": "carpet", "bank": ["carpet", "poster", "soap", "sheet"], "explanation": "A carpet covers a floor. Wet shoes can make a new carpet dirty."},
     {"type": "fill", "before": "Dad is painting the walls, so the furniture is under an old, thin", "after": ".", "answer": "sheet", "bank": ["sheet", "towel", "garbage", "mirror"], "explanation": "A sheet is a big, thin cover. Dad uses it to keep paint off the furniture."},

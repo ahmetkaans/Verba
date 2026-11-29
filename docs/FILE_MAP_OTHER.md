@@ -111,7 +111,7 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 - `test_sync_check.py`: the real project passes; each kind of breakage of an active theme fails; pending A2 content stays a pass; a missing path fails.
 
 **Others**
-- `run_all_tests.py` runs its steps side by side (`--jobs`; the two that use the live drafts run alone). It runs the self-tests, `golden.py check`, `test_golden`, `test_draft_check`, `test_pool_check`, `test_risk_table`, `test_theme_gate`, `test_grammar_tools`,
+- `run_all_tests.py` runs its steps side by side (`--jobs`; the two that use the live drafts run alone). It runs the self-tests, `golden.py check`, `test_golden`, `test_draft_check`, `test_pool_check`, `test_risk_table`, `test_theme_gate`, `test_grammar_tools`, `test_review_tool`,
   the whole-bank question check, `sync_check`, the file map and the version numbers.
 - `doc_check.py`: what `doc_check_baseline.json` lists is a warning, anything new is an error. `--save-baseline` prints what it adds.
 - `jsnames.ps1` finds the names a code file defines and the names it uses from other files.
@@ -174,12 +174,13 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 | `.gitignore/tools/test_check_questions.py` | self-tests of the question check; the last line must say `0 failed`; run after changing that script |
 | `.gitignore/tools/questions/check_brief.py` | the short view of `check_questions.py`: errors, warnings per check with two examples, what is new |
 | `.gitignore/tools/questions/theme_gate.py` | the TWO-TIER GATE in one command (owner; AGENTS.md rule 7, `docs/RULES_FULL.md` Appendix A) |
-| `.gitignore/tools/questions/test_theme_gate.py` | self-test of `theme_gate.py` (27 cases with fake tool outputs); run by `run_all_tests.py` |
+| `.gitignore/tools/questions/test_theme_gate.py` | self-test of `theme_gate.py` (29 cases with fake tool outputs); run by `run_all_tests.py` |
 
 - `check_questions.py` is Python with the standard library only, run as `python -I` (`docs/CHECK_SCRIPT.md`, "Check script" and "Changing the script").
 - `check_brief.py` accepts the PowerShell flag spellings (`-Draft`, `-DraftGlossary`, `-Only`...).
-- `theme_gate.py --tier fast`: whole-bank question check, `sync_check`, `set_versions --check`, `check_filemap` (plus `draft_check` with `--prefix`).
-- `theme_gate.py --tier full`: `run_all_tests.py` without `--quick`; it must say PASS before ANY merge to `main`.
+- `theme_gate.py --tier fast`: whole-bank question check, `sync_check`, `set_versions --check`, `check_filemap`, the repetition check (plus `draft_check` with `--prefix`).
+- `theme_gate.py --tier full`: `run_all_tests.py` without `--quick`, then the repetition check; it must say PASS before ANY merge to `main`.
+- The repetition check (`review_tool.py repeat`): in a changed game theme no wrong option over 4 uses may be used more than in the last commit.
 - Every gate stage reports an item count above zero (a check that read nothing never passes). It prints PASS, or only the failing lines and one counts line.
 - `test_theme_gate.py`: real samples pass; empty checks and missing verdicts fail; tiers and exit codes.
 
@@ -236,6 +237,8 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 | `.gitignore/tools/questions/review_sheet.py` | the review sheet of a draft: sheet, prompt, map, `--score`, `--packet` (for an outside reviewer) |
 | `.gitignore/tools/questions/blind_packet.py` | a review packet with the answers hidden, and `--score` (three planted two-answer questions) |
 | `.gitignore/tools/questions/test_blind_packet.py` | self-tests of `blind_packet.py` on made-up questions |
+| `.gitignore/tools/questions/review_tool.py` | an external review round: `changes` (before and after sheet), `claims` (fixed / rejected / open), `try` (edits on a temporary copy), `repeat` (repetition against the last commit) |
+| `.gitignore/tools/questions/test_review_tool.py` | self-tests of `review_tool.py` on made-up questions; run by `run_all_tests.py` |
 | `.gitignore/tools/questions/blind_sheet.ps1` | the blind-solve sheet of a draft and its answer key; now only an optional extra for Matching quizzes |
 | `.gitignore/tools/questions/risk_table.py` | READ-ONLY table of second-answer risks in a draft; it says where to look, the reader judges |
 | `.gitignore/tools/questions/test_risk_table.py` | regression test of `risk_table.py` |

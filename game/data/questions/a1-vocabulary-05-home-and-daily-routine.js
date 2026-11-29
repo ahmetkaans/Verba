@@ -36,7 +36,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "mc", "prompt": "Mom puts the old books in a big ___.", "options": ["box", "light", "garden", "key"], "explanation": "A box is something you put things in and keep them in. Mom puts the books in a box." }
   ],
   "A1|vocabulary|5|mc|veryhard": [
-    { "type": "mc", "prompt": "Mia does her ___ after school and before dinner.", "options": ["homework", "routine", "break", "shower"], "explanation": "Homework is work from school that you do at home. Mia does hers after school." },
+    { "type": "mc", "prompt": "Mia does her ___ after school and before dinner.", "options": ["homework", "desk", "break", "shower"], "explanation": "Homework is work from school that you do at home. Mia does hers after school." },
     { "type": "mc", "prompt": "After she studies for one hour, Mia takes a short ___.", "options": ["break", "routine", "homework", "clock"], "targetType": "noun", "explanation": "A break is a short time when you do not work. Mia takes a break after one hour." },
     { "type": "mc", "prompt": "Anna's family wants to ___ to a bigger apartment.", "options": ["move", "wash", "wake", "finish"], "explanation": "To move is to go to a new home or place. Anna's family wants a new home." },
     { "type": "mc", "prompt": "You can ___ this book. I do not need it.", "options": ["keep", "wash", "wake", "cook"], "explanation": "To keep is to have something and not give it back. The speaker does not need the book." },
@@ -136,7 +136,7 @@ Object.assign(GAME_DATA.questions, {
       { "left": "bathroom", "right": "the room where you take a shower or a bath" },
       { "left": "window", "right": "a part of a wall that lets light into the room" },
       { "left": "bedroom", "right": "the room where you sleep and keep your clothes" },
-      { "left": "floor", "right": "it is under your feet in every room" }
+      { "left": "floor", "right": "the part of a room under your feet" }
     ], "explanation": "You wash in a bathroom and sleep in a bedroom. A window lets light into the room, and the floor is under your feet." }
   ],
   "A1|vocabulary|5|match|medium": [

@@ -172,8 +172,8 @@ Object.assign(GAME_DATA.questions, {
       {"left": "first", "right": "the day number one of a month, like January 1", "type": "noun"},
       {"left": "last", "right": "to go on for two hours, like a movie", "type": "verb"},
       {"left": "wait", "right": "a long time at a bus stop until the bus comes", "type": "noun"},
-      {"left": "wash", "right": "a quick clean of your hands with water", "type": "noun"}
-    ], "explanation": "The first is day number one. A movie lasts for a time. A wait is time spent until something happens, and a wash is a clean with water." },
+      {"left": "wash", "right": "something quick you do with water to make your hands clean", "type": "noun"}
+    ], "explanation": "The first is day number one. A movie lasts for a time. A wait is time spent until something happens, and a wash is cleaning with water." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "third", "right": "the date after the second of June", "type": "noun"},
       {"left": "start", "right": "the first part of a race", "type": "noun"},

@@ -259,7 +259,7 @@ The tools run in Python (standard library only, always `python -I`). Never copy 
 | The TWO-TIER GATE (owner) | `python -I .gitignore/tools/questions/theme_gate.py --tier fast [--prefix A2_vocabulary_1]`; `--tier full` before ANY merge to `main` | see below |
 | Readable file, short check view, bank index, review sheet | `make_readable.py --prefix <P>`, `check_brief.py <check_questions options>`, `bank_index.py [--only K] [--word W]`, `review_sheet.py --draft <ALL.json> --out-dir <folder>` | |
 
-- **The gate:** fast = whole bank + sync + versions + file map (+ the draft check); full = the whole suite. It prints PASS, or only the failing lines and a counts line.
+- **The gate:** fast = whole bank + sync + versions + file map + repetition (+ the draft check); full = the whole suite + repetition. It prints PASS, or only the failing lines and a counts line.
   The reader-only checklist is in AGENTS.md and `docs/RULES_FULL.md` Appendix B.
 - **Still PowerShell:** `make_draft_kit.ps1` (makes `draft_kit_<LEVEL>.md`), `repetition_fix.ps1`, `blind_sheet.ps1`, `build_theme_file.ps1`, `merge_glossary.ps1`, `check_filemap.ps1`.
 - The `.ps1` originals of the Python tools are the frozen reference in `.gitignore/archive/tools/ps_oracles/` (read-denied) and give the same results.

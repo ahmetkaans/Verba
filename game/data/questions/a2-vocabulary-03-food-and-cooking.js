@@ -16,7 +16,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "mc", "prompt": "Mom puts a little ___ in the pan before she cooks the potatoes.", "options": ["oil", "cash", "radio", "light"], "explanation": "Oil is used for cooking. Mom puts a little in the pan."}
   ],
   "A2|vocabulary|3|mc|medium": [
-    {"type": "mc", "prompt": "Lucy eats her ice cream with a small ___.", "options": ["spoon", "computer", "cook", "knife"], "explanation": "A spoon is a small tool for eating soft food like ice cream."},
+    {"type": "mc", "prompt": "Lucy eats her ice cream with a small ___.", "options": ["spoon", "glass", "cook", "knife"], "explanation": "A spoon is a small tool for eating soft food like ice cream."},
     {"type": "mc", "prompt": "Marco holds his meat with a ___ and cuts it with a knife.", "options": ["fork", "box", "stove", "can"], "explanation": "A fork has points. It holds the meat while the knife cuts it."},
     {"type": "mc", "prompt": "Dad takes a bottle of ___ and puts a little on his potatoes.", "options": ["sauce", "beef", "dessert", "fat"], "explanation": "Sauce is something you put on food to give it more taste. It comes from a bottle."},
     {"type": "mc", "prompt": "Put a little juice from this yellow ___ in your tea.", "options": ["lemon", "corn", "bean", "fat"], "explanation": "A lemon is a yellow fruit. People put its juice in tea or water."},

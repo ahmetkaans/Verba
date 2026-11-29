@@ -73,7 +73,7 @@ Object.assign(GAME_DATA.glossary, {
       },
       {
         "type": "noun",
-        "meaning": "a person who works in an office or a bank and does jobs such as writing papers",
+        "meaning": "a person who works in an office or a bank and does office jobs with papers",
         "for": [
           "8"
         ]
@@ -126,10 +126,10 @@ Object.assign(GAME_DATA.glossary, {
     "electrical": {"type": "adjective", "meaning": "using or about electricity"},
     "electricity": {"type": "noun", "meaning": "the power that makes lights and machines work"},
     "empty": {"type": "adjective", "meaning": "with nothing or nobody inside"},
-    "farming": {"type": "noun", "meaning": "the work of growing food or keeping animals on a farm"},
+    "farming": {"type": "noun", "meaning": "the work of growing food and keeping animals in the country"},
     "fashion": {"type": "noun", "meaning": "the clothes and styles that many people like at one time"},
     "fat": {"type": "noun", "meaning": "the soft part of food, like the white part of meat or butter"},
-    "fishing": {"type": "noun", "meaning": "the work or hobby of catching fish"},
+    "fishing": {"type": "noun", "meaning": "the work or hobby of catching animals that live in water"},
     "fit": [
       {"type": "verb", "meaning": "to be the right size and shape for a person or a place"},
       {"type": "adjective", "meaning": "strong and healthy because you do a lot of sport"}
@@ -392,7 +392,7 @@ Object.assign(GAME_DATA.glossary, {
     },
     "illness": {
       "type": "noun",
-      "meaning": "a time when a person is ill, or a problem that makes a person ill"
+      "meaning": "a health problem that makes you feel bad"
     },
     "injury": {
       "type": "noun",
@@ -478,12 +478,12 @@ Object.assign(GAME_DATA.glossary, {
       },
       {
         "type": "noun",
-        "meaning": "the gray air that comes from a fire or a cigarette"
+        "meaning": "the gray cloud that comes from a fire or a cigarette"
       }
     ],
     "smoking": {
       "type": "noun",
-      "meaning": "the act of taking the smoke of a cigarette into your mouth"
+      "meaning": "the habit of using cigarettes"
     },
     "stomach": {
       "type": "noun",
@@ -1026,7 +1026,7 @@ Object.assign(GAME_DATA.glossary, {
     },
     "working": {
       "type": "adjective",
-      "meaning": "to do with your job, for example the days or the hours when you work"
+      "meaning": "about your job, for example the days or the hours when you work"
     },
     "adventure": {
       "type": "noun",
@@ -1238,7 +1238,7 @@ Object.assign(GAME_DATA.glossary, {
     ],
     "vehicle": {
       "type": "noun",
-      "meaning": "a machine that takes people or things on roads, such as a car or a truck"
+      "meaning": "a machine that takes people or things from one place to another, such as a car or a truck"
     },
     "wheel": {
       "type": "noun",
@@ -1403,7 +1403,7 @@ Object.assign(GAME_DATA.glossary, {
     },
     "national": {
       "type": "adjective",
-      "meaning": "to do with a whole country"
+      "meaning": "of a whole country"
     },
     "noise": {
       "type": "noun",

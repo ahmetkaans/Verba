@@ -71,7 +71,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "fill", "before": "Right after July comes", "after": ".", "answer": "August", "bank": ["August", "October", "January", "December"], "explanation": "August is the month after July." },
     { "type": "fill", "before": "The month before October is", "after": ".", "answer": "September", "bank": ["September", "February", "April", "December"], "explanation": "September comes right before October." },
     { "type": "fill", "before": "After December, a new year starts in", "after": ".", "answer": "January", "bank": ["January", "March", "May", "September"], "explanation": "January is the first month of the year. After December, a new year starts in January." },
-    { "type": "fill", "before": "Anna's birthday is on the day before August 1. Her birthday is in", "after": ".", "answer": "July", "bank": ["July", "February", "April", "October"], "explanation": "The day before August 1 is July 31. So Anna's birthday is in July." },
+    { "type": "fill", "before": "Anna's birthday is the day before August 1. Her birthday is in", "after": ".", "answer": "July", "bank": ["July", "February", "April", "October"], "explanation": "The day before August 1 is July 31. So Anna's birthday is in July." },
     { "type": "fill", "before": "Right before July comes", "after": ".", "answer": "June", "bank": ["June", "September", "November", "January"], "explanation": "June is the month before July." },
     { "type": "fill", "before": "Halloween is on October 31. The day after Halloween is in", "after": ".", "answer": "November", "bank": ["November", "September", "December", "January"], "explanation": "The day after October 31 is November 1. So the day after Halloween is in November." }
   ],

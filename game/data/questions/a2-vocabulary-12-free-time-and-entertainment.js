@@ -131,7 +131,7 @@ Object.assign(GAME_DATA.questions, {
       {"left": "jump", "right": "to push yourself up so your feet leave the ground", "type": "verb"},
       {"left": "camp", "right": "to sleep outside, for example in a forest", "type": "verb"},
       {"left": "holiday", "right": "a special day when many people don't work"}
-    ], "explanation": "On a holiday, some families camp by a lake. The children jump into the water, and it is great fun." },
+    ], "explanation": "On a holiday, some families camp by a lake. The children jump into the water, and it is really fun." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "film", "right": "a story that you watch on a screen", "type": "noun"},
       {"left": "fish", "right": "to try to catch animals that live in water", "type": "verb"},

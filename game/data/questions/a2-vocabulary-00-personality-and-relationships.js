@@ -11,7 +11,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "mc", "prompt": "Swimming across the sea in one hour is very ___. It is not possible.", "options": ["crazy", "independent", "social", "creative"], "explanation": "Crazy means very strange and not a good idea. Nobody can swim across the sea in one hour." },
     { "type": "mc", "prompt": "Sam is ten and plays with other children after school. He is a ___.", "options": ["kid", "lady", "guest", "hero"], "explanation": "A kid is a child. Sam is ten and plays with children, so he is a kid." },
     { "type": "mc", "prompt": "Please do not ___ with your sister. Say sorry and be friends again.", "options": ["fight", "behave", "please", "greet"], "targetType": "verb", "explanation": "To fight is to hit or shout at another person because you are angry. Sisters should say sorry, not fight." },
-    { "type": "mc", "prompt": "An old ___ in a blue coat is waiting for the bus. She has a small dog.", "options": ["lady", "sir", "colleague", "guy"], "explanation": "A lady is a woman, often an older one. The word she shows that this person is a woman." },
+    { "type": "mc", "prompt": "An old ___ in a blue coat is waiting for the bus. She has a small dog.", "options": ["lady", "sir", "guy", "kid"], "explanation": "A lady is a woman, often an older one. The word she shows that this person is a woman." },
     { "type": "mc", "prompt": "That ___ is walking in the park. They hold hands and look happy.", "options": ["couple", "fear", "laughter", "invitation"], "explanation": "A couple is two people who are together. They hold hands, so they are a couple." },
     { "type": "mc", "prompt": "A big dog ran to Sara in the park. She shouted and ran to her father because she was very ___.", "options": ["scared", "pleased", "lazy", "polite"], "explanation": "Scared means afraid. Sara is afraid because a big dog ran to her." }
   ],
@@ -41,7 +41,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "mc", "prompt": "Mr. Lee works at a bank. At lunch he often eats with a ___ who works at the next desk.", "options": ["colleague", "guest", "relative", "hero"], "explanation": "A colleague is a person you work with. Mr. Lee works in the same office as this person." },
     { "type": "mc", "prompt": "Mia always has new ideas. She paints, writes songs and makes toys, so she is very ___.", "options": ["creative", "crazy", "serious", "attractive"], "explanation": "A creative person makes new things and has new ideas. Mia paints, writes songs and makes toys." },
     { "type": "mc", "prompt": "At eighteen, Leo moved to his own apartment and now pays for everything. He is ___ now.", "options": ["independent", "social", "polite", "intelligent"], "explanation": "Independent means able to live without help from other people. Leo has his own apartment and pays for everything." },
-    { "type": "mc", "prompt": "My brother and I often ___ about which TV show to watch. We both want a different one.", "options": ["argue", "please", "wish", "cry"], "explanation": "To argue is to talk angrily with someone who does not agree with you. The brothers want different shows." },
+    { "type": "mc", "prompt": "My brother and I often ___ about which TV show to watch. We both want a different one.", "options": ["argue", "please", "wish", "cry"], "explanation": "To argue is to talk angrily with someone who does not agree with you. They want different shows." },
     { "type": "mc", "prompt": "Ben and his friend had a long ___ about which team played better.", "options": ["argument", "relationship", "luck", "fear"], "explanation": "An argument is an angry talk between people who do not agree. Ben and his friend do not agree about the teams." },
     { "type": "mc", "prompt": "Please ___ well at the party. Say thank you and be kind to everybody.", "options": ["behave", "accept", "greet", "invite"], "explanation": "To behave is to act in a certain way. To behave well is to say thank you and be kind." }
   ],
@@ -93,7 +93,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "tf", "prompt": "A helpful neighbor carries your bags when your hands are full.", "answer": true, "target": "helpful", "explanation": "True. A helpful person is ready to help, for example with heavy bags." },
     { "type": "tf", "prompt": "A polite person shouts at her teacher.", "answer": false, "target": "polite", "explanation": "False. A polite person says please and thank you. Shouting at a teacher is not polite." },
     { "type": "tf", "prompt": "A mother can be worried when her child is late and does not call.", "answer": true, "target": "worried", "explanation": "True. Worried means afraid that something bad will happen. A late child can make a mother worried." },
-    { "type": "tf", "prompt": "The word guy means a woman.", "answer": false, "target": "guy", "explanation": "False. A guy is a man. A woman is a lady." }
+    { "type": "tf", "prompt": "The word guy means a woman.", "answer": false, "target": "guy", "explanation": "False. A guy is a man, not a woman." }
   ],
   "A2|vocabulary|0|tf|medium": [
     { "type": "tf", "prompt": "You can hear laughter at a funny show.", "answer": true, "target": "laughter", "explanation": "True. Laughter is the sound people make when something is funny." },

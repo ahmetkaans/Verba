@@ -4,7 +4,10 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-29
 
-### External review fixes for A1 and A2 questions and pop-up meanings
+### Review follow-up fixes, a review tool and a repetition gate
+More A1 and A2 questions and pop-up meanings are fixed after the outside review, and the word pop-up now finds words written with capitals, such as IT. The commit gate also fails when a changed theme repeats an overused wrong option more than before. Two saved word-meaning reports were rebaselined with the owner's yes for the new pop-up wordings.
+
+### External review fixes for A1 and A2 questions and pop-up meanings (`e16cbf9`)
 Findings from an outside review of every theme led to several hundred fixes in A1 and A2 questions and pop-up meanings, such as sentences with two right answers, unnatural English and Matching clues that repeated the pop-up. The question guides now allow the pop-up wording in Easy and Medium Matching and unrelated wrong options at Easy, ask for a clue before a weaker word, add a repetition check after option edits and make the blind review round optional. Saved golden outputs were rebaselined with the owner's yes for the changed texts, counts and rule wording, and some difficulty, repetition and wrong-option findings are still open.
 
 ### Natural writing rule and four rewritten Matching explanations (`befa941`)

@@ -38,9 +38,9 @@ Object.assign(GAME_DATA.glossary, {
       { "type": "verb", "meaning": "to be nice to someone who comes to your home or a new place" },
       { "type": "adjective", "meaning": "people are happy to see you or have you with them" }
     ],
-    "hungry": { "type": "adjective", "meaning": "you want to eat" },
-    "thirsty": { "type": "adjective", "meaning": "you want to drink" },
-    "tired": { "type": "adjective", "meaning": "you want to sleep or sit down" },
+    "hungry": { "type": "adjective", "meaning": "needing food" },
+    "thirsty": { "type": "adjective", "meaning": "needing a drink" },
+    "tired": { "type": "adjective", "meaning": "needing to sleep or sit down" },
     "sad": { "type": "adjective", "meaning": "not happy" },
     "angry": { "type": "adjective", "meaning": "not happy with someone because of something bad they did" },
     "afraid": { "type": "adjective", "meaning": "you think something bad can happen to you" },
@@ -182,7 +182,7 @@ Object.assign(GAME_DATA.glossary, {
     "teenager": { "type": "noun", "meaning": "a young person between 13 and 19 years old" },
     "blond": { "type": "adjective", "meaning": "light yellow, like the hair of some people" },
     "form": [
-      { "type": "noun", "meaning": "a paper with questions that you fill out with your name and other facts" },
+      { "type": "noun", "meaning": "a piece of paper with questions that you fill out with your name and other facts" },
       { "type": "verb", "meaning": "to make a line or a group" }
     ],
     "wife": { "type": "noun", "meaning": "the woman a man is married to" },
@@ -318,7 +318,7 @@ Object.assign(GAME_DATA.glossary, {
     "later": { "type": "adverb", "meaning": "after now, at a time that is not now" },
     "end": [
       { "type": "noun", "meaning": "the last part, where something stops" },
-      { "type": "verb", "meaning": "to stop, or to come to the last part" }
+      { "type": "verb", "meaning": "to stop or finish" }
     ],
     "begin": { "type": "verb", "meaning": "to start" },
     "beginning": { "type": "noun", "meaning": "the first part of something" },
@@ -372,7 +372,7 @@ Object.assign(GAME_DATA.glossary, {
     "lunch": { "type": "noun", "meaning": "the meal between breakfast and dinner" },
     "move": { "type": "verb", "meaning": "to go or to take something to another place or home" },
     "quiet": { "type": "adjective", "meaning": "with very little sound" },
-    "ready": { "type": "adjective", "meaning": "when you have everything you need and can start" },
+    "ready": { "type": "adjective", "meaning": "having everything you need to start" },
     "relax": { "type": "verb", "meaning": "to feel good and not work" },
     "room": { "type": "noun", "meaning": "a space in a house or a building, with walls and a door" },
     "routine": { "type": "noun", "meaning": "the things you do every day at the same time" },
@@ -412,7 +412,7 @@ Object.assign(GAME_DATA.glossary, {
     "fish": { "type": "noun", "meaning": "an animal that lives in water, or its meat as food" },
     "food": { "type": "noun", "meaning": "what people and animals eat" },
     "fruit": { "type": "noun", "meaning": "food that grows on plants and trees, like an apple" },
-    "full": { "type": "adjective", "meaning": "when you cannot eat or drink any more" },
+    "full": { "type": "adjective", "meaning": "not wanting to eat or drink any more" },
     "glass": { "type": "noun", "meaning": "something you drink water from" },
     "healthy": { "type": "adjective", "meaning": "good for your body, or not sick" },
     "ice cream": { "type": "noun", "meaning": "a cold food that people eat on a hot day" },
@@ -699,7 +699,7 @@ Object.assign(GAME_DATA.glossary, {
     "bird": { "type": "noun", "meaning": "an animal with two legs, and most of them can fly" },
     "cat": { "type": "noun", "meaning": "a small animal with four legs that many people have at home" },
     "cow": { "type": "noun", "meaning": "a big farm animal that gives us milk" },
-    "dangerous": { "type": "adjective", "meaning": "when something very bad can happen to you" },
+    "dangerous": { "type": "adjective", "meaning": "that can make very bad things happen to you" },
     "die": { "type": "verb", "meaning": "to stop living" },
     "dog": { "type": "noun", "meaning": "an animal that many people have at home and walk with" },
     "elephant": { "type": "noun", "meaning": "a very big gray animal with a very long nose" },
@@ -725,14 +725,14 @@ Object.assign(GAME_DATA.glossary, {
     "plant": { "type": "noun", "meaning": "a living thing, like a flower or a tree, that needs water" },
     "rain": [
       { "type": "noun", "meaning": "water that comes down from above" },
-      { "type": "verb", "meaning": "when water comes down from above" }
+      { "type": "verb", "meaning": "to come down as water" }
     ],
     "river": { "type": "noun", "meaning": "water that goes across the land in a long line" },
     "sheep": { "type": "noun", "meaning": "a farm animal with a lot of white hair, which people use for warm clothes" },
     "snake": { "type": "noun", "meaning": "a long animal with no legs" },
     "snow": [
-      { "type": "noun", "meaning": "white and cold; it comes down in winter" },
-      { "type": "verb", "meaning": "when white, cold things come down in winter" }
+      { "type": "noun", "meaning": "small, white, cold pieces that come down in winter" },
+      { "type": "verb", "meaning": "to come down as small, white, cold pieces" }
     ],
     "space": { "type": "noun", "meaning": "the very big place with the sun and the stars in it" },
     "star": { "type": "noun", "meaning": "a small light that you see at night, far above us" },
@@ -768,7 +768,7 @@ Object.assign(GAME_DATA.glossary, {
     "left": [
       { "type": "adjective", "meaning": "the opposite of right" },
       { "type": "adverb", "meaning": "to the hand that most people do not write with" },
-      { "type": "noun", "meaning": "the place where that hand is" }
+      { "type": "noun", "meaning": "the side of the hand that most people do not write with" }
     ],
     "map": { "type": "noun", "meaning": "a drawing of streets, cities or countries" },
     "north": [
@@ -793,7 +793,7 @@ Object.assign(GAME_DATA.glossary, {
       { "type": "adjective", "meaning": "the opposite of left", "for": ["12"] },
       { "type": "adjective", "meaning": "good because it has no mistakes", "for": ["14"] },
       { "type": "adverb", "meaning": "to the hand that most people write with" },
-      { "type": "noun", "meaning": "the place where that hand is" }
+      { "type": "noun", "meaning": "the side of the hand that most people write with" }
     ],
     "slow": { "type": "adjective", "meaning": "not fast" },
     "south": [
@@ -863,17 +863,17 @@ Object.assign(GAME_DATA.glossary, {
     ],
     "program": { "type": "noun", "meaning": "a thing that you use on a computer" },
     "radio": { "type": "noun", "meaning": "a thing that you listen to music and the news on" },
-    "reader": { "type": "noun", "meaning": "a person who reads" },
+    "reader": { "type": "noun", "meaning": "a person who looks at a book and understands the words" },
     "scientist": { "type": "noun", "meaning": "a person who works to learn new things about animals, plants and the world" },
     "send": { "type": "verb", "meaning": "to make something go to a person" },
     "skill": { "type": "noun", "meaning": "something that you can do well because you learned it" },
-    "success": { "type": "noun", "meaning": "when something goes very well" },
+    "success": { "type": "noun", "meaning": "a very good result" },
     "telephone": [
       { "type": "noun", "meaning": "a thing that you use to call and talk to a person far away" },
       { "type": "verb", "meaning": "to call someone" }
     ],
     "television": { "type": "noun", "meaning": "a thing with pictures and sound that shows movies and the news at home" },
-    "tv": { "type": "noun", "meaning": "a short word for television" },
+    "tv": { "type": "noun", "meaning": "a thing in a room that shows movies and the news" },
     "useful": { "type": "adjective", "meaning": "good to use, because it helps you" },
     "video": { "type": "noun", "meaning": "a short movie that you watch" },
     "website": { "type": "noun", "meaning": "a place on the internet with pages about a hotel, a company or a person" },

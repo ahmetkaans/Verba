@@ -108,7 +108,7 @@ The pop-up of *order* covers stores as well as restaurants, and *club* covers a 
   - `js/topics.js` reads the lists into the constants `QUESTION_BANK` and `GLOSSARY`. A broken file stops the whole script, which the play-through test and the check script catch.
   - **To add a theme:** add its file, its script tag in `game/index.html` and its row in the Data file table of the file map.
 - **Glossary:** one file per level in `game/data/glossary/` (for example `a1.js`), written as `Object.assign(GAME_DATA.glossary, { ... });` with the JSON inside.
-  - Shape: `{ "A1": { "banana": { "type": "noun", "meaning": "a long yellow fruit" }, "drink": [ { "type": "noun", "meaning": "…" }, { "type": "verb", "meaning": "…" } ] } }`, keys in lower case.
+  - Shape: `{ "A1": { "banana": { "type": "noun", "meaning": "a long yellow fruit" }, "drink": [ { "type": "noun", "meaning": "…" }, { "type": "verb", "meaning": "…" } ] } }`, keys in lower case (a word always written with capitals, like *IT* or *Wi-Fi*, keeps them).
   - **One entry per tested word per level.** An entry is one sense (object) or a list of senses.
   - **One sense per word type**, and **more than one sense of a type** when themes or quizzes test different meanings of the word (owner, see `docs/DECISIONS.md`).
   - Such a sense carries `"for": ["11"]`: a list of quiz-key prefixes after `<LEVEL>|vocabulary|`. `"3"` = a whole theme, `"3|tf"` = its True or False quizzes, `"0|fill|veryhard"` = one quiz.

@@ -73,7 +73,8 @@ function quizTargetWords(questions) {
 // All senses of a word from GLOSSARY[level]: [{ type, meaning }]. An entry is one sense (object) or several
 // (array, one per word type). Lorem quizzes get a lorem placeholder.
 function glossarySenses(level, word) {
-  const entry = (GLOSSARY[level] || {})[word.toLowerCase()];
+  const meanings = GLOSSARY[level] || {};
+  const entry = meanings[word] || meanings[word.toLowerCase()];   // as written first: IT, Wi-Fi
   if (entry) return [].concat(entry);
   const L = makeLorem(mulberry32(hashString(`glossary|${word}`)));
   return [{ type: L.words(1)[0], meaning: L.sentence(3, 6, '') }];

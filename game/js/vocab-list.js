@@ -36,7 +36,8 @@ function vocabularyWords(level, category, theme, only = {}, bank = QUESTION_BANK
     if (!questions.length) return;
     const words = quizTargetWords(questions).filter(({ word }) => !seen.has(word)).map(({ word }) => {
       seen.add(word);
-      const entry = (glossary[level] || {})[word.toLowerCase()];
+      const meanings = glossary[level] || {};
+      const entry = meanings[word] || meanings[word.toLowerCase()];   // as written first: IT, Wi-Fi
       return { word, senses: entry ? [].concat(entry) : [], missing: !entry };
     });
     if (words.length) blocks.push({ difficulty: d.id, words });   // a block whose words were all listed in an easier block is left out

@@ -12,7 +12,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "mc", "prompt": "We walk over the ___ to get to the other side of the river.", "options": ["bridge", "church", "president", "crime"], "explanation": "A bridge goes over a river, so people can walk across it."},
     {"type": "mc", "prompt": "Your keys are at the ___ of your bag, under all your books.", "options": ["bottom", "king", "noise", "army"], "targetType": "noun", "explanation": "Things under all the other things are at the lowest part, the bottom."},
     {"type": "mc", "prompt": "The ___ and his wife, the queen, live in a beautiful palace.", "options": ["king", "bridge", "corner", "village"], "explanation": "A king's wife is a queen, and they often live in a palace."},
-    {"type": "mc", "prompt": "In the story, the king marries a girl, and she becomes the ___.", "options": ["queen", "soldier", "hole", "village"], "explanation": "The woman who marries a king becomes a queen."},
+    {"type": "mc", "prompt": "In the story, the king marries a young woman, and she becomes the ___.", "options": ["queen", "soldier", "hole", "village"], "explanation": "The woman who marries a king becomes a queen."},
     {"type": "mc", "prompt": "The store is ___ on Sundays, so we can't buy bread there.", "options": ["closed", "national", "further", "united"], "explanation": "A closed store is not open, so nobody can shop in it."}
   ],
   "A2|vocabulary|10|mc|medium": [

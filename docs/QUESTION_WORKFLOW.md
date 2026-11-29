@@ -260,8 +260,6 @@ It also covers the mistakes language models typically make (section 10).
 - A review report lists, for each hard item, the checklist section, the **quoted** sentence or option, and what you found (fine, changed, or asked the owner).
 - Then wait for the owner's go-ahead (see "Workflow" above).
 - After writing: run the check script (no options), read **every warning** as a teacher, and play the quizzes in the browser.
-- **After changing wrong options or bank words** (also a small review fix), run the repetition report for every theme you touched (owner, 2026-11-29): `python -I .gitignore/tools/questions/repetition_report.py --files <the theme's data file or draft type files>`.
-  - Compare it with the report before the change: the change must not add a repeated word. Neither the check script nor `run_all_tests.py` sees this.
 
 ## Open questions (ask the owner; do not decide)
 

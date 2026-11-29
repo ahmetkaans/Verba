@@ -125,7 +125,7 @@ The script judges: don't re-check by hand; read only the failing lines.
 | 13 | the question check, its guide, `--checks` list and self-tests agree; the real bank's report is compared before and after | `python -I .gitignore/tools/test_check_questions.py`, inside `run_all_tests.py` |
 | 16 (c) | registration, data files, script tags, glossary, recordings, `index.json`, doc paths agree | `python -I .gitignore/tools/sync_check.py` |
 | 16 (d) | zero regressions after any script, data or game-code change | `python -I .gitignore/tools/run_all_tests.py` (`--quick` while working only) |
-| 7 gate | **fast** = whole bank + sync + versions + file map (+ draft check with `--prefix`); **full** = the whole suite; a stage that read nothing fails | `python -I .gitignore/tools/questions/theme_gate.py --tier fast\|full [--prefix <Prefix>]` |
+| 7 gate | **fast** = whole bank + sync + versions + file map + repetition (+ draft check with `--prefix`); **full** = the whole suite + repetition; a stage that read nothing fails | `python -I .gitignore/tools/questions/theme_gate.py --tier fast\|full [--prefix <Prefix>]` |
 
 ## Reader-only checklist (no script can check these; writer and reviewer read, with a quote as evidence)
 1. **One right answer:** every wrong option argued against, a quote each; `risk_table.py` shows where to look (`docs/QUESTION_METHOD.md` steps 3 and 6).

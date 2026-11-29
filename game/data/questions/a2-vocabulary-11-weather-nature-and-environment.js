@@ -9,7 +9,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "mc", "prompt": "Many fish live in the ___, and its water has a lot of salt in it.", "options": ["sea", "garden", "desert", "grass"], "explanation": "The sea is very large and its water has salt. Fish live in it."},
     {"type": "mc", "prompt": "At night, I can see the round ___ and many small stars.", "options": ["moon", "tree", "hole", "spider"], "explanation": "The moon is the big round thing that we see in the night sky."},
     {"type": "mc", "prompt": "We often swim in a small ___ near our village. Its water has no salt.", "options": ["lake", "garden", "field", "rock"], "explanation": "A lake is water with land all around it, and its water usually has no salt."},
-    {"type": "mc", "prompt": "The ___ is very strong today. It blows my hat off!", "options": ["wind", "hole", "flower", "spider"], "explanation": "Wind is air that moves, so a strong wind can take a hat away."},
+    {"type": "mc", "prompt": "The ___ is very strong today. It blows my hat off!", "options": ["wind", "hole", "flower", "sea"], "explanation": "Wind is air that moves, so a strong wind can take a hat away."},
     {"type": "mc", "prompt": "My grandparents ___ the land and keep cows on it.", "options": ["farm", "blow", "recycle", "reduce"], "targetType": "verb", "explanation": "To farm land means to grow food or keep animals on it."},
     {"type": "mc", "prompt": "We make a hole in the ground and ___ a young tree in it.", "options": ["plant", "recycle", "reduce", "rise"], "targetType": "verb", "explanation": "To plant a tree is to put it in the ground, so that it can grow."},
     {"type": "mc", "prompt": "Look at that big gray ___. Maybe it will rain soon.", "options": ["cloud", "pet", "island", "stone"], "explanation": "Rain comes from a cloud, so a big gray one can mean rain."},
@@ -17,13 +17,13 @@ Object.assign(GAME_DATA.questions, {
   ],
   "A2|vocabulary|11|mc|medium": [
     {"type": "mc", "prompt": "Our planet, the ___, goes around the sun once every year.", "options": ["earth", "river", "sea", "wind"], "targetType": "noun", "explanation": "The earth is our planet, and it needs one year to go around the sun."},
-    {"type": "mc", "prompt": "We walked up the ___, and from the top we saw our village.", "options": ["hill", "rain", "lake", "season"], "explanation": "You can walk up a hill and look down from its top."},
+    {"type": "mc", "prompt": "It was only a ___, not a mountain, but we saw our village from the top.", "options": ["hill", "field", "forest", "coast"], "explanation": "You can walk up a hill and look down from its top."},
     {"type": "mc", "prompt": "There are thousands of tall trees in this ___, so it is dark inside.", "options": ["forest", "sea", "beach", "storm"], "explanation": "A forest has very many trees, and they keep the light out."},
     {"type": "mc", "prompt": "My neighbor grows potatoes in the ___ behind his house.", "options": ["field", "forest", "desert", "river"], "explanation": "Farmers grow food in a field."},
     {"type": "mc", "prompt": "Last night there was a bad ___, with strong wind and heavy rain.", "options": ["storm", "climate", "season", "heat"], "explanation": "Strong wind and heavy rain together make a storm."},
-    {"type": "mc", "prompt": "Summer is my favorite ___ of the year.", "options": ["season", "river", "valley", "forest"], "explanation": "A year has four seasons, and summer is one of them."},
+    {"type": "mc", "prompt": "Summer is my favorite ___ of the year.", "options": ["season", "temperature", "heat", "valley"], "explanation": "A year has four seasons, and summer is one of them."},
     {"type": "mc", "prompt": "Don't play on this busy road! You can be in ___ there.", "options": ["danger", "climate", "grass", "rain"], "explanation": "In danger means that something bad can happen to you."},
-    {"type": "mc", "prompt": "A brown ___, as heavy as a small car, was catching fish.", "options": ["bear", "insect", "rock", "flower"], "explanation": "A bear is a big animal, and it can catch fish in a river."}
+    {"type": "mc", "prompt": "A brown ___, as heavy as a small car, was catching fish.", "options": ["bear", "monkey", "insect", "rock"], "explanation": "A bear is a big animal, and it can catch fish in a river."}
   ],
   "A2|vocabulary|11|mc|hard": [
     {"type": "mc", "prompt": "My uncle loves ___, so he spends every weekend watching birds and trees.", "options": ["nature", "farming", "pollution", "temperature"], "explanation": "Birds and trees are parts of nature."},
@@ -32,7 +32,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "mc", "prompt": "A ___ is very dry land where it almost never rains.", "options": ["desert", "coast", "forest", "valley"], "explanation": "Very little rain falls in a desert, so the land is dry."},
     {"type": "mc", "prompt": "Don't swim here. The water is too ___, and you can't stand in it.", "options": ["deep", "alive", "wet", "bright"], "targetType": "adjective", "explanation": "Deep water goes a long way down, so your feet can't reach the ground."},
     {"type": "mc", "prompt": "Look, the fish on the ground is moving! It is still ___.", "options": ["alive", "deep", "wild", "bright"], "targetType": "adjective", "explanation": "Alive means living. The fish did not die."},
-    {"type": "mc", "prompt": "A heavy ___, as hard as stone, fell down onto the road.", "options": ["rock", "field", "hill", "hole"], "explanation": "A rock is a very big stone, and it can fall down a mountain."},
+    {"type": "mc", "prompt": "A heavy ___ broke off the mountain and fell onto the road.", "options": ["rock", "bear", "monkey", "field"], "explanation": "A rock is a very big stone, and it can fall down a mountain."},
     {"type": "mc", "prompt": "We stayed inside because the ___ from the sun was too strong.", "options": ["heat", "climate", "nature", "wave"], "targetType": "noun", "explanation": "The hot feeling that comes from the sun is heat."}
   ],
   "A2|vocabulary|11|mc|veryhard": [
@@ -62,7 +62,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "fill", "before": "Our horses are eating in the", "after": "next to the farm.", "answer": "field", "bank": ["field", "season", "wave"], "explanation": "A field is land on a farm, where animals can eat."},
     {"type": "fill", "before": "In the summer, our cows eat green", "after": "all day.", "answer": "grass", "bank": ["grass", "wind", "stone"], "explanation": "Cows eat grass, the short green plant in fields."},
     {"type": "fill", "before": "There is a small", "after": "with eight legs on the bathroom wall.", "answer": "spider", "bank": ["spider", "frog", "monkey"], "explanation": "A spider has eight legs."},
-    {"type": "fill", "before": "A little green", "after": "jumped into the lake and swam on four legs.", "answer": "frog", "bank": ["frog", "sky", "hill"], "explanation": "Frogs live near water, and they jump very well."},
+    {"type": "fill", "before": "A little green", "after": "jumped into the lake and swam on four legs.", "answer": "frog", "bank": ["frog", "insect", "bear"], "explanation": "Frogs live near water, and they jump very well."},
     {"type": "fill", "before": "The sun is very", "after": "today, so I can't look up at the sky.", "answer": "bright", "bank": ["bright", "wild", "alive"], "targetType": "adjective", "explanation": "A bright sun has a lot of light. It can hurt your eyes."}
   ],
   "A2|vocabulary|11|fill|hard": [
@@ -72,7 +72,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "fill", "before": "In the hot", "after": ", we saw no trees and no rivers for hundreds of miles.", "answer": "desert", "bank": ["desert", "forest", "sky", "lake"], "explanation": "A desert is very dry, with few trees and little water."},
     {"type": "fill", "before": "The village is in a", "after": "between two high mountains.", "answer": "valley", "bank": ["valley", "coast", "planet", "stone"], "explanation": "The low land between mountains is a valley."},
     {"type": "fill", "before": "A small", "after": "with six legs is walking across my book.", "answer": "insect", "bank": ["insect", "spider", "frog", "bird"], "explanation": "Small animals with six legs are insects."},
-    {"type": "fill", "before": "I can hear a", "after": "going around my head again and again.", "answer": "fly", "bank": ["fly", "bear", "monkey", "frog"], "targetType": "noun", "explanation": "A fly is a small, noisy insect that goes around people."},
+    {"type": "fill", "before": "I can hear a", "after": "going around my head again and again.", "answer": "fly", "bank": ["fly", "spider", "frog", "planet"], "targetType": "noun", "explanation": "A fly is a small, noisy insect that goes around people."},
     {"type": "fill", "before": "The", "after": "today is only two degrees, so wear your coat.", "answer": "temperature", "bank": ["temperature", "heat", "rain", "wind"], "explanation": "We use degrees to say the temperature."}
   ],
   "A2|vocabulary|11|fill|veryhard": [

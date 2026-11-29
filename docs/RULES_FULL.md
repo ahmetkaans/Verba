@@ -160,8 +160,9 @@ These rules are checked by a script, so a session runs the command and reads onl
 
 ### The two-tier gate (rule 7)
 Script: `.gitignore/tools/questions/theme_gate.py` (owner). Self-test: `questions/test_theme_gate.py` (a step of `run_all_tests.py`).
-- `--tier fast` (a few seconds) runs the whole-bank question check, `sync_check.py`, `set_versions.py --check` and `check_filemap.ps1`; with `--prefix <Prefix>`, `draft_check.py` first.
-- `--tier full` runs the draft check (with `--prefix`) and `run_all_tests.py` without `--quick` (the suite already contains the bank, sync, versions and file-map steps, so they are not run twice).
+- `--tier fast` (a few seconds) runs the whole-bank question check, `sync_check.py`, `set_versions.py --check`, `check_filemap.ps1` and the repetition check; with `--prefix <Prefix>`, `draft_check.py` first.
+- `--tier full` runs the draft check (with `--prefix`), `run_all_tests.py` without `--quick` (the suite already contains the bank, sync, versions and file-map steps, so they are not run twice) and the repetition check.
+- The repetition check (`review_tool.py repeat`): in a game theme changed since the last commit, no wrong option used more than 4 times may be used more than before.
 - Every stage must report an item count above zero (quizzes, links, rows, suite steps, draft questions): a check that read nothing never passes (`docs/QUESTION_LESSONS.md`, lesson 9).
 - The output is one verdict line, one counts line and only the failing lines.
 
