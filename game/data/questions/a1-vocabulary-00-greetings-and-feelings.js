@@ -145,7 +145,7 @@ Object.assign(GAME_DATA.questions, {
       { "left": "hungry", "right": "you need food" },
       { "left": "sad", "right": "how you feel when something bad happens" },
       { "left": "welcome", "right": "you say it when someone comes to your home", "type": "exclamation" }
-    ], "explanation": "\"Hey, welcome!\" my friend says at the door. I am sad and hungry, so she gives me food." },
+    ], "explanation": "\"Hey, welcome!\" my friend says. She sees that I am sad and hungry, so she gives me food." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "yeah", "right": "\"yes\" when you talk to friends" },
       { "left": "oh", "right": "you say it before \"no!\" when you hear bad news" },

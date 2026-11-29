@@ -56,6 +56,7 @@ Wrong options get **more similar to the answer** in two directions at once: from
 | **C1** | clearly different meanings, all C1-level | near-synonyms that need fine judgment (*reluctant / hesitant / unwilling / averse*) |
 
 - Medium and Hard, and the levels between A1 and C1, sit in between.
+- **At Easy, clearly unrelated wrong options are fine at every level** (same word type); from Medium up, above A1, each wrong option must be one a student could consider (owner, 2026-11-29).
 - However similar they are, "Never ambiguous" always applies.
 - Wrong options of a vocabulary question always have the **same word type** as the answer (a noun for a noun, a verb for a verb) and the same form (*went / came / ate*, not *went / come / eating*), so the grammar never gives the answer away.
 - Wrong options follow the word-list rules: from the quiz's own category or Both (so A1 Easy may use words from other vocabulary themes). A2 and higher: see "The two word rules".
@@ -166,7 +167,7 @@ Meanings for the "Words in this game" pop-up are written once per level, when th
 
 - **Every word type the word has at that level gets its own short meaning** (e.g. *drink*: noun and verb), so the pop-up tells all of them. Never higher-level types or meanings.
 - **The pop-up shows the tested meaning first, marked with `*`** (only for a word with more than one meaning). When a word has several types, the question must name the one it uses (`targetType`, or `type` on a Matching pair).
-- Use only words of that level (and lower levels), American English, never the word itself. Keep it short, like a learner's dictionary for that level (*banana: noun, a long yellow fruit*). It may differ from the Matching meaning of the same word, so Matching doesn't simply repeat the pop-up.
+- Use only words of that level (and lower levels), American English, never the word itself. Keep it short, like a learner's dictionary for that level (*banana: noun, a long yellow fruit*). At Hard and Very Hard the Matching meaning of the same word must differ from it; at Easy and Medium it may be the same (`docs/QUESTION_WORKFLOW.md`, "Review checklist"; owner).
 - **A word can have several meanings** (owner). The glossary is still one entry per word per level, but the entry may hold several meanings.
   - Write one short meaning for every word type of the word, and one meaning for every sense that a quiz tests.
   - When two senses have the same word type, or when a theme tests two senses in different quizzes, each sense gets `"for": [...]` (quiz-key prefixes, see `docs/DECISIONS.md`); the check script then finds the tested sense of every quiz.

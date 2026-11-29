@@ -28,7 +28,7 @@ Object.assign(GAME_DATA.questions, {
   "A1|vocabulary|5|mc|hard": [
     { "type": "mc", "prompt": "In many bathrooms, there is a bath, a shower and a ___.", "options": ["toilet", "garden", "bedroom", "key"], "explanation": "A toilet is a thing in a bathroom. You use it when you need to go. Many bathrooms have a bath, a shower and a toilet." },
     { "type": "mc", "prompt": "Mia does her homework at her ___ every day.", "options": ["desk", "clock", "shower", "box"], "explanation": "A desk is a table where you work or study. Mia does her homework at her desk." },
-    { "type": "mc", "prompt": "Tom plays basketball with his friends in the ___ near his house.", "options": ["garden", "shower", "toilet", "box"], "explanation": "A garden is a place near a house with flowers and plants. Tom plays there with his friends." },
+    { "type": "mc", "prompt": "There are trees and flowers in the ___ behind Tom's house.", "options": ["garden", "shower", "toilet", "box"], "explanation": "A garden is a place near a house with flowers and plants. This one has trees too." },
     { "type": "mc", "prompt": "Anna lives in a small ___ on the third floor.", "options": ["apartment", "yard", "bath", "desk"], "explanation": "An apartment is a home in a big building. Anna's apartment is on the third floor." },
     { "type": "mc", "prompt": "The water is warm. Leo takes a ___ before bed.", "options": ["bath", "toilet", "garden", "floor"], "explanation": "A bath is something you sit in with water to wash your body. Leo takes a bath before bed." },
     { "type": "mc", "prompt": "You need a ___ to open the door of your apartment.", "options": ["key", "box", "clock", "light"], "targetType": "noun", "explanation": "A key is a small thing that opens a door. You need it to open your apartment door." },
@@ -37,7 +37,7 @@ Object.assign(GAME_DATA.questions, {
   ],
   "A1|vocabulary|5|mc|veryhard": [
     { "type": "mc", "prompt": "Mia does her ___ after school and before dinner.", "options": ["homework", "routine", "break", "shower"], "explanation": "Homework is work from school that you do at home. Mia does hers after school." },
-    { "type": "mc", "prompt": "After she studies for one hour, Mia takes a short ___.", "options": ["break", "routine", "homework", "lunch"], "targetType": "noun", "explanation": "A break is a short time when you do not work. Mia takes a break after one hour." },
+    { "type": "mc", "prompt": "After she studies for one hour, Mia takes a short ___.", "options": ["break", "routine", "homework", "clock"], "targetType": "noun", "explanation": "A break is a short time when you do not work. Mia takes a break after one hour." },
     { "type": "mc", "prompt": "Anna's family wants to ___ to a bigger apartment.", "options": ["move", "wash", "wake", "finish"], "explanation": "To move is to go to a new home or place. Anna's family wants a new home." },
     { "type": "mc", "prompt": "You can ___ this book. I do not need it.", "options": ["keep", "wash", "wake", "cook"], "explanation": "To keep is to have something and not give it back. The speaker does not need the book." },
     { "type": "mc", "prompt": "After work, Dad sits in his chair and likes to ___.", "options": ["relax", "drive", "finish", "bring"], "explanation": "To relax is to feel good and not work. Dad sits in his chair after work." },
@@ -157,28 +157,28 @@ Object.assign(GAME_DATA.questions, {
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "desk", "right": "a table where one person works or studies" },
       { "left": "yard", "right": "the open place behind a house where you can play" },
-      { "left": "apartment", "right": "a home in a big building, with its own door" },
+      { "left": "apartment", "right": "many families have one in the same tall building" },
       { "left": "light", "right": "what lets you see in a room when it is dark", "type": "noun" }
     ], "explanation": "One person works at a desk, and you can play in the yard. An apartment is a home in a big building, and a light lets you see in a room when it is dark." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "garden", "right": "you can grow plants there, near your house" },
       { "left": "bath", "right": "you sit in it with warm water to wash" },
       { "left": "clock", "right": "a thing with numbers and two hands on the wall or on a table" },
-      { "left": "box", "right": "a thing for putting things in and keeping them" }
+      { "left": "box", "right": "new shoes come in one" }
     ], "explanation": "You can grow plants in a garden. You sit in a bath to wash, and a clock has numbers and two hands. A box is for putting things in." }
   ],
   "A1|vocabulary|5|match|veryhard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      { "left": "break", "right": "a short time when you do not work", "type": "noun" },
+      { "left": "break", "right": "ten minutes to drink tea between two lessons", "type": "noun" },
       { "left": "lie", "right": "to put your body down on a bed" },
       { "left": "quiet", "right": "with very little sound" },
-      { "left": "upstairs", "right": "on the floor above you in a house" }
+      { "left": "upstairs", "right": "where you go when you walk up in your house" }
     ], "explanation": "A break is a short time when you do not work, and to lie is to put your body down on a bed. Quiet means with very little sound, and upstairs is on the floor above." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "move", "right": "to change where you live, or to take something to another place" },
-      { "left": "keep", "right": "to have something and not give it away" },
+      { "left": "keep", "right": "to have an old photo for many years" },
       { "left": "relax", "right": "to feel good and not work" },
-      { "left": "downstairs", "right": "on the floor below you in a house" }
+      { "left": "downstairs", "right": "where you go when you walk down in your house" }
     ], "explanation": "To move is to go to a new place, and to keep is to have something and not give it away. To relax is to feel good and not work, and downstairs is on the floor below." }
   ]
 });

@@ -38,7 +38,7 @@ Object.assign(GAME_DATA.questions, {
   "A2|vocabulary|0|mc|veryhard": [
     { "type": "mc", "prompt": "Ana made a cake to ___ her grandmother. She loves sweet things.", "options": ["please", "invite", "accept", "marry"], "targetType": "verb", "explanation": "To please someone is to make them happy. Ana makes a cake that her grandmother will like." },
     { "type": "mc", "prompt": "After the ___ of her baby, Emma's family came to the hospital to see them.", "options": ["birth", "welcome", "couple", "invitation"], "explanation": "Birth is the time when a baby comes into the world. Emma's family came after her baby was born." },
-    { "type": "mc", "prompt": "Mr. Lee works at a bank. At lunch he talks with a ___, a person from the same office.", "options": ["colleague", "hero", "guest", "kid"], "explanation": "A colleague is a person you work with. Mr. Lee works in the same office as this person." },
+    { "type": "mc", "prompt": "Mr. Lee works at a bank. At lunch he often eats with a ___ who works at the next desk.", "options": ["colleague", "guest", "relative", "hero"], "explanation": "A colleague is a person you work with. Mr. Lee works in the same office as this person." },
     { "type": "mc", "prompt": "Mia always has new ideas. She paints, writes songs and makes toys, so she is very ___.", "options": ["creative", "crazy", "serious", "attractive"], "explanation": "A creative person makes new things and has new ideas. Mia paints, writes songs and makes toys." },
     { "type": "mc", "prompt": "At eighteen, Leo moved to his own apartment and now pays for everything. He is ___ now.", "options": ["independent", "social", "polite", "intelligent"], "explanation": "Independent means able to live without help from other people. Leo has his own apartment and pays for everything." },
     { "type": "mc", "prompt": "My brother and I often ___ about which TV show to watch. We both want a different one.", "options": ["argue", "please", "wish", "cry"], "explanation": "To argue is to talk angrily with someone who does not agree with you. The brothers want different shows." },
@@ -51,7 +51,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "fill", "before": "A young", "after": "sat at the next table. They looked at the menu together.", "answer": "couple", "bank": ["couple", "argument", "behavior"], "explanation": "A couple is two people who are together. The two people looked at the menu together." },
     { "type": "fill", "before": "The loud noise at night made the children very", "after": ".", "answer": "scared", "bank": ["scared", "pleased", "helpful"], "explanation": "Scared means afraid. A loud noise at night can make children afraid." },
     { "type": "fill", "before": "Good", "after": "with your test tomorrow!", "answer": "luck", "bank": ["luck", "character", "couple"], "explanation": "Luck is good or bad things that happen by chance. We say good luck to wish someone well." },
-    { "type": "fill", "before": "Anna won a free trip in a game. She is very", "after": ".", "answer": "lucky", "bank": ["lucky", "teenage", "adult"], "explanation": "Lucky means that good things happen to you by chance. Anna won a trip, so she is lucky." },
+    { "type": "fill", "before": "Anna won a free trip in a game. She is very", "after": ".", "answer": "lucky", "bank": ["lucky", "unhappy", "rude"], "explanation": "Lucky means that good things happen to you by chance. Anna won a trip, so she is lucky." },
     { "type": "fill", "before": "My cat is", "after": ". It sleeps on the sofa all day and never plays.", "answer": "lazy", "bank": ["lazy", "intelligent", "rude"], "explanation": "A lazy person or animal does not want to do anything. The cat only sleeps and never plays." },
     { "type": "fill", "before": "Tom is", "after": "because his best friend moved to another city.", "answer": "unhappy", "bank": ["unhappy", "scared", "crazy"], "explanation": "Unhappy means sad. Tom is sad because his best friend moved away." }
   ],
@@ -61,7 +61,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "fill", "before": "When Ali heard that he won the first prize, he was very", "after": ". He did not think he could win.", "answer": "surprised", "bank": ["surprised", "unhappy", "worried"], "explanation": "Surprised means that you did not expect something. Ali did not think he could win." },
     { "type": "fill", "before": "The movie was very sad, and my friend began to", "after": "at the end.", "answer": "cry", "bank": ["cry", "fight", "shout"], "targetType": "verb", "explanation": "To cry is to let water come from your eyes because you are sad. A sad movie can make people cry." },
     { "type": "fill", "before": "We heard the", "after": "of the children from the playground. They were having fun.", "answer": "laughter", "bank": ["laughter", "character", "luck"], "explanation": "Laughter is the sound people make when something is funny. The children were having fun." },
-    { "type": "fill", "before": "Lily is a little", "after": "because she may not do well in her test.", "answer": "nervous", "bank": ["nervous", "pleased", "lazy"], "explanation": "Nervous means a little afraid about something that will happen. Lily is afraid about her test." },
+    { "type": "fill", "before": "Lily is a little", "after": "because she may not do well on her test.", "answer": "nervous", "bank": ["nervous", "pleased", "lazy"], "explanation": "Nervous means a little afraid about something that will happen. Lily is afraid about her test." },
     { "type": "fill", "before": "The firefighter saved three children from the fire, so everybody calls him a", "after": ".", "answer": "hero", "bank": ["hero", "colleague", "guest"], "explanation": "A hero is a person who does something great to help others. The firefighter saved three children." },
     { "type": "fill", "before": "We have a", "after": "for dinner tonight. Please put out an extra plate.", "answer": "guest", "bank": ["guest", "hero", "welcome"], "explanation": "A guest is a person who comes to your home because you asked them. Dinner needs an extra plate for the guest." }
   ],
@@ -102,7 +102,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "tf", "prompt": "A guest is a person who works at your home every day.", "answer": false, "target": "guest", "explanation": "False. A guest comes to your home because you asked them. A guest does not work there." },
     { "type": "tf", "prompt": "A girl and her mother are both female.", "answer": true, "target": "female", "targetType": "adjective", "explanation": "True. Female means of a woman or a girl, so both the girl and her mother are female." },
     { "type": "tf", "prompt": "Your grandmother is male.", "answer": false, "target": "male", "targetType": "adjective", "explanation": "False. Male means of a man or a boy. A grandmother is a woman, so she is female." },
-    { "type": "tf", "prompt": "Two sisters who were born on the same day to the same mother are twins.", "answer": true, "target": "twin", "targetType": "noun", "explanation": "True. Twins are two children born at the same time to the same mother." },
+    { "type": "tf", "prompt": "Two sisters who were born to the same mother at the same time are twins.", "answer": true, "target": "twin", "targetType": "noun", "explanation": "True. Twins are two children born at the same time to the same mother." },
     { "type": "tf", "prompt": "People usually say sir when they talk to a young girl.", "answer": false, "target": "sir", "explanation": "False. Sir is a polite word for a man. We do not use it for a girl." }
   ],
   "A2|vocabulary|0|tf|hard": [
@@ -112,7 +112,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "tf", "prompt": "You greet a friend when you say goodbye and leave.", "answer": false, "target": "greet", "explanation": "False. To greet someone is to say hello when you meet them. Saying goodbye is different." },
     { "type": "tf", "prompt": "In most places, an adult man or woman can drive a car, but a young child cannot.", "answer": true, "target": "adult", "explanation": "True. Adult means grown up. Adults can drive, but young children cannot." },
     { "type": "tf", "prompt": "An intelligent student understands lessons slowly and with great difficulty.", "answer": false, "target": "intelligent", "explanation": "False. An intelligent student is good at learning and understanding things, so lessons are not very hard for her." },
-    { "type": "tf", "prompt": "Jumping into cold water in winter without a coat is a stupid thing to do.", "answer": true, "target": "stupid", "explanation": "True. A stupid thing is not sensible. Cold water without a coat can be bad for you." },
+    { "type": "tf", "prompt": "Going out in the snow without a coat is a stupid thing to do.", "answer": true, "target": "stupid", "explanation": "True. A stupid thing is not sensible. In the snow, you need a coat." },
     { "type": "tf", "prompt": "A warm welcome means that people are angry when you arrive.", "answer": false, "target": "welcome", "targetType": "noun", "explanation": "False. A warm welcome is a friendly way of greeting people. Angry people give a bad welcome." }
   ],
   "A2|vocabulary|0|tf|veryhard": [
@@ -158,10 +158,10 @@ Object.assign(GAME_DATA.questions, {
       { "left": "adult", "right": "grown up and not a child any more, like your parents" },
       { "left": "stupid", "right": "going out in a storm without a coat is this kind of idea" },
       { "left": "fear", "right": "the feeling you have when a big dog runs at you" },
-      { "left": "character", "right": "the kind of person you are, for example kind or strong" }
+      { "left": "character", "right": "people say yours is good when you often help others" }
     ], "explanation": "Adult means grown up, like your parents. Going out in a storm without a coat is a stupid idea. Fear is the feeling of being afraid, and your character is the kind of person you are." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      { "left": "intelligent", "right": "a student who understands maths very quickly" },
+      { "left": "intelligent", "right": "a student who understands math very quickly" },
       { "left": "welcome", "right": "what you get when the hotel staff smile as you arrive", "type": "noun" },
       { "left": "relationship", "right": "how a mother and her daughter feel and act with each other" },
       { "left": "invite", "right": "to ask a friend to come to your party" }
@@ -169,7 +169,7 @@ Object.assign(GAME_DATA.questions, {
   ],
   "A2|vocabulary|0|match|veryhard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      { "left": "individual", "right": "one person, not a group", "type": "noun" },
+      { "left": "individual", "right": "each student in a class, when you think of them alone", "type": "noun" },
       { "left": "manner", "right": "the way a person speaks and acts, for example in a polite way" },
       { "left": "birth", "right": "the day a baby comes into the world" },
       { "left": "creative", "right": "good at making new things, like songs and paintings" }
@@ -178,7 +178,7 @@ Object.assign(GAME_DATA.questions, {
       { "left": "personality", "right": "the things that make you different, such as being funny or shy" },
       { "left": "please", "right": "to do something that makes another person happy", "type": "verb" },
       { "left": "colleague", "right": "a person who works in the same office as you" },
-      { "left": "independent", "right": "able to live without help from other people" }
+      { "left": "independent", "right": "like a young adult who pays for their own home" }
     ], "explanation": "Your personality is what makes you different from others. To please is to make a person happy. A colleague works with you, and an independent person lives without help." }
   ]
 });

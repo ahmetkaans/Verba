@@ -39,10 +39,10 @@ Object.assign(GAME_DATA.questions, {
     {"type": "mc", "prompt": "Today is the ___ of May. Yesterday was the last day of April.", "options": ["first", "sleep", "washing", "wait"], "targetType": "noun", "explanation": "The first is the day number one of a month. After the last day of April comes the first of May."},
     {"type": "mc", "prompt": "Today is the second of June, so tomorrow is the ___.", "options": ["third", "list", "brush", "wash"], "targetType": "noun", "explanation": "The third is the date after the second. Tomorrow is the third of June."},
     {"type": "mc", "prompt": "The movie will ___ two hours, so bring a snack.", "options": ["last", "brush", "celebrate", "drive"], "targetType": "verb", "explanation": "To last is to go on for a time. The movie goes on for two hours."},
-    {"type": "mc", "prompt": "We had a good ___ to the race, and nobody fell behind.", "options": ["start", "wait", "brush", "sleep"], "targetType": "noun", "explanation": "A start is the first part of something. The race had a good first part."},
+    {"type": "mc", "prompt": "We had a good ___ to the race: in the first minute, nobody fell behind.", "options": ["start", "end", "finish", "wait"], "targetType": "noun", "explanation": "A start is the first part of something. The race had a good first part."},
     {"type": "mc", "prompt": "After a long ___ at the bus stop, the bus finally came.", "options": ["wait", "washing", "third", "holiday"], "targetType": "noun", "explanation": "A wait is a time when you stay until something happens. The wait for the bus was long."},
     {"type": "mc", "prompt": "After lunch, I close my eyes for a short ___ and feel fresh again.", "options": ["sleep", "wait", "last", "third"], "targetType": "noun", "explanation": "Sleep is the rest you get when you close your eyes. A short sleep helps you feel fresh."},
-    {"type": "mc", "prompt": "Give your hands a quick ___ before dinner.", "options": ["wash", "wedding", "holiday", "party"], "targetType": "noun", "explanation": "A wash is the act of cleaning something with water. A quick wash cleans your hands."},
+    {"type": "mc", "prompt": "Give your hands a quick ___ with soap and water.", "options": ["wash", "brush", "shower", "sleep"], "targetType": "noun", "explanation": "A wash is the act of cleaning something with water. A quick wash cleans your hands."},
     {"type": "mc", "prompt": "I will take the ___ bus at ten, because the nine o'clock bus is too early.", "options": ["later", "busy", "early", "daily"], "targetType": "adjective", "explanation": "Later means after a certain time. The bus at ten comes after the nine o'clock bus."}
   ],
   "A2|vocabulary|1|fill|easy": [
@@ -56,7 +56,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "fill", "before": "It is", "after": "to feel nervous before a test. Everybody does.", "answer": "normal", "bank": ["normal", "afraid", "regular"], "explanation": "Normal means usual and not strange. Everybody feels nervous before a test, so it is normal."}
   ],
   "A2|vocabulary|1|fill|medium": [
-    {"type": "fill", "before": "She takes the", "after": "vitamin, one pill every morning.", "answer": "daily", "bank": ["daily", "active", "tired"], "explanation": "Daily means every day. She takes one pill every morning."},
+    {"type": "fill", "before": "She takes her", "after": "vitamin, one pill every morning.", "answer": "daily", "bank": ["daily", "active", "tired"], "explanation": "Daily means every day. She takes one pill every morning."},
     {"type": "fill", "before": "He went to bed later than", "after": "last night.", "answer": "usual", "bank": ["usual", "daily", "recent"], "explanation": "Usual means as always. He went to bed later than he always does."},
     {"type": "fill", "before": "Doctors say older people should have", "after": "check-ups, for example every year.", "answer": "regular", "bank": ["regular", "awesome", "typical"], "explanation": "Regular means happening again and again at the same times. Every year is a regular time."},
     {"type": "fill", "before": "I am not famous or rich. I am just a very", "after": "person.", "answer": "ordinary", "bank": ["ordinary", "asleep", "new"], "explanation": "Ordinary means not special. A person who is not famous or rich is ordinary."},
@@ -66,7 +66,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "fill", "before": "Please put the", "after": "in the machine: the dirty shirts and socks.", "answer": "washing", "bank": ["washing", "diary", "wedding"], "explanation": "Washing is clothes that you wash. The dirty shirts and socks are the washing."}
   ],
   "A2|vocabulary|1|fill|hard": [
-    {"type": "fill", "before": "My phone is the", "after": "model; it came out only last month.", "answer": "recent", "bank": ["recent", "asleep", "daily", "old"], "explanation": "Recent means from a short time ago. The phone came out only last month."},
+    {"type": "fill", "before": "This photo of me is very", "after": ": I took it only last week.", "answer": "recent", "bank": ["recent", "asleep", "daily", "old"], "explanation": "Recent means from a short time ago. The photo is from last week."},
     {"type": "fill", "before": "Children are very", "after": "and love to run, jump and play.", "answer": "active", "bank": ["active", "normal", "everyday", "usual"], "explanation": "Active means doing many things and full of energy. Children who run and jump are active."},
     {"type": "fill", "before": "Dad will", "after": "the chairs in three rows.", "answer": "arrange", "bank": ["arrange", "agree", "continue", "hope"], "explanation": "To arrange is to put things in a certain order. Dad puts the chairs in three rows."},
     {"type": "fill", "before": "Sam wants to", "after": "a party for his sister. He chooses food, music and games.", "answer": "organize", "bank": ["organize", "last", "ask", "hope"], "explanation": "To organize is to plan and prepare an event. Sam chooses the food, music and games."},

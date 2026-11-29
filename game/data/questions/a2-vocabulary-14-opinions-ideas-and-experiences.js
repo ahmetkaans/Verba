@@ -23,13 +23,13 @@ Object.assign(GAME_DATA.questions, {
     {"type": "mc", "prompt": "In five years, the number of people in our town will ___.", "options": ["double", "support", "focus", "remove"], "targetType": "verb", "explanation": "To double is to become two times as big."},
     {"type": "mc", "prompt": "Their house is ___. It has thirty rooms!", "options": ["enormous", "certain", "secret", "necessary"], "explanation": "Enormous means very, very big."},
     {"type": "mc", "prompt": "Snow in May is very ___ here. It almost never happens.", "options": ["unusual", "whole", "certain", "simple"], "explanation": "Unusual means that it does not happen often."},
-    {"type": "mc", "prompt": "Turn off the TV, so you can ___ on your homework.", "options": ["focus", "exist", "cover", "belong"], "targetType": "verb", "explanation": "To focus is to give all your attention to one thing."}
+    {"type": "mc", "prompt": "Turn off the TV, so you can ___ on your homework.", "options": ["focus", "exist", "cover", "belong"], "targetType": "verb", "explanation": "You focus on something when you give it all your attention."}
   ],
   "A2|vocabulary|14|mc|hard": [
     {"type": "mc", "prompt": "It doesn't make ___ to wear a warm coat on a very hot day.", "options": ["sense", "position", "figure", "permission"], "explanation": "When something makes sense, there is a good reason for it."},
-    {"type": "mc", "prompt": "Please write the ___ 7 in this box.", "options": ["figure", "sense", "advantage", "ability"], "targetType": "noun", "explanation": "A figure is a number."},
+    {"type": "mc", "prompt": "The newspaper says 500 visitors a day, but that ___ is wrong.", "options": ["figure", "sense", "advantage", "ability"], "targetType": "noun", "explanation": "A figure is a number."},
     {"type": "mc", "prompt": "Read the ___ sentences and then answer the questions below.", "options": ["following", "major", "general", "likely"], "explanation": "The following sentences are the ones that come next."},
-    {"type": "mc", "prompt": "Look at those black clouds. It is ___ to rain soon.", "options": ["likely", "separate", "following", "exact"], "explanation": "Likely means that it will probably happen."},
+    {"type": "mc", "prompt": "Look at those black clouds. It is ___ to rain soon.", "options": ["likely", "separate", "following", "exact"], "explanation": "Likely to rain means that it will probably rain."},
     {"type": "mc", "prompt": "My two sons sleep in ___ rooms. Each boy has his own.", "options": ["separate", "exact", "general", "direct"], "explanation": "Separate rooms are two rooms, not one together."},
     {"type": "mc", "prompt": "There is a ___ that our flight will be late today.", "options": ["possibility", "sense", "position", "figure"], "explanation": "A possibility is something that can happen."},
     {"type": "mc", "prompt": "Scientists hope to ___ a new kind of fish in the deep sea.", "options": ["discover", "disagree", "express", "avoid"], "targetType": "verb", "explanation": "To discover is to find something for the first time."},
@@ -78,7 +78,7 @@ Object.assign(GAME_DATA.questions, {
   "A2|vocabulary|14|fill|veryhard": [
     {"type": "fill", "before": "In a good", "after": ", people help each other and follow the laws.", "answer": "society", "bank": ["society", "introduction", "possession", "request"], "explanation": "A society is all the people who live together."},
     {"type": "fill", "before": "He made a polite", "after": "for more time to finish the test.", "answer": "request", "bank": ["request", "introduction", "society", "gap"], "explanation": "A request is when you ask for something."},
-    {"type": "fill", "before": "Please give me a", "after": "time, not only \"later.\"", "answer": "specific", "bank": ["specific", "traditional", "surprising", "double"], "explanation": "A specific time is clear, like five o'clock."},
+    {"type": "fill", "before": "Please give me a", "after": "time, not just \"later.\"", "answer": "specific", "bank": ["specific", "traditional", "surprising", "double"], "explanation": "A specific time is clear, like five o'clock."},
     {"type": "fill", "before": "In my family, eating together on Sunday is an old", "after": ".", "answer": "tradition", "bank": ["tradition", "discovery", "possession", "gap"], "explanation": "A tradition is something that a group does again and again."},
     {"type": "fill", "before": "This old watch is my grandfather's favorite", "after": ".", "answer": "possession", "bank": ["possession", "introduction", "society", "discussion"], "explanation": "Your possessions are the things that you have."},
     {"type": "fill", "before": "We had a long", "after": "about where to go on vacation.", "answer": "discussion", "bank": ["discussion", "possession", "tradition", "gap"], "explanation": "In a discussion, people talk about a subject."},
@@ -143,7 +143,7 @@ Object.assign(GAME_DATA.questions, {
       {"left": "careful", "right": "thinking about what you do, so nothing bad happens"},
       {"left": "huge", "right": "very, very big"},
       {"left": "impossible", "right": "that nobody can do"}
-    ], "explanation": "Be careful with that huge box. It is impossible to carry it alone, and an old chair is no use when you want to move it." },
+    ], "explanation": "Be careful with that huge box. It is impossible to carry it alone, so use both hands and ask a friend." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "hope", "right": "the feeling that something good can happen", "type": "noun"},
       {"left": "strange", "right": "not usual, and hard to understand"},
@@ -169,7 +169,7 @@ Object.assign(GAME_DATA.questions, {
       {"left": "step", "right": "one movement of your foot when you walk"},
       {"left": "support", "right": "to help someone and agree with them", "type": "verb"},
       {"left": "necessary", "right": "that you really need"}
-    ], "explanation": "The doctor said that one step at a time was necessary. Her family came to support her, and it was an easy case." },
+    ], "explanation": "In a difficult case, every step is necessary, and the police need the support of the people." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "cause", "right": "to make something happen", "type": "verb"},
       {"left": "fair", "right": "right and the same for everyone"},
@@ -182,51 +182,51 @@ Object.assign(GAME_DATA.questions, {
       {"left": "sense", "right": "seeing or hearing, for example"},
       {"left": "general", "right": "about most things, not about small facts", "type": "adjective"},
       {"left": "raise", "right": "to move something up", "type": "verb"},
-      {"left": "effect", "right": "a change that happens because of something"}
+      {"left": "effect", "right": "you feel tired: this can come from too little sleep"}
     ], "explanation": "Loud music can have a bad effect on your sense of hearing. As a general rule, don't raise the sound too high." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "sort", "right": "a kind or type"},
-      {"left": "major", "right": "very important or big", "type": "adjective"},
-      {"left": "consider", "right": "to think about something carefully"},
-      {"left": "ability", "right": "being able to do something"}
+      {"left": "sort", "right": "\"What ___ of music do you like?\""},
+      {"left": "major", "right": "like a big problem that changes the whole plan", "type": "adjective"},
+      {"left": "consider", "right": "to think carefully before you say yes or no"},
+      {"left": "ability", "right": "a person who can swim well has this"}
     ], "explanation": "Before a major test, consider what sort of student you are. Each person has a different ability." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "future", "right": "that will happen later", "type": "adjective"},
-      {"left": "position", "right": "the place where someone or something is"},
-      {"left": "original", "right": "the first one, not a copy", "type": "adjective"},
+      {"left": "future", "right": "next week, next year and the time after that", "type": "adjective"},
+      {"left": "position", "right": "where a player stands on the field, for example"},
+      {"left": "original", "right": "the painting that the artist made, and not a copy of it", "type": "adjective"},
       {"left": "replace", "right": "to put a new one where the old one was"}
     ], "explanation": "We want to replace the old sign, but the original position is the best. Future visitors will see it there." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "figure", "right": "a number", "type": "noun"},
-      {"left": "following", "right": "that comes next"},
-      {"left": "permission", "right": "when someone says that you can do something"},
-      {"left": "suggestion", "right": "an idea that you give to others"}
-    ], "explanation": "I have a suggestion for the following week: ask for permission first, and then write down every figure." }
+      {"left": "figure", "right": "\"250\" in a report, for example", "type": "noun"},
+      {"left": "following", "right": "like Tuesday, when you are talking about Monday"},
+      {"left": "permission", "right": "a child needs this from parents to go on a school trip"},
+      {"left": "suggestion", "right": "\"Why don't we take the bus?\" is one"}
+    ], "explanation": "My suggestion is this: ask for permission first, and then check the following figure." }
   ],
   "A2|vocabulary|14|match|veryhard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "condition", "right": "how good or bad something is"},
-      {"left": "request", "right": "when you ask for something in a polite way"},
+      {"left": "condition", "right": "an old car in a good one still works well"},
+      {"left": "request", "right": "\"Could you open the window, please?\" is one"},
       {"left": "specific", "right": "clear and not general"},
-      {"left": "affect", "right": "to change someone or something"}
+      {"left": "affect", "right": "what bad weather can do to your plans"}
     ], "explanation": "Rain can affect the condition of the field. The team sent a specific request for a new day." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "society", "right": "the people who live together in a country"},
+      {"left": "society", "right": "the people who live together and have the same laws"},
       {"left": "refuse", "right": "to say that you will not do something"},
-      {"left": "tradition", "right": "something that people do in the same way for many years"},
-      {"left": "ideal", "right": "the best possible"}
+      {"left": "tradition", "right": "eating a special cake every New Year, for example"},
+      {"left": "ideal", "right": "like a sunny, warm day for a trip to the park: nothing could be better"}
     ], "explanation": "In an ideal society, people can keep a tradition or refuse it. Nobody makes them choose." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "based", "right": "using a story or a fact as its start"},
-      {"left": "provide", "right": "to give people what they need"},
-      {"left": "benefit", "right": "a good thing that you get from something"},
+      {"left": "provide", "right": "what a school does when it gives books to students"},
+      {"left": "benefit", "right": "better health is one when you walk every day"},
       {"left": "depend", "right": "to need help from someone or something"}
     ], "explanation": "Many families depend on this library. Its classes are based on their needs, and they provide a real benefit." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "particular", "right": "one special thing, not just any"},
-      {"left": "background", "right": "where a person comes from and what they did before"},
-      {"left": "prevent", "right": "to stop something before it happens"},
-      {"left": "variety", "right": "many different kinds"}
+      {"left": "particular", "right": "\"I want this one, not any other\" is about one like this"},
+      {"left": "background", "right": "your family, your school and your old jobs"},
+      {"left": "prevent", "right": "what washing your hands can do to illness"},
+      {"left": "variety", "right": "a store with twenty kinds of cheese has a big one"}
     ], "explanation": "Our club welcomes a variety of people. You don't need a particular background, and our rules prevent problems." }
   ]
 });

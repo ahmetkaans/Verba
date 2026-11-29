@@ -149,7 +149,7 @@ Object.assign(GAME_DATA.questions, {
       {"left": "soccer", "right": "a team sport where players move a ball with their feet"},
       {"left": "celebrate", "right": "to do something special for a happy day"},
       {"left": "winner", "right": "the person who comes first"}
-    ], "explanation": "We celebrate with a cake after the soccer game, and every winner gets a big piece near the finish." }
+    ], "explanation": "After we finish the soccer game, the winner will celebrate with a cake." }
   ],
   "A2|vocabulary|12|match|medium": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
@@ -179,10 +179,10 @@ Object.assign(GAME_DATA.questions, {
   ],
   "A2|vocabulary|12|match|hard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "act", "right": "to play a part in a play or a movie", "type": "verb"},
-      {"left": "hero", "right": "a person who does something great to help others"},
-      {"left": "compete", "right": "to try to win against other people"},
-      {"left": "musician", "right": "a person who plays or writes music"}
+      {"left": "act", "right": "what you do when you are the king in a school play", "type": "verb"},
+      {"left": "hero", "right": "a man who saves a child from a fire, for example"},
+      {"left": "compete", "right": "to run in a race and try to come first"},
+      {"left": "musician", "right": "someone who plays the guitar in a band, for example"}
     ], "explanation": "My friend is a musician, but she also wants to act. She will compete for the part of the hero." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "scene", "right": "one short part of a play or a movie"},
@@ -193,12 +193,12 @@ Object.assign(GAME_DATA.questions, {
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "stage", "right": "actors stand on it and act in a theater"},
       {"left": "audience", "right": "the people who watch a show"},
-      {"left": "comedy", "right": "a funny movie or play"},
+      {"left": "comedy", "right": "you laugh a lot when you watch this"},
       {"left": "rock", "right": "loud music with electric guitars", "type": "noun"}
     ], "explanation": "The comedy started with rock music. Actors ran onto the stage, and the audience laughed." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "star", "right": "to have the main part in a movie", "type": "verb"},
-      {"left": "competition", "right": "an event where people try to win"},
+      {"left": "competition", "right": "ten teams play, and only one gets the prize"},
       {"left": "drama", "right": "a serious story about people and their problems"},
       {"left": "pop", "right": "new music with easy songs that many young people like", "type": "noun"}
     ], "explanation": "The winner of the singing competition sang a pop song, and now she will star in a TV drama." }
@@ -206,26 +206,26 @@ Object.assign(GAME_DATA.questions, {
   "A2|vocabulary|12|match|veryhard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "director", "right": "the person who tells the actors what to do"},
-      {"left": "jazz", "right": "music in which players often make up new parts"},
+      {"left": "jazz", "right": "American music that people often play at night in small clubs"},
       {"left": "sail", "right": "to travel on water in a boat that uses the wind", "type": "verb"},
       {"left": "classical", "right": "like the old, serious music of Mozart"}
     ], "explanation": "The director wants to sail to a small island and film a concert there with jazz and classical music." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "final", "right": "the last game that decides who wins", "type": "noun"},
       {"left": "award", "right": "something you get for very good work, for example in movies"},
-      {"left": "celebrity", "right": "a famous person"},
+      {"left": "celebrity", "right": "people on the street know this person from TV"},
       {"left": "hike", "right": "to walk a long way in the country", "type": "verb"}
     ], "explanation": "A celebrity will give an award after the final. Tomorrow she will hike in the hills, far from cameras." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "ending", "right": "the last part of a story"},
-      {"left": "novel", "right": "a long book that tells a story"},
+      {"left": "novel", "right": "you read hundreds of pages, and the people in it are not real"},
       {"left": "sailing", "right": "a sport with boats that the wind moves"},
-      {"left": "athlete", "right": "a person who is very good at sports"}
+      {"left": "athlete", "right": "someone who runs or swims in big races"}
     ], "explanation": "She is reading a novel about an athlete who loves sailing. The ending is a big surprise." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "adventure", "right": "something exciting and new, maybe a little dangerous"},
-      {"left": "musical", "right": "good at music, or about music", "type": "adjective"},
-      {"left": "fiction", "right": "stories about people and things that are not real"},
+      {"left": "musical", "right": "like a child who sings well and learns songs fast", "type": "adjective"},
+      {"left": "fiction", "right": "the kind of books with stories that a writer made up"},
       {"left": "field", "right": "a piece of grass where teams play"}
     ], "explanation": "My brother likes fiction about adventure, but he is also musical. He plays his guitar next to the sports field." }
   ]

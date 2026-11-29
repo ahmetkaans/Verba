@@ -234,6 +234,8 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 |---|---|
 | `.gitignore/tools/questions/make_readable.py` | writes `<Prefix>_READABLE.md` and `<Prefix>_ALL.json` of a draft (`--prefix`, `--title`, `--drafts-dir`; `-Prefix` works too) |
 | `.gitignore/tools/questions/review_sheet.py` | the review sheet of a draft: sheet, prompt, map, `--score`, `--packet` (for an outside reviewer) |
+| `.gitignore/tools/questions/blind_packet.py` | a review packet with the answers hidden, and `--score` (three planted two-answer questions) |
+| `.gitignore/tools/questions/test_blind_packet.py` | self-tests of `blind_packet.py` on made-up questions |
 | `.gitignore/tools/questions/blind_sheet.ps1` | the blind-solve sheet of a draft and its answer key; now only an optional extra for Matching quizzes |
 | `.gitignore/tools/questions/risk_table.py` | READ-ONLY table of second-answer risks in a draft; it says where to look, the reader judges |
 | `.gitignore/tools/questions/test_risk_table.py` | regression test of `risk_table.py` |
@@ -250,7 +252,7 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 - `make_readable.py`: the `.md` is byte for byte that of the frozen original (word types in the by-word table are sorted in both); the `.json` has the same content.
 - It is also imported by `draft_check.py`. Grammar drafts show "Correct or Incorrect" with Yes / No, the pop-up of `<Prefix>_popup.json`, and no glossary line.
 - `review_sheet.py`: for vocabulary the sheet, prompt, planted questions' places, score text and exit code are those of the frozen original.
-- `--packet` goes further (not in the original): the SENSE pass and one more planted question (`docs/ADDING_QUESTIONS.md`, "Helper review").
+- `--packet` goes further (not in the original): the SENSE pass, the suitability, difficulty and copied-meaning points and one more planted question (`docs/ADDING_QUESTIONS.md`, "Helper review").
 - Grammar drafts have their own rubric and planted questions (written for "To be"; a new topic needs its own) and show the Matching instruction and `accept`.
 - They add the writer's notes `<Prefix>_review.txt` (rival forms, mistake list, acceptable forms) and the pop-up (findings `P | ...`).
 - `blind_sheet.ps1`: `<Prefix>_BLIND.md` (questions and options shuffled, no answers or explanations, reader instructions) and `<Prefix>_BLIND_KEY.json` (writer only).

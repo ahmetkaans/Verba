@@ -17,7 +17,7 @@ Object.assign(GAME_DATA.questions, {
   ],
   "A2|vocabulary|10|mc|medium": [
     {"type": "mc", "prompt": "The school concert is in the big ___ next to the library.", "options": ["hall", "gate", "hole", "gun"], "explanation": "A hall is a big room where many people can sit and listen."},
-    {"type": "mc", "prompt": "Climb the tall church ___, and you can see all the village.", "options": ["tower", "gate", "prison", "hall"], "explanation": "A tower is the tall, narrow part of a building, so the view is great."},
+    {"type": "mc", "prompt": "Climb the tall church ___, and you can see the whole village.", "options": ["tower", "gate", "prison", "hall"], "explanation": "A tower is the tall, narrow part of a building, so the view is great."},
     {"type": "mc", "prompt": "The queen's ___ has three hundred rooms and a beautiful garden.", "options": ["palace", "bottom", "bridge", "elevator"], "explanation": "A palace is a very large house for a king or a queen."},
     {"type": "mc", "prompt": "My office is on the twelfth floor, so I usually take the ___.", "options": ["elevator", "tower", "soldier", "direction"], "explanation": "An elevator takes you up and down, so you don't walk up the stairs."},
     {"type": "mc", "prompt": "Look! A big ___ is waiting outside the theater to see the famous singer.", "options": ["crowd", "noise", "block", "tower"], "explanation": "A crowd is a very large group of people in one place."},
@@ -135,7 +135,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "side", "right": "a box has a left one and a right one"},
       {"left": "bridge", "right": "you cross it to get over a river"},
-      {"left": "bottom", "right": "the lowest part of a box", "type": "noun"},
+      {"left": "bottom", "right": "the lowest part of a glass or a bag", "type": "noun"},
       {"left": "queen", "right": "a woman who may live in a palace with a king"}
     ], "explanation": "The queen stood on one side of the bridge and looked down. Far under her was the bottom of the river." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
@@ -171,7 +171,7 @@ Object.assign(GAME_DATA.questions, {
       {"left": "peace", "right": "a quiet time with no fighting between countries"},
       {"left": "criminal", "right": "a person who steals or does other things against the law"},
       {"left": "forward", "right": "toward the front"}
-    ], "explanation": "A country with a strong army can still want peace. Its police look for each criminal, and its soldiers can take a step forward." },
+    ], "explanation": "A country wants peace, but it keeps an army. The police move forward slowly to catch a criminal." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "war", "right": "a long fight between countries"},
       {"left": "prison", "right": "a locked place for people who did very bad things"},
@@ -188,7 +188,7 @@ Object.assign(GAME_DATA.questions, {
   "A2|vocabulary|10|match|veryhard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "attack", "right": "to run at someone and try to hurt them", "type": "verb"},
-      {"left": "government", "right": "the people who make decisions for a whole country"},
+      {"left": "government", "right": "the group of leaders who make new laws"},
       {"left": "national", "right": "for or from the whole country"},
       {"left": "community", "right": "neighbors who live in one place and help each other"}
     ], "explanation": "Wild animals sometimes attack farm animals. The government has a national plan to stop this, and every community can help." },
@@ -197,7 +197,7 @@ Object.assign(GAME_DATA.questions, {
       {"left": "state", "right": "one part of a large country, such as Florida", "type": "noun"},
       {"left": "united", "right": "working together as one"},
       {"left": "population", "right": "how many people live in a place"}
-    ], "explanation": "The population of our state is growing. Cold weather can kill their fruit trees, so the farmers stay united and help each other." },
+    ], "explanation": "Our state has a small population. Cold weather can kill the fruit trees, so all the farmers stay united." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "gun", "right": "something a police officer or a soldier may carry"},
       {"left": "public", "right": "open to everyone, like a city park", "type": "adjective"},

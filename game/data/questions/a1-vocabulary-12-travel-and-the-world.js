@@ -16,7 +16,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "mc", "prompt": "Cars and buses drive on the ___ in front of our house.", "options": ["road", "table", "bed", "cup"], "explanation": "A road is a long way for cars and buses." }
   ],
   "A1|vocabulary|12|mc|medium": [
-    { "type": "mc", "prompt": "At the movie theater, we buy a ___ before we go in.", "options": ["ticket", "table", "bed", "door"], "explanation": "A ticket is a small paper that you buy. It lets you go in or get on." },
+    { "type": "mc", "prompt": "At the movie theater, we buy a ___ before we go in.", "options": ["ticket", "table", "bed", "door"], "explanation": "A ticket is a small piece of paper that you buy. It lets you go in or get on." },
     { "type": "mc", "prompt": "Anna likes to ___ to new countries by plane.", "options": ["travel", "sing", "cook", "wait"], "targetType": "verb", "explanation": "To travel means to go from one place to another, often far." },
     { "type": "mc", "prompt": "We have a ___ to the mountains on Saturday and come back on Sunday.", "options": ["trip", "cup", "shoe", "door"], "explanation": "A trip is when you go to a place and then come back." },
     { "type": "mc", "prompt": "Ken sits in the sun on the ___ and reads a book.", "options": ["beach", "bank", "school", "kitchen"], "explanation": "A beach is land next to the water. People sit in the sun there." },
@@ -32,7 +32,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "mc", "prompt": "Anna writes with her ___ hand, but her brother uses his left hand.", "options": ["right", "quick", "slow", "east"], "targetType": "adjective", "explanation": "Most people write with their right hand. Her brother uses the other hand, the left hand." },
     { "type": "mc", "prompt": "Tom and Anna ___ their vacation. They want to go to Italy.", "options": ["plan", "carry", "follow", "miss"], "targetType": "verb", "explanation": "To plan means to think about what you will do and decide." },
     { "type": "mc", "prompt": "Can you ___ my bag, please? It is very big.", "options": ["carry", "sing", "cook", "miss"], "explanation": "To carry means to take something with you in your hands." },
-    { "type": "mc", "prompt": "Canada is in the ___ of America, above the USA.", "options": ["north", "east", "west", "right"], "targetType": "noun", "explanation": "Canada is above the USA on a map. It is in the north." },
+    { "type": "mc", "prompt": "Canada is ___ of the USA.", "options": ["north", "east", "west", "right"], "targetType": "noun", "explanation": "Canada is above the USA on a map. It is north of the USA." },
     { "type": "mc", "prompt": "Walk behind me and ___ me to the station.", "options": ["follow", "plan", "wash", "cook"], "explanation": "To follow means to go behind someone." }
   ],
   "A1|vocabulary|12|mc|veryhard": [
@@ -56,7 +56,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "fill", "before": "There are many countries in the", "after": ".", "answer": "world", "bank": ["world", "cup", "hotel"], "explanation": "The world is all the countries and all the people." }
   ],
   "A1|vocabulary|12|fill|medium": [
-    { "type": "fill", "before": "I need a", "after": "to get on the train.", "answer": "ticket", "bank": ["ticket", "river", "key"], "explanation": "A ticket is a small paper that you buy. You need it to get on a train." },
+    { "type": "fill", "before": "I need a", "after": "to get on the train.", "answer": "ticket", "bank": ["ticket", "river", "key"], "explanation": "A ticket is a small piece of paper that you buy. You need it to get on a train." },
     { "type": "fill", "before": "I want to", "after": "my grandmother this weekend.", "answer": "visit", "bank": ["visit", "sing", "wait"], "targetType": "verb", "explanation": "To visit means to go to see a person for a short time." },
     { "type": "fill", "before": "We have a long", "after": "to the mountains: five hours by car.", "answer": "trip", "bank": ["trip", "soup", "apple"], "explanation": "A trip is when you go to a place and then come back." },
     { "type": "fill", "before": "We", "after": "in a small hotel for two nights.", "answer": "stay", "bank": ["stay", "drive", "ride"], "targetType": "verb", "explanation": "To stay in a hotel means to sleep there for some nights." },
@@ -173,16 +173,16 @@ Object.assign(GAME_DATA.questions, {
       { "left": "carry", "right": "to take something with you in your hands, like a bag" }
     ], "explanation": "You miss a bus when you are too late, and you carry a bag in your hands. The sun comes up in the east. Most people do not write with their left hand." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      { "left": "map", "right": "a drawing of streets, cities or countries" },
+      { "left": "map", "right": "you look at it to find a street in a new city" },
       { "left": "right", "right": "the hand that most people write with", "type": "adjective" },
-      { "left": "slow", "right": "not fast" },
-      { "left": "follow", "right": "to go behind someone" }
+      { "left": "slow", "right": "like a bus that takes two hours to go one mile" },
+      { "left": "follow", "right": "to walk after a person to the same place" }
     ], "explanation": "A map is a drawing of streets and cities. Most people write with the right hand. Slow is not fast, and to follow is to go behind someone." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "south", "right": "the way that is down on a map", "type": "noun" },
       { "left": "turn", "right": "to go in a new way, like a bus in a street", "type": "verb" },
       { "left": "plan", "right": "to think about what you will do and then decide", "type": "verb" },
-      { "left": "quick", "right": "taking a very short time" }
+      { "left": "quick", "right": "like a shower that takes only two minutes" }
     ], "explanation": "South is down on a map. To turn is to go in a new way, and to plan is to think and decide. Quick means taking a short time." }
   ],
   "A1|vocabulary|12|match|veryhard": [
@@ -193,10 +193,10 @@ Object.assign(GAME_DATA.questions, {
       { "left": "traffic", "right": "all the cars and buses on a road at the same time" }
     ], "explanation": "English is a language. Quickly means fast. A tourist visits a new place on vacation, and traffic is all the cars on a road." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      { "left": "culture", "right": "the food, the music and the way of life of a country" },
+      { "left": "culture", "right": "the songs, dishes and special days that people in one country share" },
       { "left": "visitor", "right": "a person who comes to see you at your house or in your town" },
       { "left": "passport", "right": "a small book with your photo that you show at the airport" },
-      { "left": "bicycle", "right": "something that you sit on and ride; you move it with your feet" }
+      { "left": "bicycle", "right": "you move your legs to make it go" }
     ], "explanation": "Culture is the food and music of a country. A visitor comes to see you. You show a passport at the airport, and you ride a bicycle with your feet." }
   ]
 });

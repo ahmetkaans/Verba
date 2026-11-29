@@ -164,7 +164,9 @@ A grammar topic differs (number of options, bank, Matching instruction): `docs/Q
 ## Helper review (drafts of a new theme, and written themes; owner)
 One helper agent reads one sheet file and returns only findings. It is the one allowed use of a helper agent (owner).
 **Bulk runs (owner, 2026-11-28): an external review packet replaces the internal helper** (`review_sheet.py --packet <file>`; the owner pastes it into another AI and brings the reply back for `--score`).
-A packet adds an explanation pass (**SENSE**: would a person say it?) with its own 40 lines, and a fourth planted question, a senseless
+A written theme's packet: `review_sheet.py --theme <N> --level <LEVEL> --out-dir <folder> --packet <file>`.
+All packets go in `.gitignore/drafts/PACKETS/`; each reply is saved in `.gitignore/drafts/REPLIES/<LEVEL>_vocabulary_<N>_PACKET_reply.txt` (owner).
+A packet also asks about suitability, difficulty and copied pop-up meanings. A packet adds an explanation pass (**SENSE**: would a person say it?) with its own 40 lines, and a fourth planted question, a senseless
 explanation. `--score` says NOT TRUSTED FOR EXPLANATIONS when it is not reported as SENSE (owner, 2026-11-29). The internal sheet is unchanged.
 Never read the questions in this chat. `review_sheet.py` does the rest (its header is the full usage).
 
@@ -185,6 +187,9 @@ Never read the questions in this chat. `review_sheet.py` does the rest (its head
 5. **Tell the owner** in a short table: finding, kept or rejected, why. The owner's review stays the last word (the helper is the same kind of model as the writer).
 6. The rubric in the script is a short copy of the Review checklist: change it with the checklist (AGENTS.md rule 11).
    `blind_sheet.ps1` (answers hidden, the reader picks) is an optional extra for Matching quizzes.
+8. **Blind round: optional, not a routine step** (owner, 2026-11-29: after the trial it added little). Only when the owner asks: `blind_packet.py --draft <Prefix>_ALL.json --out-dir <review folder> --packet <PACKETS>/<Prefix>_BLIND.md`.
+   The reply is saved as `REPLIES/<Prefix>_BLIND_reply.txt`; score it with `blind_packet.py --score --out-dir <review folder> --findings <reply>`.
+9. **Findings log** (owner): every accepted finding gets a row in `.gitignore/plans/questions/review_findings_log.csv` (columns and rules: the `.md` file beside it).
 7. **Run the script checks first.** The reader is for what scripts cannot see: second answers, natural English, narrow meanings.
 
 ## Traps

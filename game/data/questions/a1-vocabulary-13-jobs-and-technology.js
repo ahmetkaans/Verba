@@ -10,7 +10,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "mc", "prompt": "Ben and Mia paint beautiful pictures. They are famous ___.", "options": ["artists", "shoes", "buses", "hats"], "target": "artist", "explanation": "An artist is a person who makes pictures. Ben and Mia paint, so they are artists." },
     { "type": "mc", "prompt": "When you are sick, you go to the ___.", "options": ["doctor", "bank", "bus", "apple"], "explanation": "A doctor helps sick people to get well." },
     { "type": "mc", "prompt": "The ___ at our school helps us learn English.", "options": ["teacher", "bed", "door", "bus"], "explanation": "A teacher helps students learn at a school." },
-    { "type": "mc", "prompt": "Call the ___ if you see a bad thing in the street.", "options": ["police", "key", "door", "soup"], "explanation": "The police help people and stop bad things in the street." },
+    { "type": "mc", "prompt": "Call the ___ if someone takes your bag.", "options": ["police", "key", "door", "soup"], "explanation": "The police help people when something bad happens." },
     { "type": "mc", "prompt": "My father is a taxi ___. He works at night.", "options": ["driver", "soup", "cup", "hat"], "explanation": "A taxi driver drives a taxi. It is his job." },
     { "type": "mc", "prompt": "A ___ sings songs at a concert.", "options": ["singer", "chair", "window", "shoe"], "explanation": "A singer is a person who sings, for example at a concert." },
     { "type": "mc", "prompt": "Anna and Maria are ___. They work in movies.", "options": ["actresses", "chairs", "desks", "doors"], "target": "actress", "explanation": "An actress is a woman who plays a person in a movie." }
@@ -30,8 +30,8 @@ Object.assign(GAME_DATA.questions, {
     { "type": "mc", "prompt": "Please ___ me an email about the meeting.", "options": ["send", "cook", "sing", "carry"], "explanation": "To send means to make something go to a person." },
     { "type": "mc", "prompt": "Tom has ___ English lessons on his computer.", "options": ["online", "warm", "sunny", "natural"], "targetType": "adjective", "explanation": "Online means on the internet. Tom learns with his computer." },
     { "type": "mc", "prompt": "My mother works for a big ___ in London.", "options": ["company", "career", "machine", "skill"], "explanation": "A company is a group of people who work together to make or sell things." },
-    { "type": "mc", "prompt": "Anna has a small ___. She sells bread and cakes.", "options": ["business", "meeting", "program", "machine"], "explanation": "A business is the work of buying and selling things." },
-    { "type": "mc", "prompt": "A washing ___ cleans our clothes.", "options": ["machine", "meeting", "career", "skill"], "explanation": "A machine is a thing that does work for you." },
+    { "type": "mc", "prompt": "Anna has a small ___. She sells bread and cakes.", "options": ["business", "meeting", "program", "machine"], "explanation": "A business can be a small shop that sells things." },
+    { "type": "mc", "prompt": "A washing ___ cleans our clothes.", "options": ["machine", "meeting", "career", "skill"], "explanation": "A washing machine is a machine that washes clothes." },
     { "type": "mc", "prompt": "The ___ is at ten: the teachers talk about the new students.", "options": ["meeting", "machine", "career", "business"], "explanation": "A meeting is a time when people come together to talk." },
     { "type": "mc", "prompt": "Ali's ___ is long: he was a teacher, then a writer, and now an artist.", "options": ["career", "company", "business", "program"], "explanation": "A career is all the jobs that a person has in his or her life." }
   ],
@@ -43,7 +43,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "mc", "prompt": "Maria writes about her day in her ___ on the internet, and many people read it.", "options": ["blog", "camera", "career", "meeting"], "explanation": "A blog is a place on the internet where a person writes about his or her life." },
     { "type": "mc", "prompt": "A ___ studies animals, plants and the world to learn new things.", "options": ["scientist", "singer", "waiter", "dancer"], "explanation": "A scientist works to learn new things about animals, plants and the world." },
     { "type": "mc", "prompt": "Ali's school project was a big ___: everybody liked it.", "options": ["success", "meeting", "camera", "blog"], "explanation": "A success is when something goes very well." },
-    { "type": "mc", "prompt": "Anna's new phone is a different ___ from her old phone.", "options": ["model", "interview", "skill", "success"], "explanation": "A model is a type of a thing that a company makes, like a phone." }
+    { "type": "mc", "prompt": "Anna's new phone is a different ___ from her old phone.", "options": ["model", "interview", "skill", "success"], "explanation": "A model is a type of thing that a company makes, like a phone." }
   ],
   "A1|vocabulary|13|fill|easy": [
     { "type": "fill", "before": "The", "after": "paints pictures, and many people look at them.", "answer": "artist", "bank": ["artist", "kitchen", "bank"], "explanation": "An artist is a person who makes pictures." },
@@ -123,11 +123,11 @@ Object.assign(GAME_DATA.questions, {
     { "type": "tf", "prompt": "You go to an interview to buy shoes.", "answer": false, "target": "interview", "targetType": "noun", "explanation": "No. You go to an interview to answer questions, for example for a new job." },
     { "type": "tf", "prompt": "Information is a place where you sleep.", "answer": false, "target": "information", "explanation": "No. Information is facts that you learn about something." },
     { "type": "tf", "prompt": "A reader is a person who sells bread in a store.", "answer": false, "target": "reader", "explanation": "No. A reader is a person who reads." },
-    { "type": "tf", "prompt": "A magazine often has an article about the weather.", "answer": true, "target": "article", "explanation": "Yes. An article is a text in a newspaper or a magazine." }
+    { "type": "tf", "prompt": "A magazine can have an article about animals.", "answer": true, "target": "article", "explanation": "Yes. An article is a text in a newspaper or a magazine." }
   ],
   "A1|vocabulary|13|match|easy": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      { "left": "farmer", "right": "a person who works on a farm" },
+      { "left": "farmer", "right": "a person who has cows and grows food" },
       { "left": "artist", "right": "a person who paints pictures" },
       { "left": "worker", "right": "a person who works in an office or a shop and gets money every month" },
       { "left": "doctor", "right": "a person who helps sick people to get well" }
@@ -140,7 +140,7 @@ Object.assign(GAME_DATA.questions, {
     ], "explanation": "A dancer moves to music, and a teacher helps students learn. A nurse helps sick people in a hospital, and the police stop bad things." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "job", "right": "the work that a person does to get money" },
-      { "left": "actor", "right": "a man who plays a person in a movie" },
+      { "left": "actor", "right": "a person who plays someone in a movie" },
       { "left": "writer", "right": "a person who writes books or stories" },
       { "left": "waiter", "right": "a person who brings food to the table in a restaurant" }
     ], "explanation": "A job is work for money. An actor plays a person in a movie, and a writer writes books. A waiter brings food to the table." }
@@ -168,35 +168,35 @@ Object.assign(GAME_DATA.questions, {
   "A1|vocabulary|13|match|hard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "program", "right": "a thing that you use on a computer, for example to write letters" },
-      { "left": "useful", "right": "good to use, because it helps you" },
+      { "left": "useful", "right": "like a phone map when you are in a new city" },
       { "left": "send", "right": "to make a letter or a message go to a person" },
-      { "left": "company", "right": "a group of people who work together to make or sell things" }
+      { "left": "company", "right": "a business with many workers, for example one that makes cars" }
     ], "explanation": "You use a program on a computer. A useful thing helps you. You send a message to a person, and a company is a group of workers." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      { "left": "online", "right": "on the internet", "type": "adjective" },
+      { "left": "online", "right": "like a lesson that you have on a computer at home", "type": "adjective" },
       { "left": "post", "right": "to put a letter in a box so that it goes to a person", "type": "verb" },
       { "left": "office", "right": "a room or a building where people work at desks" },
       { "left": "become", "right": "to change and start to be something new" }
     ], "explanation": "Online means on the internet, and you post a letter to send it. People work at desks in an office, and to become is to start to be something new." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      { "left": "business", "right": "the work of buying and selling things" },
+      { "left": "business", "right": "a store or a restaurant that a person has to make money" },
       { "left": "machine", "right": "a thing that does work for you, like one that washes clothes" },
-      { "left": "text", "right": "a short message that you send from a phone", "type": "noun" },
-      { "left": "career", "right": "all the jobs that a person has in his or her life" }
+      { "left": "text", "right": "you write it on a phone, and your friend reads it", "type": "noun" },
+      { "left": "career", "right": "your life of work, for example many years as a teacher" }
     ], "explanation": "A business buys and sells things. A machine does work for you. A text is a short message from a phone, and a career is all your jobs." }
   ],
   "A1|vocabulary|13|match|veryhard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      { "left": "skill", "right": "something that you can do well because you learned it" },
+      { "left": "skill", "right": "cooking very well or speaking two languages, for example" },
       { "left": "television", "right": "pictures and sound at home that show movies and the news" },
-      { "left": "website", "right": "a place on the internet with pages about a company or a person" },
+      { "left": "website", "right": "you open it on a computer to see a hotel's rooms and prices" },
       { "left": "telephone", "right": "you use it to call and talk to a person far away", "type": "noun" }
     ], "explanation": "A skill is something you learned to do well. Television shows movies, and a website is on the internet. A telephone lets you talk to a person far away." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      { "left": "interview", "right": "a meeting where someone asks you questions, for example for a new job", "type": "noun" },
-      { "left": "scientist", "right": "a person who works to learn new things about animals, plants and the world" },
+      { "left": "interview", "right": "you answer questions there before you get a job", "type": "noun" },
+      { "left": "scientist", "right": "a person who does tests to find new facts about the world" },
       { "left": "reader", "right": "a person who reads a book, a blog or a newspaper" },
-      { "left": "model", "right": "a type of a thing that a company makes, like a phone or a car" }
+      { "left": "model", "right": "one kind of car or phone from a company" }
     ], "explanation": "In an interview, someone asks you questions. A scientist learns about the world, and a reader reads. A model is a type of a phone or a car." }
   ]
 });

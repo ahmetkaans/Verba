@@ -4,7 +4,10 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-29
 
-### Natural writing rule and four rewritten Matching explanations
+### External review fixes for A1 and A2 questions and pop-up meanings
+Findings from an outside review of every theme led to several hundred fixes in A1 and A2 questions and pop-up meanings, such as sentences with two right answers, unnatural English and Matching clues that repeated the pop-up. The question guides now allow the pop-up wording in Easy and Medium Matching and unrelated wrong options at Easy, ask for a clue before a weaker word, add a repetition check after option edits and make the blind review round optional. Saved golden outputs were rebaselined with the owner's yes for the changed texts, counts and rule wording, and some difficulty, repetition and wrong-option findings are still open.
+
+### Natural writing rule and four rewritten Matching explanations (`befa941`)
 A new rule asks that every written text read like something a person would say, and four forced A1 and A2 Matching explanations were rewritten. The docs also describe unattended bulk drafting and the review packet's new explanation pass.
 
 ### Check that Matching explanations use all four words (`877b450`)

@@ -86,7 +86,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "fill", "before": "The lights went out because there was no", "after": "in the house.", "answer": "electricity", "bank": ["electricity", "furniture", "refrigerator", "oven"], "explanation": "Electricity is the power that makes lights work. Without it, the lights go out."}
   ],
   "A2|vocabulary|2|tf|easy": [
-    {"type": "tf", "prompt": "A phone that does not turn on is broken.", "answer": true, "target": "broken", "explanation": "True. Broken means it does not work. A phone that does not turn on does not work."},
+    {"type": "tf", "prompt": "A phone with a screen in pieces is broken.", "answer": true, "target": "broken", "explanation": "True. Broken means that something is in pieces or does not work."},
     {"type": "tf", "prompt": "You use a lamp to cut bread.", "answer": false, "target": "lamp", "explanation": "False. A lamp gives light. You cut bread with a knife."},
     {"type": "tf", "prompt": "When you fix a broken radio, it can work again.", "answer": true, "target": "fix", "explanation": "True. To fix something is to make it work again."},
     {"type": "tf", "prompt": "A glass with water in it is empty.", "answer": false, "target": "empty", "explanation": "False. Empty means there is nothing inside. A glass with water is not empty."},

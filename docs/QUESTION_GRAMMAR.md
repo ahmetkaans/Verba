@@ -151,7 +151,7 @@ First try to break each question: another answer, an unnatural phrase, a shortcu
 
 #### Not decided yet
 
-The Check 29 lists (grammar above the level) for B1 to C1, and new irregular forms for the `IRREGULAR` table. Add them when those levels start.
+The Check 29 lists (grammar above the level) for B2 and C1, and new irregular forms for the `IRREGULAR` table. Add them when those levels start.
 
 ### Steps for a grammar topic (owner)
 

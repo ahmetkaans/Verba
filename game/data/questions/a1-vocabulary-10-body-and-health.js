@@ -144,7 +144,7 @@ Object.assign(GAME_DATA.questions, {
       { "left": "hungry", "right": "how you feel before dinner when you need food" },
       { "left": "hair", "right": "it grows on your head, and you can wash it and cut it" },
       { "left": "leg", "right": "the long part of your body that goes down to your foot" },
-      { "left": "back", "right": "returning to the place where you were before", "type": "adverb" }
+      { "left": "back", "right": "to the place where you were before", "type": "adverb" }
     ], "explanation": "You are hungry when you need food. You wash and cut your hair, and your leg goes down to your foot. To come back is to return to a place." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "arm", "right": "you have two of them, and each one ends with a hand" },

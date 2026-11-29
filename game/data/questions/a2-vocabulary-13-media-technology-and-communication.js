@@ -167,10 +167,10 @@ Object.assign(GAME_DATA.questions, {
   ],
   "A2|vocabulary|13|match|hard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "system", "right": "a group of things or rules that work together"},
+      {"left": "system", "right": "trains, tickets and stations work together in one"},
       {"left": "image", "right": "a picture, for example on a computer", "type": "noun"},
       {"left": "series", "right": "several TV programs about the same people"},
-      {"left": "review", "right": "a text that says if a movie or a book is good", "type": "noun"}
+      {"left": "review", "right": "\"This movie is long but great,\" a person writes on a website", "type": "noun"}
     ], "explanation": "I read a review of a new TV series. It says that each image is beautiful, but the school system in the story is strange." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "code", "right": "secret numbers or letters"},
@@ -189,19 +189,19 @@ Object.assign(GAME_DATA.questions, {
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "cell", "right": "a phone that you carry in your pocket"},
       {"left": "response", "right": "an answer to a question or a letter"},
-      {"left": "chip", "right": "a very small part that makes a computer work"},
-      {"left": "invention", "right": "a new thing that someone made for the first time"}
+      {"left": "chip", "right": "a very small thing inside your phone or bank card"},
+      {"left": "invention", "right": "the first telephone was a famous one"}
     ], "explanation": "The very small chip was a great invention. Without it, my cell could not send my response to you." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "connected", "right": "joined to something else"},
+      {"left": "connected", "right": "like a printer when it can get messages from your computer"},
       {"left": "respond", "right": "to answer someone", "type": "verb"},
-      {"left": "electronic", "right": "using electricity and small computer parts"},
+      {"left": "electronic", "right": "like a book that you read on a screen"},
       {"left": "invent", "right": "to make something completely new for the first time", "type": "verb"}
     ], "explanation": "People invent many electronic things. When these are connected, they can send messages, and we can respond fast." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "background", "right": "the part behind the main people in a photo"},
       {"left": "recording", "right": "music or words that you saved and can hear again"},
-      {"left": "communicate", "right": "to share information with other people", "type": "verb"},
+      {"left": "communicate", "right": "to talk, write or use your hands so people understand you", "type": "verb"},
       {"left": "listener", "right": "a person who hears a radio program"}
     ], "explanation": "A radio listener sent a photo and a recording from his farm. We saw cows in the background. Pictures can communicate a lot." }
   ]

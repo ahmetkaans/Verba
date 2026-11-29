@@ -36,7 +36,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "mc", "prompt": "When you visit a ___ country, remember to take your passport.", "options": ["foreign", "local", "direct", "narrow"], "explanation": "A foreign country is not your own country. You need a passport to enter it."}
   ],
   "A2|vocabulary|9|mc|veryhard": [
-    {"type": "mc", "prompt": "I love ___ because I can look down at the clouds from the plane window.", "options": ["flying", "speed", "driving", "transportation"], "targetType": "noun", "explanation": "You see clouds below you when you travel by plane. That is flying."},
+    {"type": "mc", "prompt": "I love ___ because I can see the clouds below me.", "options": ["flying", "driving", "sailing", "cycling"], "targetType": "noun", "explanation": "You see clouds below you when you travel by plane. That is flying."},
     {"type": "mc", "prompt": "Asia is the largest ___ in the world.", "options": ["continent", "country", "route", "airline"], "explanation": "Asia is a very large part of the land in the world, with many countries in it."},
     {"type": "mc", "prompt": "Ken works ___, so he flies across the ocean to see his family.", "options": ["overseas", "suddenly", "immediately", "together"], "explanation": "Someone who works overseas has a job in another country, far across the ocean."},
     {"type": "mc", "prompt": "People from Japan, France and ten more countries came to the ___ meeting.", "options": ["international", "direct", "underground", "lost"], "explanation": "People came from many countries, so the meeting was international."},
@@ -48,7 +48,7 @@ Object.assign(GAME_DATA.questions, {
   "A2|vocabulary|9|fill|easy": [
     {"type": "fill", "before": "My brother rides a ", "after": " to work. It has two wheels.", "answer": "motorcycle", "bank": ["motorcycle", "wheel", "seat"], "explanation": "You ride a motorcycle like a bike, but it has an engine."},
     {"type": "fill", "before": "Please sit down. This ", "after": " next to the window is free.", "answer": "seat", "bank": ["seat", "motorcycle", "gas"], "explanation": "A seat is the place where you sit, for example on a train."},
-    {"type": "fill", "before": "Please ", "after": " our table early. The restaurant is always full.", "answer": "book", "bank": ["book", "enter", "land"], "explanation": "When you book a table, the restaurant keeps it for you."},
+    {"type": "fill", "before": "Please ", "after": " our room early. The hotel is always full.", "answer": "book", "bank": ["book", "enter", "land"], "explanation": "When you book a room, the hotel keeps it for you."},
     {"type": "fill", "before": "The little boy is ", "after": ". He can't find his way home.", "answer": "lost", "bank": ["lost", "narrow", "present"], "explanation": "\"Lost\" tells us that he doesn't know where he is."},
     {"type": "fill", "before": "The ", "after": " happened when a truck hit a tree.", "answer": "accident", "bank": ["accident", "ride", "transportation"], "explanation": "A truck that hits a tree is an example of an accident."},
     {"type": "fill", "before": "The back ", "after": " on my bike is broken, so it can't turn.", "answer": "wheel", "bank": ["wheel", "ship", "seat"], "explanation": "A bike has two wheels, and they turn when you ride."},
@@ -159,25 +159,25 @@ Object.assign(GAME_DATA.questions, {
       {"left": "passenger", "right": "someone who sits in a car while another person drives"},
       {"left": "vehicle", "right": "a truck or a bus is one example of this"},
       {"left": "distance", "right": "the number of kilometers between two places"}
-    ], "explanation": "A bus is a big vehicle, and it can carry many passengers over a long distance. Look carefully before you cross behind it." },
+    ], "explanation": "A bus is a big vehicle, and it can carry many passengers over a long distance. Look carefully before you cross the street behind it." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "speed", "right": "it tells you how fast a car goes"},
-      {"left": "platform", "right": "where people stand to get on a train"},
-      {"left": "track", "right": "the metal road that a train goes on"},
+      {"left": "platform", "right": "you wait here at the station before you get on"},
+      {"left": "track", "right": "the two long metal lines that a train goes on"},
       {"left": "direct", "right": "with no stops on the way"}
     ], "explanation": "The train comes in on its track and stops next to the platform. A direct train often arrives sooner, even at the same speed." }
   ],
   "A2|vocabulary|9|match|veryhard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "continent", "right": "Europe or Asia, for example"},
+      {"left": "continent", "right": "Africa is one, but Italy is not"},
       {"left": "airline", "right": "a company with planes that carry people"},
-      {"left": "tourism", "right": "hotels, tours and other work for visitors"},
+      {"left": "tourism", "right": "it gives jobs to a city that many visitors come to see"},
       {"left": "underground", "right": "below a city street, as some trains are", "type": "adjective"}
     ], "explanation": "Tourism brings people from every continent to big cities. Many fly there with an airline and then use underground trains." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "railroad", "right": "long metal lines and the trains that use them"},
       {"left": "international", "right": "to do with many countries"},
-      {"left": "traveler", "right": "a person who goes on trips to other places"},
+      {"left": "traveler", "right": "someone with a bag and a ticket who goes to many countries"},
       {"left": "transportation", "right": "buses, trains and planes are kinds of this"}
     ], "explanation": "A traveler uses many kinds of transportation, for example a railroad through the mountains. At international stations you can hear many languages." }
   ]

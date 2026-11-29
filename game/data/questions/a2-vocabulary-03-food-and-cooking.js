@@ -162,22 +162,22 @@ Object.assign(GAME_DATA.questions, {
     ], "explanation": "Jam comes from fruit. A nut is hard, a recipe tells you how to cook, and to serve is to bring food to the table." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "bean", "right": "a small food that grows in a long green plant"},
-      {"left": "dessert", "right": "the sweet food at the end of a meal"},
+      {"left": "dessert", "right": "ice cream after dinner, for example"},
       {"left": "stove", "right": "the hot part of a kitchen machine where you cook"},
       {"left": "tip", "right": "extra money that you give to a waiter"}
     ], "explanation": "A bean grows on a plant and dessert comes last. A stove is hot, and a tip is extra money." }
   ],
   "A2|vocabulary|3|match|veryhard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "sale", "right": "a time when a store sells things for less money"},
-      {"left": "cash", "right": "money that you hold in your hand, not on a card"},
+      {"left": "sale", "right": "a week when shoes cost half the usual price"},
+      {"left": "cash", "right": "paper dollars in your pocket"},
       {"left": "fishing", "right": "catching fish at a lake, for work or fun"},
       {"left": "boil", "right": "to heat water until it is very hot and moves", "type": "verb"}
     ], "explanation": "A sale has lower prices and cash is money in your hand. Fishing is catching fish, and to boil is to heat water." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "service", "right": "the help that a waiter gives you in a restaurant"},
       {"left": "grocery", "right": "a store that sells food for the home"},
-      {"left": "farming", "right": "the work of growing food or keeping animals"},
+      {"left": "farming", "right": "what people do when they keep cows and grow rice"},
       {"left": "fat", "right": "the soft white part of meat"}
     ], "explanation": "Service is help in a restaurant and a grocery sells food. Farming is work on a farm, and fat is the white part of meat." }
   ]

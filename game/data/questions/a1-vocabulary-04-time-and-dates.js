@@ -18,10 +18,10 @@ Object.assign(GAME_DATA.questions, {
   "A1|vocabulary|4|mc|medium": [
     { "type": "mc", "prompt": "Ali gets up at five o'clock. That is ___ for school.", "options": ["early", "big", "small", "yellow"], "targetType": "adjective", "explanation": "Early means before the time you need to be there. Five o'clock is early for most people." },
     { "type": "mc", "prompt": "Thursday is the day before ___.", "options": ["Friday", "Sunday", "Tuesday", "Monday"], "explanation": "Friday is the day after Thursday. So Thursday is the day before Friday." },
-    { "type": "mc", "prompt": "The school week starts on ___. It is the first school day.", "options": ["Monday", "Friday", "Saturday", "Sunday"], "explanation": "Monday is the first school day of the week. Many students go back to school then." },
+    { "type": "mc", "prompt": "___ is the day after Sunday. Leo goes back to school then.", "options": ["Monday", "Friday", "Saturday", "Wednesday"], "explanation": "Monday comes after Sunday. Many students go back to school then." },
     { "type": "mc", "prompt": "After Tuesday and before Thursday comes ___.", "options": ["Wednesday", "Monday", "Friday", "Sunday"], "explanation": "Wednesday is the day between Tuesday and Thursday." },
     { "type": "mc", "prompt": "The class starts at nine, but Mia comes at ten. She is ___ for class.", "options": ["late", "happy", "small", "blue"], "targetType": "adjective", "explanation": "Late means after the time you need to be there. The class starts at nine, so Mia is late." },
-    { "type": "mc", "prompt": "It is very hot. Anna eats ice cream every day in the ___.", "options": ["summer", "bread", "hotel", "bag"], "explanation": "Summer is the hot time of the year. Many people eat ice cream in the summer." },
+    { "type": "mc", "prompt": "It is very hot. Anna eats ice cream every day in the ___.", "options": ["summer", "bread", "key", "bag"], "explanation": "Summer is the hot time of the year. Many people eat ice cream in the summer." },
     { "type": "mc", "prompt": "It is very cold, and we have snow. It is ___ now.", "options": ["winter", "bread", "window", "hat"], "explanation": "Winter is the cold time of the year. We often have snow in the winter." },
     { "type": "mc", "prompt": "After summer and before winter comes ___.", "options": ["fall", "window", "hotel", "hat"], "targetType": "noun", "explanation": "Fall is the time of the year between summer and winter." }
   ],
@@ -78,7 +78,7 @@ Object.assign(GAME_DATA.questions, {
   "A1|vocabulary|4|fill|veryhard": [
     { "type": "fill", "before": "At the", "after": "of the movie, everyone is happy.", "answer": "end", "bank": ["end", "period", "moment", "future"], "targetType": "noun", "explanation": "The end is the last part of something. The last part of the movie is happy." },
     { "type": "fill", "before": "At the", "after": "of the class, the teacher says hello.", "answer": "beginning", "bank": ["beginning", "future", "present", "period"], "explanation": "The beginning is the first part of something. The teacher says hello at the first part of the class." },
-    { "type": "fill", "before": "The cake has eight pieces. Four pieces are one", "after": "of the cake.", "answer": "half", "bank": ["half", "quarter", "third", "fourth"], "targetType": "noun", "explanation": "Half is one of two parts that look the same. Four pieces of eight are one half." },
+    { "type": "fill", "before": "The cake has eight pieces. Four pieces are one", "after": "of the cake.", "answer": "half", "bank": ["half", "quarter", "third", "fourth"], "targetType": "noun", "explanation": "Half is one of two parts that are the same. Four of the eight pieces are one half." },
     { "type": "fill", "before": "It is 4:15. Amy says, \"It is a", "after": "after four.\"", "answer": "quarter", "bank": ["quarter", "half", "minute", "second"], "explanation": "A quarter of an hour is 15 minutes. In the US, we say \"a quarter after four\" for 4:15." },
     { "type": "fill", "before": "Emma says, \"Bye, Tom! See you", "after": "!\"", "answer": "later", "bank": ["later", "very", "really", "even"], "explanation": "We say \"See you later\" when we will meet again after some time." },
     { "type": "fill", "before": "There are 60", "after": "in one minute.", "answer": "seconds", "bank": ["seconds", "minutes", "hours", "days"], "target": "second", "targetType": "noun", "explanation": "A second is a very short time. Sixty seconds make one minute." },
@@ -169,7 +169,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "November", "right": "it comes right before December" },
       { "left": "June", "right": "it comes between May and July" },
-      { "left": "month", "right": "one of the twelve parts of a year, like January, March and May" },
+      { "left": "month", "right": "about thirty days; a year has twelve" },
       { "left": "February", "right": "it has 28 days in most years" }
     ], "explanation": "November is before December, and June is between May and July. A month is one of the twelve parts of a year. February has 28 days in most years." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
@@ -187,19 +187,19 @@ Object.assign(GAME_DATA.questions, {
   ],
   "A1|vocabulary|4|match|veryhard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      { "left": "present", "right": "now: not the time before and not the time that comes later", "type": "noun" },
+      { "left": "present", "right": "today, this very minute: not yesterday and not tomorrow", "type": "noun" },
       { "left": "o'clock", "right": "the word you say after nine when it is 9:00" },
       { "left": "special", "right": "a birthday is this kind of day because it is not like other days" },
       { "left": "begin", "right": "to do the first part of something, like a lesson at nine" }
     ], "explanation": "The present is now, and we say o'clock after a number for the hour. A special day is not like other days. To begin is to do the first part of something." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      { "left": "beginning", "right": "the first part of a story or a movie" },
+      { "left": "beginning", "right": "the first minutes of a movie or a lesson" },
       { "left": "midnight", "right": "the time at night when most people sleep and a new day begins" },
       { "left": "half", "right": "30 minutes is this part of an hour", "type": "noun" },
       { "left": "moment", "right": "a time shorter than a minute" }
     ], "explanation": "The beginning is the first part of a story, and midnight is when a new day begins. Thirty minutes is half an hour. A moment is shorter than a minute." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      { "left": "end", "right": "the last part of a book or a movie", "type": "noun" },
+      { "left": "end", "right": "the last page of a book", "type": "noun" },
       { "left": "future", "right": "the time of next year and of the years after it" },
       { "left": "second", "right": "the smallest time you can read on most clocks", "type": "noun" },
       { "left": "period", "right": "the time you stay at a hotel, in days, weeks or months" }

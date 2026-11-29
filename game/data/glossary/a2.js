@@ -45,7 +45,7 @@ Object.assign(GAME_DATA.glossary, {
     "carpet": {"type": "noun", "meaning": "a thick, soft cover for a floor"},
     "cash": {"type": "noun", "meaning": "money that you have in your hand, not on a card"},
     "charity": {"type": "noun", "meaning": "a group that helps people who need help, for example with money or food"},
-    "check": {"type": "noun", "meaning": "the paper that shows how much you must pay in a restaurant"},
+    "check": {"type": "noun", "meaning": "the piece of paper that shows how much you must pay in a restaurant"},
     "chef": {"type": "noun", "meaning": "a person who cooks food in a restaurant"},
     "chip": [
       {
@@ -66,7 +66,7 @@ Object.assign(GAME_DATA.glossary, {
     "clerk": [
       {
         "type": "noun",
-        "meaning": "a person who works in a store and helps customers",
+        "meaning": "a person who works in a store or an office and helps people",
         "for": [
           "4"
         ]
@@ -83,7 +83,7 @@ Object.assign(GAME_DATA.glossary, {
     "clothing": {"type": "noun", "meaning": "the things that people wear, for example shirts, pants and coats"},
     "comfortable": [
       {"type": "adjective", "meaning": "nice and soft to sit or lie on", "for": ["2"]},
-      {"type": "adjective", "meaning": "nice to wear because it is soft and the right size", "for": ["5"]}
+      {"type": "adjective", "meaning": "nice to wear, sit on or lie on", "for": ["5"]}
     ],
     "complain": {"type": "verb", "meaning": "to say that you are not happy about something"},
     "cook": {"type": "noun", "meaning": "a person who makes food"},
@@ -202,13 +202,13 @@ Object.assign(GAME_DATA.glossary, {
     ],
     "look": {"type": "noun", "meaning": "how a person or a thing seems to other people, for example in new clothes"},
     "metal": {"type": "noun", "meaning": "a hard material like gold or silver"},
-    "mirror": {"type": "noun", "meaning": "a glass in which you can see your face"},
+    "mirror": {"type": "noun", "meaning": "a piece of glass where you can see your face"},
     "nut": {"type": "noun", "meaning": "a hard food that you break to eat the small part inside it"},
     "offer": [
       {"type": "verb", "meaning": "to say that you will give something to a person"},
       {"type": "noun", "meaning": "a special price in a shop, for example buy one and get one free"}
     ],
-    "oil": {"type": "noun", "meaning": "something yellow that you use for cooking; it comes in a bottle"},
+    "oil": {"type": "noun", "meaning": "something from plants that you use for cooking"},
     "oven": {"type": "noun", "meaning": "a big metal box in the kitchen that you use to cook cake and bread"},
     "owner": {"type": "noun", "meaning": "the person that a shop or a thing belongs to"},
     "pattern": {"type": "noun", "meaning": "lines, shapes or colors that come back again and again on a thing"},
@@ -243,8 +243,8 @@ Object.assign(GAME_DATA.glossary, {
       {"type": "noun", "meaning": "a gray metal that costs a lot"},
       {"type": "adjective", "meaning": "with the gray color of an expensive metal"}
     ],
-    "size": {"type": "noun", "meaning": "how big or small something is, for example the number of your shoes"},
-    "sneaker": {"type": "noun", "meaning": "a soft shoe that people wear for sport or every day"},
+    "size": {"type": "noun", "meaning": "how big or small something is, for example of a shirt or a shoe"},
+    "sneaker": {"type": "noun", "meaning": "a soft shoe that people wear for sports or every day"},
     "soap": {"type": "noun", "meaning": "a thing you use with water to make your hands or body clean"},
     "sock": {"type": "noun", "meaning": "something soft that you wear on your foot inside a shoe"},
     "soft": {"type": "adjective", "meaning": "nice to touch, not hard"},
@@ -263,8 +263,8 @@ Object.assign(GAME_DATA.glossary, {
       {"type": "noun", "meaning": "a long, thin band that a man wears around his neck with a shirt"},
       {"type": "verb", "meaning": "to close or to hold something with a band"}
     ],
-    "tip": {"type": "noun", "meaning": "extra money that you give to a waiter to say thank you"},
-    "towel": {"type": "noun", "meaning": "a soft cover for drying your body, hair or hands"},
+    "tip": {"type": "noun", "meaning": "extra money that you give to say thank you, for example to a waiter"},
+    "towel": {"type": "noun", "meaning": "a soft thing that you use to dry your body, hair or hands"},
     "trash": {"type": "noun", "meaning": "things that you do not want and throw away"},
     "uniform": {"type": "noun", "meaning": "the same clothes that all people in a school or a job wear"},
     "upstairs": {"type": "adjective", "meaning": "on the higher floor of a house"},
@@ -292,7 +292,7 @@ Object.assign(GAME_DATA.glossary, {
     },
     "birth": {
       "type": "noun",
-      "meaning": "the time when a baby comes out of its mother and starts to live"
+      "meaning": "the time when a baby comes into the world"
     },
     "blood": {
       "type": "noun",
@@ -396,7 +396,7 @@ Object.assign(GAME_DATA.glossary, {
     },
     "injury": {
       "type": "noun",
-      "meaning": "a part of the body that is hurt in an accident, for example by a fall"
+      "meaning": "what you have when an accident hurts a part of your body, for example in a fall"
     },
     "knee": {
       "type": "noun",
@@ -474,7 +474,7 @@ Object.assign(GAME_DATA.glossary, {
     "smoke": [
       {
         "type": "verb",
-        "meaning": "to take the gray air of a cigarette into your mouth and out again"
+        "meaning": "to use cigarettes"
       },
       {
         "type": "noun",
@@ -1038,11 +1038,11 @@ Object.assign(GAME_DATA.glossary, {
     },
     "book": {
       "type": "verb",
-      "meaning": "to buy a ticket or keep a room before you need it"
+      "meaning": "to keep a ticket, a room or a table before you need it"
     },
     "continent": {
       "type": "noun",
-      "meaning": "one of the very large parts of land in the world, with many countries"
+      "meaning": "one of the very large areas of land in the world"
     },
     "cross": [
       {
@@ -2046,7 +2046,7 @@ Object.assign(GAME_DATA.glossary, {
     },
     "wedding": {
       "type": "noun",
-      "meaning": "the day when two people marry, with a party"
+      "meaning": "the day when two people marry"
     },
     "winner": {
       "type": "noun",
@@ -2943,7 +2943,7 @@ Object.assign(GAME_DATA.glossary, {
     "daily": { "type": "adjective", "meaning": "happening every day" },
     "diary": { "type": "noun", "meaning": "a book where you write about your days" },
     "everyday": { "type": "adjective", "meaning": "used on normal days, not on special days" },
-    "first": { "type": "noun", "meaning": "the day number one of a month" },
+    "first": { "type": "noun", "meaning": "day one of a month" },
     "habit": { "type": "noun", "meaning": "something that you do again and again, often without thinking" },
     "later": { "type": "adjective", "meaning": "coming after a certain time" },
     "lifestyle": { "type": "noun", "meaning": "the way a person lives" },
@@ -2954,7 +2954,7 @@ Object.assign(GAME_DATA.glossary, {
     "schedule": { "type": "noun", "meaning": "a list of times when things happen" },
     "sleep": { "type": "noun", "meaning": "the rest that you get when you close your eyes" },
     "start": { "type": "noun", "meaning": "the first part of something" },
-    "third": { "type": "noun", "meaning": "the day number three of a month" },
+    "third": { "type": "noun", "meaning": "day three of a month" },
     "typical": { "type": "adjective", "meaning": "showing what something is usually like" },
     "usual": { "type": "adjective", "meaning": "normal and happening most of the time" },
     "wait": { "type": "noun", "meaning": "a time when you stay until something happens" },

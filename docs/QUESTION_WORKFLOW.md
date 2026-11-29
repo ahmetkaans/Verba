@@ -110,6 +110,7 @@ It also covers the mistakes language models typically make (section 10).
 ### 1. Exactly one correct answer (the most important rule)
 
 - [ ] Put **every wrong option** (or bank word) into the sentence and read it aloud. Could a good student argue it is also right, in any reading? If yes, change the option or the context.
+  - **From A2 up, change the context first** (owner, 2026-11-29): keep the strong wrong option and give the sentence a short clue that rules it out (*"a ___ insect, no bigger than a grain of salt"* keeps *giant* clearly wrong). Never swap in a word so odd that nobody would choose it.
 - [ ] **Synonyms and near-synonyms** are never options or bank words together: *hello / hi / hey*, *bye / goodbye*, *yes / yeah / OK*, *big / large*, *sad / unhappy*. Watch register pairs too: an informal word can still be "correct".
 - [ ] **Feelings and opinions are slippery.** "Kate waits an hour; she is ___" fits *angry, bored, tired, sad*. Give a cause that points to one feeling only (a friend breaks her phone → *angry*), and make sure the other options don't fit that cause.
 - [ ] **"Everyday knowledge" traps.** Lots of things to do can be boring (homework!). A good friend moving away could make someone angry, not only sad. Imagine a real student who disagrees.
@@ -117,7 +118,9 @@ It also covers the mistakes language models typically make (section 10).
 - [ ] **Quantifier words** (*many, all, always, never, only*) make a statement or a Matching meaning false for some cases: "A course has **many** lessons" is not true for every course, so write "A course **can** have twenty lessons" (owner).
 - [ ] **No statements about facts a student can't know** ("Anna says hello to her teacher", "Ali is hungry at ten"). Write about what is right to say or what a word means ("Anna **can** say 'hello'…", "If you have no breakfast, you are **often** hungry…").
 - [ ] **Matching:** every meaning fits **only one** of the 4 words in that question. Check each meaning against all 4 words, not just its own (*oh* "when you hear news" also fits *yeah*).
+  - No meaning shares a clue word with another word or meaning of its question (*box / box*, *worth / worth*): the shared word gives the pair away (owner).
 - [ ] **No grammar giveaway by accident.** *a / an* before the blank, a preposition after it (*afraid of*, *interested in*), or a verb form (*-s, -ed*) must not leave only one grammatical option, unless the collocation is what you want to teach (then the other options must still be real words of the same type).
+- [ ] **The correct answer is not the only different option** (the only one of its kind, length, form or topic), so it cannot be picked without knowing the word (owner).
 
 ### 2. Level and word list
 
@@ -145,6 +148,7 @@ It also covers the mistakes language models typically make (section 10).
 ### 4. Content, context and the learner
 
 - [ ] **Suitable for kids, teens and adults.** Avoid death (also of pets), serious illness or injury of people, violence, drunkenness, religion, politics, dating, money worries.
+  - **A theme's own tested words are the exception** (owner; a theme such as crime or politics needs them): use them only in neutral, factual or everyday sentences that cannot offend people or ideas, never take a side, and never as a joke option next to a person. No named person as a criminal or a victim; no real country, party, politician or religion in a political or religious sentence.
   - *beer* and *wine* are A1 words and are used like any other word, in sentences about adults, meals and restaurants, never about children or drinking problems (owner).
 - [ ] **No second, bad reading (a must; owner).** Read every sentence, every option put into the blank, every explanation and every Matching meaning **twice**: once for the meaning you intend, and once as a person who looks for a rude, sexual or unkind reading.
   - A phrase can be innocent in one story and wrong in another: *sleep with her friends* can be read as sexual, while *sleep at her friend's house* cannot.
@@ -197,7 +201,8 @@ It also covers the mistakes language models typically make (section 10).
   - The meanings say how the word relates to *you* or to a named person ("the woman who has you as her child", "the man that Anna is married to"), so that no meaning can fit two words.
   - When two words must share a question (*title* and *phrase*), make the meanings as exclusive as possible and tell the owner (owner).
 - [ ] The meaning never contains any of the question's 4 words (or an obvious form of them), except on purpose at Very Hard (*boring ↔ "it makes people feel bored"*).
-- [ ] **The Matching meaning is not the same as the pop-up meaning.** Otherwise Matching only tests memory of the pop-up. Use a situation, an example or a related word (*hi ↔ a short, friendly "hello"*).
+- [ ] **At Hard and Very Hard, the Matching meaning is not the same as the pop-up meaning** (also not nearly the same). Otherwise Matching only tests memory of the pop-up. Use a situation, an example or a related word (*hi ↔ a short, friendly "hello"*).
+  - At Easy and Medium the same wording as the pop-up is fine, because seeing it again helps students remember (owner, 2026-11-29).
 
 ### 6. Difficulty
 
@@ -213,6 +218,7 @@ It also covers the mistakes language models typically make (section 10).
 - [ ] They **teach**: say why the answer is right and, when useful, why a tempting wrong option is wrong ("We say 'bye' when we leave; 'hello' is for when we arrive").
 - [ ] For a false statement: give the right fact, not just "No."
 - [ ] They match the question: same word, same meaning, same type; no contradiction with the answer.
+- [ ] They name no person who is not in the question (owner).
 
 ### 8. Glossary (pop-up) meanings
 
@@ -254,12 +260,11 @@ It also covers the mistakes language models typically make (section 10).
 - A review report lists, for each hard item, the checklist section, the **quoted** sentence or option, and what you found (fine, changed, or asked the owner).
 - Then wait for the owner's go-ahead (see "Workflow" above).
 - After writing: run the check script (no options), read **every warning** as a teacher, and play the quizzes in the browser.
+- **After changing wrong options or bank words** (also a small review fix), run the repetition report for every theme you touched (owner, 2026-11-29): `python -I .gitignore/tools/questions/repetition_report.py --files <the theme's data file or draft type files>`.
+  - Compare it with the report before the change: the change must not add a repeated word. Neither the check script nor `run_all_tests.py` sees this.
 
 ## Open questions (ask the owner; do not decide)
 
 1. **Grammar topics:** the method is decided (`docs/QUESTION_GRAMMAR.md`, "Grammar topics") and the game supports it.
    - No grammar questions or pop-up texts are in the game yet. The first trial is A1 "To be", still a draft.
    - Open: Turkish for the grammar pop-up and the True or False line.
-2. **Matching meaning vs pop-up meaning:** the Review checklist asks for a Matching meaning that is not identical to the pop-up meaning.
-   - Seeing the same wording again can also help students memorize. The owner chose to keep the rule as it is.
-   - The middle path discussed: the same wording is fine at Easy and Medium, a fresh wording is preferred at Hard and Very Hard. Revisit if the owner wants.

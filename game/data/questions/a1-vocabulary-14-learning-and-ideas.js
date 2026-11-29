@@ -17,7 +17,7 @@ Object.assign(GAME_DATA.questions, {
   ],
   "A1|vocabulary|14|mc|medium": [
     { "type": "mc", "prompt": "Maria is not in class today. Her ___ is that she is sick.", "options": ["reason", "age", "bag", "class"], "explanation": "A reason tells you why. Maria is sick, and that is why she is not in class." },
-    { "type": "mc", "prompt": "I do not know the answer to this question, but I can ___. I think it is \"blue\".", "options": ["guess", "wait", "sit", "cook"], "targetType": "verb", "explanation": "To guess is to say an answer when you are not sure. Here the answer is \"blue\", but the person does not know." },
+    { "type": "mc", "prompt": "I do not know the answer to this question, but I can ___. I think it is \"blue\".", "options": ["guess", "wait", "sit", "cook"], "targetType": "verb", "explanation": "To guess is to say an answer when you are not sure. You say \"blue\", but you do not know." },
     { "type": "mc", "prompt": "Maria has two shirts, a red one and a blue one. She thinks and thinks, but she cannot ___.", "options": ["decide", "dance", "swim", "climb"], "explanation": "Maria thinks about two shirts, but she cannot say which one she wants. She cannot decide." },
     { "type": "mc", "prompt": "The menu has soup, salad and pizza. Please ___ one, and the waiter will bring it.", "options": ["choose", "dance", "sleep", "sing"], "explanation": "From the menu, you take one food and tell the waiter. You choose it." },
     { "type": "mc", "prompt": "Please ___ the glass with water.", "options": ["fill", "cut", "open", "close"], "explanation": "When you fill a glass, you put water in it until it is full." },
@@ -41,7 +41,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "mc", "prompt": "Ken studies every day. The ___ is good: he gets ten out of ten on his test.", "options": ["result", "weather", "food", "money"], "explanation": "Ken studies, and then he gets ten out of ten. What you get at the end is the result." },
     { "type": "mc", "prompt": "Police: \"Can you give us a ___ of the man?\"\nAli: \"Yes. He is tall and has brown hair.\"", "options": ["description", "ticket", "number", "meal"], "explanation": "Tall and brown hair tell the police what the man looks like. That is a description." },
     { "type": "mc", "prompt": "The teacher says, \"Please ___ your best friend. What does he or she look like?\"", "options": ["describe", "dance", "sing", "forget"], "explanation": "The teacher wants to know what your friend looks like. When you say it, you describe your friend." },
-    { "type": "mc", "prompt": "Close your eyes and ___ a big blue beach. What do you see?", "options": ["imagine", "clean", "sell", "buy"], "explanation": "You close your eyes and see a beach in your head, but it is not there. That is what imagine means." },
+    { "type": "mc", "prompt": "Close your eyes and ___ a sunny beach. What do you see?", "options": ["imagine", "clean", "sell", "buy"], "explanation": "You close your eyes and see a beach in your head, but it is not there. That is what imagine means." },
     { "type": "mc", "prompt": "Tom plays the piano every day, so he can ___ his playing.", "options": ["improve", "break", "forget", "lose"], "explanation": "To improve is to get better, or to make something better. Tom plays every day, so his playing gets better." },
     { "type": "mc", "prompt": "A ball, a pen and a cup are all ___. You can see them and take them in your hand.", "options": ["objects", "ideas", "words", "numbers"], "target": "object", "explanation": "An object is a thing that you can see and take in your hand. A ball, a pen and a cup are objects, but an idea is not." }
   ],
@@ -170,32 +170,32 @@ Object.assign(GAME_DATA.questions, {
       { "left": "practice", "right": "the time you work again and again to get better, for example at spelling", "type": "noun" },
       { "left": "possible", "right": "can happen, or you can do it" },
       { "left": "correct", "right": "with no mistakes, like a good answer", "type": "adjective" },
-      { "left": "match", "right": "to put two things together because they go together, like a word and a picture", "type": "verb" }
+      { "left": "match", "right": "to draw a line from a word to its picture", "type": "verb" }
     ], "explanation": "Practice is time that helps you get better. Possible means that you can do it. Correct means no mistakes, and to match is to put two things together." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "common", "right": "you see it or hear it in many places, like a name that many people have" },
       { "left": "conversation", "right": "when two people talk to each other" },
       { "left": "complete", "right": "with all its parts there, like a game with all its pieces", "type": "adjective" },
-      { "left": "form", "right": "to make a group or a line with other people", "type": "verb" }
+      { "left": "form", "right": "to make a new team or club", "type": "verb" }
     ], "explanation": "A common name is in many places. A conversation is a talk. A complete game has all its pieces, and to form a line is to make a line." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      { "left": "opinion", "right": "what you think about something, for example if a movie is good" },
+      { "left": "opinion", "right": "\"I think this movie is boring\" is one" },
       { "left": "discuss", "right": "to talk about something with other people and say your ideas" },
-      { "left": "perfect", "right": "as good as it can be" },
+      { "left": "perfect", "right": "like a test with no mistakes in it" },
       { "left": "situation", "right": "everything that is happening around a person at one time" }
     ], "explanation": "An opinion is what you think. To discuss is to talk with other people. Perfect is as good as it can be, and a situation is what is happening around you." }
   ],
   "A1|vocabulary|14|match|veryhard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "statement", "right": "one sentence that says something, like \"Today is Monday.\"" },
-      { "left": "result", "right": "what you get at the end, for example after a test or a game" },
+      { "left": "result", "right": "who wins a game, or the number you get for a test" },
       { "left": "compare", "right": "to look at two things to see which one is better, or how they are different" },
       { "left": "description", "right": "words that tell people what someone or something looks like" }
     ], "explanation": "A statement is one sentence that says something. A result comes at the end. To compare is to look at two things, and a description tells people what something looks like." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "describe", "right": "to tell people what someone or something looks like" },
-      { "left": "imagine", "right": "to see something in your head when it is not there" },
-      { "left": "improve", "right": "to become better, or to make something better" },
+      { "left": "imagine", "right": "to close your eyes and think of a place that you are not in" },
+      { "left": "improve", "right": "to do something better today than you did last week" },
       { "left": "positive", "right": "good, like a happy word or a nice idea", "type": "adjective" }
     ], "explanation": "To describe is to tell what something looks like. To imagine is to see it in your head. To improve is to get better, and positive means good." }
   ]

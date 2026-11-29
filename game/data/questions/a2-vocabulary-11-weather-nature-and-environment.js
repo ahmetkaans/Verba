@@ -9,7 +9,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "mc", "prompt": "Many fish live in the ___, and its water has a lot of salt in it.", "options": ["sea", "garden", "desert", "grass"], "explanation": "The sea is very large and its water has salt. Fish live in it."},
     {"type": "mc", "prompt": "At night, I can see the round ___ and many small stars.", "options": ["moon", "tree", "hole", "spider"], "explanation": "The moon is the big round thing that we see in the night sky."},
     {"type": "mc", "prompt": "We often swim in a small ___ near our village. Its water has no salt.", "options": ["lake", "garden", "field", "rock"], "explanation": "A lake is water with land all around it, and its water usually has no salt."},
-    {"type": "mc", "prompt": "The ___ is very strong today. It takes my hat off my head!", "options": ["wind", "hole", "flower", "spider"], "explanation": "Wind is air that moves, so a strong wind can take a hat away."},
+    {"type": "mc", "prompt": "The ___ is very strong today. It blows my hat off!", "options": ["wind", "hole", "flower", "spider"], "explanation": "Wind is air that moves, so a strong wind can take a hat away."},
     {"type": "mc", "prompt": "My grandparents ___ the land and keep cows on it.", "options": ["farm", "blow", "recycle", "reduce"], "targetType": "verb", "explanation": "To farm land means to grow food or keep animals on it."},
     {"type": "mc", "prompt": "We make a hole in the ground and ___ a young tree in it.", "options": ["plant", "recycle", "reduce", "rise"], "targetType": "verb", "explanation": "To plant a tree is to put it in the ground, so that it can grow."},
     {"type": "mc", "prompt": "Look at that big gray ___. Maybe it will rain soon.", "options": ["cloud", "pet", "island", "stone"], "explanation": "Rain comes from a cloud, so a big gray one can mean rain."},
@@ -19,27 +19,27 @@ Object.assign(GAME_DATA.questions, {
     {"type": "mc", "prompt": "Our planet, the ___, goes around the sun once every year.", "options": ["earth", "river", "sea", "wind"], "targetType": "noun", "explanation": "The earth is our planet, and it needs one year to go around the sun."},
     {"type": "mc", "prompt": "We walked up the ___, and from the top we saw our village.", "options": ["hill", "rain", "lake", "season"], "explanation": "You can walk up a hill and look down from its top."},
     {"type": "mc", "prompt": "There are thousands of tall trees in this ___, so it is dark inside.", "options": ["forest", "sea", "beach", "storm"], "explanation": "A forest has very many trees, and they keep the light out."},
-    {"type": "mc", "prompt": "My neighbor grows potatoes in the ___ behind his house.", "options": ["field", "sun", "sky", "planet"], "explanation": "Farmers grow food in a field."},
-    {"type": "mc", "prompt": "Last night a big ___ came, with strong wind and heavy rain.", "options": ["storm", "island", "rock", "continent"], "explanation": "Strong wind and heavy rain together make a storm."},
+    {"type": "mc", "prompt": "My neighbor grows potatoes in the ___ behind his house.", "options": ["field", "forest", "desert", "river"], "explanation": "Farmers grow food in a field."},
+    {"type": "mc", "prompt": "Last night there was a bad ___, with strong wind and heavy rain.", "options": ["storm", "climate", "season", "heat"], "explanation": "Strong wind and heavy rain together make a storm."},
     {"type": "mc", "prompt": "Summer is my favorite ___ of the year.", "options": ["season", "river", "valley", "forest"], "explanation": "A year has four seasons, and summer is one of them."},
     {"type": "mc", "prompt": "Don't play on this busy road! You can be in ___ there.", "options": ["danger", "climate", "grass", "rain"], "explanation": "In danger means that something bad can happen to you."},
-    {"type": "mc", "prompt": "A big brown ___ was standing in the river and catching fish.", "options": ["bear", "insect", "rock", "flower"], "explanation": "A bear is a big animal, and it can catch fish in a river."}
+    {"type": "mc", "prompt": "A brown ___, as heavy as a small car, was catching fish.", "options": ["bear", "insect", "rock", "flower"], "explanation": "A bear is a big animal, and it can catch fish in a river."}
   ],
   "A2|vocabulary|11|mc|hard": [
     {"type": "mc", "prompt": "My uncle loves ___, so he spends every weekend watching birds and trees.", "options": ["nature", "farming", "pollution", "temperature"], "explanation": "Birds and trees are parts of nature."},
-    {"type": "mc", "prompt": "Suddenly, a huge ___ came out of the sea and knocked Tom over.", "options": ["wave", "cloud", "forest", "valley"], "explanation": "A wave is moving sea water, and a big one can knock a person over."},
+    {"type": "mc", "prompt": "Suddenly, a huge ___ of water knocked Tom over.", "options": ["wave", "rock", "cloud", "island"], "explanation": "A wave is moving sea water, and a big one can knock a person over."},
     {"type": "mc", "prompt": "Our town is on the ___, where the land ends and the sea begins.", "options": ["coast", "continent", "desert", "valley"], "explanation": "The coast is the land next to the sea."},
     {"type": "mc", "prompt": "A ___ is very dry land where it almost never rains.", "options": ["desert", "coast", "forest", "valley"], "explanation": "Very little rain falls in a desert, so the land is dry."},
     {"type": "mc", "prompt": "Don't swim here. The water is too ___, and you can't stand in it.", "options": ["deep", "alive", "wet", "bright"], "targetType": "adjective", "explanation": "Deep water goes a long way down, so your feet can't reach the ground."},
     {"type": "mc", "prompt": "Look, the fish on the ground is moving! It is still ___.", "options": ["alive", "deep", "wild", "bright"], "targetType": "adjective", "explanation": "Alive means living. The fish did not die."},
-    {"type": "mc", "prompt": "A big ___ fell down the mountain and stopped in the middle of the road.", "options": ["rock", "field", "hill", "hole"], "explanation": "A rock is a very big stone, and it can fall down a mountain."},
+    {"type": "mc", "prompt": "A heavy ___, as hard as stone, fell down onto the road.", "options": ["rock", "field", "hill", "hole"], "explanation": "A rock is a very big stone, and it can fall down a mountain."},
     {"type": "mc", "prompt": "We stayed inside because the ___ from the sun was too strong.", "options": ["heat", "climate", "nature", "wave"], "targetType": "noun", "explanation": "The hot feeling that comes from the sun is heat."}
   ],
   "A2|vocabulary|11|mc|veryhard": [
     {"type": "mc", "prompt": "Mars is a red ___ that goes around the sun, like the earth.", "options": ["planet", "mountain", "insect", "coast"], "explanation": "Mars and the earth go around the sun. Both are planets."},
     {"type": "mc", "prompt": "A big fire can ___ a whole forest in a few days.", "options": ["destroy", "plant", "protect", "rise"], "explanation": "To destroy something is to break it or hurt it completely."},
     {"type": "mc", "prompt": "Wind and sun can give us ___ to light our homes.", "options": ["energy", "disaster", "fishing", "garbage"], "explanation": "Energy is the power that gives light and makes machines work."},
-    {"type": "mc", "prompt": "Our dog made a deep ___ in the garden and put a bone in it.", "options": ["hole", "field", "hill", "rock"], "explanation": "A hole is an open space in the ground, and a dog can put things in it."},
+    {"type": "mc", "prompt": "Our dog made a deep ___ in the garden and put a bone in it.", "options": ["hole", "valley", "lake", "hill"], "explanation": "A hole is an open space in the ground, and a dog can put things in it."},
     {"type": "mc", "prompt": "Please take the ___ out. The kitchen smells very bad.", "options": ["garbage", "disaster", "environment", "nature"], "explanation": "Old food in the garbage can smell bad, so we take it out."},
     {"type": "mc", "prompt": "The big storm was a terrible ___. Hundreds of people lost their homes.", "options": ["disaster", "environment", "farming", "garbage"], "explanation": "A disaster is something very bad that hurts many people."},
     {"type": "mc", "prompt": "My family has worked in ___ for years, growing corn and keeping cows.", "options": ["farming", "danger", "fishing", "pollution"], "explanation": "Growing food and keeping animals is farming."},
@@ -62,7 +62,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "fill", "before": "Our horses are eating in the", "after": "next to the farm.", "answer": "field", "bank": ["field", "season", "wave"], "explanation": "A field is land on a farm, where animals can eat."},
     {"type": "fill", "before": "In the summer, our cows eat green", "after": "all day.", "answer": "grass", "bank": ["grass", "wind", "stone"], "explanation": "Cows eat grass, the short green plant in fields."},
     {"type": "fill", "before": "There is a small", "after": "with eight legs on the bathroom wall.", "answer": "spider", "bank": ["spider", "frog", "monkey"], "explanation": "A spider has eight legs."},
-    {"type": "fill", "before": "A little green", "after": "jumped from a rock into the lake.", "answer": "frog", "bank": ["frog", "sky", "hill"], "explanation": "Frogs live near water, and they jump very well."},
+    {"type": "fill", "before": "A little green", "after": "jumped into the lake and swam on four legs.", "answer": "frog", "bank": ["frog", "sky", "hill"], "explanation": "Frogs live near water, and they jump very well."},
     {"type": "fill", "before": "The sun is very", "after": "today, so I can't look up at the sky.", "answer": "bright", "bank": ["bright", "wild", "alive"], "targetType": "adjective", "explanation": "A bright sun has a lot of light. It can hurt your eyes."}
   ],
   "A2|vocabulary|11|fill|hard": [
@@ -71,7 +71,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "fill", "before": "We drove along the", "after": "and looked at the sea all day.", "answer": "coast", "bank": ["coast", "continent", "field", "desert"], "explanation": "The coast follows the sea, so you can see the water from the road."},
     {"type": "fill", "before": "In the hot", "after": ", we saw no trees and no rivers for hundreds of miles.", "answer": "desert", "bank": ["desert", "forest", "sky", "lake"], "explanation": "A desert is very dry, with few trees and little water."},
     {"type": "fill", "before": "The village is in a", "after": "between two high mountains.", "answer": "valley", "bank": ["valley", "coast", "planet", "stone"], "explanation": "The low land between mountains is a valley."},
-    {"type": "fill", "before": "A small", "after": "with six legs is walking across my book.", "answer": "insect", "bank": ["insect", "bear", "bird", "monkey"], "explanation": "Small animals with six legs are insects."},
+    {"type": "fill", "before": "A small", "after": "with six legs is walking across my book.", "answer": "insect", "bank": ["insect", "spider", "frog", "bird"], "explanation": "Small animals with six legs are insects."},
     {"type": "fill", "before": "I can hear a", "after": "going around my head again and again.", "answer": "fly", "bank": ["fly", "bear", "monkey", "frog"], "targetType": "noun", "explanation": "A fly is a small, noisy insect that goes around people."},
     {"type": "fill", "before": "The", "after": "today is only two degrees, so wear your coat.", "answer": "temperature", "bank": ["temperature", "heat", "rain", "wind"], "explanation": "We use degrees to say the temperature."}
   ],
@@ -137,7 +137,7 @@ Object.assign(GAME_DATA.questions, {
       {"left": "stone", "right": "a small, hard thing that you can find on the ground"},
       {"left": "plant", "right": "to put a young tree in the ground", "type": "verb"},
       {"left": "monkey", "right": "an animal that climbs trees and likes bananas"}
-    ], "explanation": "When you plant a tree, take every stone out of the hole first. A monkey may climb it one day, under the moon." }
+    ], "explanation": "I want to plant a tree here, so I take out a big stone. At night, a monkey sits near it and looks at the moon." }
   ],
   "A2|vocabulary|11|match|medium": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
@@ -157,14 +157,14 @@ Object.assign(GAME_DATA.questions, {
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "wild", "right": "living free, not in a home or on a farm", "type": "adjective"},
       {"left": "coast", "right": "the land that is next to the sea"},
-      {"left": "deep", "right": "going a long way down from the top", "type": "adjective"},
-      {"left": "rock", "right": "a very big, hard piece of stone"}
+      {"left": "deep", "right": "like water where your feet cannot touch the bottom", "type": "adjective"},
+      {"left": "rock", "right": "a bird can sit on this big, hard thing by the sea"}
     ], "explanation": "On this coast, wild birds sit on every rock. Under them, the water is cold and deep." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "wave", "right": "water that goes up and down on the sea"},
-      {"left": "valley", "right": "low land between hills or mountains"},
+      {"left": "valley", "right": "you look down at it from the mountains on both sides"},
       {"left": "alive", "right": "still living"},
-      {"left": "heat", "right": "the feeling of something very hot", "type": "noun"}
+      {"left": "heat", "right": "you feel a lot of it in the desert in the afternoon", "type": "noun"}
     ], "explanation": "In the summer heat, the valley turns brown, but the old trees stay alive. People drive to the sea and jump into the waves." }
   ],
   "A2|vocabulary|11|match|veryhard": [
@@ -175,16 +175,16 @@ Object.assign(GAME_DATA.questions, {
       {"left": "reduce", "right": "to make something smaller in number or amount", "type": "verb"}
     ], "explanation": "We can all help our planet: reduce garbage at home and use less energy." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "protect", "right": "to keep someone or something safe"},
+      {"left": "protect", "right": "what a coat does for you in a cold wind"},
       {"left": "hole", "right": "an empty space in the ground or in your sock"},
       {"left": "disaster", "right": "something very bad that hurts many people"},
       {"left": "continent", "right": "Asia or Europe, for example"}
-    ], "explanation": "After a big disaster on any continent, people need help. Workers protect families and repair every hole in the roads." },
+    ], "explanation": "A disaster can hit any continent. People protect their homes and close every hole in the walls." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "destroy", "right": "to break something so that it is gone"},
-      {"left": "environment", "right": "the air, water and land around us"},
-      {"left": "climate", "right": "the weather that a place usually has"},
-      {"left": "recycle", "right": "to use old things again to make new ones"}
+      {"left": "environment", "right": "forests, rivers and clean air are parts of it"},
+      {"left": "climate", "right": "in the desert, it is hot and dry the whole year"},
+      {"left": "recycle", "right": "to send old bottles to a place that makes new glass"}
     ], "explanation": "Factories can destroy parts of the environment and change the climate. When we recycle, we help a little." }
   ]
 });

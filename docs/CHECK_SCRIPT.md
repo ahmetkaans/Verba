@@ -124,13 +124,14 @@ They **point a reader at lines**. They never prove a mistake and never change th
 | No. | What it flags | What it can wrongly flag |
 |---|---|---|
 | 28 | `a` / `an` right before the blank (Multiple Choice prompt, or end of Fill `before`) and the options do not all start with the same kind of sound (*hour*, *honest* count as vowel sounds; *university*, *one*, *use* as consonant sounds) | a collocation that is the point of the question |
-| 29 | grammar above the level in sentences, explanations and Matching meanings (A1 and A2 only) | a normal sentence with a participle used as an adjective |
+| 29 | grammar above the level in sentences, explanations and Matching meanings (A1, A2 and B1) | a normal sentence with a participle used as an adjective |
 | 30 | *all / always / never* in a **true** True or False statement or a Matching meaning; a negative word in a false statement | a statement true for every case although it has *all* or *only* |
 | 31 | a short list of phrases and words that can be read rudely or unkindly (`$RUDE_RE`): the reader quotes what was checked | an innocent sentence (*go out with friends*) |
 | 32 | capital letters on options: all capitalized when the blank starts a sentence or a quote, none otherwise | an unusual proper word |
 
 - **29, A1:** *so ... that*, past continuous (*was / were + -ing*; adjectives such as *boring* and nouns such as *morning* are skipped), present or past perfect, passive (*is made of / in / from*, *is known by*), *if ... would*.
 - **29, A2** (the list in `docs/QUESTION_METHOD.md`): *so ... that*, passive, past perfect (*had + past participle*), *if ... would* (but not *would like / love / prefer*). The light-use grammar of A2 (past continuous, simple present perfect, first conditional) is not flagged; a reader keeps it to a few questions.
+- **29, B1** (the list in `docs/QUESTION_METHOD.md`): only past perfect (*had + past participle*) and third conditional (*if ... would / could / might have*).
 - **29** does not flag *must be*: "Everyone must be quiet" is fine; only *must be* for guessing is not allowed, and a script cannot tell them apart.
 - **30:** *than all* is skipped. *many* is itself a hedge, and *only* or *all* in a clearly false statement is fine, so they are not flagged (owner). The negative half is for vocabulary only: grammar quizzes need wrong negative sentences (owner).
 - **31:** the list holds *sleep with, go out with, make love, sexy, naked, kiss, fat, hate* and a few more.

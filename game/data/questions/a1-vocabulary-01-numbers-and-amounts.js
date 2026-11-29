@@ -136,8 +136,8 @@ Object.assign(GAME_DATA.questions, {
       { "left": "one", "right": "the number of heads people have", "type": "number" },
       { "left": "nine", "right": "the number before 10" },
       { "left": "two", "right": "the number of eyes people have" },
-      { "left": "four", "right": "the number of spring, summer, fall and winter" }
-    ], "explanation": "People have one head and two eyes. Spring, summer, fall and winter are four, and nine comes before ten." }
+      { "left": "four", "right": "the number of legs a dog has" }
+    ], "explanation": "People have one head and two eyes. A dog has four legs, and nine comes before ten." }
   ],
   "A1|vocabulary|1|match|medium": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
