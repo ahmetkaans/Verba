@@ -294,7 +294,7 @@ function finishWalker() {
 function startWalker() {
   if (walker.done || walker.active || walker.timer) return;
   if (prefersReducedMotion()) { walker.done = true; return; }
-  if (!$('#modal-overlay').hidden || state.screen === 'settings') { walker.waiting = true; return; }
+  if (!$('#modal-overlay').hidden || $('#dict-overlay').classList.contains('is-open') || state.screen === 'settings') { walker.waiting = true; return; }
   walker.waiting = false;
   walker.timer = setTimeout(beginWalker, CONFIG.HALLOWEEN_WALKER_DELAY_SECONDS * 1000);
 }

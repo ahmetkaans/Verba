@@ -39,6 +39,7 @@ Planned work. Items 10, 16, 19, 22 and 23 to 26 are ideas. Nothing marked as an 
 | 27 | Word audio: what is left | open points |
 | 28 | A welcome pop-up on the first visit | built |
 | 29 | "What's new?" and the version list | built |
+| 30 | Dictionary: search every word of the game while typing (`docs/GAME_SCREENS.md`, "Screen flow", Dictionary) | built |
 
 The full first text of the built items 3 to 9, 12, 13, 15, 17, 18, 20, 28 and 29 is in `docs/archive/ROADMAP_DONE.md`, under the same item number.
 

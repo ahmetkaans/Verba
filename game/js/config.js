@@ -63,6 +63,8 @@ const CONFIG = {
   CONFETTI_COUNT: 90,
   CONFETTI_MS: 2800,
   TREE_CLOSE_MS: 280,            // menu tree: how long the close animation runs before the panel is hidden (matches the CSS)
+  DICTIONARY_PAGE_SIZE: 40,      // Dictionary: results shown at first, and added by each press of "More"
+  DICTIONARY_CLOSE_MS: 280,      // Dictionary: how long the close animation runs before the panel is hidden (matches the CSS)
   HISTORY_MAX: 500,              // finished plays kept in the history; when it is full the oldest are dropped first
   HISTORY_PAGE_SIZE: 10,         // History screen: rows shown at first, and added by each press of "More"
   OVERALL_RECENT_COUNT: 10,      // overall result: the "Recent plays" view uses this many of the newest finished plays

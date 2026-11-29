@@ -79,6 +79,12 @@ Why: with one meaning per word per level, a word that two themes test in differe
    - A meaning left out on purpose is written in `.gitignore/plans/questions/glossary_exceptions.txt` (word, word type, reason). A missing meaning that is not on that list is an error.
 - **Not decided:** a word with two meanings that the SAME quiz tests (the script reports it; the owner decides case by case).
 
+### Dictionary (owner)
+- A button next to Word list (under it on phones) opens a panel from the top with a search box; results show while typing.
+- A word shows **all its meanings across the game**. Level tags: when meanings come from different levels, one tag per level beside its meanings; otherwise one tag.
+- Only the glossary words. A tested-word meaning that is missing (*book* has no noun) is a separate, later job: each new meaning needs the owner's yes.
+- Details: `docs/GAME_SCREENS.md`, "Dictionary".
+
 ### Questions
 - Questions follow `docs/QUESTION_METHOD.md`, "Question content method": never ambiguous; target words split by difficulty, at least 8 per difficulty; expected progression; wrong options of the same word type, more similar at higher levels and difficulties; variable-length Matching; planned, smooth overlap; an approved target-word plan first.
 - From the pilot theme:

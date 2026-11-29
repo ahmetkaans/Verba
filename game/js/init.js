@@ -1,7 +1,7 @@
 /* js/init.js - start-up: the order in which the parts are started
    Provides: (none)
    Needs: initLanguage, recordInterruptedQuiz, wasReloaded, openReloadNotice, welcomeNeeded, openWelcome, refreshWelcome, initWhatsNew, applyStaticTexts, initSound, initTheme, showScreen, initMenus, initTree,
-          initHistory, initVocab, initSettings, initViewPills, initModal, initBrowserHistory, initButtonRipple */
+          initHistory, initVocab, initDictionary, initSettings, initViewPills, initModal, initBrowserHistory, initButtonRipple */
 'use strict';
 /* =========================================================================
  * INIT
@@ -19,6 +19,7 @@ initModal();
 initTree();
 initHistory();
 initVocab();
+initDictionary();
 initSettings(); // the Settings page is built once
 refreshWelcome(); // the saved theme and SmartBoard choice are loaded now: the open welcome pop-up shows them
 initViewPills();

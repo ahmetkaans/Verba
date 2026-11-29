@@ -75,6 +75,7 @@ Sections that left this page keep their headings. A pointer or code comment that
 - The game works on **phones and computers**.
 - Works **offline**, too: without internet, the game uses your device's own font instead of Inter.
 - Your settings (language, theme, sound, the same-duration switch, SmartBoard mode and Trick or Treat) are remembered in that browser. Open them with the **gear button** in the top corner.
+- The **Dictionary** button looks up any word of the game while you type: its types, meanings, levels and sound.
 
 **Play online:** https://ahmetkaans.github.io/Verba/ (nothing to download).
 
@@ -111,6 +112,8 @@ All tunable numbers are in the `CONFIG` object in `js/config.js`:
 | `LOCKED_LEVELS` | `['B1', 'B2', 'C1']` | the levels that ask for the developer password (level buttons, Word list level tabs, "Next exercise" into them); empty the list to open them all (`docs/DECISIONS.md`, "Locked levels") |
 | `LOCKED_PARTS` | `[{ level: 'A1', category: 'grammar' }, { level: 'A2', category: 'grammar' }]` | single parts of an open level that ask for the same password (the category button, "Next exercise" into it; owner); empty the list to open them |
 | `DEV_PASSWORD_HASH` | a short scrambled text | the developer password, scrambled by `devHash()` in `js/dev-lock.js`; the password is written nowhere in the game or the docs. To change it: run `devHash('new password')` in the browser's console and paste the result here. A curtain, not security |
+| `DICTIONARY_PAGE_SIZE` | 40 | Dictionary: results shown at first, and added by each press of "More" |
+| `DICTIONARY_CLOSE_MS` | 280 | how long the Dictionary's close animation runs before the panel is hidden (matches the CSS, 0.28 s) |
 | `WELCOME_FINISHED_LEVELS` | `['A1', 'A2']` | the welcome pop-up's last page: these level codes are shown solid, the others pale; change it together with the text `welcomeNoteFinished` when another level is finished |
 | `HALLOWEEN_WALKER_DELAY_SECONDS` | 3 | Trick or Treat: the walker starts this long after the page opens (or after the Settings page is left, when the switch was turned on there) |
 | `HALLOWEEN_WALKER_STOP_SECONDS` | 2.5 | it stops this long to look back |

@@ -4,7 +4,10 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-30
 
-### Open A2 Vocabulary and write fresh Hard Matching clues
+### Add a dictionary and release version 1.1
+A new Dictionary button opens a search panel that shows every glossary word with all its meanings, levels and sound while you type. The developer password pop-up now stays above a phone keyboard. Version 1.1 is added to What's new.
+
+### Open A2 Vocabulary and write fresh Hard Matching clues (`389fffa`)
 A2 Vocabulary is now open to players, A2 Grammar stays locked, and the welcome pop-up says that A1 and A2 Vocabulary are finished. 88 Hard and Very Hard Matching clues in A1 and A2 that copied the pop-up meaning are rewritten, and a new check (44) warns about such copies; the saved reference outputs of 14 test cases were updated for it. A Matching explanation may now be two short unrelated sentences when the four words share no scene.
 
 ## 2026-11-29
