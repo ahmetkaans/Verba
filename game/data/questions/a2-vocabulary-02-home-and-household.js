@@ -1,6 +1,6 @@
 /* Questions: A2 Vocabulary, theme 2 Home and Household (16 quizzes: 4 types x 4 difficulties). One entry per quiz.
    Key: "level|category|topicIndex|type|difficulty" (e.g. "A2|vocabulary|2|mc|easy"). Value: an array of question
-   objects; shapes in README.md "Question types". The correct answer is stored first (options[0], bank[0]); the
+   objects; shapes in docs/QUESTION_TYPES.md, "Question types". The correct answer is stored first (options[0], bank[0]); the
    game shuffles. A key that is missing gets lorem ipsum questions.
    The part between "Object.assign(GAME_DATA.questions, " and the closing ");" must stay valid JSON: it is read by
    .gitignore/tools/check_questions.py. The file name is level, category, topic number and topic name in lower case. */
@@ -36,12 +36,12 @@ Object.assign(GAME_DATA.questions, {
     {"type": "mc", "prompt": "Mom covers the old chair with a big, thin, white ___ when we go away.", "options": ["sheet", "towel", "soap", "carpet"], "explanation": "A sheet is a big, thin cover. People use it on beds, and also over furniture."}
   ],
   "A2|vocabulary|2|mc|veryhard": [
-    {"type": "mc", "prompt": "Don't forget to take the cake out of the hot ___ after forty minutes.", "options": ["oven", "spoon", "computer", "refrigerator"], "explanation": "An oven is a hot box in the kitchen for cooking. A cake cooks inside it."},
+    {"type": "mc", "prompt": "Don't forget to take the cake out of the hot ___ after forty minutes.", "options": ["oven", "spoon", "towel", "refrigerator"], "explanation": "An oven is a hot box in the kitchen for cooking. A cake cooks inside it."},
     {"type": "mc", "prompt": "Many ___ bikes can go up a hill without much work from you.", "options": ["electric", "broken", "new", "wooden"], "explanation": "Electric things use electricity. An electric bike has a small machine that helps you go up a hill."},
     {"type": "mc", "prompt": "Can you help me put this big ___ of my favorite band on the wall?", "options": ["poster", "trash", "furniture", "closet"], "explanation": "A poster is a big picture for a wall."},
     {"type": "mc", "prompt": "We bought new ___ for the house because we needed a table and chairs.", "options": ["furniture", "washing", "poster", "mirror"], "explanation": "Furniture means things like tables, chairs and beds. We say furniture, not furnitures."},
     {"type": "mc", "prompt": "Careful! The ___ is hot because the soup is on it.", "options": ["stove", "fork", "refrigerator", "lamp"], "explanation": "A stove is the top of a cooker. It gets hot when you cook."},
-    {"type": "mc", "prompt": "Dad built this ___ table from a tree.", "options": ["wooden", "downstairs", "electrical", "comfortable"], "explanation": "Wooden means from wood. Dad used a tree to build this table."},
+    {"type": "mc", "prompt": "Dad built this ___ table from a tree.", "options": ["wooden", "silver", "electrical", "comfortable"], "explanation": "Wooden means from wood. Dad used a tree to build this table."},
     {"type": "mc", "prompt": "Why is the small child sitting on the second ___? He is waiting for his mom.", "options": ["stair", "bathroom", "roof", "hall"], "explanation": "A stair is one step of the stairs in a house."},
     {"type": "mc", "prompt": "Never touch ___ machines with wet hands, because water and power are dangerous together.", "options": ["electrical", "dry", "old", "wooden"], "explanation": "Electrical means using electricity. Water and electricity together are dangerous."}
   ],
@@ -67,7 +67,7 @@ Object.assign(GAME_DATA.questions, {
   ],
   "A2|vocabulary|2|fill|hard": [
     {"type": "fill", "before": "The tower walls have", "after": "inside because it is strong and does not burn or break.", "answer": "metal", "bank": ["metal", "glass", "plastic", "wood"], "explanation": "Metal is a strong material that does not burn easily. People use it inside walls."},
-    {"type": "fill", "before": "At home we eat our soup with a", "after": ".", "answer": "spoon", "bank": ["spoon", "bowl", "knife", "fork"], "explanation": "A spoon is the tool for eating soup. The soup is in a bowl, but Sam uses a spoon."},
+    {"type": "fill", "before": "At home we eat our soup with a", "after": ".", "answer": "spoon", "bank": ["spoon", "bowl", "knife", "fork"], "explanation": "A spoon is the tool for eating soup. The soup is in a bowl, but we use a spoon."},
     {"type": "fill", "before": "In winter, Mom is the first to", "after": "the stove with a match.", "answer": "light", "bank": ["light", "knock", "shut", "fix"], "targetType": "verb", "explanation": "To light something is to make it burn. Mom lights the stove with a match."},
     {"type": "fill", "before": "Please take off your wet shoes before you walk on the new", "after": ".", "answer": "carpet", "bank": ["carpet", "poster", "soap", "sheet"], "explanation": "A carpet covers a floor. Wet shoes can make a new carpet dirty."},
     {"type": "fill", "before": "Dad is painting the walls, so the furniture is under an old, thin", "after": ".", "answer": "sheet", "bank": ["sheet", "towel", "garbage", "mirror"], "explanation": "A sheet is a big, thin cover. Dad uses it to keep paint off the furniture."},
@@ -82,11 +82,11 @@ Object.assign(GAME_DATA.questions, {
     {"type": "fill", "before": "Be careful! There is a toy on the top", "after": "and someone may fall.", "answer": "stair", "bank": ["stair", "door", "hall", "roof"], "explanation": "A stair is one step of the stairs. A toy on a stair can make people fall."},
     {"type": "fill", "before": "That shop sells", "after": "goods, like lamps, radios and fans.", "answer": "electrical", "bank": ["electrical", "comfortable", "empty", "wooden"], "explanation": "Electrical means working with electricity. Lamps and radios are electrical things."},
     {"type": "fill", "before": "Put the milk back in the", "after": ", or it will go bad.", "answer": "refrigerator", "bank": ["refrigerator", "knife", "stove", "lamp"], "explanation": "A refrigerator keeps food cold. Milk stays good there."},
-    {"type": "fill", "before": "Dad does the", "after": "every Saturday, and Mom does the shopping.", "answer": "washing", "bank": ["washing", "towel", "sheet", "soap"], "explanation": "The washing is the clothes that you clean in water. Dad does it on Saturdays."},
+    {"type": "fill", "before": "Your jeans are very dirty. They need", "after": ".", "answer": "washing", "bank": ["washing", "furniture", "electricity", "garbage"], "explanation": "Dirty clothes need washing. We clean them with water and soap."},
     {"type": "fill", "before": "The lights went out because there was no", "after": "in the house.", "answer": "electricity", "bank": ["electricity", "furniture", "refrigerator", "oven"], "explanation": "Electricity is the power that makes lights work. Without it, the lights go out."}
   ],
   "A2|vocabulary|2|tf|easy": [
-    {"type": "tf", "prompt": "A phone that does not turn on is broken.", "answer": true, "target": "broken", "explanation": "True. Broken means it does not work. A phone that does not turn on does not work."},
+    {"type": "tf", "prompt": "A phone with a screen in pieces is broken.", "answer": true, "target": "broken", "explanation": "True. Broken means that something is in pieces or does not work."},
     {"type": "tf", "prompt": "You use a lamp to cut bread.", "answer": false, "target": "lamp", "explanation": "False. A lamp gives light. You cut bread with a knife."},
     {"type": "tf", "prompt": "When you fix a broken radio, it can work again.", "answer": true, "target": "fix", "explanation": "True. To fix something is to make it work again."},
     {"type": "tf", "prompt": "A glass with water in it is empty.", "answer": false, "target": "empty", "explanation": "False. Empty means there is nothing inside. A glass with water is not empty."},
@@ -122,7 +122,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "tf", "prompt": "A stair is a kind of room in a house.", "answer": false, "target": "stair", "explanation": "False. A stair is one step of the stairs. A room is a different thing."},
     {"type": "tf", "prompt": "A radio is an electrical machine.", "answer": true, "target": "electrical", "explanation": "True. Electrical means using electricity. A radio needs electricity to work."},
     {"type": "tf", "prompt": "You use a refrigerator to make food hot.", "answer": false, "target": "refrigerator", "explanation": "False. A refrigerator keeps food cold. You use an oven or a stove to make food hot."},
-    {"type": "tf", "prompt": "Dirty shirts and socks that you want to clean are your washing.", "answer": true, "target": "washing", "explanation": "True. The washing is the clothes that you need to clean in water."},
+    {"type": "tf", "prompt": "When your clothes are dirty, they need washing.", "answer": true, "target": "washing", "explanation": "True. Washing makes dirty clothes clean."},
     {"type": "tf", "prompt": "Electricity is a hard material, like metal and wood.", "answer": false, "target": "electricity", "explanation": "False. Electricity is power, not a material. You cannot hold it in your hand."}
   ],
   "A2|vocabulary|2|match|easy": [
@@ -172,8 +172,8 @@ Object.assign(GAME_DATA.questions, {
       {"left": "oven", "right": "a hot box in the kitchen where you cook a cake"},
       {"left": "electric", "right": "working with power from the wall", "type": "adjective"},
       {"left": "poster", "right": "a big picture that you put on a wall"},
-      {"left": "washing", "right": "dirty shirts and socks that you will clean in water"}
-    ], "explanation": "An oven cooks a cake. Electric things work with power. A poster is a big picture, and the washing is dirty clothes." },
+      {"left": "washing", "right": "what dirty clothes need, with water and soap"}
+    ], "explanation": "An oven cooks a cake. Electric things work with power. A poster is a big picture, and washing makes dirty clothes clean." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "stove", "right": "the hot top of the kitchen machine where you put your soup"},
       {"left": "furniture", "right": "tables, chairs and beds in a house"},

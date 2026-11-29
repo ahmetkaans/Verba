@@ -1,78 +1,97 @@
 # docs/DESIGN.md
 
-## Status
-
-The visual design is **decided** and applied in [game/index.html](../game/index.html) (all CSS lives in the seven files of [game/css/](../game/css/)). Copy that the owner has not named explicitly is still lorem ipsum.
-
-Names that are fixed by the owner: A1, A2, B1, B2, C1, Vocabulary, Grammar, Multiple Choice, Fill in the Blanks, True or False, Matching, Easy, Medium, Hard, Very Hard, "Same duration per question across all difficulty settings", Credits, Back, Time out, Game over, Skip question, Retry, Next exercise.
-
-Student-facing text approved in real short English (not lorem): "Words in this game" and "Start" (pop-up), "Back" (its arrow), "Almost!", "Check your spelling: …", "Partly correct.", "… of 4 pairs are correct.".
-
-**Turkish** (owner's request, 2026-11-01; see README "Language (English / Turkish)"). Every text has an English and a Turkish version in `I18N` in `game/js/texts.js`; the fixed names above, in Turkish (informal "sen" everywhere; "seviye" = level; "alıştırma" = quiz): Vocabulary = Kelime Bilgisi; Grammar = Dil Bilgisi; Multiple Choice = Çoktan Seçmeli; Fill in the Blanks = Boşluk Doldurma; True or False = Doğru veya Yanlış; Matching = Eşleştirme; Easy / Medium / Hard / Very Hard = Kolay / Orta / Zor / Çok Zor; "Same duration per question across all difficulty settings" = Tüm zorluk seviyelerinde soru başına aynı süre; Credits = Emeği Geçenler; Back = Geri; Main menu = Ana menü; Menu tree = Menü ağacı; Settings = Ayarlar; Time out = Süre doldu; Game over = Oyun bitti; Skip question = Soruyu atla; Retry = Tekrar dene; Next exercise = Sonraki alıştırma; the "Next" mark = Sıradaki; levels: A1 Başlangıç, A2 Temel, B1 Orta, B2 Orta Üstü, C1 İleri (groups: A – Temel kullanıcı, B – Bağımsız kullanıcı, C – Yetkin kullanıcı). Never translated: topic names, questions and their options, the True / False answer buttons, "Verba", level codes, people's names. All the other approved Turkish texts (menus, pop-ups, Settings, quiz screen, feedback, results) are in `I18N.tr` in `game/js/texts.js`. In Turkish, numbers use a comma (12,5), and the quiz header label is the short "Puan".
-
-Language row in Settings (owner approved the wording, 2026-11-01): name "Language" / "Dil"; the two sides are always "English" and "Türkçe"; explanation "Choose the language of menus and buttons. Questions and answer options always stay in English." / "Menülerin ve düğmelerin dilini seç. Sorular ve cevap seçenekleri her zaman İngilizce kalır." It is the first row of the pop-up.
-
-Pop-up for a part without real questions (owner approved the wording, 2026-11-02): English title "Not finished yet", text "The part you want to go to is not finished yet. Do you still want to go there?", buttons "Go back" (the main button) and "Go there", and the tag "Not finished" on the grayed buttons; Turkish: "Henüz bitmedi", "Gitmek istediğin bölüm henüz tamamlanmadı. Yine de oraya gitmek istiyor musun?", "Geri dön", "Oraya git" and the tag "Henüz bitmedi".
-
-Game name: **Verba** (level screen title and browser tab; decided by the owner 2026-11-19; always written "Verba" with a capital V; no tagline). Credits (in this order, each with a tagline under the name, owner's wording 2026-11-19): **Ahmet Kaan Sarılarlı** (The creator of Verba), **Claude** (Coding and design), **Enes Miraç Ateş** (A friend of mine who shared many ideas for the game). Turkish: "Verba'nın yaratıcısı", "Kodlama ve tasarım", "Oyun için pek çok fikir paylaşan bir arkadaşım" (my translation, for the owner to review).
-
-Settings pop-up texts (approved with the plan, 2026-11-01; "Work in Progress" is the owner's own text):
-- Title: "Settings"; button: "Close".
-- Theme (Auto / Light / Dark): "Choose light or dark colors. Auto follows your device." While Trick or Treat is on the three buttons are grayed out and this text becomes: "Halloween mode is on. Turn off Trick or Treat to choose Auto, Light or Dark." (Turkish: "Cadılar Bayramı modu açık. Otomatik, Açık veya Koyu seçmek için Şeker mi şaka mı’yı kapat.")
-- Trick or Treat (a switch after Theme; the name is the owner's, the explanations and the note above were drafted with the owner's go-ahead, 2026-11-03): "Gives the whole game a black and orange Halloween look." Turkish: name "Şeker mi şaka mı", "Bütün oyuna siyah turuncu bir Cadılar Bayramı görünümü verir."
-- Sound: "Play sounds for correct and wrong answers and for the timer."
-- Same duration per question across all difficulty settings (the fixed name, as on the Difficulty screen): "Every question gets 60 seconds, whatever the difficulty." (the number comes from `CONFIG.SAME_DURATION_SECONDS`)
-- SmartBoard mode: "Typing is hard on a smart board. When this is on, activities that ask you to type, like Fill in the Blanks, let you tap a word to put it in the blank instead." While a quiz is on screen the switch is locked and shows "You can change this between quizzes." Instruction text on a tap Fill question: "Tap a word to put it in the blank."
-- Note at the bottom: "Work in Progress".
-
-Next exercise texts (approved with the plan, 2026-11-01):
-- Results button: "Next exercise"; mark on the Difficulty screen: "Next".
-- End-of-category pop-up: title "End of {level} {category}" (for example "End of A1 Vocabulary"); text "You have reached the end of {level} {category}. Where do you want to go next?"; buttons "{level} {category}" (for example "A1 Grammar", "A2 Vocabulary") and "Main menu".
-
-Menu tree texts (approved with the plan, 2026-11-01):
-- Button name (tooltip and screen readers): "Menu tree"; panel title: "Where you are"; button: "Close".
-- Step captions: "Level", "Category", "Topic", "Question type", "Difficulty"; a step not chosen yet: "Not chosen yet"; the current step: "You are here".
-
-Screen and pop-up texts approved by the owner:
-- Level screen subtitle: "Choose your level."
-- Main menu pop-up (approved 2026-11-01): title "Go to the main menu?"; text "You will go back to the level selection screen."; buttons "No" and "Yes" (Yes is primary).
-- Level screen groups (approved 2026-11-01): "A - Basic user", "B - Independent user", "C - Proficient user" (shown with an en dash, in small capitals). Level names under the codes: A1 Beginner, A2 Elementary, B1 Intermediate, B2 Upper Intermediate, C1 Advanced.
-- Screen titles: "What do you want to practice?" (category), "Choose a topic", "Choose a question type", "Choose a difficulty", "Your results".
-- Fill in the Blanks instruction: "Type the missing word."
-- Also-correct note (approved 2026-11-11, English / Turkish): shown with a correct Fill answer that was typed in an accepted spelling and not the main one (for example *blonde* for *blond*), naming the other form: `Also correct: "blond".` / `Şu da doğru: "blond".` It uses the same "Note" line as the spelling warning.
-- History screens (approved 2026-11-07): "History" / "Geçmiş" (screen title and button name); "See your history" / "Geçmişini gör" (results link); "Your previous plays, newest first." / "Önceki oyunların, en yenisi en üstte."; "Showing {shown} of {total}" / "{total} oyundan {shown} tanesi gösteriliyor"; "More" / "Daha fazla"; "Only your last {n} plays are kept." / "Yalnızca son {n} oyunun saklanır."; "No plays yet. Finish a quiz and it will show up here." / "Henüz oyun yok. Bir alıştırmayı bitirince burada görünür."; "All answers correct" / "Tüm cevaplar doğru"; heading "Questions to review" / "Gözden geçirilecek sorular"; tags "Time ran out" / "Süre doldu" and "Skipped" / "Atlandı" (the existing result texts without "(0)"); "The history can't be shown in this browser." / "Geçmiş bu tarayıcıda gösterilemiyor." A play is "oyun" and a quiz "alıştırma" in Turkish.
-- History panel (approved 2026-11-07): "How your history works" / "Geçmişin nasıl çalışır"; "If you leave a quiz without finishing it (you close the tab or the browser, or you reload the page), it is saved as Quit when you open the game again." / "Bir alıştırmayı bitirmeden bırakırsan (sekmeyi ya da tarayıcıyı kapatırsan veya sayfayı yeniden yüklersen), oyunu tekrar açtığında "Yarıda bırakıldı" olarak kaydedilir." (approved 2026-11-13; it replaced "Only reloads are noticed: ..." when a closed tab or browser began to be noticed); "Play again starts the quiz from the beginning." / "Yeniden oyna, alıştırmayı baştan başlatır."; the 500-play note is the one above.
-- Overall result block (approved 2026-11-07, English / Turkish): "Your overall result" / "Genel sonucun"; the switch "All plays" / "Tüm oyunlar" and "Recent plays" / "Son oyunlar"; "Your last {n} plays." / "Son {n} oyunun." and, for one play, "Your last play." / "Son oyunun."; "Harder quizzes count more: Easy ×1, Medium ×2, Hard ×3, Very Hard ×4." / "Zor alıştırmalar daha çok sayılır: Kolay ×1, Orta ×2, Zor ×3, Çok Zor ×4." (the list is built from `CONFIG`); "Play a few more quizzes for a fairer picture." / "Daha adil bir sonuç için birkaç alıştırma daha oyna."; "Finish a quiz and your overall result will show up here." / "Bir alıştırmayı bitirince genel sonucun burada görünür."; the History panel note "Quit plays are not counted in your overall result." / "Yarıda bırakılan oyunlar genel sonucuna sayılmaz."; the five comments by score (below 40, 40 to 59, 60 to 79, 80 to 94, 95 and up): "This is just the beginning. Keep practicing, it gets easier." / "Bu daha bir başlangıç. Çalışmaya devam et, giderek kolaylaşır."; "You are getting there. Look at the questions to review again." / "İyi gidiyorsun. Gözden geçirilecek sorulara bir daha bak."; "Good work. Keep going." / "Güzel iş. Böyle devam et."; "Very good. Try the harder quizzes." / "Çok iyi. Daha zor alıştırmaları dene."; "Excellent. You know this level well." / "Harika. Bu seviyeyi çok iyi biliyorsun." The two buttons at the bottom (approved 2026-11-08, English / Turkish): "Clear history" / "Geçmişi temizle"; its pop-up "Clear your history?" / "Geçmişin temizlensin mi?", "All your saved plays will be removed. Your overall result stays as it is. This can't be undone." / "Kayıtlı tüm oyunların silinir. Genel sonucun olduğu gibi kalır. Bu geri alınamaz."; "Reset calculation" / "Hesaplamayı sıfırla"; its pop-up "Reset your overall result?" / "Genel sonucun sıfırlansın mı?", "Your overall result starts again from zero. Your saved plays stay in the history. This can't be undone." / "Genel sonucun sıfırdan başlar. Kayıtlı oyunların geçmişte kalır. Bu geri alınamaz."; the pop-up buttons are the action again ("Clear history" / "Geçmişi temizle", "Reset calculation" / "Hesaplamayı sıfırla") and "Cancel" / "Vazgeç".
-- The view pill (approved 2026-11-12, English / Turkish; chosen from mock-ups shown in the chat; the owner corrected the Turkish and chose these labels over "Show correct answers", which sounds like an answer key, and over passive wordings, which are not known at A1): above the cards of the results page and of one History play. First view (only the questions that were not fully correct): "Show all questions" / "Tüm soruları göster", with the total in a round chip. Other view (all questions): "Show only my mistakes" / "Sadece yanlışlarımı göster", with the number of missed questions in the chip. History heading above the cards: "Questions to review" / "Gözden geçirilecek sorular" in the first view, "All questions" / "Tüm sorular" in the other. Note for an older play: "The questions you got right weren't saved for this play." / "Doğru yaptığın sorular bu oyun için kaydedilmedi." A correct card has the tag "Correct" / "Doğru". Look: an eye icon (eye with a slash when all questions are shown), 40 px high, a full round border, quiet (the surface color, a thin border, a muted chip) in the first view and accent-tinted (`--accent-soft`, `--accent-line`, accent text and chip border) in the other; a plain button with the normal focus ring, left-aligned, never full width. It is always shown, also when no question was fully correct (the pages look the same); with all questions chosen on such a play a quiet line under it says "No right answers yet." / "Henüz doğru cevap yok." (the owner's choice among four softer sentences).
-- Tips for you (approved 2026-11-10, English / Turkish; the owner corrected the Turkish; the card is built, 2026-11-10): the title "Tips for you" / "Sana özel ipuçları"; no link on the review tip (its link "See the list" / "Listeyi gör" was removed on 2026-11-12, because it only scrolled down the same page); the retry button "Try this quiz again" / "Bu alıştırmayı tekrar dene"; and three versions of each sentence, chosen by the number of plays: **new best** "A new best on {d}: {p}!" / "{d} seviyede yeni rekor: {p}!", "New personal best! {p} on {d}." / "Yeni kişisel rekor! {d} seviyede {p} puan.", "Your best {d} score so far: {p}. Well done!" / "{d} seviyedeki en yüksek puanın: {p}. Tebrikler!"; **welcome back** "Welcome back! Try a quiz you've played before." / "Tekrar hoş geldin! Daha önce oynadığın bir alıştırmayı deneyebilirsin.", "Good to see you again. A quiz you know is a great way to warm up." / "Seni tekrar görmek güzel. Bildiğin bir alıştırma ısınmak için harika olabilir.", "Welcome back! A short quiz today keeps the words fresh." / "Hoş geldin! Bugün kısa bir alıştırma kelimeleri taze tutacaktır."; **retry** "Your last play was lower than usual. Trying the same quiz again is a good way to learn." / "Son oyunun her zamankinden düşüktü. Aynı alıştırmayı tekrar denemek öğrenmenin iyi bir yoludur.", "Your last score was below your usual. A second try often goes better." / "Son puanın her zamankinin altındaydı. İkinci deneme genellikle daha iyi geçer.", "Everyone has an off day. Try that quiz again and see how much you remember." / "Herkesin kötü bir günü olur. O alıştırmayı tekrar deneyebilirsin, ne kadar hatırladığına bakabilirsin."; **review** "You have questions to review in your plays below." / "Aşağıdaki oyunlarında gözden geçirilecek sorular var.", "Your History has {n} plays with questions to look at again." / "Geçmişinde tekrar bakman gereken sorular olan {n} oyun var.", "Looking again at the questions to review is the quickest way to improve." / "Gözden geçirilecek sorulara tekrar bakmak gelişmenin en hızlı yoludur."; **difficulty** "Most of your plays are {from}. Try a {to} quiz next." / "Oynadıklarının çoğu {from} seviyede. Sıradaki için {to} seviyeyi deneyebilirsin.", "You do well on {from}. Ready for a {to} quiz?" / "{from} seviyede başarılısın. {to} seviyeye hazır mısın?", "{from} is going well. A {to} quiz is the next step." / "{from} seviye iyi gidiyor. Sıradaki adım {to} seviye."; **question type** "Most of your plays are {from}. Why not try {to}?" / "Oynadıklarının çoğu {from} türünde. {to} türünü denemeye ne dersin?", "Variety helps learning: try {to} next." / "Çeşitlilik öğrenmeye yardım eder: sıradaki için {to} türünü deneyebilirsin.", "You play {from} a lot. {to} practices the same words in a different way." / "{from} türünü çok oynuyorsun. {to} türü aynı kelimeleri farklı bir şekilde çalıştırır."; **good-news trend** "Your recent plays are higher than usual. You're improving." / "Son oyunların her zamankinden yüksek. Gelişiyorsun.", "Your last few plays are stronger than your average. Keep it up!" / "Son birkaç oyunun ortalamandan daha güçlü. Böyle devam!", "Nice progress! Your recent scores are above your usual." / "Güzel ilerleme! Son puanların her zamankinin üstünde."
-- Quit plays (approved 2026-11-07): "Quit" / "Yarıda bırakıldı"; "Quit in question {n} of {total}" / "{n}. soruda bırakıldı"; "Play again" / "Yeniden oyna"; "Quit: {n}" / "Yarıda bırakılan: {n}".
-- Reload notice (approved 2026-11-03; no title, one button): "Oops, you reloaded the page. When you reload the page, you go back to the main menu." and the button "OK"; Turkish "Hay aksi, sayfayı yeniden yükledin. Sayfayı yeniden yüklediğinde ana menüye dönersin." and "Tamam". Escape and clicking outside close it.
-- Welcome pop-up (owner's mock-ups and decisions, 2026-11-24; five pages, English / Turkish; the Turkish is for the owner's review): **1** title "Welcome to Verba" / "Verba'ya hoş geldin", "Let's set up the game. You can change all of this later in Settings." / "Önce oyunu ayarlayalım. Bunların hepsini sonra Ayarlar'dan değiştirebilirsin.", two speech bubbles "Hello!" and "Merhaba!" (always these two words, they are not translated), then the Language row (the Settings texts); **2** the Theme row (the Settings texts and the Halloween note); **3** the SmartBoard row with the shorter help "Typing is hard on a smart board. When this is on, you tap a word instead of typing it." / "Akıllı tahtada yazmak zordur. Bu açıkken kelimeyi yazmak yerine dokunarak seçersin." and a demo ("Type the missing word." / "Tap a word to put it in the blank." and the sentence "The ___ sits on the mat."); **4** "What you can do" / "Neler yapabilirsin?": "Choose your level, from A1 to C1." / "Seviyeni seç, A1'den C1'e kadar."; "Try four kinds of questions." / "Dört farklı soru türünü dene."; "Pick a difficulty, from Easy to Very Hard." / "Bir zorluk seç, Kolay'dan Çok Zor'a kadar."; "Use the Word list to read meanings and hear each word." / "Anlamları okumak ve her kelimeyi dinlemek için Kelime Listesi'ni kullan."; **5** "Before you start" / "Başlamadan önce": "Only A1 Vocabulary is finished. All its words have audio. More is coming soon." / "Şimdilik yalnızca A1 Kelime Bilgisi hazır. Tüm kelimelerin sesi var. Yenileri yakında geliyor." (changes as levels are finished) and "Your History is saved in this browser only. If you clear your browser data, it is gone." / "Geçmişin yalnızca bu tarayıcıda saklanır. Tarayıcı verilerini silersen geçmişin de silinir."; the step line "Step {n} of {total}" / "Adım {n} / {total}"; buttons: Next ("Next" / "Sonraki") and, on the last page, "Let's go" / "Hadi başlayalım"; the Back button is an arrow with the label "Back" / "Geri" for screen readers. No Skip button and no contact line.
-- Locked-level pop-up (owner's mock-up and go-ahead, 2026-11-24; the Turkish is for the owner's review): title "Not ready yet" / "Henüz hazır değil"; the level's coloured tag and the text "This part is not ready yet. If you are a developer, enter the password to continue. Everyone else can go back and play the other levels." / "Bu bölüm henüz hazır değil. Geliştiriciysen devam etmek için şifreyi gir. Diğer herkes geri dönüp diğer seviyeleri oynayabilir."; the field label "Developer password" / "Geliştirici şifresi"; the error "That password is not right. Try again." / "Şifre doğru değil. Tekrar dene."; the eye button "Show password" / "Hide password" ("Şifreyi göster" / "Şifreyi gizle"); buttons "Go back" ("Geri dön", the main button) and "Continue" ("Devam et"); the tag on a locked level button or tab "Locked" / "Kilitli".
-- Quit pop-up: "Your answers in this quiz will be lost."
-- Time out pop-up: "Time is up! Take 10 more seconds (−10 points) or skip this question." (numbers from `CONFIG`).
-- Game over pop-up: "Time is up again, so the quiz ends here. Try again or see your results."
-
-A1 Vocabulary themes (15, in this order; stored in `TOPICS_BY_SECTION['A1|vocabulary']`): Greetings and Feelings; Numbers and Amounts; People and Family; School and Classroom; Time and Dates; Home and Daily Routine; Food and Drink; Clothes and Colors; Town and Shopping; Free Time and Sports; Body and Health; Nature and Animals; Travel and the World; Jobs and Technology; Learning and Ideas.
-
-A2 Vocabulary themes (15, in this order; stored in `TOPICS_BY_SECTION['A2|vocabulary']`; names approved by the owner 2026-11-23): Personality and Relationships; Daily Life and Habits; Home and Household; Food and Cooking; Shopping and Money; Clothes and Appearance; Health and Body; School and Learning; Work and Careers; Travel and Transport; Places and Directions; Weather, Nature and Environment; Free Time and Entertainment; Media, Technology and Communication; Opinions, Ideas and Experiences.
-
-A1 Grammar topics (21, in this order; stored in `TOPICS_BY_SECTION['A1|grammar']`): To be (am / is / are); A / an / the; Present simple; Present continuous; Past simple of "to be" (was / were); Past simple; Going to; Imperatives; Can / can't / could / couldn't; Questions (yes/no and wh-); There is / there are; How much / how many (countable and uncountable); Personal pronouns; Possessives (my, mine, 's); This / that / these / those; Adjectives with very / really; Comparatives and superlatives; Adverbs of frequency; Prepositions of place; Prepositions of time (in / on / at); Like / love / hate + -ing and I'd like.
+How the game looks and sounds. Components are in `docs/DESIGN_COMPONENTS.md`. The status, the fixed names and the approved texts are in `docs/DESIGN_STATUS.md`.
 
 ## Style: "clean study app"
 
 - Calm, focused and minimal, but not boring. For adults, teens and kids.
-- Neutral surfaces everywhere; color comes only from the **level accent** and from the **correct / wrong** states. The one exception is the optional **Halloween theme** (Trick or Treat), a whole separate look: see "Light and dark mode".
-- **Visible scroll bars on touch screens (owner's request, 2026-11-21: a new player may not know a page or pop-up scrolls):** on touch screens (`@media (pointer: coarse)`, in `css/colors.css`) the scroll bar stays visible, for pages, pop-ups and the menu tree. **Final look (owner, 2026-11-21): 10px wide, a plain rounded thumb in the level color on a faint rounded track, no stripes.** The owner first chose "Stripes" from mock-ups (16px, still diagonal stripes in a 20px tile) but the stripes did not show on their phone, so they asked to forget them and to use a thickness between the stripes' 16px and the thin standard bar. The bars inside pop-ups and the menu tree follow the level color; the bar of the whole page cannot see the level (`--accent` is set on `body`), so it uses the neutral warm ink (`--neutral-accent`). Moving stripes were tested and work only by swapping ten pre-shifted patterns with a script (CSS animation and changed variables do not repaint a scroll bar); the owner chose not to build them. Firefox gets a plain visible bar (no stripes). It works in Chrome-type browsers on Android (Chrome, Brave, Edge, Samsung) and, with the standard properties, in Firefox. **iPhone browsers ignore it: their bar always fades**; an iPhone hint (for example a soft shadow at the bottom of a pop-up that goes on) would need JavaScript and is not built. Computers keep their own bars. The pane cannot show touch bars, so this was checked by applying the same rules on a desktop view.
-- **Smaller pop-ups on phones (owner's request, 2026-11-21, after the page scale; the Settings pop-up still looked too zoomed in on a real phone):** under 600px wide, pop-ups and the menu tree have about 10% smaller text and tighter spacing: pop-up text 0.92rem, titles 1.2rem (was 1.35rem), Settings help text 0.82rem, side padding 18px (was 24px), setting rows 12px (was 16px), the tree panel 16px. Buttons keep their height (touch size). Computers are not changed. In `css/dialogs.css`, one `@media (max-width: 599px)` block.
-- **Phone page scale (owner's request, 2026-11-21):** on a real phone the menus looked a bit zoomed in, so the viewport tag says `initial-scale=0.9`: a phone shows the page at 90%, which gives it a layout about 11% wider than the screen (a 375px phone lays out at about 417px) with everything shrunk evenly. Computers are not changed and players can still pinch-zoom. Touch buttons are 44px in the layout and about 40px on the screen; the owner accepted this (chosen from 90%, 85% and 95%). To change it, change the number in the viewport tag of `index.html`.
-- **"Warm paper" redesign (owner chose it from three directions, 2026-11-19; first round = shared style, level screen, quiz screen; other pages follow in their own plans):** warm cream cards (`.card`, menu buttons) on a neutral cream page, hairline borders (1.5px on buttons and answer options), soft shadows, rounded corners (16px cards, 12px controls). A level card has a 5px stripe on its left edge in its level color (owner chose the stripe from five mock-ups, 2026-11-19; the first idea, a short bar, was dropped), the code in 600 and the name small and muted; a small teal dot sits before "Verba" on the level screen. Multiple Choice options carry letters A to D (CSS counters, not on True or False); a right or wrong option also shows a check or a cross drawn in CSS, so color is never the only cue.
-- **Menu screens and results (second round of the redesign, 2026-11-19):** category, topic and question type cards are plain cards with a 600 label and no marker (a marker only ever means the level: the stripe on level cards and History rows); the Difficulty cards show 1 to 4 small dots (Easy to Very Hard, by position, drawn with CSS gradients, no extra element). The breadcrumb is 0.85rem. The round top bar buttons have the soft shadow. On the results page the score is 4rem / 600, the hero card has a 4px accent line on top, and each question card keeps its colored left stripe and adds a mark in the top right corner (check = correct, cross = incorrect, dot = partly right), so color is never the only cue.
-- **Pop-ups, Settings and the menu tree (third round, 2026-11-19):** pop-up corners 20px, titles 600. Settings is one list separated by hairlines (no box around each setting). The accent on screens with no level chosen (Settings, pop-ups from the main menu) is the warm ink above, so the selected buttons and the switches are dark brown on cream and cream on graphite.
-- **History and Word list (fourth round, 2026-11-19):** the overall result number is 2.8rem / 600 and its card has the same 4px accent line as the results hero; each play's score is 1.8rem / 600. In a play's row and in the results summary the **Correct** pill has a light green tint and the **Incorrect** pill a light red tint (CSS by position: Correct is always first, Incorrect always third from last; the words stay, so color is not the only cue; still only for answers). The difficulty pills of the overall block keep the accent tint. Word list: the word itself is 600. Each History row (normal, perfect and quit) also shows the play's level as a 5px stripe on its left edge, in the level color (`js/history-screen.js` sets `data-level`, `css/history.css` maps it to `--lvl-A1` ... `--lvl-C1`; quit rows at half strength; owner approved the small JavaScript change, 2026-11-19).
-- **Fill in the Blanks, Matching and disabled buttons (fifth round, 2026-11-19):** after Check, the typed blank (and the SmartBoard blank) carries a mark at its right end: a check (right), a cross (wrong) or a dot (partly right), drawn with CSS gradients from the theme colors (no image, no data address), with right padding so text never goes under it. The word bank is a quiet tint with a 1px line. In Matching, after Check a right pair has a solid border and a green number badge, a wrong pair a dashed border and a red badge (shape as well as color); the badge has a 2px ring so it no longer eats the border. A disabled main button (Check before an answer) is a flat quiet fill with muted text at full opacity instead of a half-faded accent.
-- (Older text, kept for history: soft white cards on a page lightly tinted with the level color, 14px and 10px corners.)
-- Works on phones and computers: single centered column (`max-width: 760px`, 16px side gutter), all tap targets at least 44–48px tall, menu grids are 2 columns on phones and auto-fill on wider screens, primary actions are full width on phones.
+- Neutral surfaces everywhere. Color comes only from the **level accent** and from the **correct / wrong** states.
+- The one exception is the optional **Halloween theme** (Trick or Treat), a whole separate look: see "Light and dark mode".
+
+### Warm paper surfaces
+
+The shared look is "Warm paper" (owner):
+
+- Warm cream cards (`.card`, menu buttons) on a neutral cream page, soft shadows.
+- Hairline borders (1.5px on buttons and answer options). Rounded corners: 16px on cards, 12px on controls.
+- A level card has a 5px stripe on its left edge in its level color (owner), the code in 600 and the name small and muted.
+- A small teal dot sits before "Verba" on the level screen.
+- A marker only ever means the level: the stripe on level cards and History rows.
+- The round top bar buttons have the soft shadow.
+
+### Menu and results cards
+
+- Category, topic and question type cards are plain cards with a 600 label and no marker.
+- Difficulty cards show 1 to 4 small dots (Easy to Very Hard, by position), drawn with CSS gradients, with no extra element.
+- The breadcrumb is 0.85rem.
+- Results page: the score is 4rem / 600, and the hero card has a 4px accent line on top.
+- Each question card keeps its colored left stripe and has a mark in the top right corner: check = correct, cross = incorrect, dot = partly right. So color is never the only cue.
+
+### Pop-up corners and the plain accent
+
+- Pop-up corners are 20px, titles 600.
+- Screens with no level chosen (Settings, pop-ups from the main menu) use the warm ink accent (see "Level colors"). So the selected buttons and the switches are dark brown on cream, and cream on graphite.
+
+### History and Word list numbers
+
+- History: the overall result number is 2.8rem / 600. Its card has the same 4px accent line as the results hero. Each play's score is 1.8rem / 600.
+- In a play's row and in the results summary, the **Correct** pill has a light green tint and the **Incorrect** pill a light red tint. Green and red stay for answers only, and the words stay, so color is not the only cue.
+- The tint goes by position in CSS: Correct is always first, Incorrect always third from last.
+- The difficulty pills of the overall block keep the accent tint.
+- Word list: the word itself is 600.
+- Each History row (normal, perfect and quit) shows the play's level as a 5px stripe on its left edge, in the level color. Quit rows show it at half strength.
+- `js/history-screen.js` sets `data-level`; `css/history.css` maps it to `--lvl-A1` ... `--lvl-C1`.
+
+### Answer options, blanks and pairs
+
+- Multiple Choice options carry letters A to D (CSS counters, not on True or False).
+- A right or wrong option also shows a check or a cross drawn in CSS, so color is never the only cue.
+- **Fill in the Blanks:** after Check, the typed blank (and the SmartBoard blank) has a mark at its right end: a check (right), a cross (wrong) or a dot (partly right).
+  - The mark is drawn with CSS gradients from the theme colors (no image, no data address). Right padding keeps text from going under it.
+  - The word bank is a quiet tint with a 1px line.
+- **Matching:** after Check, a right pair has a solid border and a green number badge, a wrong pair a dashed border and a red badge (shape as well as color). The badge has a 2px ring so it does not eat the border.
+- A disabled main button (Check before an answer) is a flat quiet fill with muted text at full opacity, not a half-faded accent.
+
+### Layout and tap targets
+
+- Works on phones and computers: a single centered column (`max-width: 760px`, 16px side gutter).
+- Tap targets are at least 44–48px tall. Three smaller secondary buttons are 40px on purpose (owner): the results view pill, "Play again" in History and the welcome pop-up's word chips.
+- Menu grids are 2 columns on phones and auto-fill on wider screens.
+- Primary actions are full width on phones.
+
+### Phone page scale
+
+- The viewport tag of `index.html` says `initial-scale=0.9` (owner): menus looked a bit zoomed in on a real phone.
+- A phone shows the page at 90%. That gives a layout about 11% wider than the screen (a 375px phone lays out at about 417px), with everything shrunk evenly.
+- Computers are not changed, and players can still pinch-zoom.
+- Touch buttons are 44px in the layout and about 40px on the screen; the owner accepted this.
+- To change the scale, change the number in the viewport tag.
+
+### Smaller pop-ups on phones
+
+Under 600px wide, pop-ups and the menu tree have about 10% smaller text and tighter spacing (owner). Computers are not changed.
+
+| What | On phones |
+|---|---|
+| Pop-up text | 0.92rem |
+| Pop-up titles | 1.2rem (1.35rem on computers) |
+| Pop-up side padding | 18px (24px on computers) |
+| Menu tree panel padding | 16px |
+| Buttons | the same height (touch size) |
+
+The rules are in one `@media (max-width: 599px)` block in `css/dialogs.css`.
+
+### Visible scroll bars on touch screens
+
+On touch screens (`@media (pointer: coarse)`, in `css/colors.css`) the scroll bar stays visible, for pages, pop-ups and the menu tree (owner). A new player may not know that a page or pop-up scrolls.
+
+- **Look (owner):** 10px wide, a plain rounded thumb in the level color on a faint rounded track, no stripes.
+- The bars inside pop-ups and the menu tree follow the level color. The bar of the whole page cannot see the level (`--accent` is set on `body`), so it uses the neutral warm ink (`--neutral-accent`).
+- Moving stripes work only by swapping ten pre-shifted patterns with a script (CSS animation and changed variables do not repaint a scroll bar). The owner chose not to build them.
+- It works in Chrome-type browsers on Android (Chrome, Brave, Edge, Samsung) and, with the standard properties, in Firefox. Firefox gets a plain visible bar.
+- **iPhone browsers ignore it: their bar always fades.** An iPhone hint (for example a soft shadow at the bottom of a pop-up that goes on) would need JavaScript and is not built.
+- Computers keep their own bars.
+- To check it without a touch screen, apply the same rules on a desktop view: the preview pane cannot show touch bars.
 
 ## Level colors
 
@@ -86,9 +105,11 @@ Each level's color is the accent (`--accent`) on **every screen inside that leve
 | B2 rose | `#A8436F` | `#E89BBB` |
 | C1 gold | `#946006` | `#E7B54F` |
 
-- **Level selection screen** (no level chosen yet): neutral warm-ink accent (`--neutral-accent`: `#3A332A` / `#D8CFBF`, owner's choice 2026-11-19, replacing the cool slate `#44505C` / `#B4BEC9`; contrast 12.2 on the cream card, 10.7 on the graphite card). Each level button is tinted in its own level color as a preview (`.level-btn`, `--chip`).
-- **Backgrounds** (redesign "Warm paper", owner, 2026-11-19): the page is a neutral cream (`--tint: 0%`, so `--page-bg` equals `--bg`); the level color shows on the bar and code of its card, buttons, timer and focus, not on the page. `--accent-soft` (hover, selection, word bank; ~12% / ~18%) is still a `color-mix()` tint. C1 light was darkened from `#A0670B` to `#946006` (4.3 on the cream page was under AA). The old plan (page tinted 7% / 10%) is replaced.
-- Text on accent-colored buttons: white in light mode, near-black in dark mode (`--on-accent`), because the dark-mode level colors are light.
+- **Level selection screen** (no level chosen yet): a neutral warm ink accent (`--neutral-accent`: `#3A332A` / `#D8CFBF`, owner). Its contrast is 12.2 on the cream card and 10.7 on the graphite card.
+- Each level button is tinted in its own level color as a preview (`.level-btn`, `--chip`).
+- **Backgrounds:** the page is a neutral cream (`--tint: 0%`, so `--page-bg` equals `--bg`). The level color shows on the bar and code of its card, on buttons, timer and focus, not on the page.
+- `--accent-soft` (hover, selection; ~12% light, ~18% dark) is a `color-mix()` tint.
+- Text on accent-colored buttons (`--on-accent`): white in light mode, near-black in dark mode, because the dark-mode level colors are light.
 
 ## Other colors
 
@@ -97,91 +118,177 @@ Each level's color is the accent (`--accent`) on **every screen inside that leve
 | `--ok` | `#1E7B3C` | `#6CCB8A` | correct answers only |
 | `--bad` | `#B3261E` | `#F08A80` | wrong answers only |
 | `--extra` | `#C2410C` | `#FB923C` | timer during the +10 s extra time |
-| `--bg` / `--surface` | `#F8F3EA` / `#FFFDF8` | `#161616` / `#1F1F1F` (graphite, owner's pick 2026-11-19) | page base / cards |
+| `--bg` / `--surface` | `#F8F3EA` / `#FFFDF8` | `#161616` / `#1F1F1F` (graphite, owner) | page base / cards |
 | `--fg` / `--muted` / `--border` | `#2A241C` / `#6B6256` / `#E8DFCF` | `#EDEBE6` / `#A3A09A` / `#303030` | text / secondary text / lines |
-| `--overlay` | `rgba(20,24,28,.5)` | `rgba(0,0,0,.66)` | the dim behind pop-ups and the menu tree (no blur, so their animations stay smooth) |
-| `--ctrl-fill` / `--ctrl-line` | `#F1E9D8` / `#BCAE93` | `#2C2C2C` / `#5C5C5C` | firm controls (owner, 2026-11-24, for the welcome pop-up): a button's tinted fill and its firmer 1.5px line, so a button is seen at rest and not only on hover (Halloween: `#000000` / `#8A5A1E`) |
-| `--shadow-ctrl` | `0 1px 2px rgba(42,36,28,.18), 0 2px 6px rgba(42,36,28,.10)` | `0 1px 2px rgba(0,0,0,.5), 0 2px 6px rgba(0,0,0,.35)` | the soft shadow of a firm control (none in Halloween) |
+| `--overlay` | `rgba(30,22,12,.5)` | `rgba(0,0,0,.66)` | the dim behind pop-ups and the menu tree (no blur, so their animations stay smooth) |
+| `--ctrl-fill` / `--ctrl-line` | `#F1E9D8` / `#BCAE93` | `#2C2C2C` / `#5C5C5C` | firm controls (below) |
+| `--shadow-ctrl` | `0 1px 2px rgba(42,36,28,.18), 0 2px 6px rgba(42,36,28,.10)` | `0 1px 2px rgba(0,0,0,.5), 0 2px 6px rgba(0,0,0,.35)` | the soft shadow of a firm control |
 
+- **Firm controls** (owner; made for the welcome pop-up): a button's tinted fill and a firmer 1.5px line, so a button is seen at rest and not only on hover. In Halloween they are `#000000` / `#8A5A1E`, with no shadow.
 - Green and red are used **only** for correct and wrong answers (buttons, feedback box, results cards). Partly right answers use the level color.
-- **Timer**: normal and low time use the level accent. Low time (< 25%) is shown with a gentle pulse and the ticking sound, not with red. Extra time uses deep orange **plus a diagonal stripe pattern** and an "Extra time" label, so it is clearly different from C1 gold (also in dark mode).
+- **Timer:** normal and low time use the level accent. Low time (< 25%) is shown with a gentle pulse, not with red. The ticking sound plays in the last 5 seconds (see "Sound").
+- Extra time uses deep orange **plus a diagonal stripe pattern** and an "Extra time" label, so it is clearly different from C1 gold (also in dark mode).
 
 ## Light and dark mode
 
 - Follows the device setting by default (`prefers-color-scheme`).
-- Theme is chosen in **Settings** with three buttons, **Auto / Light / Dark** (a segmented control). The choice is remembered in `localStorage` (`lg-theme`); a tiny script in `<head>` applies it before the first paint to avoid a flash.
-- **Halloween theme** (Trick or Treat in Settings; owner's request, 2026-11-03; `css/halloween.css`): a whole third look that **replaces Auto / Light / Dark while it is on** (off by default, remembered as `lg-halloween`; Auto / Light / Dark are grayed out in Settings with a note). Chosen by the owner from sketches: **AMOLED black with thin orange lines**. Page and cards `#000000`; text `#F2F2F2` / `#B8B8B8`; **one pumpkin orange `#FF8A1F` for every accent** (the five level colors are five close orange shades, `#FF8A1F #FF9A3C #FF7A00 #FFA94D #FFB347`, only so the confetti has some variety); dim amber lines `#5A3A14` for ordinary borders; green `#4ADE80` and red `#F87171` for right and wrong answers; no shadows; pop-up dim `rgba(0,0,0,.82)`. Cards, menu buttons, level buttons, pop-ups, the menu tree panel and the round top bar buttons get a **2px orange outline** (the token `--line`; changed from 1px on 2026-11-03 at the owner's choice, because a 1px ring looked jagged on the round buttons; the dim `#5A3A14` dividers inside cards stay 1px); **unfinished buttons** get a dashed amber outline (`#5A3A14`, also 2px), gray text (`#8A8A8A`) and an amber tag. Primary buttons are filled orange with black text. The ghost (thin orange line) sits in the top bar's left corner, next to the Main menu button. Only token values and outlines change; layout, spacing and motion are the same. The look is made only in code (CSS and inline SVG).
-- Tokens are defined on `:root` (light), redefined under `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) }` and under `:root[data-theme="dark"]`. Only token values change between modes; layout, spacing and motion stay the same so the calm feel is identical.
+- The theme is chosen in **Settings** with three buttons, **Auto / Light / Dark** (a segmented control).
+- The choice is remembered in `localStorage` (`lg-theme`). A tiny script in `<head>` applies it before the first paint to avoid a flash.
+- Tokens are defined on `:root` (light), redefined under `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) }` and under `:root[data-theme="dark"]`.
+- Only token values change between modes. Layout, spacing and motion stay the same, so the calm feel is identical.
+
+### Trick or Treat colors and outlines
+
+The **Halloween theme** (Trick or Treat in Settings; owner; `css/halloween.css`) is a whole third look: **AMOLED black with thin orange lines**.
+
+- It **replaces Auto / Light / Dark while it is on**; Auto / Light / Dark are grayed out in Settings with a note.
+- Off by default, remembered as `lg-halloween`.
+- The look is made only in code (CSS and inline SVG).
+- Only token values and outlines change; layout, spacing and motion are the same.
+
+| What | Value |
+|---|---|
+| Page and cards | `#000000` |
+| Text / secondary text | `#F2F2F2` / `#B8B8B8` |
+| Accent | **one pumpkin orange `#FF8A1F` for every accent** |
+| Five level colors | `#FF8A1F #FF9A3C #FF7A00 #FFA94D #FFB347`, close orange shades, only so the confetti has some variety |
+| Ordinary borders | dim amber `#5A3A14` |
+| Right / wrong answers | `#4ADE80` / `#F87171` |
+| Shadows | none |
+| Pop-up dim | `rgba(0,0,0,.82)` |
+
+- **2px orange outline** (the token `--line`): cards, menu buttons, level buttons, the Word list page, Settings cards, History rows, pop-ups, the menu tree panel, the round top bar buttons and the Word list pill.
+- It is 2px because a 1px ring looked jagged on the round buttons. The dim `#5A3A14` dividers inside cards stay 1px.
+- **Unfinished buttons:** a dashed 2px amber outline (`#5A3A14`), gray text (`#8A8A8A`) and an amber tag.
+- Primary buttons are filled orange with black text.
+- The ghost (thin orange line) sits in the top bar's left corner, next to the Main menu button (see "Top bar buttons").
 
 ## Typography
 
-- **Inter** from Google Fonts, weights **400 (regular)**, **500 (medium)** and **600 (semibold, since the 2026-11-19 redesign: titles, level codes, the question, the Word list button)**, `display=swap`.
-- Fallback: the device's system font (`system-ui, -apple-system, "Segoe UI", Roboto, …`) — used automatically when offline or while Inter loads.
-- Buttons use 500; body text uses 400; page titles (h1), the level code, the quiz question and the Word list button use 600. Nothing heavier (no 700). Numbers in the timer and score use tabular figures.
+- **Inter** from Google Fonts, `display=swap`, in weights **400 (regular)**, **500 (medium)** and **600 (semibold)**.
+- Fallback: the device's system font (`system-ui, -apple-system, "Segoe UI", Roboto, …`), used automatically when offline or while Inter loads.
+- Body text uses 400. Buttons use 500.
+- Page titles (h1), the level code and the quiz question use 600. Nothing heavier (no 700).
+- Numbers in the timer and score use tabular figures.
 
 ## Motion
 
-All motion is short (≤ 350ms, confetti ~2.8s) and soft (ease-out, tiny distances). **The one exception is the Halloween walker** (Halloween theme only, see Components): a calm decoration that lasts much longer (one pass of about 25 s on a phone and about 57 s on a wide screen, then the 2.2 s sinking when a quiz starts).
+Transitions are short (≤ 350ms) and soft (ease-out, tiny distances). The longer motions are exceptions:
+
+- confetti (~2.8s);
+- the ripple (0.6s);
+- the low-time pulse and the welcome caret (1s loops);
+- **the Halloween walker** (see below).
+
+Everyday motion:
 
 - Screens and the feedback box fade/rise in by 4–6px.
-- **Correct answer**: the correct element(s) do a gentle "pop" (scale to 1.035 and back, 320ms).
+- **Correct answer:** the correct element(s) do a gentle "pop" (scale to 1.035 and back, 320ms).
 - Buttons press down slightly (`scale(.98)`).
-- **Lift and ripple (computers only, owner's choice 2026-11-21):** with a mouse (`hover: hover` and `pointer: fine`) a button rises 3px with a deeper shadow (`--shadow-lift`) when the pointer is over it, sinks on press, and a soft level-colour circle spreads from the click point (0.6s, `js/ui-effects.js`). It applies to a fixed list of buttons (menu cards, quiz answers, matching items, chips, pop-up buttons, main buttons, round top-bar buttons, the Word list pill, History rows, view pills), never to disabled or already answered ones, and never to tabs, rows or text links. Phones and tablets show neither; "reduce motion" turns both off. Halloween has no shadows, so only the movement shows there.
-- Low-time timer bar pulses softly.
-- **Confetti** on the results screen for a high score: final score **≥ 80** (Multiple Choice, Fill in the Blanks, True or False) or **≥ 75** (Matching, which has partial points). Drawn on a temporary `<canvas>` in the five level colors, removed when done or when leaving the screen.
-- **Menu tree**: the backdrop fades in (0.25s); on wide screens the drawer slides in from the right (0.28s, ease-out), on phones the sheet slides up (0.22s); then the steps fade and slide in one after another (0.06s apart, starting 0.12s in). Closing reverses it (`CONFIG.TREE_CLOSE_MS` = 280).
-- **Halloween walker** (Trick or Treat only): one slow pass along the bottom per visit, drawn frame by frame by a script (not CSS); the feet, bumps, tugs, look-back, rope and the 2.2 s sinking into the ground are described under Components. It never moves faster than a calm walk (28 px per second), it lives behind everything, and it never blocks a tap.
+- The low-time timer bar pulses softly.
+
+### Lift and ripple on computers
+
+(owner)
+
+- With a mouse (`hover: hover` and `pointer: fine`), a button rises 3px with a deeper shadow (`--shadow-lift`) when the pointer is over it, and sinks on press.
+- A soft level-color circle spreads from the click point (0.6s, `js/ui-effects.js`).
+- It applies to a fixed list of buttons: menu cards, quiz answers, matching items, chips, pop-up buttons, main buttons, round top bar buttons, the Word list pill, History rows and view pills.
+- Never to disabled or already answered ones, and never to tabs, switch rows or text links.
+- Phones and tablets show neither. "Reduce motion" turns both off.
+- Halloween has no shadows, so only the movement shows there.
+
+### Confetti and menu tree motion
+
+- **Confetti** on the results screen of a graded quiz with a high score: final score **≥ 80** (Multiple Choice, Fill in the Blanks, True or False) or **≥ 75** (Matching, which has partial points).
+- It is drawn on a temporary `<canvas>` in the five level colors, and removed when done or when leaving the screen.
+- **Menu tree:** the backdrop fades in (0.25s). On wide screens the drawer slides in from the right (0.28s, ease-out); on phones the sheet slides up (0.22s).
+- Then the steps fade and slide in one after another (0.06s apart, starting 0.12s in).
+- Closing reverses it (`CONFIG.TREE_CLOSE_MS` = 280).
+
+### Walker motion
+
+The **Halloween walker** (Trick or Treat only) is a calm decoration that lasts much longer than other motion.
+
+- One slow pass along the bottom per visit, drawn frame by frame by a script (not CSS).
+- A pass takes about 25 s on a phone and about 57 s on a wide screen. The 2.2 s sinking into the ground follows when a quiz starts.
+- It never moves faster than a calm walk (28 px per second), lives behind everything and never blocks a tap.
+- The feet, bumps, tugs, look-back, rope and sinking are described in `docs/DESIGN_COMPONENTS.md`, "Components".
 
 ## Sound
 
 Generated with the Web Audio API in `game/js/sound.js` (no audio files):
 
-- **Correct**: soft two-note sine chime (E5 → B5).
-- **Partly right**: one soft sine note (D5), between the chime and the low tone.
-- **Wrong**: gentle low triangle tone gliding down (A3 → F3).
-- **Tick**: very quiet short sine blip once per second in the last 5 seconds of the normal timer and of the extra time.
+- **Correct:** a soft two-note sine chime (E5 → B5).
+- **Partly right:** one soft sine note (D5), between the chime and the low tone.
+- **Wrong:** a gentle low triangle tone gliding down (A3 → F3).
+- **Tick:** a very quiet short sine blip once per second in the last 5 seconds of the normal timer and of the extra time.
 - Sound is **on by default**. The Sound switch in **Settings** remembers the choice in `localStorage` (`lg-muted`).
 
 ## Controls placement
 
-- **Browser Back and Forward (owner's answers, 2026-11-21; README Roadmap item 15):** they work like the game's own Back buttons. A pop-up or the menu tree is a step, so Back closes it first (the "Time out" and "Game over" pop-ups stay: the player must choose); Back during a quiz asks "Quit quiz?" (Cancel resumes the timer); Forward onto a quiz that is gone stays where it is; the web address never changes. No new visible text, no css.
-- Top bar (`.topbar`): **every button is always shown** on every screen that has the top bar (owner, 2026-11-21): the button of the page you are on is `.is-current` (a pressed look: accent outline, accent-soft tint, a small inset shadow, full strength; it does nothing, no hover or ripple), and the menu tree is never current: it always opens. **The bar looks the same on every screen** (owner, 2026-11-21): on the screens with no quiz path the tree works the same as in the game menus and shows two steps: "Main menu" (a click goes there) and then the page you are on, marked "You are here" (Word list, Settings or History). Nobody should have to learn a different tree for each page (owner, 2026-11-22). The **Main menu** button is **alone in the upper left corner** (the first button; owner, 2026-11-21) and the other buttons are right-aligned; four round icon buttons (inline SVG), **Main menu** (a house, in the level accent; on the level screen it is the "current" button and does nothing; asks "Go to the main menu?" with No / Yes), **History** (a clock with a back arrow, in the accent color, opens the History screen; the owner chose the icon from four mock-ups, 2026-11-07), the **menu tree** (a minimal pine tree, in the level accent) and **Settings** (a gear), in this order: Main menu, (Word list pill), History, menu tree, Settings. Shown on every screen **except the quiz screen**, to keep the quiz focused. The tree opens the menu tree panel; the gear opens the **Settings page** (since 2026-11-21 a page of its own, not a pop-up; Language, Theme, Trick or Treat, Sound, Same duration, SmartBoard mode, "Work in Progress"). The Same duration switch also stays on the Difficulty screen, always showing the same value.
-- In the Halloween theme a small **ghost** (thin orange line, 30px) sits at the left end of the top bar, **right next to the Main menu button** (since 2026-11-21 the Main menu button is the first one on the left), opposite the round buttons on the right; it is decoration only (hidden from screen readers).
-- **Word list button** (`#vocab-btn`, `.pill-btn`; owner's choice, 2026-11-16; named "Word list" / "Kelime Listesi" on 2026-11-17; **moved to the top bar on 2026-11-19, from a mock-up**): a long pill in the top bar, in the style of the round buttons (44px high, fully rounded, the same cream surface, border and soft shadow): the book icon (inline SVG, 20px, accent color) and the words "Word list" in 0.9rem medium weight inside it. **Computers (600px and wider): the first button of the right-hand group, left of the round buttons** (order from the left: Main menu alone at the left edge; then on the right Word list, History, Menu tree, Settings). **Phones: always alone on a second row under the round buttons, at the right** (`.topbar-break` starts the row; it fits on one row even at 360px in Turkish, but the owner chose the second row for all phones). Shown on every screen that has the top bar, the Word list itself included (where the pill looks pressed and does nothing); hidden only on the quiz (no top bar). It is not a level color, because it does not belong to one level. The old card under the level groups on the main menu was removed.
-- Back button: top-left text button on every screen except the level screen.
-- Footer: Credits link on every screen except the quiz screen.
+### Browser Back and Forward buttons
 
-## Components
+They work like the game's own Back buttons (owner; `docs/ROADMAP.md`, item 15). No new visible text, no CSS.
 
-- **Menu button** (`.menu-btn`): white card button in a grid; optional `<small>` sub-label (seconds on difficulty buttons).
-- **Level button** (`.level-btn`): bigger, tinted in its own level color; the level code in large type with its name below in a small, softer line. The buttons sit in three groups (`.level-group`) with a small muted uppercase heading (`.level-group-title`), 28px apart.
-- **Unfinished button** (`.menu-btn.is-unfinished`, `.level-btn.is-unfinished`, `.unfinished-tag`; owner's request, 2026-11-02): a menu or level button whose part has no real questions yet. Softer, not disabled: muted text, a flat surface a little closer to the page color, no shadow, a thin neutral border; a level button keeps its **own level color**, only paler (text 60% level color, a tint of about half the usual strength). **No opacity** (the text keeps its contrast; the button stays a normal, focusable, clickable button). A small neutral pill tag in words ("Not finished" / "Henüz bitmedi", 0.75rem, muted, 1px border) sits in the button's own column under the label, so a long name never runs under it and color is never the only signal. Hover makes the button a little less pale. A click opens the "Not finished yet" pop-up (a normal modal, Go back is the primary button).
-- **Primary button** (`button.primary`): accent background; Next, Check, Next exercise, main modal action. (Retry is a normal button.)
-- **Next-quiz mark** (`.menu-btn.is-next`, `.next-tag`): after Next exercise, the suggested difficulty on the Difficulty screen gets an accent outline and a small accent pill "Next" in its top-right corner. It disappears when the student leaves the screen.
-- **Icon button** (`.icon-btn`): 44px round, Main menu, History, the menu tree and the Settings gear.
-- **History screens** (`#screen-history`, `#screen-history-detail`, `css/history.css`, `js/history-screen.js`; the owner's design from mock-ups, 2026-11-07): the **list** shows one card per play, newest first (`.history-row`): the date and time (muted, small), the path (level, category, topic), the question type and difficulty, the score out of 100 on the right (accent color, large), and the results-page counts as small pills (Misspelled only when above 0); a play with questions to review is a button with a small arrow at the bottom right; a **quit play** (a quiz cut short by a reload, a closed tab or a closed browser; owner's design from a mock-up, 2026-11-07) has a small outlined "Quit" tag where the score would be, the line "Quit in question n of total" and a **Play again** button (a small play triangle and text, accent color, outlined; it starts the quiz again **from the beginning**, never where it was left), and is not pressable; a reload, a closed tab or a closed browser creates a quit play (since 2026-11-13; before, only a reload did); "Quit: n" in small muted text under the subtitle counts them; a **perfect play** is a plain card with a green line "All answers correct" and no arrow. At the top, above the cards, the **overall result block** (owner's design from mock-ups, 2026-11-07; `#overall`, `.card.overall`): a card with a small muted title "Your overall result", the **switch** All plays / Recent plays (the same `.segmented` control as the theme choice in Settings, the chosen side filled with the accent color), the number out of 100 (accent color, large, whole number), one calm comment line (**only from 3 plays on**; with fewer plays there is no comment, only the "few plays" line), the small difficulty pills (the same pills as the cards, an en dash where a difficulty has no plays), and under them muted small notes: "Your last n plays." in the Recent view, the weights line, and "Play a few more quizzes for a fairer picture." while there are few plays. On a brand-new History it is not shown (the list message says it); after a reset of the calculation it shows only a muted empty text. It follows the Halloween 2px outlines through the shared `.card`. Under it, the **"Tips for you" card** (owner's design from mock-up A, 2026-11-08; `#tips`, `.card.tips`): a muted title, then at most two tips, each a **round icon** (28px, a thin line icon inside) and **one sentence**; the icon tone says what kind of tip it is: **green** for praise and good news (new best, trend, welcome back), **blue** for a suggestion (difficulty, question type, retry), **gray** for the review pointer; **never red**. The review tip is a sentence only (its link "See the list" was removed on 2026-11-12), the retry tip has an outlined accent button "Try this quiz again" (the same look as Play again). It is hidden when no tip applies. On the results screen the same row (icon and sentence, no button) sits in a small card under the score card (`#results-tip`) and shows one tip about the play just finished. Below the cards: "Showing x of y", a **More** button (10 more rows each press, `CONFIG.HISTORY_PAGE_SIZE`, hidden when all are shown) and an always visible **"How your history works"** block (the owner chose one calm block from mock-ups and wants it always in view, 2026-11-07): a thin line, a centered muted title, then four muted notes (the 500-play note, "a quiz you leave is saved as Quit" (the sentence above), "Play again starts the quiz from the beginning", and, since the overall result, "Quit plays are not counted in your overall result"). At the very bottom, under the block, two **quiet red text buttons**, "Clear history" and "Reset calculation" (owner's design, 2026-11-08: plain text in the red of the theme, no box, small, centered, under a thin line, far from the More button so they are not pressed by accident; each shown only when there is something to remove). Each opens a pop-up that says what goes, what stays and that it can't be undone; **Cancel is the filled main button** and the action is the plain second button. An empty history or blocked storage shows one muted message instead. The **detail screen** shows the path as the title, the date and type under it, the results-page hero card (score and counts, no buttons), the heading "Questions to review" (small, muted, capitals) and one card per question in the look of the results page (colored left edge by result): the question number with a small **tag** on the right (Incorrect in red, Partly correct or Misspelled in the accent color, Skipped, Not answered and Time ran out in muted gray; every missed question has one), the question, Your answer, Correct answer, the note, "Extra time: used" and the explanation; the points are not shown (the owner's choice). **Back** from the detail returns to the same list with the same rows and the same scroll position. The screens use the neutral accent (like the main menu), and in the Halloween theme the cards get the 2px orange outline. The **quiet link** on the results screen (`.history-link`: the History icon and "See your history", accent color, no box, under the buttons) opens the History; Back there returns to the results.
-- **Settings page (owner's choice from mock-ups, 2026-11-21; it replaced the pop-up described next, which looked too long and boxed on a phone):** a normal screen (`#screen-settings`: Back button, title "Settings", then **three cream cards under small muted capital headings: Language; Look (Theme, Trick or Treat); Play (Sound, Same duration, SmartBoard mode)**, then the "Work in Progress" note). Cards are `.settings-card` (surface color, hairline border, soft shadow, radius 16px, side padding 16px) and rows inside a card are separated by hairlines. Back returns to the screen it was opened from; the top bar is the full bar with the gear pressed (it does nothing), and the menu tree shows "Opened from" and "Settings" (owner, 2026-11-21); the accent is the neutral warm ink. Texts: `settingsGroupLanguage` Language / Dil, `settingsGroupLook` Look / Görünüm, `settingsGroupPlay` Play / Oyun (Turkish by Claude, for the owner's review). **The old pop-up, kept for history:** (`.settings`, `.setting`, `.setting-head`, `.setting-help`, `.segmented`, `.settings-note`): a dismissible modal (Escape or a click outside closes it; one **Close** button). One bordered row per setting: its name and control on one line (a **switch** on the right, or a three-button **segmented control** for Theme, selected button in the accent color), then a short muted explanation (0.9rem) underneath. At the bottom, a small muted centered "Work in Progress". Tap targets are at least 44px; rows and explanations wrap on phones.
-- **Halloween walker** (`#walker`, `js/halloween-walker.js`; owner's idea and choices, 2026-11-03; Halloween theme only): a short decoration along the bottom, drawn in a **dark silhouette** style: figures filled `#171009` with a thin orange rim (`#FF8A1F`), a faint lantern glow (two thin amber rings and a ring of light on the ground, flat, no blur). A hooded, cloaked figure (dark face opening, two small glowing eyes) holds a lantern up in one hand and holds a rope in the other; the rope ties around the wrist of a skeleton that lies on its back on the ground and is dragged: it slides with slow bumps, its skull and legs swing loosely, small dust puffs rise behind it and a scratch line trails on the ground. The figure's feet lift and land, its cloak sways, the lantern swings and the flame flickers. **One pass per visit**, a few seconds after the page opens (when the switch was turned on in Settings: a few seconds after the player leaves the Settings page, so it is not hidden behind the page): it walks in from the left, eases to a stop in the middle (the rope goes slack, the skeleton slides a little further), the face turns back toward the skeleton for a moment, then it walks on (the skeleton lags, the rope pulls tight), now and then giving the rope a hard tug (the skeleton jerks forward), and leaves on the right. **It lives behind everything and outside the screens**, so changing menus never cuts it; it cannot be tapped and is hidden from screen readers. **When a quiz is about to start while it is still on screen**, about 2.2 s: everything stops; a hole opens in the ground (a gap in the ground line with glowing orange ends, a flat beam of light shooting up and a pool of light on the ground); the lantern flares; the figure sinks into the hole (clipped at the ground line) while sparks and dirt fly up and the lantern light goes out; the rope drags the skeleton along the ground into the hole; the hole closes; and then the quiz starts. It never returns in the same visit. With "reduce motion" it does not run. Not on the quiz screen.
-- **Menu tree** (`.tree-overlay`, `.tree-panel`, `.tree`, `.tree-step`, `.tree-here`): a panel with the dimmed page behind it (no blur: a blur is recomputed on every animation frame and made the pop-ups choppy). Wide screens (600px and up): a full-height drawer on the right, about 340px wide. Phones: a bottom sheet with rounded top corners, at most 75% of the screen height, scrolling inside if needed. Inside, the five menu steps form a vertical tree, each one level deeper (14px) than the step above, joined by a thin elbow line (level-accent line color) and marked with a dot in the level accent. A step is a button of at least 56px: a small muted caption above its bold value. The step being chosen has an accent-soft background, a ring around its dot and a small accent pill "You are here"; steps not chosen yet are muted, with a hollow dot, and disabled. The tree uses the **level accent, not green** (green stays for answers only; the owner agreed).
-- **Switch** (`.switch-row` / `.switch`): card row with a toggle in the accent color.
-- **Language toggle** (`.lang-toggle`, `.lang-thumb`, `.lang-lbl`; owner chose this design from several mock-ups, 2026-11-01): a calm **sliding pill**, 176 × 44px, fully rounded. The track is a faint level-accent tint (11% accent over the surface) with a 1px accent-tinted border; **both names are always visible**, "English" and "Türkçe", in medium weight (the same weight on both, so nothing shifts), muted on the inactive side, `--on-accent` on the active one. The pill (accent fill, 3px inside the track on every side, a soft shadow and a 1px light edge on top) glides to the chosen side in 0.3s (`cubic-bezier(.22,.9,.3,1)`, under the 350ms limit) and shrinks to 0.98 while pressed, like the other buttons. It is a `div` with `role="switch"`, **not a button**, so no hover color change exists (the owner disliked a grey hover patch in a mock-up); keyboard focus shows the same 3px accent ring as the other switches. A tap on the left or right half picks that side; Left / Right pick a side, Space / Enter switch. Under "reduce motion" the slide is off. The row wraps (name above, toggle below) if a very narrow screen needs it.
-- **Quiz header**: progress, running score, timer text (`.quiz-meta`) and a rounded timer bar (`.timer-bar`, states `.is-low`, `.is-extension`).
-- **Question card** (`#quiz-question.card`): options are full-width 56px buttons; True/False are side by side.
-- **Feedback box** (`.feedback.ok` / `.feedback.bad`): green or red tint. **Each fact is said once** (owner, 2026-11-11): a line that only repeats another is left out. Example: a correct Fill answer typed in an accepted spelling shows "Correct!", the note `Also correct: "blond".` and the points, without an "Answer: blond" line.
-- **Word bank + typed blank** (`.word-bank`, `.chip`, `.blank-input`): dashed accent-tinted bank with pill chips (display only) above the sentence; the blank is a text input inside the sentence with a light accent tint and an accent underline, fixed width (9.5em, never hints at the word's length), focus ring in the accent color. After Check it turns green (correct), red (wrong) or level-color tint (misspelled).
-- **SmartBoard Fill** (`.chip` buttons, `.blank-slot`): the bank words are tappable pills (a tap puts the word into the blank at once; the placed one is faded with a dashed border); the blank is a tappable box with the same size and accent underline as the typed blank, and tapping the word in it takes it out; it turns green or red after Check. No new animation.
-- **Partly right** (misspelled Fill answer, Matching question with 1–3 correct pairs): uses the **level color**, never green or red. Feedback box `.feedback.partial` (accent-soft background, accent heading "Almost!" / "Partly correct."), result card `st-partial` (accent left border).
-- **Matching** (`.match-columns`, `.match-item`): two columns. On phones the word column is only as wide as its longest word (words never break in the middle), the meanings get the rest of the width, and the pair number badge sits on the box's top-right corner, so long meanings don't wrap into tall, narrow boxes. From 600px: equal columns, badge inside the box on the right; selected item gets accent outline + tint; paired items share a round number badge.
-- **Modal** (`.modal-overlay`, `.modal`): card with soft shadow over a dimmed page (no blur, for smooth animation; the dim fades in over 0.2s, then the card rises). It always opens scrolled to its top; the main button is focused without scrolling the card. While it is open the page behind is `inert` (keyboard focus stays inside) and focus returns to the opener when it closes. A pop-up may have no title (the reload notice, owner's choice 2026-11-03: one sentence and one button): the title row is then hidden and the sentence names the pop-up for screen readers. **Every new pop-up must keep this behavior (owner's rule): use `openModal()`.
-- **Pronunciation button** (`.audio-btn` in `.word-line`, owner's mock-up B, 2026-11-22): a 24px round speaker button right after the word, in the Word list and the "Words in this game" pop-up; the touch area is 44px. It takes the level accent: a 22% accent tint and a thin accent outline at rest (a plain tint is nearly invisible on the cream light surface), a solid accent fill with a soft halo and the two-wave speaker while the sound plays, for exactly as long as the sound lasts. On the tinted word cards of the pop-up the resting fill is the surface color. A word with no recording keeps the button, muted and inactive, with the small muted note "No audio yet" / "Henüz ses yok" next to it. Plays even when the sound switch is off.
-- **Word list screen** (`#screen-vocab`, `.vocab-rings`, `.vocab-page`, `.vocab-ribbon`, `.vocab-sub`, `.vocab-topic`, `.vocab-tab`, `.vocab-kind`, `.vocab-separate`, `.vocab-words`; the owner's design from many mock-ups, 2026-11-17: a **spiral-bound notebook page** with folder tabs): a normal screen (back button, the page), not a pop-up, because a long list needs normal scrolling and a back button. It must never look like the main menu, so every step sits on the same **notebook page**: six round **spiral rings** (muted color, 12 × 20px) above a page card (the surface color, the normal card border and radius, 34px above and 22px at the sides inside) and a **ribbon** that hangs from the top right corner of the page (38 × 56px, the level accent with a notched bottom, the level code in medium weight; shown on the list step only). The title is "Word list" (level and topic steps) or the topic's name (question type, difficulty and list steps), the same size as every title, with room for the ribbon; under it a small muted line (0.9rem) says what to choose or, on the list, "Word list · 55 words" or, with a question type chosen, "Multiple Choice · 32 words". **Level tabs (owner's design from mock-ups, 2026-11-19; they replaced the first step, which used the main menu's level buttons and looked like the main menu):** the screen opens on the topic step of A1, and five **tabs on the page's right edge** (`.vocab-levels`, `.vocab-level-tab`, 40 × 46px, 48px when chosen, rounded on the outer side) switch the level: the chosen tab is solid in its level color with the on-accent text, the others pale with a hint of their level color, and a level with no real vocabulary quizzes **softly grayed** (no dots); the page leaves 46px at its right for them and is at least 340px high. The screen takes the chosen level's accent; the ribbon shows only on the list step; there is no menu tree here. The **topic step** is **plain rows**, 56px high, with thin dividers, the topic name on the left and the number of its words on the right in muted small text (a gray topic has the "Not finished" tag instead of a number; hover tints the row with the accent-soft color). The **list step** has **four equal folder tabs**, one for each difficulty that has words (44px high, rounded top corners; the open tab has the page color and medium text and joins the word panel, the others are accent-soft with accent text; 0.82rem, and 0.75rem under 360px so "Very Hard" never breaks; the tabs work with Left, Right, Home and End); the **word panel** under them has a thin border and rounded corners except the top left. (Until 2026-11-24 an outlined button at the end of the list, "Separate words by question type", showed four question type buttons that filtered the list; the owner removed it as not necessary.) A **word row** has 14px above and below and a thin divider: the word in medium weight, then **one line for each meaning: the type in small italics in the level accent color, a dot, the meaning in the normal text color** (so the type and the meaning never look alike; the owner chose this from mock-ups; the lines of one word start at the same left edge). **No word type is underlined, nothing is starred or labeled** (the list shows every meaning of the word, in stored order, not the one a game uses; owner, 2026-11-21). A part with no questions shows one muted line, "There are no words here yet." Everything uses the theme tokens, so it works in light and dark mode; in the Halloween theme the page card gets the 2px orange outline like the other cards. There is no new motion (the screen fades in like the others). The "Words in this game" pop-up keeps its own row look (below).
-- **"Words in this game" pop-up** (`.word-list`): a modal before every quiz (and Retry). One soft accent-tinted row per tested word: the word (medium weight), then one line per meaning it has at that level: the type (small, muted, italic) and its meaning. **For a word with more than one meaning, the meaning this quiz tests comes first and ends with a `*`** (a no-break space before it, so it never stands alone on a line); when any word shows a `*`, a small muted last line (`.word-note`, 0.85rem) says "* The meaning tested in this game." / "* Bu oyunda test edilen anlam." The old underline of the used word type was removed on 2026-11-21. One button, **Start** (primary, as before); a round **back arrow** icon button (`#modal-back`, same style as the top-bar icon buttons, a left-pointing arrow) sits left of the title and leaves to the Difficulty screen; the list scrolls inside the modal when it is long (Matching: up to 16 words).
-- **"What's new?" button and pop-up** (`js/versions.js`, `css/results.css` footer, `css/dialogs.css` "What's new?" pop-up; owner's request and mock-up, 2026-11-24; the owner said "just add it and I will look", so the sparkle icon, the folded older versions, the date format and the missing final period are Claude's defaults to review): the footer shows two link buttons side by side, **Credits** and **What's new?** / **Yenilikler neler?** (a small sparkle icon in the level accent before it), with a small dot between them; the footer wraps on a very narrow screen. The pop-up (`openModal()`, dismissible) is titled with the same text and holds one card for each version (16px corners, a 1.5px line): a dark badge with the version ("v1.0"), the green "Latest" / "En yeni" tag on the newest, the date at the right in small muted type ("24 November 2026" / "24 Kasım 2026"), the tagline in 600 weight (no final period) and the list with a small green check in a round tint before each line. Older versions are folded rows (`<details>`: a firm row with the number, the tagline, the date and a small arrow that turns when it opens). The list area scrolls inside the pop-up (max height 90% of the screen minus 190px), so the main **Close** button (a 52px pill) stays in view. Texts: `whatsNew`, `whatsNewLatest` in `I18N`; the versions are in `VERSIONS`. v1.0 tagline "The first version of Verba" / "Verba'nın ilk sürümü"; its 15 lines are in `js/versions.js` (Turkish reviewed by the owner in the chat: lowercase feature names inside a sentence, "Telaffuz düğmesi" for the pronunciation button).
-- **Locked-level pop-up and lock tags** (`js/dev-lock.js`, `css/dialogs.css` "Locked-level pop-up", `css/layout.css` `.lock-tag`; owner's mock-up, 2026-11-24): a locked level button (A2 to C1) has the soft look of an unfinished button (`.is-unfinished`, its own level colour, paler) and the pill tag "Locked" with a small lock icon in front (`.lock-tag`, 12px icon); a locked Word list level tab is pale like a grayed one (`.is-locked`). A tap opens the normal pop-up (`openModal()`, dismissible: Escape, a click outside and Back mean "Go back"): a round 48px lock icon, the text with the level's coloured tag, a small muted capital label "DEVELOPER PASSWORD", a 48px password field (a firm 1.5px line `--ctrl-line`) with a 48px firm eye button that shows or hides the text, a red message line under it (`role="alert"`; a wrong password also turns the field's line red, so colour is not the only signal), and two 52px pill buttons: **Go back** (the accent-colour main button, the one for normal players) and **Continue** (a firm button: `--ctrl-fill`, `--ctrl-line`, `--shadow-ctrl`). The keyboard focus starts in the password field and Enter presses Continue. After a right password the pop-up closes, the lock tags go and the level opens.
-- **Welcome pop-up** (`js/welcome.js`, `css/dialogs.css` "Welcome pop-up"; owner's mock-ups, 2026-11-24): the normal pop-up (`openModal()`, 20px corners) used for five pages. Top: the small muted line "Step 2 of 5" and a progress bar of five 4px parts (the reached ones in the accent color). Each page has a 1.4rem / 600 title (page 1: a small teal dot before "Verba") and fades in by 5px when the page changes (not after a tap on a control; off under "reduce motion"). Page 1: the two bubbles "Hello!" (level-teal tint) and "Merhaba!" (neutral), a small muted capital label "LANGUAGE" and the Language pill at full width (50px, the thumb with the firm shadow). Page 2: three **theme preview tiles** (a mini page in the theme's own colors, Auto half and half; the name under it; the chosen tile has a 2px accent ring and a small check badge at its top right corner; grayed out while Trick or Treat is on). Page 3: a card with the SmartBoard name and the normal switch, its help text, and a dashed **demo box**: with the switch off a blank with a blinking caret ("Type the missing word."), with it on tappable word chips ("Tap a word to put it in the blank."; the placed word turns dashed and muted; tapping it again takes it out). Page 4: four numbered lines, each with a small sample: the level codes in their level colors, the four question-type names as small outlined tags, the four difficulty names with 1 to 4 dots, and a Word list row (the word, the round sound icon, the type in italics and the meaning). Page 5: two cards with a round icon each; the first has a strip of the level codes with only the finished ones solid (`CONFIG.WELCOME_FINISHED_LEVELS`), the others at 35% strength. **Buttons are firm controls** (the owner found a pale fill and a faint border invisible at rest): a tinted fill (`--ctrl-fill`), a firmer 1.5px line (`--ctrl-line`) and a soft shadow (`--shadow-ctrl`) on the round Back arrow (52px), the theme tiles, the chips and the Language pill; **Next / Let's go** is a 52px pill in the accent color with a bold label and an arrow. Always visible, not only on hover. **No Skip, and no closing by Escape, a click outside or the browser's Back button**; the only way out is "Let's go". The pop-up remembers the page reached (README "Welcome pop-up").
-- **Results**: hero card with big score in the accent color, summary, actions; then one card per question with a colored left border (green / red / grey). Actions: **Next exercise** (primary, hidden after the very last quiz), Retry, Main menu; they wrap on phones.
+- A pop-up or the menu tree is a step, so Back closes it first. The "Time out" and "Game over" pop-ups stay: the player must choose.
+- Back during a quiz asks "Quit quiz?" (Cancel resumes the timer).
+- Forward onto a quiz that is gone stays where it is.
+- The web address never changes.
+
+### Top bar buttons
+
+The top bar (`.topbar`) is shown on every screen **except the quiz screen**, to keep the quiz focused.
+
+- **Every button is always shown** and **the bar looks the same on every screen** (owner).
+- Order: **Main menu**, (Word list pill), **History**, **menu tree**, **Settings**.
+- The Main menu button is **alone in the upper left corner**; the other buttons are right-aligned (owner).
+- The button of the page you are on is `.is-current`: a pressed look (accent outline, accent-soft tint, a small inset shadow, full strength). It does nothing, with no hover or ripple.
+- The menu tree is never current: it always opens.
+
+The four round buttons have inline SVG icons:
+
+| Button | Icon | Does |
+|---|---|---|
+| Main menu | a house, in the level accent | asks "Go to the main menu?" with No / Yes; on the level screen it is "current" and does nothing |
+| History | a clock with a back arrow, in the accent color (owner) | opens the History screen |
+| Menu tree | a minimal pine tree, in the level accent | opens the menu tree panel |
+| Settings | a gear | opens the **Settings page** |
+
+- The Settings page is a page of its own, not a pop-up: Language, Theme, Trick or Treat, Sound, Same duration, SmartBoard mode, "Work in Progress".
+- The Same duration switch also stays on the Difficulty screen, always showing the same value.
+- On the screens with no quiz path, the tree works as in the game menus and shows two steps: "Main menu" (a click goes there) and then the page you are on, marked "You are here" (Word list, Settings or History). Nobody should have to learn a different tree for each page (owner).
+- In the Halloween theme a small **ghost** (thin orange line, 30px) sits right next to the Main menu button, opposite the round buttons on the right. It is decoration only (hidden from screen readers).
+
+### Word list pill
+
+The **Word list button** (`#vocab-btn`, `.pill-btn`; owner; "Word list" / "Kelime Listesi") is a long pill in the top bar.
+
+- Style of the round buttons: 44px high, fully rounded, the same cream surface, border and soft shadow.
+- Inside: the book icon (inline SVG, 20px, accent color) and the words "Word list" in 0.9rem medium weight.
+- **Computers (600px and wider):** the first button of the right-hand group. From the left: Main menu alone at the edge; then on the right Word list, History, Menu tree, Settings.
+- **Phones:** always alone on a second row under the round buttons, at the right (`.topbar-break` starts the row). The owner chose the second row for all phones.
+- Shown on every screen that has the top bar, the Word list itself included (there it looks pressed and does nothing).
+- It is not a level color, because it does not belong to one level.
+
+### Back button and footer
+
+- **Back button:** a top-left text button on every screen except the level screen.
+- **Footer:** the Credits link and "What's new?" on every screen except the quiz screen.
+
+### About the voice pop-up
+
+"About voice" (`openVoiceCredit()`, `.voice-credit`) is a button in the Credits pop-up. It opens a second pop-up, "About the voice":
+
+- three short paragraphs;
+- a wrapping row of underlined licence links in the accent color;
+- Close. Its back arrow returns to Credits.
+
+### Dialogue question lines
+
+For dialogue questions (`questionNodes()` in `js/core.js`, `.speaker` in `css/quiz.css`), each speaker starts on a new line and the name is 600. The spoken words are 500 in a prompt, so the name stays clearly bolder.
 
 ## Open design work
 
-- Topic names for A2–C1 (still lorem placeholders).
+- Topic names for B2–C1, and B1 grammar (still lorem placeholders; A2 and B1 vocabulary are named).
 - Illustrations or icons for topics / question types (if wanted).

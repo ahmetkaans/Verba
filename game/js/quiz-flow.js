@@ -1,9 +1,10 @@
-/* js/quiz-flow.js - starting a quiz, the words pop-up, one question, answering, quitting
+/* js/quiz-flow.js - starting a quiz, the words pop-up (grammar quizzes: the grammar pop-up), one question, answering, quitting
    Provides: startQuiz, questionTargets, quizTargetWords, glossarySenses, testedSenseIndex, wordRow, openWordPreview, currentQuestion, currentRecord,
              renderQuestion, updateScoreDisplay, submitAnswer, goNext, skipQuestion, requestQuit
    Needs: CONFIG, wordAudioButton, el, fmt, englishText, noteText, hashString, mulberry32, makeLorem, state, $, playSound, t, GLOSSARY,
           quizKey, getQuestions, prepareQuiz, correctAnswerText, showScreen, getQuestionSeconds, openModal,
-          closeModal, startTimer, resumeTimer, pauseTimer, stopTimer, renderFillTap, RENDERERS, showResults, sinkWalker, saveQuizRun, newPlayId */
+          closeModal, startTimer, resumeTimer, pauseTimer, stopTimer, renderFillTap, RENDERERS, showResults, sinkWalker, saveQuizRun, newPlayId,
+          openGrammarPopup */
 'use strict';
 /* =========================================================================
  * QUIZ FLOW
@@ -38,7 +39,7 @@ function startQuiz() {
     ui: {},                                     // per-question renderer state
   };
   showScreen('quiz');
-  // The "Words in this game" pop-up comes first (also on Retry); the timer starts when it closes.
+  // The pop-up comes first (also on Retry): "Words in this game", or the grammar pop-up. The timer starts when it closes.
   $('#quiz-question').replaceChildren();
   $('#quiz-feedback').hidden = true;
   $('#quiz-next').hidden = true;
@@ -72,13 +73,14 @@ function quizTargetWords(questions) {
 // All senses of a word from GLOSSARY[level]: [{ type, meaning }]. An entry is one sense (object) or several
 // (array, one per word type). Lorem quizzes get a lorem placeholder.
 function glossarySenses(level, word) {
-  const entry = (GLOSSARY[level] || {})[word.toLowerCase()];
+  const meanings = GLOSSARY[level] || {};
+  const entry = meanings[word] || meanings[word.toLowerCase()];   // as written first: IT, Wi-Fi
   if (entry) return [].concat(entry);
   const L = makeLorem(mulberry32(hashString(`glossary|${word}`)));
   return [{ type: L.words(1)[0], meaning: L.sentence(3, 6, '') }];
 }
 
-// The meaning of a word that THIS quiz tests (owner, 2026-11-21; README "Confirmed decisions"): among the senses of the used word type, the one
+// The meaning of a word that THIS quiz tests (owner, 2026-11-21; docs/DECISIONS.md "Confirmed decisions"): among the senses of the used word type, the one
 // whose "for" tag matches the quiz key most exactly. A tag is a key prefix after "<LEVEL>|vocabulary|" ("3" = a theme, "3|tf" = its True or False
 // quizzes, "3|tf|easy" = one quiz); a sense without a tag fits every quiz. Returns the index in senses (the first sense of that type when no tag
 // matches; the check script reports such a quiz as an error). used = the word type the question names, or null.
@@ -115,6 +117,13 @@ function wordRow(word, senses, used, key) {
 }
 
 function openWordPreview(start) {
+  // The arrow leaves before the quiz begins: same place as Quit, the Difficulty screen (nothing was answered yet).
+  // The browser's Back button does the same.
+  const leave = () => { closeModal(); state.quiz = null; showScreen('difficulty'); };
+  if (state.nav.category === 'grammar') {   // grammar topics have no word list
+    openGrammarPopup(start, leave);
+    return;
+  }
   const level = state.nav.level;
   const key = quizKey(state.nav);
   let anyStar = false;
@@ -129,10 +138,8 @@ function openWordPreview(start) {
     title: t('wordsTitle'),
     body,
     buttons: [{ label: t('start'), primary: true, onClick: start }],
-    // The arrow leaves before the quiz begins: same place as Quit, the Difficulty screen (nothing was answered yet)
-    onBack: () => { closeModal(); state.quiz = null; showScreen('difficulty'); },
-    // The browser's Back button does the same as the arrow
-    onDismiss: () => { closeModal(); state.quiz = null; showScreen('difficulty'); },
+    onBack: leave,
+    onDismiss: leave,
   });
 }
 
@@ -201,7 +208,7 @@ function submitAnswer(outcome, userAnswer, points, note = null) {
   // The answer and the explanation are English content: they carry lang="en" inside the (maybe Turkish) line.
   const labelled = (key, value) => el('p', {}, [`${t(key)}: `, englishText(value)]);
   if (outcome === 'correct') {
-    // Say each fact once (README "Confirmed decisions", owner 2026-11-11): the note "Also correct: ..." already names
+    // Say each fact once (docs/DECISIONS.md "Confirmed decisions", owner 2026-11-11): the note "Also correct: ..." already names
     // the answer, so a correct answer with that note has no "Answer" line.
     if (!(note && note.key === 'alsoCorrect')) lines.push(labelled('answer', correctAnswerText(q)));
   } else {

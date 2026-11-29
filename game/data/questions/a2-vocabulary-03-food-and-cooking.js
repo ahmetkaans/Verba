@@ -1,6 +1,6 @@
 /* Questions: A2 Vocabulary, theme 3 Food and Cooking (16 quizzes: 4 types x 4 difficulties). One entry per quiz.
    Key: "level|category|topicIndex|type|difficulty" (e.g. "A2|vocabulary|3|mc|easy"). Value: an array of question
-   objects; shapes in README.md "Question types". The correct answer is stored first (options[0], bank[0]); the
+   objects; shapes in docs/QUESTION_TYPES.md, "Question types". The correct answer is stored first (options[0], bank[0]); the
    game shuffles. A key that is missing gets lorem ipsum questions.
    The part between "Object.assign(GAME_DATA.questions, " and the closing ");" must stay valid JSON: it is read by
    .gitignore/tools/check_questions.py. The file name is level, category, topic number and topic name in lower case. */
@@ -16,7 +16,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "mc", "prompt": "Mom puts a little ___ in the pan before she cooks the potatoes.", "options": ["oil", "cash", "radio", "light"], "explanation": "Oil is used for cooking. Mom puts a little in the pan."}
   ],
   "A2|vocabulary|3|mc|medium": [
-    {"type": "mc", "prompt": "Lucy eats her ice cream with a small ___.", "options": ["spoon", "computer", "cook", "knife"], "explanation": "A spoon is a small tool for eating soft food like ice cream."},
+    {"type": "mc", "prompt": "Lucy eats her ice cream with a small ___.", "options": ["spoon", "glass", "cook", "knife"], "explanation": "A spoon is a small tool for eating soft food like ice cream."},
     {"type": "mc", "prompt": "Marco holds his meat with a ___ and cuts it with a knife.", "options": ["fork", "box", "stove", "can"], "explanation": "A fork has points. It holds the meat while the knife cuts it."},
     {"type": "mc", "prompt": "Dad takes a bottle of ___ and puts a little on his potatoes.", "options": ["sauce", "beef", "dessert", "fat"], "explanation": "Sauce is something you put on food to give it more taste. It comes from a bottle."},
     {"type": "mc", "prompt": "Put a little juice from this yellow ___ in your tea.", "options": ["lemon", "corn", "bean", "fat"], "explanation": "A lemon is a yellow fruit. People put its juice in tea or water."},
@@ -162,22 +162,22 @@ Object.assign(GAME_DATA.questions, {
     ], "explanation": "Jam comes from fruit. A nut is hard, a recipe tells you how to cook, and to serve is to bring food to the table." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "bean", "right": "a small food that grows in a long green plant"},
-      {"left": "dessert", "right": "the sweet food at the end of a meal"},
+      {"left": "dessert", "right": "ice cream after dinner, for example"},
       {"left": "stove", "right": "the hot part of a kitchen machine where you cook"},
       {"left": "tip", "right": "extra money that you give to a waiter"}
     ], "explanation": "A bean grows on a plant and dessert comes last. A stove is hot, and a tip is extra money." }
   ],
   "A2|vocabulary|3|match|veryhard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "sale", "right": "a time when a store sells things for less money"},
-      {"left": "cash", "right": "money that you hold in your hand, not on a card"},
+      {"left": "sale", "right": "a week when shoes cost half the usual price"},
+      {"left": "cash", "right": "paper dollars in your pocket"},
       {"left": "fishing", "right": "catching fish at a lake, for work or fun"},
       {"left": "boil", "right": "to heat water until it is very hot and moves", "type": "verb"}
     ], "explanation": "A sale has lower prices and cash is money in your hand. Fishing is catching fish, and to boil is to heat water." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "service", "right": "the help that a waiter gives you in a restaurant"},
       {"left": "grocery", "right": "a store that sells food for the home"},
-      {"left": "farming", "right": "the work of growing food or keeping animals"},
+      {"left": "farming", "right": "what people do when they keep cows and grow rice"},
       {"left": "fat", "right": "the soft white part of meat"}
     ], "explanation": "Service is help in a restaurant and a grocery sells food. Farming is work on a farm, and fat is the white part of meat." }
   ]

@@ -4,14 +4,14 @@
              historyScore, historyTag, historyRow, appendHistoryRows, updateHistoryFooter, renderHistoryList, renderHistoryDetail,
              historyQuitRow, historyPlayAgain, updateHistoryQuitCount, refreshHistoryScreen, openHistory, closeHistory, openHistoryPlay,
              backToHistoryList, showMoreHistory, initHistory
-   Needs: CONFIG, el, fmt, englishText, questionSpan, noteText, state, $, t, ICONS, loadHistory, clearHistory, loadStats, resetStats, overallResult, overallBand,
+   Needs: typeName, CONFIG, el, fmt, englishText, questionSpan, noteText, state, $, t, ICONS, loadHistory, clearHistory, loadStats, resetStats, overallResult, overallBand,
           loadPref, savePref, currentTips, tipElement, showAllQuestions, updateViewPill, allCorrectCard, openModal, closeModal,
           showScreen, renderResultsContent, getTopics,
           quizIsReal, startQuiz */
 'use strict';
 /* =========================================================================
  * HISTORY SCREEN  (list newest first, "More" shows CONFIG.HISTORY_PAGE_SIZE rows each press; a row opens that play;
- * Back returns to the same rows at the same scroll position; README.md, "History")
+ * Back returns to the same rows at the same scroll position; docs/GAME_RESULTS.md, "History")
  * ========================================================================= */
 const HISTORY_SCREENS = ['history', 'history-detail'];
 const OVERALL_VIEW_KEY = 'lg-overall-view'; // 'all' or 'recent': the last choice of the switch in the overall result block
@@ -52,7 +52,7 @@ function historyPath(p) {
 }
 
 function historyMeta(p) {
-  return `${t(`type.${p.type}`)} · ${t(`difficulty.${p.difficulty}`)}`;
+  return `${typeName(p.type, p.category)} · ${t(`difficulty.${p.difficulty}`)}`;
 }
 
 // The counts of the results screen: Correct, Misspelled / Partly correct (only when above 0), Incorrect, Skipped, Not answered.

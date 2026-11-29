@@ -1,26 +1,26 @@
 /* Questions: A1 Vocabulary, theme 07 Clothes and Colors (16 quizzes: 4 types x 4 difficulties). One entry per quiz.
    Key: "level|category|topicIndex|type|difficulty" (e.g. "A1|vocabulary|0|mc|easy"). Value: an array of question
-   objects; shapes in README.md "Question types". The correct answer is stored first (options[0], bank[0]); the
+   objects; shapes in docs/QUESTION_TYPES.md, "Question types". The correct answer is stored first (options[0], bank[0]); the
    game shuffles. A key that is missing gets lorem ipsum questions.
    The part between "Object.assign(GAME_DATA.questions, " and the closing ");" must stay valid JSON: it is read by
-   .gitignore/tools/check_questions.ps1. The file name is level, category, topic number and topic name in lower case. */
+   .gitignore/tools/check_questions.py. The file name is level, category, topic number and topic name in lower case. */
 Object.assign(GAME_DATA.questions, {
   "A1|vocabulary|7|mc|easy": [
     { "type": "mc", "prompt": "Tom wears a ___ on his head when it is sunny.", "options": ["hat", "bed", "bus", "tree"], "explanation": "A hat is something you wear on your head. Tom wears one when it is sunny." },
     { "type": "mc", "prompt": "A traffic light says go when it is ___.", "options": ["green", "fast", "busy", "quiet"], "targetType": "adjective", "explanation": "Green is the color of the light that means go." },
-    { "type": "mc", "prompt": "The ocean is ___ on a sunny day.", "options": ["blue", "young", "quiet", "ready"], "targetType": "adjective", "explanation": "Blue is the color of the ocean on a sunny day." },
-    { "type": "mc", "prompt": "Anna has a ___ shirt and a white hat.", "options": ["red", "tall", "quiet", "dirty"], "targetType": "adjective", "explanation": "Red is a color, like blue and green. Anna's shirt is red." },
+    { "type": "mc", "prompt": "The ocean is ___ on a sunny day.", "options": ["blue", "young", "thirsty", "ready"], "targetType": "adjective", "explanation": "Blue is the color of the ocean on a sunny day." },
+    { "type": "mc", "prompt": "Anna has a ___ shirt and a white hat.", "options": ["red", "tall", "quiet", "sorry"], "targetType": "adjective", "explanation": "Red is a color, like blue and green. Anna's shirt is red." },
     { "type": "mc", "prompt": "The letters in a book are ___, and the paper is white.", "options": ["black", "fast", "busy", "young"], "targetType": "adjective", "explanation": "Black is the color of the letters in most books." },
     { "type": "mc", "prompt": "A banana is ___ when it is ready to eat.", "options": ["yellow", "tall", "fast", "dirty"], "targetType": "adjective", "explanation": "Yellow is the color of a banana when it is ready to eat." },
     { "type": "mc", "prompt": "Snow is ___.", "options": ["white", "busy", "young", "ready"], "targetType": "adjective", "explanation": "White is the color of snow." },
     { "type": "mc", "prompt": "Anna wears a ___ with a picture of a dog on it.", "options": ["shirt", "bed", "bus", "door"], "explanation": "A shirt is something you wear on your body. Anna's shirt has a dog on it." }
   ],
   "A1|vocabulary|7|mc|medium": [
-    { "type": "mc", "prompt": "Mia has a ___ hat and a green shirt.", "options": ["pink", "tall", "quiet", "ready"], "targetType": "adjective", "explanation": "Pink is the color of a pig. Mia has a pink hat." },
+    { "type": "mc", "prompt": "Mia has a ___ hat and a green shirt.", "options": ["pink", "thirsty", "quiet", "ready"], "targetType": "adjective", "explanation": "Pink is the color of a pig. Mia has a pink hat." },
     { "type": "mc", "prompt": "The sun in the evening is ___.", "options": ["orange", "tall", "ready", "dirty"], "targetType": "adjective", "explanation": "Orange is the color of the sun in the evening." },
     { "type": "mc", "prompt": "Chocolate is ___.", "options": ["brown", "tall", "fast", "young"], "targetType": "adjective", "explanation": "Brown is the color of chocolate." },
     { "type": "mc", "prompt": "Anna has a ___ bag and a yellow shirt.", "options": ["purple", "quiet", "fast", "busy"], "targetType": "adjective", "explanation": "Purple is a color between red and blue, like some flowers." },
-    { "type": "mc", "prompt": "An elephant is ___.", "options": ["gray", "quiet", "ready", "young"], "targetType": "adjective", "explanation": "Gray is the color of an elephant." },
+    { "type": "mc", "prompt": "An elephant is ___.", "options": ["gray", "green", "red", "blue"], "targetType": "adjective", "explanation": "Gray is the color of an elephant." },
     { "type": "mc", "prompt": "Mia wears a ___ and shoes to the restaurant.", "options": ["dress", "bed", "bus", "tree"], "targetType": "noun", "explanation": "A dress is something you wear on your body, with a skirt part. Mia wears one with shoes." },
     { "type": "mc", "prompt": "Tom wears ___ on his legs.", "options": ["pants", "hats", "beds", "buses"], "explanation": "Pants are clothes for your legs. Tom wears them on his legs." },
     { "type": "mc", "prompt": "Leo puts on his ___ and goes out.", "options": ["shoes", "beds", "buses", "trees"], "target": "shoe", "explanation": "A shoe is something you wear on your foot. Leo puts on his shoes before he goes out." }
@@ -62,7 +62,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "fill", "before": "Many people have", "after": "hair or black hair.", "answer": "brown", "bank": ["brown", "tired", "hungry"], "targetType": "adjective", "explanation": "Brown is a common color for hair." },
     { "type": "fill", "before": "Many flowers in the garden are red, yellow or", "after": ".", "answer": "purple", "bank": ["purple", "sad", "hungry"], "targetType": "adjective", "explanation": "Purple is a color between red and blue. Some flowers are purple." },
     { "type": "fill", "before": "A mouse is", "after": ".", "answer": "gray", "bank": ["gray", "green", "rich"], "targetType": "adjective", "explanation": "Gray is the color of many mice and of an elephant." },
-    { "type": "fill", "before": "Mom helps the baby", "after": "every morning.", "answer": "dress", "bank": ["dress", "drive", "cook"], "targetType": "verb", "explanation": "To dress is to put clothes on yourself or on another person. Mom puts clothes on the baby." },
+    { "type": "fill", "before": "A baby cannot", "after": ", so Mom puts clothes on him.", "answer": "dress", "bank": ["dress", "drive", "cook"], "targetType": "verb", "explanation": "To dress is to put clothes on yourself or on another person. Mom puts clothes on the baby." },
     { "type": "fill", "before": "My old", "after": "are too small. I need new ones for school.", "answer": "shoes", "bank": ["shoes", "desks", "doors"], "target": "shoe", "explanation": "A shoe is something you wear on your foot. The speaker needs new ones for school." }
   ],
   "A1|vocabulary|7|fill|hard": [

@@ -1,9 +1,9 @@
 /* Questions: A1 Vocabulary, theme 06 Food and Drink (16 quizzes: 4 types x 4 difficulties). One entry per quiz.
    Key: "level|category|topicIndex|type|difficulty" (e.g. "A1|vocabulary|0|mc|easy"). Value: an array of question
-   objects; shapes in README.md "Question types". The correct answer is stored first (options[0], bank[0]); the
+   objects; shapes in docs/QUESTION_TYPES.md, "Question types". The correct answer is stored first (options[0], bank[0]); the
    game shuffles. A key that is missing gets lorem ipsum questions.
    The part between "Object.assign(GAME_DATA.questions, " and the closing ");" must stay valid JSON: it is read by
-   .gitignore/tools/check_questions.ps1. The file name is level, category, topic number and topic name in lower case. */
+   .gitignore/tools/check_questions.py. The file name is level, category, topic number and topic name in lower case. */
 Object.assign(GAME_DATA.questions, {
   "A1|vocabulary|6|mc|easy": [
     { "type": "mc", "prompt": "Mom makes soup and bread for ___ today.", "options": ["lunch", "bed", "shirt", "bus"], "explanation": "Lunch is the meal between breakfast and dinner. Mom makes soup and bread for it." },
@@ -52,7 +52,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "fill", "before": "A baby drinks", "after": "from a bottle.", "answer": "milk", "bank": ["milk", "bed", "shoe"], "explanation": "Milk is a white drink from a cow. Babies drink milk." },
     { "type": "fill", "before": "Leo eats eggs and bread for", "after": "every day.", "answer": "breakfast", "bank": ["breakfast", "tree", "shirt"], "explanation": "Breakfast is the first meal of the day. Leo eats eggs and bread then." },
     { "type": "fill", "before": "Mia drinks apple", "after": "with her sandwich.", "answer": "juice", "bank": ["juice", "pen", "door"], "explanation": "Juice is a drink from fruit. Apple juice is a drink from apples." },
-    { "type": "fill", "before": "A chicken makes", "after": "for us to eat.", "answer": "eggs", "bank": ["eggs", "shoes", "hats"], "target": "egg", "explanation": "An egg is a food that comes from a chicken. A chicken makes eggs." },
+    { "type": "fill", "before": "A chicken gives us", "after": "to eat.", "answer": "eggs", "bank": ["eggs", "shoes", "hats"], "target": "egg", "explanation": "An egg is a food that comes from a chicken. A chicken gives us eggs." },
     { "type": "fill", "before": "Leo's friends bring a big", "after": "for his birthday.", "answer": "cake", "bank": ["cake", "river", "museum"], "explanation": "A cake is a food that people eat on a birthday. His friends bring a big one." }
   ],
   "A1|vocabulary|6|fill|medium": [
@@ -77,7 +77,7 @@ Object.assign(GAME_DATA.questions, {
   ],
   "A1|vocabulary|6|fill|veryhard": [
     { "type": "fill", "before": "Can I have one more", "after": "of pizza, please?", "answer": "piece", "bank": ["piece", "glass", "cup", "bottle"], "explanation": "A piece is one part of something. The speaker wants one more part of the pizza." },
-    { "type": "fill", "before": "Kate puts milk and", "after": "in her coffee.", "answer": "cream", "bank": ["cream", "rice", "meat", "pizza"], "explanation": "Cream is a white food from milk. People often put it in coffee." },
+    { "type": "fill", "before": "Kate puts sugar and", "after": "in her coffee.", "answer": "cream", "bank": ["cream", "rice", "meat", "pizza"], "explanation": "Cream is a white food from milk. People often put it in coffee." },
     { "type": "fill", "before": "Ken is good at", "after": ". His pizza is delicious.", "answer": "cooking", "bank": ["cooking", "bank", "window", "key"], "explanation": "Cooking is making food ready to eat. Ken makes very good pizza." },
     { "type": "fill", "before": "At the restaurant, Ali wants to", "after": "a pizza.", "answer": "order", "bank": ["order", "drink", "add", "wake"], "targetType": "verb", "explanation": "To order is to ask for food in a restaurant. Ali wants to ask for a pizza." },
     { "type": "fill", "before": "The meal was big. Now Ben cannot eat more because he is", "after": ".", "answer": "full", "bank": ["full", "hungry", "delicious", "dirty"], "explanation": "Full means you cannot eat any more. Ben had a big meal." },

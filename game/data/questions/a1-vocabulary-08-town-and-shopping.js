@@ -1,9 +1,9 @@
 /* Questions: A1 Vocabulary, theme 08 Town and Shopping (16 quizzes: 4 types x 4 difficulties). One entry per quiz.
    Key: "level|category|topicIndex|type|difficulty" (e.g. "A1|vocabulary|0|mc|easy"). Value: an array of question
-   objects; shapes in README.md "Question types". The correct answer is stored first (options[0], bank[0]); the
+   objects; shapes in docs/QUESTION_TYPES.md, "Question types". The correct answer is stored first (options[0], bank[0]); the
    game shuffles. A key that is missing gets lorem ipsum questions.
    The part between "Object.assign(GAME_DATA.questions, " and the closing ");" must stay valid JSON: it is read by
-   .gitignore/tools/check_questions.ps1. The file name is level, category, topic number and topic name in lower case. */
+   .gitignore/tools/check_questions.py. The file name is level, category, topic number and topic name in lower case. */
 Object.assign(GAME_DATA.questions, {
   "A1|vocabulary|8|mc|easy": [
     { "type": "mc", "prompt": "Mom buys milk, bread and apples at the ___.", "options": ["supermarket", "bed", "hat", "tree"], "explanation": "A supermarket is a very big store with food. Mom buys milk, bread and apples there." },
@@ -41,7 +41,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "mc", "prompt": "The museum is in the ___ of the city, near all the stores.", "options": ["center", "gym", "bank", "hospital"], "explanation": "The center is the busy part of a city, with many stores. The museum is there." },
     { "type": "mc", "prompt": "The store brings Mom's ___ to her house: two coats and one hat.", "options": ["order", "area", "euro", "building"], "targetType": "noun", "explanation": "An order is what you ask a store to bring you. Mom asked for two coats and one hat." },
     { "type": "mc", "prompt": "There are many children in my ___. They play on the street after school.", "options": ["neighborhood", "bank", "office", "hospital"], "explanation": "A neighborhood is a part of a town where people live near each other." },
-    { "type": "mc", "prompt": "A bag in London costs twenty ___, not dollars.", "options": ["pounds", "prices", "streets", "stores"], "target": "pound", "explanation": "People in London use pounds. A pound is the money of that country." },
+    { "type": "mc", "prompt": "A bag in London costs twenty ___, not dollars.", "options": ["pounds", "prices", "streets", "stores"], "target": "pound", "explanation": "People in London use pounds. A pound is money in England." },
     { "type": "mc", "prompt": "That building is new, and it looks very ___.", "options": ["modern", "main", "free", "slow"], "explanation": "Modern means new and not old. A new building often looks modern." },
     { "type": "mc", "prompt": "The money in Paris and Berlin is the ___.", "options": ["euro", "dollar", "price", "card"], "explanation": "The euro is the money that people use in Paris, Berlin and many other cities." }
   ],
@@ -156,7 +156,7 @@ Object.assign(GAME_DATA.questions, {
       { "left": "shopping", "right": "what you do on Saturday when you go to many stores to find a new coat" },
       { "left": "bank", "right": "a place where you can get money with your card" },
       { "left": "pool", "right": "a place at a hotel or a gym with water for swimming" },
-      { "left": "museum", "right": "paintings and old things are shown there, and children often visit it with their school" }
+      { "left": "museum", "right": "a building where you can see paintings and old things" }
     ], "explanation": "Shopping is going to many stores. You can get money at a bank and swim in a pool. A museum shows paintings and old things." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "building", "right": "the word for a house, a school or an office" },
@@ -168,10 +168,10 @@ Object.assign(GAME_DATA.questions, {
   "A1|vocabulary|8|match|hard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "customer", "right": "a person that a worker in a store helps" },
-      { "left": "cheap", "right": "not asking for much money" },
+      { "left": "cheap", "right": "not expensive" },
       { "left": "cost", "right": "the money that you give for a thing", "type": "noun" },
       { "left": "change", "right": "to make something become new or not the same", "type": "verb" }
-    ], "explanation": "A customer is helped by a worker in a store. Cheap things do not ask for much money. The cost is the money you give, and to change is to make something not the same." },
+    ], "explanation": "A worker in a store helps a customer. A cheap thing has a small price. The cost is the money you give, and to change is to make something not the same." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "price", "right": "the number you see on a thing in a store, like 5 dollars" },
       { "left": "expensive", "right": "it takes a lot of your money to get it" },
@@ -182,8 +182,8 @@ Object.assign(GAME_DATA.questions, {
       { "left": "dollar", "right": "what a person in New York pays with, and 100 cents make one" },
       { "left": "free", "right": "you can have it without giving any money" },
       { "left": "card", "right": "a small thing from your bank that you show in a store to pay" },
-      { "left": "spend", "right": "to give your money away for things that you buy" }
-    ], "explanation": "A person in New York pays with dollars. A free thing needs no money. You show a card in a store, and to spend is to give your money away for things." }
+      { "left": "spend", "right": "to use your money to buy things" }
+    ], "explanation": "A person in New York pays with dollars. A free thing needs no money. You show a card in a store, and you spend money when you buy things." }
   ],
   "A1|vocabulary|8|match|veryhard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [

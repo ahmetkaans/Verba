@@ -1,9 +1,9 @@
 /* Questions: A1 Vocabulary, theme 11 Nature and Animals (16 quizzes: 4 types x 4 difficulties). One entry per quiz.
    Key: "level|category|topicIndex|type|difficulty" (e.g. "A1|vocabulary|0|mc|easy"). Value: an array of question
-   objects; shapes in README.md "Question types". The correct answer is stored first (options[0], bank[0]); the
+   objects; shapes in docs/QUESTION_TYPES.md, "Question types". The correct answer is stored first (options[0], bank[0]); the
    game shuffles. A key that is missing gets lorem ipsum questions.
    The part between "Object.assign(GAME_DATA.questions, " and the closing ");" must stay valid JSON: it is read by
-   .gitignore/tools/check_questions.ps1. The file name is level, category, topic number and topic name in lower case. */
+   .gitignore/tools/check_questions.py. The file name is level, category, topic number and topic name in lower case. */
 Object.assign(GAME_DATA.questions, {
   "A1|vocabulary|11|mc|easy": [
     { "type": "mc", "prompt": "The ___ is above us in the day and makes the day hot.", "options": ["sun", "chair", "shoe", "bread"], "explanation": "The sun is far above us in the day. It gives us light, and it makes the day hot." },
@@ -28,7 +28,7 @@ Object.assign(GAME_DATA.questions, {
   "A1|vocabulary|11|mc|hard": [
     { "type": "mc", "prompt": "We go by boat to the small ___. There is water all around it.", "options": ["island", "river", "tree", "flower"], "explanation": "An island is land with water all around it. You can go there by boat." },
     { "type": "mc", "prompt": "Look at the bird! It is very ___ above the trees.", "options": ["high", "sunny", "natural", "new"], "explanation": "High means far up above something. The bird is far above the trees." },
-    { "type": "mc", "prompt": "Many fish live in the ___. It is bigger than any river.", "options": ["ocean", "beach", "farm", "tree"], "explanation": "The ocean is a very big water between countries. Many fish live in it." },
+    { "type": "mc", "prompt": "Many fish live in the ___. It is bigger than any river.", "options": ["ocean", "beach", "farm", "tree"], "explanation": "The ocean is very big. It is the water between countries. Many fish live in it." },
     { "type": "mc", "prompt": "The water in the ___ goes past our town to the ocean.", "options": ["river", "island", "beach", "farm"], "explanation": "A river is water that goes across the land in a long line, often to the ocean." },
     { "type": "mc", "prompt": "The soup is not hot and not cold. It is ___.", "options": ["warm", "sunny", "high", "natural"], "explanation": "Warm means not cold and not hot." },
     { "type": "mc", "prompt": "Maria listens to the ___ on the radio to know about the rain.", "options": ["weather", "ocean", "flower", "star"], "explanation": "The weather is the sun, the rain, the snow and the wind of the day. The radio tells us about it." },
@@ -68,7 +68,7 @@ Object.assign(GAME_DATA.questions, {
   "A1|vocabulary|11|fill|hard": [
     { "type": "fill", "before": "People live on that small", "after": "in the ocean. They go to town by boat.", "answer": "island", "bank": ["island", "river", "beach", "farm"], "explanation": "An island is land with water all around it. People go there by boat." },
     { "type": "fill", "before": "Put some", "after": "in your drink, and it will be very cold.", "answer": "ice", "bank": ["ice", "fire", "bread", "music"], "explanation": "Ice is very, very cold water that is hard. It keeps a drink cold." },
-    { "type": "fill", "before": "Big boats go from Europe to America across the", "after": ".", "answer": "ocean", "bank": ["ocean", "river", "island", "mountain"], "explanation": "The ocean is a very big water between countries. Big boats go across it." },
+    { "type": "fill", "before": "Big boats go from Europe to America across the", "after": ".", "answer": "ocean", "bank": ["ocean", "river", "island", "mountain"], "explanation": "The ocean is very big. It is the water between countries. Big boats go across it." },
     { "type": "fill", "before": "Today is a", "after": "day. There is no rain, and we see the sun.", "answer": "sunny", "bank": ["sunny", "high", "natural", "quick"], "explanation": "A sunny day is a day with a lot of sun." },
     { "type": "fill", "before": "The water in the pool is not cold. It is", "after": ", and we can swim.", "answer": "warm", "bank": ["warm", "dangerous", "quick", "high"], "explanation": "Warm means not cold and not hot. Warm water is nice for swimming." },
     { "type": "fill", "before": "The", "after": "today is sunny and warm, so let's go out.", "answer": "weather", "bank": ["weather", "flower", "umbrella", "star"], "explanation": "The weather is the sun, the rain, the snow and the wind of the day." },
@@ -157,14 +157,14 @@ Object.assign(GAME_DATA.questions, {
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "ice", "right": "what water becomes when it is very, very cold" },
       { "left": "high", "right": "far up, like a bird above the trees" },
-      { "left": "ocean", "right": "a very big water between countries, bigger than a river" },
+      { "left": "ocean", "right": "boats go on it from Europe to America" },
       { "left": "sunny", "right": "a day with a lot of sun and no rain" }
     ], "explanation": "Water becomes ice when it is very cold. A bird above the trees is high. The ocean is very big, and a sunny day has a lot of sun." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "river", "right": "water that goes across the land in a long line" },
-      { "left": "warm", "right": "not cold and not hot" },
+      { "left": "warm", "right": "how your bed is on a cold night" },
       { "left": "umbrella", "right": "you open it over your head when it rains" },
-      { "left": "star", "right": "a small light that you see at night, far above us" }
+      { "left": "star", "right": "at night, you can see thousands of these far above you" }
     ], "explanation": "A river goes across the land. Warm is not cold and not hot. You open an umbrella over your head when it rains, and you see a star at night." }
   ],
   "A1|vocabulary|11|match|veryhard": [
@@ -175,9 +175,9 @@ Object.assign(GAME_DATA.questions, {
       { "left": "space", "right": "the place with the sun and the stars, very far from us" }
     ], "explanation": "Trees and rivers are natural. A young tree grows bigger. A flower with no water dies, and the stars are in space." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      { "left": "dangerous", "right": "when something very bad can happen to you" },
+      { "left": "dangerous", "right": "like a hungry lion or a fire in your house" },
       { "left": "plant", "right": "a green living thing that needs water, like a small tree" },
-      { "left": "land", "right": "the part of the world that is not water" },
+      { "left": "land", "right": "a boat comes to it after many days on the water" },
       { "left": "light", "right": "what comes from the sun and lets you see in the day", "type": "noun" }
     ], "explanation": "Dangerous means something very bad can happen to you. A plant needs water. Land is not water, and light lets you see." }
   ]

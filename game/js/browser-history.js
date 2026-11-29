@@ -5,7 +5,7 @@
           renderResultsContent */
 'use strict';
 /* =========================================================================
- * BROWSER HISTORY  (README.md, Roadmap item 15; the owner's answers, 2026-11-21)
+ * BROWSER HISTORY  (docs/ROADMAP.md, Roadmap item 15; the owner's answers, 2026-11-21)
  * The game is one page, so the browser's Back button used to leave it. Now each view is a step in the browser's history, added with
  * history.pushState and the SAME web address (no # in it). A view is a screen, plus an open pop-up or the menu tree (an "overlay").
  *   - showScreen() ends with bhNavigate(): a new screen adds a step, EXCEPT that going to the screen of the PREVIOUS step is a

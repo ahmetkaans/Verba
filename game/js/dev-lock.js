@@ -3,7 +3,7 @@
    Needs: CONFIG, ICONS, el, t, openModal, closeModal, renderMenus */
 'use strict';
 /* =========================================================================
- * DEV LOCK  (owner's request and mock-up, 2026-11-24; README "Locked levels")
+ * DEV LOCK  (owner's request and mock-up, 2026-11-24; `docs/DECISIONS.md`, "Locked levels")
  * The levels in CONFIG.LOCKED_LEVELS (A2, B1, B2, C1) are not ready for players. A level button, a Word list level tab and "Next exercise"
  * that leads into one of them open the "Not ready yet" pop-up instead: "Go back" (the main button) or the developer password.
  * A right password unlocks every locked level until the tab is closed (sessionStorage "lg-dev"; if the browser can't save, a variable in memory).

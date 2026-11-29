@@ -1,6 +1,6 @@
 /* js/menu-buttons.js - the topic, level, category and type buttons (with the gray "not finished" ones); menu start-up
-   Provides: renderTopicButtons, renderCategoryButtons, renderLevelGroups, renderMenus, initMenus
-   Needs: CONFIG, el, loadPref, state, $, t, getTopics, ICONS, hasRealQuizzes, showScreen, renderButtons,
+   Provides: renderTopicButtons, renderCategoryButtons, renderTypeButtons, renderLevelGroups, renderMenus, initMenus
+   Needs: typeName, CONFIG, el, loadPref, state, $, t, getTopics, ICONS, hasRealQuizzes, showScreen, renderButtons,
           setSameDuration, goHome, openNextExercise, openCredits, setSmartBoard, openSettings, startQuiz, goNext,
           requestQuit, isLevelLocked, isPartLocked */
 'use strict';
@@ -36,6 +36,14 @@ function renderCategoryButtons() {
   });
 }
 
+// The question type names depend on the category (grammar): built each time the type screen is shown (showScreen) and when the language changes.
+function renderTypeButtons() {
+  renderButtons($('#type-buttons'), CONFIG.TYPES.map((x) => ({ ...x, label: typeName(x.id, state.nav.category) })), (item) => {
+    state.nav.type = item.id;
+    showScreen('difficulty');
+  });
+}
+
 // The level buttons in their three groups (A, B, C), put into container; onPick(item) runs when a level is chosen (item.id = the level).
 // Used by the main menu and by the Vocabulary screen (js/vocab-list.js).
 function renderLevelGroups(container, onPick) {
@@ -58,10 +66,7 @@ function renderMenus() {
     showScreen('category');
   });
   renderCategoryButtons();
-  renderButtons($('#type-buttons'), CONFIG.TYPES.map((x) => ({ ...x, label: t(`type.${x.id}`) })), (item) => {
-    state.nav.type = item.id;
-    showScreen('difficulty');
-  });
+  renderTypeButtons();
 }
 
 function initMenus() {

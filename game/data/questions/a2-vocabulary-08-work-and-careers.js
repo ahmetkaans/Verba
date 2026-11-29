@@ -1,6 +1,6 @@
 /* Questions: A2 Vocabulary, theme 8 Work and Careers (16 quizzes: 4 types x 4 difficulties). One entry per quiz.
    Key: "level|category|topicIndex|type|difficulty" (e.g. "A2|vocabulary|8|mc|easy"). Value: an array of question
-   objects; shapes in README.md "Question types". The correct answer is stored first (options[0], bank[0]); the
+   objects; shapes in docs/QUESTION_TYPES.md, "Question types". The correct answer is stored first (options[0], bank[0]); the
    game shuffles. A key that is missing gets lorem ipsum questions.
    The part between "Object.assign(GAME_DATA.questions, " and the closing ");" must stay valid JSON: it is read by
    .gitignore/tools/check_questions.py. The file name is level, category, topic number and topic name in lower case. */
@@ -40,7 +40,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "mc", "prompt": "All workers must ___ the important meeting on Monday morning at nine.", "options": ["attend", "achieve", "apply", "earn"], "targetType": "verb", "explanation": "To attend a meeting is to go to it. Workers must be in the room at nine."},
     {"type": "mc", "prompt": "The new restaurant will ___ ten people: cooks, waiters and drivers.", "options": ["employ", "succeed", "earn", "apply"], "targetType": "verb", "explanation": "To employ people is to pay them to work for you. A new restaurant employs cooks and waiters."},
     {"type": "mc", "prompt": "Money is an important ___ when you choose a job, but not the only one.", "options": ["factor", "role", "process", "purpose"], "explanation": "A factor is one of the things that help you to decide something, such as money when you choose a job."},
-    {"type": "mc", "prompt": "The best ___ of this job is that I can work at home two days.", "options": ["feature", "target", "task", "strategy"], "targetType": "noun", "explanation": "A feature is a special or important part of something. Working at home is a good feature of a job."},
+    {"type": "mc", "prompt": "The best ___ of this job is that I can work at home two days a week.", "options": ["feature", "target", "task", "strategy"], "targetType": "noun", "explanation": "A feature is a special or important part of something. Working at home is a good feature of a job."},
     {"type": "mc", "prompt": "A driving ___ sat next to me and said, \"Slow down at the corner.\"", "options": ["instructor", "pilot", "journalist", "chef"], "explanation": "An instructor teaches you a skill, such as driving or swimming."},
     {"type": "mc", "prompt": "A big machine uses the wind to make electric ___ for the lights of the village.", "options": ["power", "training", "material", "strategy"], "targetType": "noun", "explanation": "Power here means the energy, such as electricity, that makes things work."},
     {"type": "mc", "prompt": "First you cut the wood, then you paint it. It is a simple ___.", "options": ["process", "tool", "feature", "purpose"], "targetType": "noun", "explanation": "A process is a number of steps that you follow to make or do something."}
@@ -167,42 +167,42 @@ Object.assign(GAME_DATA.questions, {
   ],
   "A2|vocabulary|8|match|hard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "businessman", "right": "a man whose work is business, for example buying and selling things"},
-      {"left": "conference", "right": "a big meeting where many people talk about one subject"},
-      {"left": "employer", "right": "a person or a company that pays people to work for them"},
-      {"left": "training", "right": "lessons that teach you how to do a job well"}
+      {"left": "businessman", "right": "a man who owns two stores and sells cars, for example"},
+      {"left": "conference", "right": "hundreds of doctors meet there for three days and listen to talks"},
+      {"left": "employer", "right": "the company that gives you a job and money"},
+      {"left": "training", "right": "a new worker gets this in the first week"}
     ], "explanation": "Businessman means a man whose work is business, for example buying and selling things; conference means a big meeting where many people talk about one subject. Employer means a person or a company that pays people to work for them; training means lessons that teach you how to do a job well." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "equipment", "right": "the machines and tools that you need for a job or a sport"},
-      {"left": "expert", "right": "a person who knows a lot about one subject", "type": "noun"},
-      {"left": "industry", "right": "the companies that make or sell one kind of thing, such as cars"},
-      {"left": "opportunity", "right": "a chance to do something good, such as a new job"}
+      {"left": "equipment", "right": "computers in an office or balls and shoes for a team"},
+      {"left": "expert", "right": "someone you ask because they know almost everything about it", "type": "noun"},
+      {"left": "industry", "right": "the companies that make cars, for example"},
+      {"left": "opportunity", "right": "you get this when a company asks you to try a better job"}
     ], "explanation": "Equipment means the machines and tools that you need for a job or a sport; expert means a person who knows a lot about one subject. Industry means the companies that make or sell one kind of thing, such as cars; opportunity means a chance to do something good, such as a new job." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "experience", "right": "what you learn from doing a job for some time"},
-      {"left": "journalist", "right": "a person who writes news stories for a newspaper or a website"},
-      {"left": "material", "right": "what you use to make something, such as wood, stone or paper"},
-      {"left": "organization", "right": "a big group of people who work together, such as a company or a school"}
+      {"left": "experience", "right": "a nurse with twenty years in a hospital has a lot of this"},
+      {"left": "journalist", "right": "this person asks questions and then writes the news"},
+      {"left": "material", "right": "wood for a chair or glass for a window"},
+      {"left": "organization", "right": "a large club with many members and a leader, for example"}
     ], "explanation": "Experience means what you learn from doing a job for some time; journalist means a person who writes news stories for a newspaper or a website. Material means what you use to make something, such as wood, stone or paper; organization means a big group of people who work together, such as a company or a school." }
   ],
   "A2|vocabulary|8|match|veryhard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "achieve", "right": "to do or get something good after trying hard", "type": "verb"},
-      {"left": "factor", "right": "one of the things that help you to decide something"},
-      {"left": "reception", "right": "the place in a hotel or an office where visitors say who they are and ask for help"},
-      {"left": "role", "right": "the job or the part that a person has in a team or a company"}
+      {"left": "achieve", "right": "to win the prize that you worked for the whole year", "type": "verb"},
+      {"left": "factor", "right": "price is one when you choose a new phone"},
+      {"left": "reception", "right": "you go there first at a hotel to get your key"},
+      {"left": "role", "right": "in our team, mine is to answer the phone"}
     ], "explanation": "Achieve means to do or get something good after trying hard; factor means one of the things that help you to decide something. Reception means the place in a hotel or an office where visitors say who they are and ask for help; role means the job or the part that a person has in a team or a company." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "employ", "right": "to pay a person to work for you", "type": "verb"},
-      {"left": "power", "right": "the energy, such as electricity, that makes machines work"},
-      {"left": "strategy", "right": "a plan to get something that you want"},
-      {"left": "target", "right": "a number or an amount that you want to reach"}
+      {"left": "employ", "right": "what a company does when it gives people jobs", "type": "verb"},
+      {"left": "power", "right": "without it, lights and machines do not work"},
+      {"left": "strategy", "right": "a team thinks about this before a big game, to win"},
+      {"left": "target", "right": "\"We want to sell 500 cars this year,\" for example"}
     ], "explanation": "Employ means to pay a person to work for you; power means the energy, such as electricity, that makes machines work. Strategy means a plan to get something that you want; target means a number or an amount that you want to reach." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "process", "right": "a number of steps that you follow to make or do something"},
-      {"left": "purpose", "right": "the reason why you do something"},
-      {"left": "succeed", "right": "to do what you tried to do", "type": "verb"},
-      {"left": "professional", "right": "doing a job for money, and not just for fun", "type": "adjective"}
+      {"left": "process", "right": "washing, cutting and then cooking, one after the other"},
+      {"left": "purpose", "right": "the answer to \"Why do we do this?\""},
+      {"left": "succeed", "right": "to pass an exam that you studied hard for", "type": "verb"},
+      {"left": "professional", "right": "like a player who gets money to play soccer", "type": "adjective"}
     ], "explanation": "Process means a number of steps that you follow to make or do something; purpose means the reason why you do something. Succeed means to do what you tried to do; professional means doing a job for money, and not just for fun." }
   ]
 });

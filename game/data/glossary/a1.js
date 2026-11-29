@@ -1,8 +1,8 @@
 /* Glossary for the "Words in this game" pop-up and the Word list: the meanings of every tested word, written once per level.
    A word type may have SEVERAL meanings (2026-11-21), each with "for": [quiz-key prefixes after "A1|vocabulary|"]; the pop-up shows the
-   meaning of the quiz first, with a *, and the Word list shows every meaning (README "Confirmed decisions"). Shape: { "A1": { "banana": [ { "type": "noun", "meaning": "a long yellow fruit" } ] } }.
+   meaning of the quiz first, with a *, and the Word list shows every meaning (docs/DECISIONS.md, "Confirmed decisions"). Shape: { "A1": { "banana": [ { "type": "noun", "meaning": "a long yellow fruit" } ] } }.
    Keys are lower case. The part between "Object.assign(GAME_DATA.glossary, " and the closing ");" must stay valid
-   JSON: it is read by .gitignore/tools/check_questions.ps1. One file per level. */
+   JSON: it is read by .gitignore/tools/check_questions.py. One file per level. */
 Object.assign(GAME_DATA.glossary, {
   "A1": {
     "hello": [
@@ -38,9 +38,9 @@ Object.assign(GAME_DATA.glossary, {
       { "type": "verb", "meaning": "to be nice to someone who comes to your home or a new place" },
       { "type": "adjective", "meaning": "people are happy to see you or have you with them" }
     ],
-    "hungry": { "type": "adjective", "meaning": "you want to eat" },
-    "thirsty": { "type": "adjective", "meaning": "you want to drink" },
-    "tired": { "type": "adjective", "meaning": "you want to sleep or sit down" },
+    "hungry": { "type": "adjective", "meaning": "needing food" },
+    "thirsty": { "type": "adjective", "meaning": "needing a drink" },
+    "tired": { "type": "adjective", "meaning": "needing to sleep or sit down" },
     "sad": { "type": "adjective", "meaning": "not happy" },
     "angry": { "type": "adjective", "meaning": "not happy with someone because of something bad they did" },
     "afraid": { "type": "adjective", "meaning": "you think something bad can happen to you" },
@@ -78,7 +78,7 @@ Object.assign(GAME_DATA.glossary, {
       { "type": "adverb", "meaning": "before anyone or anything else" }
     ],
     "second": [
-      { "type": "number", "meaning": "the one in place number 2, like 2nd" },
+      { "type": "number", "meaning": "coming right after the first" },
       { "type": "determiner", "meaning": "that comes after the first one" },
       { "type": "noun", "meaning": "a very short time: 60 of them make a minute" }
     ],
@@ -86,9 +86,9 @@ Object.assign(GAME_DATA.glossary, {
     "fourth": { "type": "number", "meaning": "the one in place number 4, like 4th" },
     "number": { "type": "noun", "meaning": "something like 7 or 15 that tells how many" },
     "half": [
-      { "type": "noun", "meaning": "one of two parts that look the same" },
-      { "type": "determiner", "meaning": "one of two parts that look the same, said before a word like class or cake" },
-      { "type": "pronoun", "meaning": "one of two parts that look the same, said without a word after it" }
+      { "type": "noun", "meaning": "one of two parts that are the same" },
+      { "type": "determiner", "meaning": "one of two parts that are the same, said before a word like class or cake" },
+      { "type": "pronoun", "meaning": "one of two parts that are the same, said without a word after it" }
     ],
     "pair": { "type": "noun", "meaning": "two things that go together, like two shoes" },
     "mile": { "type": "noun", "meaning": "a long way, much longer than a meter" },
@@ -111,7 +111,7 @@ Object.assign(GAME_DATA.glossary, {
     "nine": { "type": "number", "meaning": "the number 9" },
     "ten": { "type": "number", "meaning": "the number 10" },
     "fifth": { "type": "number", "meaning": "the one in place number 5, like 5th" },
-    "quarter": { "type": "noun", "meaning": "one of four parts that look the same" },
+    "quarter": { "type": "noun", "meaning": "one of four parts that are the same" },
     "meter": { "type": "noun", "meaning": "a way to say how long or tall something is; a door is about 2 of them tall" },
     "seventeen": { "type": "number", "meaning": "the number 17" },
     "nineteen": { "type": "number", "meaning": "the number 19" },
@@ -166,7 +166,7 @@ Object.assign(GAME_DATA.glossary, {
       { "type": "noun", "meaning": "a message you send and read on a computer" },
       { "type": "verb", "meaning": "to send a message on a computer" }
     ],
-    "strong": { "type": "adjective", "meaning": "a person who can move big, hard things" },
+    "strong": { "type": "adjective", "meaning": "good at moving big things" },
     "daughter": { "type": "noun", "meaning": "a girl or woman who is someone's child" },
     "husband": { "type": "noun", "meaning": "the man a woman is married to" },
     "dad": { "type": "noun", "meaning": "what you call your father when you talk to him" },
@@ -182,7 +182,7 @@ Object.assign(GAME_DATA.glossary, {
     "teenager": { "type": "noun", "meaning": "a young person between 13 and 19 years old" },
     "blond": { "type": "adjective", "meaning": "light yellow, like the hair of some people" },
     "form": [
-      { "type": "noun", "meaning": "a paper with questions that you fill in with your name and other facts" },
+      { "type": "noun", "meaning": "a piece of paper with questions that you fill out with your name and other facts" },
       { "type": "verb", "meaning": "to make a line or a group" }
     ],
     "wife": { "type": "noun", "meaning": "the woman a man is married to" },
@@ -197,7 +197,7 @@ Object.assign(GAME_DATA.glossary, {
     "desk": { "type": "noun", "meaning": "a table where you sit to read and write" },
     "pen": { "type": "noun", "meaning": "something you write with; it is often blue or black" },
     "pencil": { "type": "noun", "meaning": "something you write or draw with" },
-    "page": { "type": "noun", "meaning": "one of the many papers in a book, with words on it" },
+    "page": { "type": "noun", "meaning": "one part of a book, with words on it" },
     "word": { "type": "noun", "meaning": "a group of letters that has a meaning" },
     "lesson": { "type": "noun", "meaning": "a time when students learn something with a teacher" },
     "homework": { "type": "noun", "meaning": "work from school that you do at home" },
@@ -318,7 +318,7 @@ Object.assign(GAME_DATA.glossary, {
     "later": { "type": "adverb", "meaning": "after now, at a time that is not now" },
     "end": [
       { "type": "noun", "meaning": "the last part, where something stops" },
-      { "type": "verb", "meaning": "to stop, or to come to the last part" }
+      { "type": "verb", "meaning": "to stop or finish" }
     ],
     "begin": { "type": "verb", "meaning": "to start" },
     "beginning": { "type": "noun", "meaning": "the first part of something" },
@@ -367,12 +367,12 @@ Object.assign(GAME_DATA.glossary, {
     "lie": { "type": "verb", "meaning": "to put your body down on a bed or on the floor" },
     "light": [
       { "type": "noun", "meaning": "what lets you see, from the sun or from a thing in a room" },
-      { "type": "adjective", "meaning": "not dark" }
+      { "type": "adjective", "meaning": "not dark, or close to white" }
     ],
     "lunch": { "type": "noun", "meaning": "the meal between breakfast and dinner" },
     "move": { "type": "verb", "meaning": "to go or to take something to another place or home" },
     "quiet": { "type": "adjective", "meaning": "with very little sound" },
-    "ready": { "type": "adjective", "meaning": "when you have everything you need and can start" },
+    "ready": { "type": "adjective", "meaning": "having everything you need to start" },
     "relax": { "type": "verb", "meaning": "to feel good and not work" },
     "room": { "type": "noun", "meaning": "a space in a house or a building, with walls and a door" },
     "routine": { "type": "noun", "meaning": "the things you do every day at the same time" },
@@ -412,7 +412,7 @@ Object.assign(GAME_DATA.glossary, {
     "fish": { "type": "noun", "meaning": "an animal that lives in water, or its meat as food" },
     "food": { "type": "noun", "meaning": "what people and animals eat" },
     "fruit": { "type": "noun", "meaning": "food that grows on plants and trees, like an apple" },
-    "full": { "type": "adjective", "meaning": "when you cannot eat or drink any more" },
+    "full": { "type": "adjective", "meaning": "not wanting to eat or drink any more" },
     "glass": { "type": "noun", "meaning": "something you drink water from" },
     "healthy": { "type": "adjective", "meaning": "good for your body, or not sick" },
     "ice cream": { "type": "noun", "meaning": "a cold food that people eat on a hot day" },
@@ -614,7 +614,7 @@ Object.assign(GAME_DATA.glossary, {
     "football": { "type": "noun", "meaning": "a sport with two teams and a ball" },
     "fun": { "type": "noun", "meaning": "a good time; when you laugh and enjoy things" },
     "game": { "type": "noun", "meaning": "something that you play, with rules, like cards or basketball" },
-    "guitar": { "type": "noun", "meaning": "a music thing that people play in a band" },
+    "guitar": { "type": "noun", "meaning": "a thing that you play with your hands to make music in a band" },
     "hobby": { "type": "noun", "meaning": "something that you like to do in your free time" },
     "interest": [
       { "type": "noun", "meaning": "when you want to learn or do more of something" },
@@ -625,7 +625,7 @@ Object.assign(GAME_DATA.glossary, {
       { "type": "verb", "meaning": "to not win a game", "for": ["9|mc|medium", "9|match|medium"] },
       { "type": "verb", "meaning": "to not know where something is", "for": ["9|fill|medium"] }
     ],
-    "magazine": { "type": "noun", "meaning": "a book with pictures and stories that comes out every week or month" },
+    "magazine": { "type": "noun", "meaning": "something with pictures and stories that comes out every week or month" },
     "match": [
       { "type": "noun", "meaning": "a game between two teams or two players" },
       { "type": "verb", "meaning": "to look good with something else, like two colors", "for": ["9"] },
@@ -640,8 +640,8 @@ Object.assign(GAME_DATA.glossary, {
     "painting": { "type": "noun", "meaning": "a picture that a person makes with colors" },
     "party": { "type": "noun", "meaning": "a time with food, music and friends" },
     "photo": { "type": "noun", "meaning": "a picture that you take with a camera" },
-    "photograph": { "type": "noun", "meaning": "a picture that a camera makes, often kept for many years" },
-    "piano": { "type": "noun", "meaning": "a big music thing with black and white keys, played with the hands" },
+    "photograph": { "type": "noun", "meaning": "a picture that you take with a camera" },
+    "piano": { "type": "noun", "meaning": "a big thing with black and white keys that you play to make music" },
     "picture": { "type": "noun", "meaning": "something that you look at, like a drawing or a photo" },
     "player": { "type": "noun", "meaning": "a person who plays a game or a sport" },
     "point": { "type": "noun", "meaning": "what a team or a player gets when they do well in a game" },
@@ -662,15 +662,15 @@ Object.assign(GAME_DATA.glossary, {
       { "type": "noun", "meaning": "something that you hear" },
       { "type": "verb", "meaning": "to be nice or bad when you hear it" }
     ],
-    "sport": { "type": "noun", "meaning": "a game like tennis, that people play to be strong" },
+    "sport": { "type": "noun", "meaning": "a game like tennis or football, where you use your body" },
     "story": { "type": "noun", "meaning": "words that tell about people and what happens to them" },
     "swim": { "type": "verb", "meaning": "to move in water with your arms and legs" },
     "swimming": { "type": "noun", "meaning": "moving in water with your arms and legs, as a sport" },
     "team": { "type": "noun", "meaning": "a group of people who play a game together" },
     "tennis": { "type": "noun", "meaning": "a sport with a small ball and two or four players" },
-    "terrible": { "type": "adjective", "meaning": "so bad that you do not like it at all" },
+    "terrible": { "type": "adjective", "meaning": "very, very bad" },
     "win": { "type": "verb", "meaning": "to be the best in a game" },
-    "wonderful": { "type": "adjective", "meaning": "so nice that you are very happy about it" },
+    "wonderful": { "type": "adjective", "meaning": "very good, and it makes you happy" },
     "advice": { "type": "noun", "meaning": "a good idea that a person tells you to help you" },
     "arm": { "type": "noun", "meaning": "the long part of your body that has your hand at the end" },
     "back": [
@@ -699,7 +699,7 @@ Object.assign(GAME_DATA.glossary, {
     "bird": { "type": "noun", "meaning": "an animal with two legs, and most of them can fly" },
     "cat": { "type": "noun", "meaning": "a small animal with four legs that many people have at home" },
     "cow": { "type": "noun", "meaning": "a big farm animal that gives us milk" },
-    "dangerous": { "type": "adjective", "meaning": "when something very bad can happen to you" },
+    "dangerous": { "type": "adjective", "meaning": "that can make very bad things happen to you" },
     "die": { "type": "verb", "meaning": "to stop living" },
     "dog": { "type": "noun", "meaning": "an animal that many people have at home and walk with" },
     "elephant": { "type": "noun", "meaning": "a very big gray animal with a very long nose" },
@@ -720,19 +720,19 @@ Object.assign(GAME_DATA.glossary, {
       { "type": "noun", "meaning": "a small thing that you move with your hand to use a computer", "for": ["13"] }
     ],
     "natural": { "type": "adjective", "meaning": "like a tree or a river, and not from people" },
-    "ocean": { "type": "noun", "meaning": "a very big water between countries" },
+    "ocean": { "type": "noun", "meaning": "all the water between countries" },
     "pig": { "type": "noun", "meaning": "a pink farm animal with a small nose" },
     "plant": { "type": "noun", "meaning": "a living thing, like a flower or a tree, that needs water" },
     "rain": [
       { "type": "noun", "meaning": "water that comes down from above" },
-      { "type": "verb", "meaning": "when water comes down from above" }
+      { "type": "verb", "meaning": "to come down as water" }
     ],
     "river": { "type": "noun", "meaning": "water that goes across the land in a long line" },
     "sheep": { "type": "noun", "meaning": "a farm animal with a lot of white hair, which people use for warm clothes" },
     "snake": { "type": "noun", "meaning": "a long animal with no legs" },
     "snow": [
-      { "type": "noun", "meaning": "white and cold; it comes down in winter" },
-      { "type": "verb", "meaning": "when white, cold things come down in winter" }
+      { "type": "noun", "meaning": "small, white, cold pieces that come down in winter" },
+      { "type": "verb", "meaning": "to come down as small, white, cold pieces" }
     ],
     "space": { "type": "noun", "meaning": "the very big place with the sun and the stars in it" },
     "star": { "type": "noun", "meaning": "a small light that you see at night, far above us" },
@@ -768,7 +768,7 @@ Object.assign(GAME_DATA.glossary, {
     "left": [
       { "type": "adjective", "meaning": "the opposite of right" },
       { "type": "adverb", "meaning": "to the hand that most people do not write with" },
-      { "type": "noun", "meaning": "the place where that hand is" }
+      { "type": "noun", "meaning": "the side of the hand that most people do not write with" }
     ],
     "map": { "type": "noun", "meaning": "a drawing of streets, cities or countries" },
     "north": [
@@ -793,7 +793,7 @@ Object.assign(GAME_DATA.glossary, {
       { "type": "adjective", "meaning": "the opposite of left", "for": ["12"] },
       { "type": "adjective", "meaning": "good because it has no mistakes", "for": ["14"] },
       { "type": "adverb", "meaning": "to the hand that most people write with" },
-      { "type": "noun", "meaning": "the place where that hand is" }
+      { "type": "noun", "meaning": "the side of the hand that most people write with" }
     ],
     "slow": { "type": "adjective", "meaning": "not fast" },
     "south": [
@@ -803,7 +803,7 @@ Object.assign(GAME_DATA.glossary, {
     ],
     "stay": { "type": "verb", "meaning": "to sleep or live in a place for some time, for example in a hotel" },
     "taxi": { "type": "noun", "meaning": "a car with a driver that you pay for a trip" },
-    "ticket": { "type": "noun", "meaning": "a small paper that you buy to get on a bus, a train or a plane" },
+    "ticket": { "type": "noun", "meaning": "a small piece of paper that you buy to get on a bus, a train or a plane" },
     "tourist": { "type": "noun", "meaning": "a person who visits a place on vacation" },
     "traffic": { "type": "noun", "meaning": "all the cars and buses on a road" },
     "train": { "type": "noun", "meaning": "a long thing that carries many people from town to town" },
@@ -850,7 +850,7 @@ Object.assign(GAME_DATA.glossary, {
     "machine": { "type": "noun", "meaning": "a thing that does work for you" },
     "meeting": { "type": "noun", "meaning": "a time when people come together to talk" },
     "message": { "type": "noun", "meaning": "words that you send to a person" },
-    "model": { "type": "noun", "meaning": "a type of a thing that a company makes, like a phone or a car" },
+    "model": { "type": "noun", "meaning": "a type of thing that a company makes, like a phone or a car" },
     "news": { "type": "noun", "meaning": "what is happening in the world, on TV or in a newspaper" },
     "newspaper": { "type": "noun", "meaning": "a big paper with the news that comes out every day" },
     "online": [
@@ -863,17 +863,17 @@ Object.assign(GAME_DATA.glossary, {
     ],
     "program": { "type": "noun", "meaning": "a thing that you use on a computer" },
     "radio": { "type": "noun", "meaning": "a thing that you listen to music and the news on" },
-    "reader": { "type": "noun", "meaning": "a person who reads" },
+    "reader": { "type": "noun", "meaning": "a person who looks at a book and understands the words" },
     "scientist": { "type": "noun", "meaning": "a person who works to learn new things about animals, plants and the world" },
     "send": { "type": "verb", "meaning": "to make something go to a person" },
     "skill": { "type": "noun", "meaning": "something that you can do well because you learned it" },
-    "success": { "type": "noun", "meaning": "when something goes very well" },
+    "success": { "type": "noun", "meaning": "a very good result" },
     "telephone": [
       { "type": "noun", "meaning": "a thing that you use to call and talk to a person far away" },
       { "type": "verb", "meaning": "to call someone" }
     ],
     "television": { "type": "noun", "meaning": "a thing with pictures and sound that shows movies and the news at home" },
-    "tv": { "type": "noun", "meaning": "a short word for television" },
+    "tv": { "type": "noun", "meaning": "a thing in a room that shows movies and the news" },
     "useful": { "type": "adjective", "meaning": "good to use, because it helps you" },
     "video": { "type": "noun", "meaning": "a short movie that you watch" },
     "website": { "type": "noun", "meaning": "a place on the internet with pages about a hotel, a company or a person" },
@@ -916,7 +916,7 @@ Object.assign(GAME_DATA.glossary, {
     "idea": { "type": "noun", "meaning": "something that you think of, like a plan" },
     "imagine": { "type": "verb", "meaning": "to see something in your head that is not there" },
     "improve": { "type": "verb", "meaning": "to get better, or to make something better" },
-    "kind": { "type": "noun", "meaning": "one group of things, like fish or fruit in food" },
+    "kind": { "type": "noun", "meaning": "one group of things, like fish or fruit" },
     "line": { "type": "noun", "meaning": "people who stand one behind the other and wait" },
     "mean": { "type": "verb", "meaning": "to show what a word says" },
     "meaning": { "type": "noun", "meaning": "what a word or a sentence tells you" },

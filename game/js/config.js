@@ -43,6 +43,7 @@ const CONFIG = {
   SCORE_MAX: 100,
   UNGRADED_TYPES: [],            // types that give/take no points (none since matching is graded)
   MC_OPTIONS: 4,
+  MC_MIN_OPTIONS: 2,             // grammar quizzes only: fewer options where no fair fourth one exists (vocabulary always has MC_OPTIONS)
   MC_MAX_SAME_POSITION_IN_A_ROW: 2, // correct answer never in the same position more often in a row
   MATCH_PAIRS: 4,
   MATCH_MIN_QUESTIONS: 2,        // matching quizzes have a variable length (see README.md)
@@ -79,7 +80,7 @@ const CONFIG = {
   TIPS_BALANCE_MIN_AVERAGE: 70,  // ... and an average of at least this much in it
   TIPS_TYPE_MIN_PLAYS: 10,       // tips: the question type hint needs this many finished plays ...
   TIPS_TYPE_SHARE: 0.6,          // ... and this share of them in one question type
-  AUDIO_FOLDER: 'audio/',        // the word recordings (pronunciation buttons, js/word-audio.js): the folder, relative to index.html or a full web address; the ONLY place that knows it (README "Word audio")
+  AUDIO_FOLDER: 'audio/',        // the word recordings (pronunciation buttons, js/word-audio.js): the folder, relative to index.html or a full web address; the ONLY place that knows it (docs/GAME_LANGUAGE_AND_LOOK.md "Word audio")
   AUDIO_EXTENSION: '.mp3',       // the file ending of a recording; the file name is made from the word by wordAudioFile()
   LOCKED_LEVELS: ['A2', 'B1', 'B2', 'C1'], // levels a normal player can't enter: they ask for the developer password (js/dev-lock.js; owner, 2026-11-24). Empty the list to open them all.
   LOCKED_PARTS: [{ level: 'A1', category: 'grammar' }], // single parts of an open level that are locked the same way (owner, 2026-11-25): the Grammar button of A1 and "Next exercise" into it. Empty the list to open them.

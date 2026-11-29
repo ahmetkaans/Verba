@@ -1,9 +1,9 @@
 /* Questions: A1 Vocabulary, theme 03 School (16 quizzes: 4 types x 4 difficulties). One entry per quiz.
    Key: "level|category|topicIndex|type|difficulty" (e.g. "A1|vocabulary|0|mc|easy"). Value: an array of question
-   objects; shapes in README.md "Question types". The correct answer is stored first (options[0], bank[0]); the
+   objects; shapes in docs/QUESTION_TYPES.md, "Question types". The correct answer is stored first (options[0], bank[0]); the
    game shuffles. A key that is missing gets lorem ipsum questions.
    The part between "Object.assign(GAME_DATA.questions, " and the closing ");" must stay valid JSON: it is read by
-   .gitignore/tools/check_questions.ps1. The file name is level, category, topic number and topic name in lower case. */
+   .gitignore/tools/check_questions.py. The file name is level, category, topic number and topic name in lower case. */
 Object.assign(GAME_DATA.questions, {
   "A1|vocabulary|3|mc|easy": [
     { "type": "mc", "prompt": "Anna asks her ___ a question about the lesson.", "options": ["teacher", "window", "banana", "hat"], "explanation": "A teacher helps students learn. Anna asks her teacher a question about the lesson." },
@@ -90,7 +90,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "tf", "prompt": "A lesson is a room.", "answer": false, "target": "lesson", "explanation": "No. A lesson is a time when students learn. A classroom is a room." },
     { "type": "tf", "prompt": "You can write at a desk.", "answer": true, "target": "desk", "explanation": "Yes. A desk is a table where you can sit and write." },
     { "type": "tf", "prompt": "You can say \"English class\" for an English lesson.", "answer": true, "target": "class", "explanation": "Yes. \"Class\" can mean a group of students or a lesson, like \"English class\"." },
-    { "type": "tf", "prompt": "A page is the same as a book.", "answer": false, "target": "page", "explanation": "No. A page is one of the many papers in a book. A book has many pages." },
+    { "type": "tf", "prompt": "A page is the same as a book.", "answer": false, "target": "page", "explanation": "No. A page is one part of a book. A book has many pages." },
     { "type": "tf", "prompt": "A test has questions.", "answer": true, "target": "test", "targetType": "noun", "explanation": "Yes. A test is a group of questions." },
     { "type": "tf", "prompt": "Homework is a place at school.", "answer": false, "target": "homework", "explanation": "No. Homework is work from school that you do at home." },
     { "type": "tf", "prompt": "A classroom is a time of the day.", "answer": false, "target": "classroom", "explanation": "No. A classroom is a room in a school. A lesson is a time." }
@@ -164,7 +164,7 @@ Object.assign(GAME_DATA.questions, {
       { "left": "university", "right": "a big place where adults study for a few years to become a doctor or a teacher" },
       { "left": "course", "right": "ten lessons about one subject, from September to December" },
       { "left": "project", "right": "work that takes many days, and that you show to the class" },
-      { "left": "important", "right": "what you say about something that you must not forget" }
+      { "left": "important", "right": "like a test day that you must not forget" }
     ], "explanation": "Adults study at a university. A course is a group of lessons, and a project is work that takes many days. Something important is something you must not forget." }
   ],
   "A1|vocabulary|3|match|veryhard": [

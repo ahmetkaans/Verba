@@ -1,5 +1,5 @@
 /* js/topics.js - topic names, credits, the two lists the data files fill, lorem words, icons
-   Provides: getTopics, DEFAULT_TOPICS, TOPICS_BY_SECTION, CREDITS, VOICE_LINKS, QUESTION_BANK, GLOSSARY, LOREM_WORDS, ICONS
+   Provides: getTopics, DEFAULT_TOPICS, TOPICS_BY_SECTION, CREDITS, VOICE_LINKS, QUESTION_BANK, GLOSSARY, LOREM_WORDS, ICONS, GRAMMAR
    Needs: GAME_DATA, CONFIG */
 'use strict';
 /* =========================================================================
@@ -70,6 +70,26 @@ const TOPICS_BY_SECTION = {
     'Media, Technology and Communication',
     'Opinions, Ideas and Experiences',
   ],
+  'B1|vocabulary': [
+    'Personality and Feelings',
+    'Relationships and Life Events',
+    'Home and Cooking',
+    'Shopping and Money',
+    'Clothes and Appearance',
+    'Health and Body',
+    'School and Learning',
+    'Work and Business',
+    'Travel and Places',
+    'Nature and Environment',
+    'Sport and Free Time',
+    'Arts and Entertainment',
+    'Media and Technology',
+    'Crime, Safety and Conflict',
+    'Society, Politics and Beliefs',
+    'Opinions and Communication',
+    'Describing Things',
+    'Ideas, Facts and Change',
+  ],
   eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
   eyeOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 5.2A9.7 9.7 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.1 4.1M6.6 6.7C3.6 8.5 2 12 2 12s3.5 7 10 7a9.8 9.8 0 0 0 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg>',
 };
@@ -103,6 +123,7 @@ const VOICE_LINKS = [
 // Real questions and the glossary come from the files of data/ (loaded before this script, see index.html).
 const QUESTION_BANK = GAME_DATA.questions;
 const GLOSSARY = GAME_DATA.glossary;
+const GRAMMAR = GAME_DATA.grammar;   // grammar pop-ups, key "level|grammar|topic" (data/grammar/)
 
 const LOREM_WORDS = Array.from(new Set((
   'lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et ' +

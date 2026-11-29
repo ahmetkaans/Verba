@@ -1,11 +1,11 @@
 /* js/texts.js - the English and Turkish texts and the text function t()
-   Provides: t, LANGS, LANG_NAMES, I18N
+   Provides: t, typeName, LANGS, LANG_NAMES, I18N
    Needs: state */
 'use strict';
 /* =========================================================================
  * TEXTS (English / Turkish). t(key, params) gives a text in the chosen language; {name} is replaced from params.
  * Not translated, on purpose: topic names, questions, answer options and bank words, the game name, level codes,
- * the True / False answer buttons and people's names. See README.md "Language (English / Turkish)".
+ * the True / False answer buttons and people's names. See docs/GAME_LANGUAGE_AND_LOOK.md "Language (English / Turkish)".
  * ========================================================================= */
 const LANGS = ['en', 'tr'];
 const LANG_NAMES = { en: 'English', tr: 'Türkçe' }; // always shown in their own language
@@ -28,7 +28,7 @@ const I18N = {
     historyClearButton: 'Clear history', historyClearTitle: 'Clear your history?',
     historyClearBody: 'All your saved plays will be removed. Your overall result stays as it is. This can\'t be undone.',
     overallResetButton: 'Reset calculation', overallResetTitle: 'Reset your overall result?',
-    overallResetBody: 'Your overall result starts again from zero. Your saved plays stay in the history. This can\'t be undone.',
+    overallResetBody: 'Your overall result and your tips start again from zero. Your saved plays stay in the history. This can\'t be undone.',
     overallTitle: 'Your overall result', overallAll: 'All plays', overallRecent: 'Recent plays',
     overallRecentLine: 'Your last {n} plays.', overallRecentOne: 'Your last play.',
     overallWeights: 'Harder quizzes count more: {list}.', overallFew: 'Play a few more quizzes for a fairer picture.',
@@ -77,11 +77,11 @@ const I18N = {
     practiceTitle: 'What do you want to practice?', topicTitle: 'Choose a topic',
     typeTitle: 'Choose a question type', difficultyTitle: 'Choose a difficulty',
     'category.vocabulary': 'Vocabulary', 'category.grammar': 'Grammar',
-    'type.mc': 'Multiple Choice', 'type.fill': 'Fill in the Blanks', 'type.tf': 'True or False', 'type.match': 'Matching',
+    'type.mc': 'Multiple Choice', 'type.fill': 'Fill in the Blanks', 'type.tf': 'True or False', 'type.match': 'Matching', 'type.tfGrammar': 'Correct or Incorrect',
     'difficulty.easy': 'Easy', 'difficulty.medium': 'Medium', 'difficulty.hard': 'Hard', 'difficulty.veryhard': 'Very Hard',
     nextTag: 'Next', secondsShort: '{n}s',
     sameDuration: 'Same duration per question across all difficulty settings',
-    vocabButton: 'Word list', vocabLevelTitle: 'Choose a level',
+    vocabButton: 'Word list',
     vocabWords: '{n} words', vocabWordsOne: '1 word', vocabEmpty: 'There are no words here yet.', audioListen: 'Listen to {word}', audioMissing: 'No audio yet',
 
     homeTitle: 'Go to the main menu?', homeBody: 'You will go back to the level selection screen.', no: 'No', yes: 'Yes',
@@ -171,7 +171,7 @@ const I18N = {
     historyClearButton: 'Geçmişi temizle', historyClearTitle: 'Geçmişin temizlensin mi?',
     historyClearBody: 'Kayıtlı tüm oyunların silinir. Genel sonucun olduğu gibi kalır. Bu geri alınamaz.',
     overallResetButton: 'Hesaplamayı sıfırla', overallResetTitle: 'Genel sonucun sıfırlansın mı?',
-    overallResetBody: 'Genel sonucun sıfırdan başlar. Kayıtlı oyunların geçmişte kalır. Bu geri alınamaz.',
+    overallResetBody: 'Genel sonucun ve sana özel ipuçların sıfırdan başlar. Kayıtlı oyunların geçmişte kalır. Bu geri alınamaz.',
     overallTitle: 'Genel sonucun', overallAll: 'Tüm oyunlar', overallRecent: 'Son oyunlar',
     overallRecentLine: 'Son {n} oyunun.', overallRecentOne: 'Son oyunun.',
     overallWeights: 'Zor alıştırmalar daha çok sayılır: {list}.', overallFew: 'Daha adil bir sonuç için birkaç alıştırma daha oyna.',
@@ -219,11 +219,11 @@ const I18N = {
     practiceTitle: 'Neyi çalışmak istiyorsun?', topicTitle: 'Bir konu seç',
     typeTitle: 'Bir soru türü seç', difficultyTitle: 'Bir zorluk seviyesi seç',
     'category.vocabulary': 'Kelime Bilgisi', 'category.grammar': 'Dil Bilgisi',
-    'type.mc': 'Çoktan Seçmeli', 'type.fill': 'Boşluk Doldurma', 'type.tf': 'Doğru veya Yanlış', 'type.match': 'Eşleştirme',
+    'type.mc': 'Çoktan Seçmeli', 'type.fill': 'Boşluk Doldurma', 'type.tf': 'Doğru veya Yanlış', 'type.match': 'Eşleştirme', 'type.tfGrammar': 'Doğru veya Yanlış',
     'difficulty.easy': 'Kolay', 'difficulty.medium': 'Orta', 'difficulty.hard': 'Zor', 'difficulty.veryhard': 'Çok Zor',
     nextTag: 'Sıradaki', secondsShort: '{n} sn',
     sameDuration: 'Tüm zorluk seviyelerinde soru başına aynı süre',
-    vocabButton: 'Kelime Listesi', vocabLevelTitle: 'Bir seviye seç',
+    vocabButton: 'Kelime Listesi',
     vocabWords: '{n} kelime', vocabWordsOne: '1 kelime', vocabEmpty: 'Burada henüz kelime yok.', audioListen: '{word} kelimesini dinle', audioMissing: 'Henüz ses yok',
 
     homeTitle: 'Ana menüye gitmek istiyor musun?', homeBody: 'Seviye seçim ekranına geri döneceksin.', no: 'Hayır', yes: 'Evet',
@@ -297,6 +297,11 @@ const I18N = {
     used: 'kullanıldı', notGraded: 'puanlanmıyor', questionNumber: 'Soru {n}.',
   },
 };
+
+// The name of a question type. In grammar topics True or False is called "Correct or Incorrect".
+function typeName(type, category) {
+  return t(type === 'tf' && category === 'grammar' ? 'type.tfGrammar' : `type.${type}`);
+}
 
 // The text for `key` in the chosen language (English if a Turkish text is missing). {name} is replaced from params.
 function t(key, params) {

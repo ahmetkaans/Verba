@@ -1,6 +1,6 @@
 /* js/choice.js - the question screens, part 1: Multiple Choice and True or False (the RENDERERS section continues in fill.js and match.js)
    Provides: renderChoiceButtons, choicePoints, submitChoice, renderMC, renderTF
-   Needs: CONFIG, el, questionNodes, state, submitAnswer */
+   Needs: CONFIG, el, questionNodes, state, submitAnswer, tfLabels */
 'use strict';
 /* =========================================================================
  * RENDERERS (one per question type)
@@ -36,7 +36,9 @@ function renderMC(q, area) {
 }
 
 function renderTF(q, area) {
+  // Grammar: the sentence alone is not a question, so a line says what to decide. English, like the two buttons.
+  if (q.grammar) area.append(el('p', { class: 'instructions', lang: 'en', text: 'Is this sentence right?' }));
   area.append(el('p', { class: 'prompt' }, questionNodes(q.prompt)));
-  renderChoiceButtons(area, ['True', 'False'], q.answer ? 0 : 1, submitChoice, 'two');
+  renderChoiceButtons(area, tfLabels(q), q.answer ? 0 : 1, submitChoice, 'two');
 }
 

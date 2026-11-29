@@ -4,7 +4,7 @@
           quizTargetWords, openUnfinishedConfirm, wordAudioButton, stopWordAudio, isLevelLocked, openLockedLevel */
 'use strict';
 /* =========================================================================
- * VOCAB LIST  (README.md, Roadmap item 17; decided 2026-11-16. The lists come first, the screen (the Vocabulary button) is below.)
+ * VOCAB LIST  (docs/ROADMAP.md, Roadmap item 17; decided 2026-11-16. The lists come first, the screen (the Vocabulary button) is below.)
  * vocabularyWords() builds the words that a part of the game tests, from the REAL questions and the glossary, when it is asked.
  * Nothing is written by hand and nothing is stored: a new theme (its question file and its glossary meanings) shows up by itself.
  * It never reads the lorem ipsum questions, so a placeholder word can never be listed.
@@ -36,7 +36,8 @@ function vocabularyWords(level, category, theme, only = {}, bank = QUESTION_BANK
     if (!questions.length) return;
     const words = quizTargetWords(questions).filter(({ word }) => !seen.has(word)).map(({ word }) => {
       seen.add(word);
-      const entry = (glossary[level] || {})[word.toLowerCase()];
+      const meanings = glossary[level] || {};
+      const entry = meanings[word] || meanings[word.toLowerCase()];   // as written first: IT, Wi-Fi
       return { word, senses: entry ? [].concat(entry) : [], missing: !entry };
     });
     if (words.length) blocks.push({ difficulty: d.id, words });   // a block whose words were all listed in an easier block is left out

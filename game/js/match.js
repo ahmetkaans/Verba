@@ -73,7 +73,7 @@ function renderMatch(q, area) {
 
   area.append(
     el('p', { class: 'prompt', text: q.prompt }),
-    el('div', { class: 'match-columns' }, [leftCol, rightCol]),
+    el('div', { class: q.grammar ? 'match-columns halves' : 'match-columns' }, [leftCol, rightCol]),
     ui.check,
   );
   state.quiz.ui = ui;

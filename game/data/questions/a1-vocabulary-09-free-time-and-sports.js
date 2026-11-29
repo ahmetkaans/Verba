@@ -1,12 +1,12 @@
 /* Questions: A1 Vocabulary, theme 09 Free Time and Sports (16 quizzes: 4 types x 4 difficulties). One entry per quiz.
    Key: "level|category|topicIndex|type|difficulty" (e.g. "A1|vocabulary|0|mc|easy"). Value: an array of question
-   objects; shapes in README.md "Question types". The correct answer is stored first (options[0], bank[0]); the
+   objects; shapes in docs/QUESTION_TYPES.md, "Question types". The correct answer is stored first (options[0], bank[0]); the
    game shuffles. A key that is missing gets lorem ipsum questions.
    The part between "Object.assign(GAME_DATA.questions, " and the closing ");" must stay valid JSON: it is read by
-   .gitignore/tools/check_questions.ps1. The file name is level, category, topic number and topic name in lower case. */
+   .gitignore/tools/check_questions.py. The file name is level, category, topic number and topic name in lower case. */
 Object.assign(GAME_DATA.questions, {
   "A1|vocabulary|9|mc|easy": [
-    { "type": "mc", "prompt": "There is a ___ at school on Friday. Everyone comes and listens to the music.", "options": ["dance", "tree", "bag", "key"], "targetType": "noun", "explanation": "A dance is a time when people dance to music. This one is at school on Friday." },
+    { "type": "mc", "prompt": "There is a ___ at school on Friday. Everyone moves to the music.", "options": ["dance", "tree", "bag", "key"], "targetType": "noun", "explanation": "A dance is a time when people dance to music. This one is at school on Friday." },
     { "type": "mc", "prompt": "Mia has a pencil and some paper. She likes to ___ flowers.", "options": ["draw", "drink", "sleep", "run"], "explanation": "To draw is to make a picture with a pencil. Mia uses her pencil and paper." },
     { "type": "mc", "prompt": "There is a ___ of a big blue ocean on the wall.", "options": ["picture", "shoe", "bus", "door"], "explanation": "A picture is something you look at, like a drawing. This one is on the wall." },
     { "type": "mc", "prompt": "Everyone laughs at the park because they have a lot of ___.", "options": ["fun", "rice", "bread", "milk"], "explanation": "Fun is a good time. People laugh when they have fun." },
@@ -36,11 +36,11 @@ Object.assign(GAME_DATA.questions, {
     { "type": "mc", "prompt": "Every summer, our town has a music ___ in the park. People come from many cities.", "options": ["festival", "rule", "picture", "magazine"], "explanation": "A festival is a big event with music, food or other fun things, for many people." }
   ],
   "A1|vocabulary|9|mc|veryhard": [
-    { "type": "mc", "prompt": "Mia wants to play the piano well, so she must ___ every day.", "options": ["practice", "swim", "paint", "climb"], "targetType": "verb", "explanation": "To practice is to do something many times to get better. Mia plays the piano every day." },
+    { "type": "mc", "prompt": "Mia wants to play the piano well, so she must ___ every day.", "options": ["practice", "swim", "paint", "climb"], "targetType": "verb", "explanation": "To practice is to do something many times to get better. Mia plays every day to play well." },
     { "type": "mc", "prompt": "This old ___ shows my grandmother as a young girl.", "options": ["photograph", "piano", "ball", "guitar"], "explanation": "A photograph is a picture that a camera makes. Many families keep old photographs for many years." },
     { "type": "mc", "prompt": "Our team plays a ___ against the red team on Sunday.", "options": ["match", "rule", "ball", "band"], "targetType": "noun", "explanation": "A match is a game between two teams or two players." },
     { "type": "mc", "prompt": "I can hear a ___ in the kitchen.", "options": ["sound", "picture", "magazine", "ball"], "targetType": "noun", "explanation": "A sound is something that you hear." },
-    { "type": "mc", "prompt": "The ___ game of the year is on Sunday. It is the last game.", "options": ["final", "real", "popular", "favorite"], "explanation": "Final means last, at the end. The last game of the year is the final game." },
+    { "type": "mc", "prompt": "The ___ game of the year is on Sunday. After it, there are no more games.", "options": ["final", "real", "popular", "favorite"], "explanation": "Final means last, at the end. The last game of the year is the final game." },
     { "type": "mc", "prompt": "Everybody likes this singer's songs, so she is very ___.", "options": ["popular", "terrible", "real", "boring"], "explanation": "Popular means that many people like it or like her." },
     { "type": "mc", "prompt": "The concert was ___! I loved it.", "options": ["fantastic", "terrible", "boring", "hungry"], "explanation": "Fantastic means very, very good. You loved the concert, so it was a very good one." },
     { "type": "mc", "prompt": "We had a ___ day at the beach. I want to go again.", "options": ["wonderful", "terrible", "boring", "slow"], "explanation": "Wonderful means very good, and it makes you happy. You want to go again after a wonderful day." }
@@ -62,8 +62,8 @@ Object.assign(GAME_DATA.questions, {
     { "type": "fill", "before": "Dad reads a", "after": "about sports on the train.", "answer": "magazine", "bank": ["magazine", "shoe", "bread"], "explanation": "A magazine has pictures and stories. A new one comes out every week or month." },
     { "type": "fill", "before": "Ken plays", "after": "with ten friends. There are two teams and one ball.", "answer": "football", "bank": ["football", "piano", "magazine"], "explanation": "Football is a sport with two teams and a ball." },
     { "type": "fill", "before": "Sam is on the school", "after": "team.", "answer": "baseball", "bank": ["baseball", "piano", "hat"], "explanation": "Baseball is a sport with a small ball and two teams." },
-    { "type": "fill", "before": "Leo plays the", "after": "and sings songs with his band.", "answer": "guitar", "bank": ["guitar", "hat", "tree"], "explanation": "A guitar is a music thing that many singers and bands play." },
-    { "type": "fill", "before": "Anna sits at the", "after": "and plays music with her hands.", "answer": "piano", "bank": ["piano", "band", "magazine"], "explanation": "A piano is a big music thing with black and white keys." }
+    { "type": "fill", "before": "Leo plays the", "after": "and sings songs with his band.", "answer": "guitar", "bank": ["guitar", "hat", "tree"], "explanation": "Many singers play a guitar in their bands." },
+    { "type": "fill", "before": "Anna sits at the", "after": "and plays music with her hands.", "answer": "piano", "bank": ["piano", "band", "magazine"], "explanation": "A piano is big and has black and white keys. You play music on it." }
   ],
   "A1|vocabulary|9|fill|hard": [
     { "type": "fill", "before": "A birthday party is a happy", "after": "for a family.", "answer": "event", "bank": ["event", "magazine", "rule", "camera"], "explanation": "An event is something special that happens, like a birthday party." },
@@ -119,11 +119,11 @@ Object.assign(GAME_DATA.questions, {
     { "type": "tf", "prompt": "Students need a lot of practice to get better at English.", "answer": true, "target": "practice", "targetType": "noun", "explanation": "Yes. Practice is time that you use to get better at something." },
     { "type": "tf", "prompt": "A rule tells you what you can do in a game.", "answer": true, "target": "rule", "explanation": "Yes. A rule says what you can and cannot do." },
     { "type": "tf", "prompt": "If a movie interests you, you want to leave.", "answer": false, "target": "interest", "targetType": "verb", "explanation": "No. If a movie interests you, you want to learn more about it or keep watching." },
-    { "type": "tf", "prompt": "A match is a place where people buy food.", "answer": false, "target": "match", "targetType": "noun", "explanation": "No. A match is a game between two teams or two players." },
+    { "type": "tf", "prompt": "A match is a game that you play alone.", "answer": false, "target": "match", "targetType": "noun", "explanation": "No. A match is a game between two teams or two players." },
     { "type": "tf", "prompt": "If a movie is amazing, you like it a lot.", "answer": true, "target": "amazing", "explanation": "Yes. Amazing means very, very good." },
-    { "type": "tf", "prompt": "If something is cool, you hate it.", "answer": false, "target": "cool", "explanation": "No. Cool means nice, and many people like it." },
-    { "type": "tf", "prompt": "An action movie has many exciting things that happen.", "answer": true, "target": "action", "explanation": "Yes. Action is the exciting things that happen quickly in a movie." },
-    { "type": "tf", "prompt": "An awesome party is a bad party.", "answer": false, "target": "awesome", "explanation": "No. Awesome means very, very good." }
+    { "type": "tf", "prompt": "People say \"cool\" about something that is only OK.", "answer": false, "target": "cool", "explanation": "No. Cool means nice, and many people like it." },
+    { "type": "tf", "prompt": "Many exciting things happen in an action movie.", "answer": true, "target": "action", "explanation": "Yes. Action is the exciting things that happen quickly in a movie." },
+    { "type": "tf", "prompt": "An awesome party is only a little good.", "answer": false, "target": "awesome", "explanation": "No. Awesome means very, very good." }
   ],
   "A1|vocabulary|9|match|easy": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
@@ -142,7 +142,7 @@ Object.assign(GAME_DATA.questions, {
       { "left": "ball", "right": "children play with it in the park, and it can be big or small" },
       { "left": "game", "right": "you play it with friends, and one person or team wins" },
       { "left": "sing", "right": "to say the words of a song with music" },
-      { "left": "movie", "right": "you go to a theater to watch it, and it has a story" }
+      { "left": "movie", "right": "a story with pictures and sound that you watch at a theater or at home" }
     ], "explanation": "Children play with a ball. In a game, one person or team wins. To sing is to say the words of a song, and a movie has a story." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "sport", "right": "tennis and swimming are two examples" },
@@ -155,9 +155,9 @@ Object.assign(GAME_DATA.questions, {
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "art", "right": "things like pictures that you can see in a museum" },
       { "left": "band", "right": "a group that sings and plays together at concerts" },
-      { "left": "lose", "right": "to finish a game without being the best" },
+      { "left": "lose", "right": "to not win a game" },
       { "left": "football", "right": "two teams play it with one ball, and many people love to watch it" }
-    ], "explanation": "Pictures in a museum are art. A band sings and plays at concerts. To lose is to not be the best in a game, and football has two teams." },
+    ], "explanation": "Pictures in a museum are art. A band sings and plays at concerts. You lose when the other team wins, and football has two teams." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "paint", "right": "to use colors on a wall or to make a picture", "type": "verb" },
       { "left": "magazine", "right": "you can buy it at a store and read it, and it has many photos" },
@@ -168,40 +168,40 @@ Object.assign(GAME_DATA.questions, {
       { "left": "painting", "right": "something beautiful on a wall that a person made with colors" },
       { "left": "baseball", "right": "a sport with a small ball and nine players on each team" },
       { "left": "player", "right": "a person who plays on a team" },
-      { "left": "guitar", "right": "a music thing that many singers play when they sing" }
+      { "left": "guitar", "right": "you play it with your hands, and you can sing with it" }
     ], "explanation": "A painting is made with colors. Baseball has nine players on each team. A player plays on a team, and many singers play a guitar." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "story", "right": "something you read or hear about a person or an animal, for example in a book" },
-      { "left": "tennis", "right": "you can play this sport with a friend in a park" },
+      { "left": "tennis", "right": "a sport where two or four people play with a small ball" },
       { "left": "win", "right": "to get more points than the other team" },
       { "left": "piano", "right": "you sit at it and play music with its keys" }
     ], "explanation": "You read a story in a book. You can play tennis with a friend. To win is to get more points, and you play music with the keys of a piano." }
   ],
   "A1|vocabulary|9|match|hard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      { "left": "theater", "right": "a place with many chairs where you sit and watch a story" },
+      { "left": "theater", "right": "a place with many chairs where you can watch actors" },
       { "left": "event", "right": "something special that happens at a school or in a town" },
       { "left": "climb", "right": "to use your hands and feet to go up a wall or a high place" },
       { "left": "exercise", "right": "running, swimming and other things you do to be strong", "type": "noun" }
-    ], "explanation": "You sit in a theater and watch a story, and an event is something special. You climb with your hands and feet. Running and swimming are exercise." },
+    ], "explanation": "You sit in a theater and watch actors, and an event is something special. You climb with your hands and feet. Running and swimming are exercise." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "show", "right": "what you watch on TV with your family in the evening", "type": "noun" },
       { "left": "gym", "right": "a big room where people do sports every week and get strong" },
       { "left": "shopping", "right": "going to stores to look at things and buy them" },
-      { "left": "join", "right": "to go into a team or a club and be with the people there" }
-    ], "explanation": "You watch a show on TV. People get strong in a gym. Shopping is going to stores to buy things, and to join is to go into a team and be with the people there." },
+      { "left": "join", "right": "to become one of the people in a team or a club" }
+    ], "explanation": "You watch a show on TV. People get strong in a gym. Shopping is going to stores to buy things, and to join a team is to become part of it." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "club", "right": "a group that you can join at school, for example for music" },
       { "left": "reading", "right": "what you do with a book, in bed or on a bus" },
       { "left": "singer", "right": "a person who sings for other people as a job" },
       { "left": "hobby", "right": "the word for things like swimming, dancing or cooking that you like to do in your free time" }
-    ], "explanation": "You can join a club at school. You read a book in bed, and a singer sings for other people. Swimming, dancing and cooking are hobbies." },
+    ], "explanation": "A club or a hobby can be for reading or music. Anna's friend is a singer in a music club." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "dancing", "right": "what people do at a party when the music is on" },
       { "left": "pool", "right": "a place where you can swim, at a hotel or at a gym" },
       { "left": "cooking", "right": "what you do in the kitchen to make dinner" },
       { "left": "activity", "right": "the word for things like games, classes and trips" }
-    ], "explanation": "People do dancing at a party when the music is on. You swim in a pool. You do cooking in the kitchen, and games, classes and trips are activities." }
+    ], "explanation": "People like dancing at a party. You swim in a pool. Cooking is making food in the kitchen, and games, classes and trips are activities." }
   ],
   "A1|vocabulary|9|match|veryhard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
@@ -211,11 +211,11 @@ Object.assign(GAME_DATA.questions, {
       { "left": "amazing", "right": "very, very good, and you want to tell your friends about it" }
     ], "explanation": "You practice to get better. An interest is something you like to learn about. Players follow a rule in a game, and something amazing is very, very good." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      { "left": "photograph", "right": "a picture of a person or a place that you made with a camera" },
+      { "left": "photograph", "right": "a picture of a person or a place that you take with a camera" },
       { "left": "match", "right": "to go well with something, like a blue hat with a blue coat", "type": "verb" },
       { "left": "sound", "right": "what your ears hear", "type": "noun" },
       { "left": "cool", "right": "nice, and many people like it" }
-    ], "explanation": "A photograph is made with a camera. A blue hat and a blue coat match. Your ears hear a sound, and something cool is nice and liked by many people." },
+    ], "explanation": "You take a photograph with a camera. A blue hat and a blue coat match. Your ears hear a sound, and something cool is nice and liked by many people." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "final", "right": "the last one in a group of games or events" },
       { "left": "real", "right": "true and not only an idea or a picture" },
@@ -225,7 +225,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "point", "right": "a number that a player gets in a game for doing something well" },
       { "left": "terrible", "right": "very, very bad" },
-      { "left": "action", "right": "a kind of movie where things happen very fast and are exciting" },
+      { "left": "action", "right": "when people run and cars go very fast, a movie has a lot of this" },
       { "left": "wonderful", "right": "very good, and it makes you happy" }
     ], "explanation": "A player gets a point for doing well. Terrible is very, very bad. An action movie is fast and exciting, and something wonderful makes you happy." }
   ]

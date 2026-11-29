@@ -6,7 +6,7 @@
           currentTheme, halloweenOn, LANGS, LANG_NAMES */
 'use strict';
 /* =========================================================================
- * WELCOME POP-UP  (README.md "Welcome pop-up"; owner's idea 2026-11-23, mock-ups and decisions 2026-11-24)
+ * WELCOME POP-UP  (`docs/ROADMAP.md`, "Welcome pop-up"; owner's idea 2026-11-23, mock-ups and decisions 2026-11-24)
  * Five pages in one pop-up: 1 Welcome + Language, 2 Theme, 3 SmartBoard mode, 4 What you can do, 5 Before you start.
  * The Language, Theme and SmartBoard controls change the real settings at once (saved like the Settings page). No Skip button, and it
  * can't be closed with Escape, a click outside or the browser's Back button: the only way out is the "Let's go" button of the last page.

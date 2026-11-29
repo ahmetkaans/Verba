@@ -1,6 +1,6 @@
 /* Questions: A2 Vocabulary, theme 5 Clothes and Appearance (16 quizzes: 4 types x 4 difficulties). One entry per quiz.
    Key: "level|category|topicIndex|type|difficulty" (e.g. "A2|vocabulary|5|mc|easy"). Value: an array of question
-   objects; shapes in README.md "Question types". The correct answer is stored first (options[0], bank[0]); the
+   objects; shapes in docs/QUESTION_TYPES.md, "Question types". The correct answer is stored first (options[0], bank[0]); the
    game shuffles. A key that is missing gets lorem ipsum questions.
    The part between "Object.assign(GAME_DATA.questions, " and the closing ");" must stay valid JSON: it is read by
    .gitignore/tools/check_questions.py. The file name is level, category, topic number and topic name in lower case. */
@@ -13,7 +13,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "mc", "prompt": "I put my phone and my keys in my pants ___.", "options": ["pocket", "fashion", "gold", "shirt"], "explanation": "A pocket is a small bag in your clothes. You can keep a phone or keys in it."},
     {"type": "mc", "prompt": "Can you help me with this bag? It is too ___ for me, and it is full of books.", "options": ["heavy", "good", "comfortable", "thin"], "targetType": "adjective", "explanation": "Heavy means hard to carry. A bag full of books is heavy."},
     {"type": "mc", "prompt": "The top ___ on my coat came off, so it will not close.", "options": ["button", "belt", "jewelry", "uniform"], "explanation": "A button is a small round thing that closes a coat. Without it the coat stays open."},
-    {"type": "mc", "prompt": "The winner gets a gold cup, and the second runner gets a ___ cup.", "options": ["silver", "wooden", "married", "busy"], "targetType": "adjective", "explanation": "Silver is a gray metal. Gold is for the first place, and silver is for the second."}
+    {"type": "mc", "prompt": "The winner gets a gold cup, and the person in second place gets a ___ cup.", "options": ["silver", "wooden", "married", "busy"], "targetType": "adjective", "explanation": "Silver is a gray metal. Gold is for first place, and silver is for second."}
   ],
   "A2|vocabulary|5|mc|medium": [
     {"type": "mc", "prompt": "The shirt is too small. Do you have it in a bigger ___?", "options": ["size", "plan", "appearance", "clothing"], "explanation": "Size tells you how big or small a thing is. Shirts come in small and large sizes."},
@@ -32,16 +32,16 @@ Object.assign(GAME_DATA.questions, {
     {"type": "mc", "prompt": "The shirt has a blue and white ___ of small squares.", "options": ["pattern", "hobby", "fashion", "weight"], "explanation": "A pattern is lines, shapes or colors that come back again and again. Squares make a pattern."},
     {"type": "mc", "prompt": "Anna's hair is not straight. It is ___.", "options": ["curly", "light", "wide", "informal"], "explanation": "Curly means with many small circles, not straight."},
     {"type": "mc", "prompt": "My bag is twenty pounds. That is the ___ of my bag.", "options": ["weight", "age", "look", "routine"], "explanation": "Weight tells you how heavy something is. Twenty pounds is the weight of the bag."},
-    {"type": "mc", "prompt": "The shop gives free ___ bags, but they are bad for the environment.", "options": ["plastic", "soft", "wooden", "thick"], "targetType": "adjective", "explanation": "Plastic is a light, cheap material. Many shop bags use it."},
+    {"type": "mc", "prompt": "The store gives free ___ bags, but they are bad for the environment.", "options": ["plastic", "soft", "wooden", "thick"], "targetType": "adjective", "explanation": "Plastic is a light, cheap material. Many stores use it for bags."},
     {"type": "mc", "prompt": "Can you tell me the ___ of the tower? It is 100 meters.", "options": ["height", "age", "appearance", "plan"], "explanation": "Height is how tall or how high something is. This tower is 100 meters high."}
   ],
   "A2|vocabulary|5|mc|veryhard": [
     {"type": "mc", "prompt": "Young people like to follow the latest ___ and wear what is new.", "options": ["fashion", "picture", "design", "height"], "explanation": "Fashion is the clothes and styles that many people like at one time."},
     {"type": "mc", "prompt": "We must wear ___ clothes for the interview because jeans are not allowed.", "options": ["formal", "attractive", "bright", "silver"], "explanation": "Formal means right for an important time. Jeans are not formal, so they are not allowed."},
-    {"type": "mc", "prompt": "She wears a gold ring and a gold watch, and other expensive ___.", "options": ["jewelry", "tie", "belt", "clothing"], "explanation": "Jewelry is nice things like rings that people wear to look nice."},
+    {"type": "mc", "prompt": "She wears a gold ring and a gold watch, and other expensive ___.", "options": ["jewelry", "ties", "belts", "clothing"], "explanation": "Jewelry is nice things like rings that people wear to look nice."},
     {"type": "mc", "prompt": "The hotel has a very ___ garden, so many tourists take photos there.", "options": ["attractive", "informal", "heavy", "wooden"], "explanation": "Attractive means nice to look at. Tourists take photos of nice gardens."},
     {"type": "mc", "prompt": "This store sells shirts, pants and coats, so it is a ___ store.", "options": ["clothing", "sock", "tie", "sneaker"], "explanation": "Clothing is the things that people wear. A clothing store sells shirts, pants and coats."},
-    {"type": "mc", "prompt": "A famous ___ drew this jacket and many other clothes.", "options": ["designer", "fashion", "pattern", "weight"], "explanation": "A designer is a person who draws ideas for new things, for example clothes."},
+    {"type": "mc", "prompt": "A famous ___ drew this jacket and many other clothes.", "options": ["designer", "pilot", "dentist", "lawyer"], "explanation": "A designer is a person who draws ideas for new things, for example clothes."},
     {"type": "mc", "prompt": "Can I wear jeans to the party? Yes, it is very ___.", "options": ["informal", "curly", "attractive", "wide"], "explanation": "Informal means relaxed and not serious. Jeans are fine for an informal party."},
     {"type": "mc", "prompt": "In an interview, your ___ is important, so wear clean clothes and smile.", "options": ["appearance", "picture", "color", "number"], "explanation": "Appearance is the way a person looks to others. Clean clothes help it."}
   ],
@@ -49,11 +49,11 @@ Object.assign(GAME_DATA.questions, {
     {"type": "fill", "before": "Do you like this new towel? It is very", "after": "and feels nice on my face.", "answer": "soft", "bank": ["soft", "formal", "wide"], "targetType": "adjective", "explanation": "Soft means nice to touch, not hard. A soft towel feels good on the face."},
     {"type": "fill", "before": "My brother bought a new black", "after": "to wear with his jeans.", "answer": "belt", "bank": ["belt", "look", "clothing"], "explanation": "A belt goes around your middle and holds your pants. It goes well with jeans."},
     {"type": "fill", "before": "A small piece of", "after": "costs more than a big piece of plastic.", "answer": "gold", "bank": ["gold", "suit", "plastic"], "targetType": "noun", "explanation": "Gold is a yellow metal that costs a lot. Even a small piece is expensive."},
-    {"type": "fill", "before": "Put your hands in your coat", "after": "if they are cold.", "answer": "pocket", "bank": ["pocket", "button", "suit"], "explanation": "A pocket is a small bag in your clothes. You can warm your hands in it."},
+    {"type": "fill", "before": "Put your hand in your coat", "after": "if it is cold.", "answer": "pocket", "bank": ["pocket", "button", "suit"], "explanation": "A pocket is a small bag in your clothes. You can warm your hands in it."},
     {"type": "fill", "before": "The table is too", "after": "for one person to carry.", "answer": "heavy", "bank": ["heavy", "informal", "soft"], "targetType": "adjective", "explanation": "Heavy means hard to carry. One person cannot carry it alone."},
     {"type": "fill", "before": "The last", "after": "on my shirt is missing.", "answer": "button", "bank": ["button", "sneaker", "uniform"], "explanation": "A button is a small round thing that closes a shirt. One of them is gone."},
     {"type": "fill", "before": "My grandmother has a", "after": "watch that she got on her wedding day.", "answer": "silver", "bank": ["silver", "married", "fit"], "targetType": "adjective", "explanation": "Silver is a gray metal that costs a lot. Here it describes the watch."},
-    {"type": "fill", "before": "I lost one", "after": "on the way home, so I walk with one shoe.", "answer": "sneaker", "bank": ["sneaker", "pocket", "uniform"], "explanation": "A sneaker is a soft shoe for sport or every day. Losing one means you have only one shoe."}
+    {"type": "fill", "before": "I lost one", "after": "on the way home, so I walk with one shoe.", "answer": "sneaker", "bank": ["sneaker", "pocket", "uniform"], "explanation": "A sneaker is a soft shoe for sports or every day. Losing one means you have only one shoe."}
   ],
   "A2|vocabulary|5|fill|medium": [
     {"type": "fill", "before": "My bag is very", "after": "because there is only a book inside.", "answer": "light", "bank": ["light", "wide", "thick"], "targetType": "adjective", "explanation": "Light means not heavy. A bag with only a book is easy to carry."},
@@ -77,10 +77,10 @@ Object.assign(GAME_DATA.questions, {
   ],
   "A2|vocabulary|5|fill|veryhard": [
     {"type": "fill", "before": "A", "after": "letter to a boss uses polite words and no jokes.", "answer": "formal", "bank": ["formal", "curly", "bright", "silver"], "explanation": "Formal means right for an important or serious time. A letter to a boss is formal."},
-    {"type": "fill", "before": "Anna loves", "after": ", so she has many rings and watches.", "answer": "jewelry", "bank": ["jewelry", "tie", "belt", "pocket"], "explanation": "Jewelry is nice things like rings that people wear to look nice."},
+    {"type": "fill", "before": "Anna loves", "after": ", so she has many rings and watches.", "answer": "jewelry", "bank": ["jewelry", "ties", "belts", "pockets"], "explanation": "Jewelry is nice things like rings that people wear to look nice."},
     {"type": "fill", "before": "I think the new library is very", "after": "because it has big windows and flowers.", "answer": "attractive", "bank": ["attractive", "formal", "curly", "soft"], "explanation": "Attractive means nice to look at. Big windows and flowers make a building nice to see."},
-    {"type": "fill", "before": "Does the store sell men's", "after": "? Yes, it has shirts, pants and jackets.", "answer": "clothing", "bank": ["clothing", "sock", "sneaker", "button"], "explanation": "Clothing is the things that people wear. This store sells shirts, pants and jackets."},
-    {"type": "fill", "before": "My aunt is a", "after": "and she draws new dresses and shoes.", "answer": "designer", "bank": ["designer", "pattern", "look", "size"], "explanation": "A designer draws ideas for new things. My aunt draws dresses and shoes."},
+    {"type": "fill", "before": "Does the store sell men's", "after": "? Yes, it has shirts, pants and jackets.", "answer": "clothing", "bank": ["clothing", "socks", "sneakers", "buttons"], "explanation": "Clothing is the things that people wear. This store sells shirts, pants and jackets."},
+    {"type": "fill", "before": "My aunt is a", "after": "and she draws new dresses and shoes.", "answer": "designer", "bank": ["designer", "dentist", "pilot", "lawyer"], "explanation": "A designer draws ideas for new things. My aunt draws dresses and shoes."},
     {"type": "fill", "before": "The dress rules at the beach party are very", "after": ", so shorts and T-shirts are fine.", "answer": "informal", "bank": ["informal", "bright", "attractive", "thin"], "explanation": "Informal means relaxed and not serious. Shorts and T-shirts are fine at a beach party."},
     {"type": "fill", "before": "Nobody likes the", "after": "of that old building, but it is strong.", "answer": "appearance", "bank": ["appearance", "designer", "pattern", "height"], "explanation": "Appearance is the way a thing looks to others. The building looks bad but is strong."},
     {"type": "fill", "before": "Please", "after": "your coat before the meeting because it is dirty.", "answer": "brush", "bank": ["brush", "fit", "pick", "wear"], "targetType": "verb", "explanation": "To brush a coat is to clean it with a special tool. A dirty coat needs it before a meeting."}
@@ -107,12 +107,12 @@ Object.assign(GAME_DATA.questions, {
   ],
   "A2|vocabulary|5|tf|hard": [
     {"type": "tf", "prompt": "A thick book has many pages.", "answer": true, "target": "thick", "explanation": "True. Thick means big from one side to the other. A book with many pages is thick."},
-    {"type": "tf", "prompt": "Your look is the number of your shoes.", "answer": false, "target": "look", "targetType": "noun", "explanation": "False. A look is the way that a person seems to others. The number of your shoes is your size."},
+    {"type": "tf", "prompt": "Your look is your shoe size.", "answer": false, "target": "look", "targetType": "noun", "explanation": "False. A look is the way that a person seems to others. Your shoe size is a number for your feet."},
     {"type": "tf", "prompt": "Soft shoes are usually comfortable for a long walk.", "answer": true, "target": "comfortable", "explanation": "True. Comfortable means nice to wear. Soft shoes are good for a long walk."},
     {"type": "tf", "prompt": "A pattern is a place where you buy clothes.", "answer": false, "target": "pattern", "explanation": "False. A pattern is lines or shapes that come back again and again. A place for clothes is a store."},
     {"type": "tf", "prompt": "A heavy bag has a high weight.", "answer": true, "target": "weight", "explanation": "True. Weight tells you how heavy something is. A heavy bag has a high weight."},
     {"type": "tf", "prompt": "A plastic bag is heavy and costs a lot.", "answer": false, "target": "plastic", "targetType": "adjective", "explanation": "False. Plastic is a light, cheap material. A plastic bag does not cost much."},
-    {"type": "tf", "prompt": "A tall tower has a big height.", "answer": true, "target": "height", "explanation": "True. Height is how tall or how high something is. A tall tower is high."},
+    {"type": "tf", "prompt": "A tall tower has a great height.", "answer": true, "target": "height", "explanation": "True. Height is how tall or how high something is. A tall tower is high."},
     {"type": "tf", "prompt": "Wooden things come from metal.", "answer": false, "target": "wooden", "explanation": "False. Wooden means made of wood, and wood comes from trees."}
   ],
   "A2|vocabulary|5|tf|veryhard": [
@@ -136,12 +136,12 @@ Object.assign(GAME_DATA.questions, {
       {"left": "pocket", "right": "a small bag in your pants where you keep your keys"},
       {"left": "heavy", "right": "hard to carry because it has a lot of weight", "type": "adjective"},
       {"left": "silver", "right": "with the gray color of an expensive metal", "type": "adjective"},
-      {"left": "sneaker", "right": "a soft shoe that you wear for sport"}
-    ], "explanation": "A pocket holds keys. Heavy means hard to carry, silver is gray, and a sneaker is a shoe for sport." }
+      {"left": "sneaker", "right": "a soft shoe that you wear for sports"}
+    ], "explanation": "A pocket holds keys. Heavy means hard to carry, silver is gray, and a sneaker is a shoe for sports." }
   ],
   "A2|vocabulary|5|match|medium": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "size", "right": "how big or small a thing is, like the number of shoes"},
+      {"left": "size", "right": "how big or small a shirt or a shoe is"},
       {"left": "light", "right": "not heavy, easy to carry", "type": "adjective"},
       {"left": "uniform", "right": "the same clothes that the people in a school or a job wear"},
       {"left": "wide", "right": "big from one side to the other, not narrow", "type": "adjective"}
@@ -157,14 +157,14 @@ Object.assign(GAME_DATA.questions, {
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "thick", "right": "big from one side to the other, like a book with many pages", "type": "adjective"},
       {"left": "look", "right": "the way a person seems, for example in new clothes", "type": "noun"},
-      {"left": "weight", "right": "how heavy something is"},
-      {"left": "wooden", "right": "made of wood", "type": "adjective"}
+      {"left": "weight", "right": "a bag of ten pounds has more of it than a bag of one"},
+      {"left": "wooden", "right": "like a table that someone made from a tree", "type": "adjective"}
     ], "explanation": "A thick book is big from side to side. A look is the way a person seems, weight is how heavy a thing is, and wooden means made of wood." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "comfortable", "right": "nice to wear or to sit on", "type": "adjective"},
       {"left": "pattern", "right": "lines or shapes that come back again and again"},
       {"left": "curly", "right": "with many small circles, not straight", "type": "adjective"},
-      {"left": "height", "right": "how tall or how high something is"}
+      {"left": "height", "right": "you say \"two meters\" when someone asks about this"}
     ], "explanation": "Comfortable means nice to wear. A pattern comes back again and again, curly is not straight, and height is how tall something is." }
   ],
   "A2|vocabulary|5|match|veryhard": [

@@ -1,6 +1,6 @@
 /* Questions: A2 Vocabulary, theme 6 Health and Body (16 quizzes: 4 types x 4 difficulties). One entry per quiz.
    Key: "level|category|topicIndex|type|difficulty" (e.g. "A2|vocabulary|6|mc|easy"). Value: an array of question
-   objects; shapes in README.md "Question types". The correct answer is stored first (options[0], bank[0]); the
+   objects; shapes in docs/QUESTION_TYPES.md, "Question types". The correct answer is stored first (options[0], bank[0]); the
    game shuffles. A key that is missing gets lorem ipsum questions.
    The part between "Object.assign(GAME_DATA.questions, " and the closing ");" must stay valid JSON: it is read by
    .gitignore/tools/check_questions.py. The file name is level, category, topic number and topic name in lower case. */
@@ -36,12 +36,12 @@ Object.assign(GAME_DATA.questions, {
     {"type": "mc", "prompt": "I have a bad tooth, so tomorrow I will go to the ___ with my mother.", "options": ["dentist", "waiter", "nurse", "patient"], "explanation": "A dentist is a doctor for teeth."}
   ],
   "A2|vocabulary|6|mc|veryhard": [
-    {"type": "mc", "prompt": "He wants to lose ___, so he eats less and walks more.", "options": ["weight", "age", "price", "death"], "targetType": "noun", "explanation": "Weight is how heavy a body is. People who want to lose weight eat less."},
+    {"type": "mc", "prompt": "He wants to lose ___, so he eats less and walks more.", "options": ["weight", "height", "blood", "energy"], "targetType": "noun", "explanation": "Weight is how heavy a body is. People who want to lose weight eat less."},
     {"type": "mc", "prompt": "Running and swimming are good ___ exercise.", "options": ["physical", "alive", "medical", "ill"], "targetType": "adjective", "explanation": "Physical means about the body, not the mind. Running is physical exercise."},
     {"type": "mc", "prompt": "Many people with heart ___ take medicine every day.", "options": ["disease", "accident", "injury", "flu"], "explanation": "A disease is a serious illness that lasts a long time. Heart disease needs medicine."},
-    {"type": "mc", "prompt": "He fell off his bike and got a small ___ on his leg.", "options": ["injury", "disease", "virus", "smoking"], "explanation": "An injury is a part of the body that is hurt in an accident, for example a cut on the leg."},
+    {"type": "mc", "prompt": "He fell off his bike and got a small ___ on his leg.", "options": ["injury", "disease", "virus", "smoking"], "explanation": "You have an injury when an accident hurts your body, for example a cut on the leg."},
     {"type": "mc", "prompt": "Dancing needs a lot of ___ of the arms and legs.", "options": ["movement", "birth", "rest", "care"], "explanation": "Movement is the act of moving. Dancing is full of movement."},
-    {"type": "mc", "prompt": "Go outside, because ___ is not allowed here and the smoke hurts children.", "options": ["smoking", "stress", "drug", "cigarette"], "explanation": "Smoking is taking smoke from a cigarette into your body. It is not allowed in many places."},
+    {"type": "mc", "prompt": "Go outside, because ___ is not allowed here, and it is bad for children.", "options": ["smoking", "stress", "drug", "cigarette"], "explanation": "Smoking is taking smoke from a cigarette into your body. It is not allowed in many places."},
     {"type": "mc", "prompt": "Each ___ is very small, and you need a special machine to see it.", "options": ["virus", "illness", "fever", "headache"], "explanation": "A virus is a very small living thing that can make people ill, for example with the flu."},
     {"type": "mc", "prompt": "He wears a boot that covers his foot and his ___.", "options": ["ankle", "shoulder", "neck", "finger"], "explanation": "The ankle is the part of the leg just above the foot."}
   ],
@@ -59,7 +59,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "fill", "before": "You worked all day. Take a", "after": "and sit on a chair.", "answer": "rest", "bank": ["rest", "movement", "height"], "targetType": "noun", "explanation": "A rest is a time when you stop work and do nothing. After a long day, you need one."},
     {"type": "fill", "before": "The road was closed for two hours because of the", "after": "near the bridge.", "answer": "accident", "bank": ["accident", "medicine", "virus"], "explanation": "An accident is something bad that happens by chance. Roads often close after one."},
     {"type": "fill", "before": "In this building, people who want to", "after": "must go outside.", "answer": "smoke", "bank": ["smoke", "smell", "hit"], "targetType": "verb", "explanation": "To smoke is to take the smoke of a cigarette into your mouth. Many buildings do not allow it."},
-    {"type": "fill", "before": "A bird sat on the old man's", "after": "and looked around.", "answer": "shoulder", "bank": ["shoulder", "heart", "stomach"], "explanation": "The shoulder is the part of the body where the arm joins the body. A small bird can sit on it."},
+    {"type": "fill", "before": "A bird sat on the old man's", "after": ", right next to his ear.", "answer": "shoulder", "bank": ["shoulder", "knee", "ankle"], "explanation": "The shoulder is the part of the body where the arm joins the body. A small bird can sit on it."},
     {"type": "fill", "before": "The doctor says my temperature is 39 degrees, so I have a high", "after": ".", "answer": "fever", "bank": ["fever", "headache", "flu"], "explanation": "A fever is a high temperature of the body when you are ill. A high number shows it."},
     {"type": "fill", "before": "After the long illness, he was too", "after": "to carry his bag.", "answer": "weak", "bank": ["weak", "physical", "alive"], "explanation": "Weak means not strong. After a long illness, a person can be too weak to carry a bag."},
     {"type": "fill", "before": "Ben wants to be a doctor, so he is studying at", "after": "school.", "answer": "medical", "bank": ["medical", "active", "alive"], "explanation": "Medical means about doctors and ill people. A doctor learns at medical school."},
@@ -69,18 +69,18 @@ Object.assign(GAME_DATA.questions, {
     {"type": "fill", "before": "The fire was big, but everybody in the house is still", "after": ".", "answer": "alive", "bank": ["alive", "physical", "ill", "light"], "explanation": "Alive means living, not dead. Everybody in the house is still living."},
     {"type": "fill", "before": "Her grandfather's", "after": "made the whole family very sad.", "answer": "death", "bank": ["death", "birth", "movement", "stress"], "explanation": "Death is the end of a life. A family is sad when it loses a person it loves."},
     {"type": "fill", "before": "The doctor says the", "after": "in room 5 can go home tomorrow, because he is better.", "answer": "patient", "bank": ["patient", "driver", "dentist", "doctor"], "targetType": "noun", "explanation": "A patient is a person that a doctor or a hospital looks after."},
-    {"type": "fill", "before": "The dog ran away with a big", "after": "in its mouth.", "answer": "bone", "bank": ["bone", "knee", "cell", "blood"], "explanation": "A bone is a hard white part. Dogs love to eat big bones."},
+    {"type": "fill", "before": "The dog ran away with a big", "after": "from the meat we ate.", "answer": "bone", "bank": ["bone", "nut", "bean", "jam"], "explanation": "A bone is a hard white part. Dogs love to eat big bones."},
     {"type": "fill", "before": "Everybody was happy about the", "after": "of Anna's son, so we sent a card and flowers.", "answer": "birth", "bank": ["birth", "death", "care", "rest"], "explanation": "Birth is the time when a baby comes out of its mother and starts to live."},
-    {"type": "fill", "before": "Take this", "after": "after lunch, and keep it away from children.", "answer": "drug", "bank": ["drug", "pain", "fever", "smoking"], "targetType": "noun", "explanation": "A drug is a medicine that a doctor gives you. Keep it away from children."},
+    {"type": "fill", "before": "A", "after": "from the doctor can stop your pain, but too much of it is dangerous.", "answer": "drug", "bank": ["drug", "virus", "headache", "patient"], "targetType": "noun", "explanation": "A drug is a medicine that a doctor gives you. Keep it away from children."},
     {"type": "fill", "before": "Exams give many students a lot of", "after": "and worry.", "answer": "stress", "bank": ["stress", "disease", "medicine", "birth"], "targetType": "noun", "explanation": "Stress is a worried and tired feeling when you have too much to do. Exams can cause it."},
-    {"type": "fill", "before": "Many people get the", "after": "in winter, and they stay in bed with a fever.", "answer": "flu", "bank": ["flu", "illness", "accident", "injury"], "explanation": "The flu is an illness like a bad cold, with a fever and pain in the body."}
+    {"type": "fill", "before": "Many people get the", "after": "in winter, and they stay in bed with a fever.", "answer": "flu", "bank": ["flu", "illness", "accident", "injury"], "explanation": "People often say they get the flu. The flu is an illness like a bad cold, with a fever."}
   ],
   "A2|vocabulary|6|fill|veryhard": [
     {"type": "fill", "before": "Anna eats well and does sport to keep her", "after": "low.", "answer": "weight", "bank": ["weight", "price", "age", "care"], "targetType": "noun", "explanation": "Weight is how heavy a body is. Some people eat well and play sport to keep it low."},
     {"type": "fill", "before": "The nurse checked how tall the child is, so she wrote down his", "after": ".", "answer": "height", "bank": ["height", "price", "age", "movement"], "explanation": "Height is how tall a person is. A nurse checks it and writes it down."},
     {"type": "fill", "before": "Moving heavy boxes is hard", "after": "work.", "answer": "physical", "bank": ["physical", "dead", "weak", "medical"], "targetType": "adjective", "explanation": "Physical means about the body, not the mind. Moving boxes is physical work."},
-    {"type": "fill", "before": "She missed school for a week because of a long", "after": ".", "answer": "illness", "bank": ["illness", "virus", "accident", "medicine"], "explanation": "An illness is a time when a person is ill. A long one keeps a child out of school."},
-    {"type": "fill", "before": "He fell off a horse, but the", "after": "was small, just a cut on his hand.", "answer": "injury", "bank": ["injury", "illness", "flu", "pain"], "explanation": "An injury is a part of the body that is hurt in an accident, for example a cut on the hand."},
+    {"type": "fill", "before": "She missed school for a week because of a long", "after": ".", "answer": "illness", "bank": ["illness", "meeting", "accident", "medicine"], "explanation": "An illness is a time when a person is ill. A long one keeps a child out of school."},
+    {"type": "fill", "before": "He fell off a horse, but the", "after": "was small, just a cut on his hand.", "answer": "injury", "bank": ["injury", "illness", "flu", "pain"], "explanation": "You have an injury when an accident hurts your body, for example a cut on the hand."},
     {"type": "fill", "before": "The man put out his", "after": "before he went into the hospital.", "answer": "cigarette", "bank": ["cigarette", "injury", "smoking", "drug"], "explanation": "A cigarette is a thin white thing that people smoke. Smoking is not allowed in a hospital."},
     {"type": "fill", "before": "My grandmother is 80, but she is very", "after": "and walks every morning.", "answer": "active", "bank": ["active", "ill", "medical", "tired"], "targetType": "adjective", "explanation": "Active means doing many things and full of energy. An active person walks a lot."},
     {"type": "fill", "before": "The dancer wears a thin gold band around her", "after": ", just above the shoe.", "answer": "ankle", "bank": ["ankle", "brain", "finger", "shoulder"], "explanation": "The ankle is the part of the leg just above the foot, so a band can go there."}
@@ -100,7 +100,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "tf", "prompt": "After a long walk, a rest means that you must walk faster.", "answer": false, "target": "rest", "targetType": "noun", "explanation": "False. A rest is a time when you stop and do nothing. It does not mean more work."},
     {"type": "tf", "prompt": "Your brain helps you remember a phone number.", "answer": true, "target": "brain", "explanation": "True. The brain is the part in your head that you use to think and remember."},
     {"type": "tf", "prompt": "You smell a flower with your ears.", "answer": false, "target": "smell", "targetType": "verb", "explanation": "False. You smell with your nose, not with your ears."},
-    {"type": "tf", "prompt": "Doctors say that it is bad for your body to smoke.", "answer": true, "target": "smoke", "targetType": "verb", "explanation": "True. To smoke is to take the gray air of a cigarette into your mouth. Doctors say it is bad for you."},
+    {"type": "tf", "prompt": "Doctors say that it is bad for your body to smoke.", "answer": true, "target": "smoke", "targetType": "verb", "explanation": "True. To smoke is to use cigarettes. Doctors say it is bad for you."},
     {"type": "tf", "prompt": "A fever means that your temperature is too low.", "answer": false, "target": "fever", "explanation": "False. A fever is a high temperature of the body when you are ill."},
     {"type": "tf", "prompt": "A person who is very weak after an illness cannot carry heavy bags.", "answer": true, "target": "weak", "explanation": "True. Weak means not strong, so a heavy bag is too hard to carry."},
     {"type": "tf", "prompt": "A medical center is a place where people play football.", "answer": false, "target": "medical", "explanation": "False. Medical means about doctors and ill people. A medical center is a place for doctors."}
@@ -119,11 +119,11 @@ Object.assign(GAME_DATA.questions, {
     {"type": "tf", "prompt": "Doctors say that eating a lot of sugar can make your weight go up.", "answer": true, "target": "weight", "targetType": "noun", "explanation": "True. Weight is how heavy a body is. Too much sugar can make it go up."},
     {"type": "tf", "prompt": "Your height tells you how heavy you are.", "answer": false, "target": "height", "explanation": "False. Height is how tall a person is. Weight tells you how heavy you are."},
     {"type": "tf", "prompt": "Heart disease is a serious problem for many older people.", "answer": true, "target": "disease", "explanation": "True. A disease is a serious illness that lasts a long time, and heart disease is one of them."},
-    {"type": "tf", "prompt": "An illness is a building where doctors work.", "answer": false, "target": "illness", "explanation": "False. An illness is a time when a person is ill. A building for doctors is a hospital."},
+    {"type": "tf", "prompt": "An illness is always something that you get in an accident.", "answer": false, "target": "illness", "explanation": "False. An illness is a time when a person is ill. It does not always come from an accident."},
     {"type": "tf", "prompt": "Walking and dancing are two kinds of movement.", "answer": true, "target": "movement", "explanation": "True. Movement is the act of moving from one place or position to another."},
-    {"type": "tf", "prompt": "A cigarette is a kind of medicine for a headache.", "answer": false, "target": "cigarette", "explanation": "False. A cigarette is a thin white thing that people smoke. It is not a medicine."},
+    {"type": "tf", "prompt": "Doctors say that cigarettes are bad only for old people.", "answer": false, "target": "cigarette", "explanation": "False. Doctors say that cigarettes are bad for every person."},
     {"type": "tf", "prompt": "A virus can make you ill, but you cannot see it without a special machine.", "answer": true, "target": "virus", "explanation": "True. A virus is a very small living thing that can make people ill."},
-    {"type": "tf", "prompt": "An active person sits in the same chair all day.", "answer": false, "target": "active", "targetType": "adjective", "explanation": "False. Active means doing many things and full of energy."}
+    {"type": "tf", "prompt": "An active person likes sports, but only on TV.", "answer": false, "target": "active", "targetType": "adjective", "explanation": "False. Active means doing many things and full of energy."}
   ],
   "A2|vocabulary|6|match|easy": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
@@ -149,7 +149,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "rest", "right": "a time when you stop work and do nothing", "type": "noun"},
       {"left": "brain", "right": "the part in your head that you use to think"},
-      {"left": "smoke", "right": "to take the gray air of a cigarette into your mouth", "type": "verb"},
+      {"left": "smoke", "right": "to use cigarettes", "type": "verb"},
       {"left": "fever", "right": "a high temperature of the body when you are ill"}
     ], "explanation": "A rest is a time with no work. The brain is for thinking, to smoke is to take the air of a cigarette in, and a fever is a body that is too hot." }
   ],
@@ -161,7 +161,7 @@ Object.assign(GAME_DATA.questions, {
       {"left": "stress", "right": "a worried feeling when you have too much to do", "type": "noun"}
     ], "explanation": "A patient is a person that a doctor looks after. A cell is very small, birth is the time a baby comes, and stress is a worried feeling." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "bone", "right": "one of the hard white parts inside your body"},
+      {"left": "bone", "right": "your leg has a long one inside it, and it can break"},
       {"left": "stomach", "right": "the part where food goes after you eat"},
       {"left": "drug", "right": "a medicine that a doctor gives you", "type": "noun"},
       {"left": "flu", "right": "an illness like a bad cold, with a fever"}
@@ -169,16 +169,16 @@ Object.assign(GAME_DATA.questions, {
   ],
   "A2|vocabulary|6|match|veryhard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "physical", "right": "about the body, not the mind", "type": "adjective"},
+      {"left": "physical", "right": "like running and carrying things, not reading or thinking", "type": "adjective"},
       {"left": "disease", "right": "a serious illness that lasts a long time"},
-      {"left": "smoking", "right": "taking the gray air of a cigarette into your mouth"},
-      {"left": "ankle", "right": "the part of the leg just above the foot"}
+      {"left": "smoking", "right": "the habit of using cigarettes"},
+      {"left": "ankle", "right": "your foot turns here, under your leg"}
     ], "explanation": "Physical is about the body. A disease is a long, serious illness, smoking is taking the air of a cigarette in, and the ankle is above the foot." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "injury", "right": "a part of the body that is hurt in an accident, for example a cut"},
-      {"left": "cigarette", "right": "a thin white thing that people smoke"},
-      {"left": "virus", "right": "a very small living thing that can make people ill"},
-      {"left": "active", "right": "doing many things and full of energy", "type": "adjective"}
-    ], "explanation": "An injury is a hurt from an accident. A cigarette is a thin white thing, a virus is very small, and an active person is full of energy." }
+      {"left": "injury", "right": "what you have when an accident hurts a part of your body"},
+      {"left": "cigarette", "right": "a person lights it, and doctors say it is bad"},
+      {"left": "virus", "right": "you cannot see it, but it can give you the flu"},
+      {"left": "active", "right": "like a person who walks, swims and dances every week", "type": "adjective"}
+    ], "explanation": "A fall can give you an injury. A cigarette is a thin white thing, a virus is very small, and an active person is full of energy." }
   ]
 });

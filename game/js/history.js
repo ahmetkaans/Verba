@@ -4,7 +4,7 @@
    Needs: CONFIG, state, quizIsReal, questionText, correctAnswerText, getTopics, getQuestionSeconds, clampScore, recordStats */
 'use strict';
 /* =========================================================================
- * HISTORY  (recording only for now; README.md, "History")
+ * HISTORY  (recording only for now; docs/GAME_RESULTS.md, "History")
  * Saved in localStorage "lg-history" as { v, plays }: plays are newest first, at most CONFIG.HISTORY_MAX.
  * A record keeps the numbers of the results screen, the missed questions (everything not fully correct) and, since 2026-11-12, the correct ones (`correct`, optional: older records do not have it).
  * ========================================================================= */

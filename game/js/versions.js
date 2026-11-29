@@ -3,7 +3,7 @@
    Needs: ICONS, el, t, state, $, openModal, closeModal */
 'use strict';
 /* =========================================================================
- * VERSIONS  (README.md Roadmap item 29; owner's request and mock-up, 2026-11-24)
+ * VERSIONS  (docs/ROADMAP.md, Roadmap item 29; owner's request and mock-up, 2026-11-24)
  * A hand-written list of versions in very plain words for players, newest first: a version number, a date, a tagline and the list of what
  * the game offers or what changed. It is NOT the developer's CHANGELOG.md. A new entry is written only when the owner says "release vX.Y":
  * add it at the TOP of VERSIONS, in both languages (the owner reviews every Turkish word). Say only what a player can see: no unfinished

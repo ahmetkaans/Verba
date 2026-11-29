@@ -4,8 +4,137 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-11-29
 
-### Reword the word list sources in the README (documentation only)
+### Review follow-up fixes, a review tool and a repetition gate
+More A1 and A2 questions and pop-up meanings are fixed after the outside review, and the word pop-up now finds words written with capitals, such as IT. The commit gate also fails when a changed theme repeats an overused wrong option more than before. Two saved word-meaning reports were rebaselined with the owner's yes for the new pop-up wordings.
+
+### External review fixes for A1 and A2 questions and pop-up meanings (`e16cbf9`)
+Findings from an outside review of every theme led to several hundred fixes in A1 and A2 questions and pop-up meanings, such as sentences with two right answers, unnatural English and Matching clues that repeated the pop-up. The question guides now allow the pop-up wording in Easy and Medium Matching and unrelated wrong options at Easy, ask for a clue before a weaker word, add a repetition check after option edits and make the blind review round optional. Saved golden outputs were rebaselined with the owner's yes for the changed texts, counts and rule wording, and some difficulty, repetition and wrong-option findings are still open.
+
+### Natural writing rule and four rewritten Matching explanations (`befa941`)
+A new rule asks that every written text read like something a person would say, and four forced A1 and A2 Matching explanations were rewritten. The docs also describe unattended bulk drafting and the review packet's new explanation pass.
+
+### Check that Matching explanations use all four words (`877b450`)
+A new question check (43, an error) requires a Matching explanation to use all four words of its question; six A1 and A2 explanations that did not were rewritten. Two golden outputs were rebaselined for it, with the owner's yes, and two docs now name the word lists only as the 3000 and 5000 word lists.
+
+### Reword the word list sources in the README (documentation only) (`cbcdce7`)
 Four README rows that describe the private word files now name the lists only as the 3000 and 5000 word lists. The game itself did not change.
+
+## 2026-11-28
+
+### A2 themes 0 and 1 (Personality and Relationships, Daily Life and Habits) (`936e23e`)
+Both themes are in the game with 16 quizzes each, so all 15 A2 vocabulary themes are written; A2 stays locked. The pop-up meanings of fight, organize, character and washing now cover the new uses, and the recording index lists the new words (no recording was made or changed). The private saved report of shared words was updated for these glossary changes, with the owner's approval.
+
+### B1 theme names and level settings (`1d15299`)
+The 18 B1 vocabulary theme names are in the game; B1 stays locked and has no questions yet. The docs record the B1 sentence length, grammar and closeness numbers, and two check rules: a list note in brackets is not part of the word, and a question never asks for more close words than it has wrong options.
+
+### B1 word file listed and IT told apart from it (documentation only) (`0a7f283`)
+The file map lists the private B1 word file, with its 18 themes, and the script that builds it. The check guide says that only IT in capitals counts as the B1 word, not the pronoun it.
+
+### External review packets for bulk runs (documentation only)
+The question recipe now says that a bulk run makes review packets for another AI instead of starting a helper agent. The file list names the new packet option of the review sheet tool.
+
+### More natural A2 wording: washing, fun and stage (`5d8703b`)
+Reworded the washing lines of the A2 Home and Household theme in American English, and made the pop-up meanings of fun and stage and two stage lines of Free Time more natural. The saved A2 multiple-meanings test output was frozen again with the owner's approval because the meaning of washing changed.
+
+### A2 themes 11 to 14: Weather, Free Time, Media, Opinions (`a0832bf`)
+Added 437 A2 questions in 64 quizzes with their word meanings, and listed the recordings in the audio index; A2 stays locked and the new quizzes have not been played in a browser. The unused pop-up entry for expect was removed, the multiple-meanings test snapshot was frozen again with the owner's approval because the glossary grew, and the docs name the new tool that picks wrong options.
+
+### A2 themes 9 and 10: Travel and Transport, Places and Directions (`eb6a761`)
+Added 212 A2 questions in 32 quizzes and the word meanings for both themes; A2 stays locked and the new quizzes have not been played in a browser. The question check now allows flat when it is the tested adjective, and two saved test outputs were frozen again with the owner's approval (the readable-file header and the A2 multiple-meanings report, which grew with the glossary).
+
+### Changelog commit ID (documentation only)
+Added the commit ID of the A2 recordings entry.
+
+### 27 A2 word recordings and a tidier audio workflow (`ce429c6`)
+Added 26 missing A2 word recordings and replaced the recording of downstairs, so every A2 word in the game now has audio. New recordings are cut from a short carrier sentence for better intonation, and finished audio files now go to the private archive. Also recorded that three small secondary buttons are 40px on purpose.
+
+### Hygiene and textbook quality rules (documentation only) (`da2c8cb`)
+Added a rule to check each changed part for size, duplicates and token cost, and a textbook quality bar for English content, plus grammar clue variety. The opener and Matching rules now live in the question method, with pointers elsewhere; a few repeated command lines left AGENTS.md.
+
+### Two question writing checks (documentation only) (`f0bd552`)
+The private question check now warns about repeated sentence openers (check 41) and copied Matching explanations (check 42). Its 26 frozen expected outputs were saved again for the new warnings, and the two rules in the lessons were shortened without changing their meaning.
+
+### Two question writing rules (documentation only) (`359f0d2`)
+Added varied sentence openers per quiz, with statement-style openers for True or False, and synthesized Matching explanations. The rules are in the question lessons, method and workflow docs; no script checks them.
+
+### Rename two repeated doc headings (documentation only) (`2348db7`)
+Two heading names were used in two documents each, so a section could not be printed by name. The history list in the decisions doc is now called History decisions, and the grammar method's list is now Grammar question types. The commit ID of the previous entry was also added.
+
+### Tidy code comments, search noise and tool notes (`eb55a1f`)
+Code comments now point to the docs that hold each topic and name the current tools, an unused text was removed and one old fallback sentence in the page was updated; the questions, meanings and the way the game behaves are unchanged. A new .ignore file keeps old history out of searches, and the README and file map describe the faster tests and repaired tools.
+
+## 2026-11-27
+
+### Rewrite the game and design docs (documentation only)
+The game screens, results, language and look, design, components and design status docs now use short sections, lists and tables, with history moved to docs/archive/. A few statements that no longer matched the game were corrected. This finishes the documentation rewrite.
+
+### Rewrite the file map of other files (documentation only)
+The table of docs, tools and private files is now grouped by topic, with short cells and the details under each table. The old text is kept in the history file, and three facts were corrected.
+
+### Rewrite the check script, roadmap, decisions, README and file map docs
+These docs now have shorter lines and smaller sections, and their dates and old wording moved to docs/archive/. A broken row in the file map and two rows with a bare pipe character were fixed. A code comment in game/data/start.js now says there are three lists; the game behaves as before.
+
+### Rewrite the question bank doc (documentation only)
+docs/QUESTION_BANK.md now has a table of written themes and short lines; the history moved to docs/archive/QUESTION_BANK_HISTORY.md. The digit rule now counts for every level and for grammar questions too, never forced.
+
+### Rewrite the question types doc (documentation only)
+docs/QUESTION_TYPES.md has shorter lines, a table for the extra question fields and a result table for typed Fill in the Blanks; dates and old wording moved to docs/archive/QUESTION_TYPES_HISTORY.md. It now says the stored shapes shown are the vocabulary ones.
+
+### Rewrite the question workflow doc (documentation only)
+docs/QUESTION_WORKFLOW.md has shorter lines and a heading for each step and checklist group; dates and finished work moved to docs/archive/QUESTION_WORKFLOW_HISTORY.md. Four checklist lines now state their level or quiz kind, to match the question method and the grammar method.
+
+### Rewrite the grammar method for reading (documentation only)
+docs/QUESTION_GRAMMAR.md now has headings, short lines and a difficulty table; its dates and old wording are in docs/archive/QUESTION_GRAMMAR_HISTORY.md. The A1-words-only line now names the exception words of ORG_A1_WORDS.md as an exception, and the file maps are updated.
+
+### Rewrite the question method for reading (documentation only)
+docs/QUESTION_METHOD.md follows the writing standard, with sub-headings under Writing the questions and a few disagreements settled. Dates and finished work moved to docs/archive/QUESTION_METHOD_HISTORY.md, and the file map rows were updated.
+
+### New order for wrong options from A2 up (documentation only)
+Wrong options now come from the tested theme first, then lower-level words, then this level's other themes; the answer and Matching words always come from the theme. Check 37 is unchanged, and B1 explanations may use more grammar words.
+
+### Move the old content method into the question method (documentation only)
+The rules of docs/QUESTION_CONTENT.md now live in docs/QUESTION_METHOD.md, grammar topics in docs/QUESTION_GRAMMAR.md and lessons in docs/QUESTION_LESSONS.md. The old doc is kept in docs/archive/, and pointers and the file map are updated. No rule changed.
+
+### Rewrite the question guide for reading (documentation only)
+docs/ADDING_QUESTIONS.md now has shorter lines and clearer sections, and its stale pointers are corrected. Its dates and measurements moved to docs/archive/ADDING_QUESTIONS_HISTORY.md, which has a new file map row.
+
+### Rule files rewritten for reading; new asking rule (documentation only)
+AGENTS.md and docs/RULES_FULL.md are split into short headed sections, and their history moved to docs/archive/AGENTS_HISTORY.md. Small, needed fixes are now made and then reported; important decisions are still asked first. Nothing in the game changed.
+
+### File map moved out of README (documentation only)
+The File map is now three documents in the docs folder, with the same text; pointers lead there and the file map check reads them. Step 5.8, the last move of the documentation split. The game itself did not change.
+
+### Decisions and roadmap have their own documents (documentation only)
+The confirmed decisions and the roadmap moved from the README into docs/DECISIONS.md and docs/ROADMAP.md, word for word. Pointers to them were updated, including two code comments; the game itself looks and plays the same.
+
+### Move the game docs out of README into docs/GAME_*.md (documentation only)
+The screen, scoring, history, results, tips, language and theme sections move word for word into three docs; only pointers change. The file map check reads the new docs. Step 5.6 of the documentation split.
+
+### Move the question docs out of README (documentation only)
+The question types, question bank, content method and review workflow sections now live in four docs/QUESTION_*.md files. Pointers are updated and the README has a new Where things are table. No file in game/ changed.
+
+### Move the check script guide to its own doc (documentation only)
+The README section Check script is now docs/CHECK_SCRIPT.md, with the same text. Pointers lead to the new file, and the file map check also reads it for stale names.
+
+### Split the design document into three files
+docs/DESIGN.md keeps the design language; Components moved to docs/DESIGN_COMPONENTS.md and Status (fixed names and approved texts) to docs/DESIGN_STATUS.md, word for word. Pointers, the file map and the private check tools follow; one code comment in game/css/dialogs.css was updated, so its version number changed, and the game behaves the same.
+
+### Move two history documents to docs/archive (documentation only)
+The 2026-11-25 audit and the finished Roadmap items now live in docs/archive, and the README points to them there. One broken pointer in the finished items was corrected. The README file map also lists the new private document check. The game itself did not change.
+
+### Documentation facts fixed and the Reset calculation warning mentions tips
+The rules, guides, README and design notes now match how the project works today, and a check now catches paths and script names that no longer exist. A grammar question from A2 up may test vocabulary words. The Reset calculation warning says the tips start again too, and the old voice program is no longer used.
+
+### Regroup the grammar question method (documentation only)
+The grammar method in docs/QUESTION_METHOD.md is now grouped into planning, writing, testing and fixing faults, with repeated rules merged. The README notes how the question tools treat grammar drafts and adds the grammar tools self-test.
+
+## 2026-11-26
+
+### Add grammar quiz support and the grammar question method
+The game now supports A1 Grammar quizzes: a topic pop-up, Correct or Incorrect questions, no half points in Fill, 2 to 4 options and two equal Matching columns. The question method has new rules for writing and checking grammar questions. No grammar questions or pop-up texts are in the game yet.
+
+### Two-tier check gate and rule layout (documentation only)
+AGENTS.md and the full rules now separate the rules that need judgment from those a script enforces, with a reader-only checklist. A fast gate runs before a theme commit and a full gate must pass before any merge to main.
 
 ## 2026-11-25
 
