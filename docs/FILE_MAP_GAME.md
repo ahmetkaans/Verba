@@ -4,7 +4,7 @@
 
 The page is `game/index.html`:
 - its `<head>` script applies the saved theme before the first paint;
-- it links the seven CSS files of `game/css/` (colors, layout, quiz, results, history, dialogs, halloween);
+- it links the eight CSS files of `game/css/` (colors, layout, quiz, results, history, dialogs, dictionary, halloween);
 - its `<body>` holds the screens;
 - then come the script tags of the data files (`game/data/`, the Data file table) and of the code files (`game/js/`, in load order, the Banner tables).
 
@@ -40,7 +40,7 @@ A banner is the first uppercase words of a `/* ===` comment. A function belongs 
 | `NAVIGATION / MENUS` | screens, path line, button builder, difficulty, same duration | breadcrumbParts, refreshBreadcrumb, markTopbarButton, showScreen, showScreenRaw, renderButtons, getQuestionSeconds, setSameDuration, renderDifficultyButtons | SCREEN_DEPTH | `js/navigation.js` |
 | `NEXT EXERCISE` | order of the next quiz (asks first before an unfinished part), main menu pop-up, end-of-category pop-up | getNextExercise, levelCategoryLabel, openHomeConfirm, goHome, goToNextExercise, goToNextExerciseAsking, openNextExercise | - | `js/next-exercise.js` |
 | `MENU BUTTONS` | topic, level, category and type buttons (with the gray "not finished" ones; the level buttons in their groups are a function the Vocabulary screen uses too); menu start-up | renderTopicButtons, renderCategoryButtons, renderTypeButtons, renderLevelGroups, renderMenus, initMenus | - | `js/menu-buttons.js` |
-| `MODAL` | pop-up engine, inert page behind it, the "not finished yet" question, the reload notice, Credits | updateInert, openModal, closeModal, openUnfinishedConfirm, wasReloaded, openReloadNotice, openCredits, openVoiceCredit | modalState | `js/dialogs.js` |
+| `MODAL` | pop-up engine, inert page behind it, the "not finished yet" question, the reload notice, Credits | updateInert, openModal, closeModal, fitModalToKeyboard, openUnfinishedConfirm, wasReloaded, openReloadNotice, openCredits, openVoiceCredit | modalState | `js/dialogs.js` |
 | `SETTINGS` | the Settings page (a page of its own, not a pop-up) and the Language toggle | refreshSettings, setSmartBoard, settingText, settingSwitch, languageToggle, translateSettings, initSettings, openSettings, closeSettings | settingsUi, settingsFrom | `js/settings.js` |
 | `VERSIONS` | the version list for players, in very plain words, and the "What's new?" pop-up beside Credits (Roadmap item 29) | versionDate, versionNode, openWhatsNew, initWhatsNew | VERSIONS, WHATS_NEW_MONTHS | `js/versions.js` |
 | `DEV LOCK` | the locked levels and parts, the "Not ready yet" pop-up; a curtain, not security | cyrb53, devHash, devUnlocked, isLevelLocked, isPartLocked, openLockedLevel | DEV_LOCK_KEY, devUnlockedInMemory | `js/dev-lock.js` |
@@ -50,7 +50,7 @@ A banner is the first uppercase words of a `/* ===` comment. A function belongs 
 
 More on single banners:
 - `VERSIONS` (owner): the list is newest first; each version has a number, a date, a tagline and a list, in English and Turkish.
-- `DEV LOCK` (owner): A2, B1, B2, C1 and the A1 Grammar part (`CONFIG.LOCKED_PARTS`) ask for a developer password until the tab is closed.
+- `DEV LOCK` (owner): B1, B2, C1 and the A1 and A2 Grammar parts (`CONFIG.LOCKED_PARTS`) ask for a developer password until the tab is closed.
 - `WELCOME` (owner): five pages in one pop-up: Welcome and Language; Theme as preview tiles; SmartBoard mode with a small demo; What you can do; Before you start.
   It has a step counter, a progress bar, a round Back arrow and a wide Next / "Let's go" button. Only "Let's go" closes it, and it remembers the page reached.
 
@@ -77,6 +77,7 @@ More on single banners:
 |---|---|---|---|---|
 | `VOCAB LIST` | the Vocabulary lists (Roadmap item 17): the words a topic or one quiz tests, with their meanings | vocabularyWords | - | `js/vocab-list.js` |
 | `VOCABULARY SCREEN` | the Word list screen on a notebook page | vocabAccent, vocabCount, vocabSub, vocabRow, vocabTabs, selectVocabTab, renderVocabList, vocabLevelTabs, selectVocabLevel, renderVocabTopics, renderVocab, openVocab, vocabBack, refreshVocab, initVocab | - | `js/vocab-list.js` |
+| `DICTIONARY` | the Dictionary panel: every glossary word with all its meanings, searched while typing | dictionaryCasing, dictionaryWords, dictionaryKey, dictionaryFind, dictionaryMark, dictionaryTag, dictionaryItem, dictionaryToggle, renderDictionary, searchDictionary, fitDictionary, openDictionary, closeDictionary, initDictionary | dictState | `js/dictionary.js` |
 | `UI EFFECTS` | small effects for mouse users (owner): the ripple and the lift of a button | initButtonRipple | RIPPLE_TARGETS | `js/ui-effects.js` |
 | `BROWSER HISTORY` | the browser's Back and Forward buttons (Roadmap item 15) | bhView, bhSame, bhFail, bhPush, bhReplace, bhGo, bhBack, bhDo, bhFlush, bhNavigate, bhNavNow, bhOverlayOpened, bhOverlayClosed, bhCloseOverlayByBack, bhShow, bhApply, bhPop, initBrowserHistory | BH | `js/browser-history.js` |
 | `DEMO DATA` | **HIDDEN, KEEP** (owner: do not delete before publishing): the owner's test helper | demoWrongAnswer, makeDemoPlay, rebuildDemoStats, addDemoPlays, backupRealData, restoreRealData, demoRecord, buildScenario, addManualPlay, setNewestPlayDaysAgo, describeTips, removeDemoData, initDemoData | DEMO_PLAY_COUNT, DEMO_DAYS, DEMO_BACKUP_KEY, DEMO_HOUR, DEMO_DAY, DEMO_SCENARIOS, DEMO_BUTTON_STYLE, DEMO_FIELD_STYLE, demoPick, demoRepeat, demoTypeAt | `js/demo-data.js` |
@@ -88,9 +89,9 @@ More on single banners:
   a ribbon with the level code on the list, topic rows and difficulty tabs. It has its own state `state.vocab` and its own level accent.
 - `UI EFFECTS`: one click listener spreads a soft circle from the click point. The lift (a button rises 3px with a deeper shadow under the pointer) is css,
   `layout.css` "Buttons on a computer". Nothing happens on touch screens, with "reduce motion", for keyboard clicks or on disabled buttons.
-- `BROWSER HISTORY`: every screen, pop-up and the menu tree is a step in the browser's history (`history.pushState`, the same web address).
-  One `popstate` handler shows the view of a step. `showScreen()` ends with `bhNavigate()`; `openModal` / `openTree` call `bhOverlayOpened`,
-  and `closeModal` / `closeTree` call `bhOverlayClosed`.
+- `BROWSER HISTORY`: every screen, pop-up, the menu tree and the Dictionary is a step in the browser's history (`history.pushState`, the same web address).
+  One `popstate` handler shows the view of a step. `showScreen()` ends with `bhNavigate()`; `openModal` / `openTree` / `openDictionary` call `bhOverlayOpened`,
+  and their close functions call `bhOverlayClosed`.
 - `DEMO DATA`: a small box with buttons that fill the History with fake plays (random ones or a scenario for each tip), add one play,
   age the newest play and show the tips and numbers as text. It is **not shown on load**; the code stays and `initDemoData()` shows the box
   (README, "Testing", "Hidden test buttons").
@@ -120,6 +121,7 @@ More on single banners:
 | `walker` | the strip along the bottom where the Halloween walker is drawn (empty and hidden except during its one pass) |
 | `credits-footer` | footer with the Credits link and, next to it, the "What's new?" button `whatsnew-btn` (with a dot between them) |
 | `tree-overlay` | menu tree panel |
+| `dict-overlay` | the Dictionary panel (the button `dict-btn` in the top bar): the title `dict-title`, `dict-close`, the search form `dict-form` (`dict-input`, `dict-clear`, `dict-search`) and `dict-results` |
 | `modal-overlay` | the one pop-up used by every dialog |
 
 ### Data files
@@ -165,7 +167,7 @@ They are in `game/data/`. The page loads them with script tags, in this order, b
 
 ### CSS anchors
 
-Each is the start of a `/* ... */` comment in one of the seven files of `game/css/`.
+Each is the start of a `/* ... */` comment in one of the eight files of `game/css/`.
 The look itself is described in docs/DESIGN.md and docs/DESIGN_COMPONENTS.md.
 
 | CSS anchor | File | Covers |
@@ -196,3 +198,4 @@ The look itself is described in docs/DESIGN.md and docs/DESIGN_COMPONENTS.md.
 | `Language toggle` | `dialogs.css` | the sliding English / Türkçe pill |
 | `Welcome pop-up` | `dialogs.css` | the welcome pop-up: step counter, progress bar, theme tiles, SmartBoard demo, tour samples, notes, round Back and wide Next buttons (uses the firm-control tokens `--ctrl-fill`, `--ctrl-line`, `--shadow-ctrl`) |
 | `Menu tree` | `dialogs.css` | menu tree drawer and sheet |
+| `Dictionary` | `dictionary.css` | the Dictionary panel, its search box, result rows, meanings and level tags |

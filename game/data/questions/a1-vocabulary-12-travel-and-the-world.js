@@ -168,20 +168,20 @@ Object.assign(GAME_DATA.questions, {
   "A1|vocabulary|12|match|hard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "miss", "right": "to come too late for a bus or a train" },
-      { "left": "east", "right": "the way where the sun comes up", "type": "noun" },
-      { "left": "left", "right": "the hand that most people do not write with", "type": "adjective" },
+      { "left": "east", "right": "in the morning, you look this way to see the sun first", "type": "noun" },
+      { "left": "left", "right": "the hand where many people have their watch", "type": "adjective" },
       { "left": "carry", "right": "to take something with you in your hands, like a bag" }
     ], "explanation": "You miss a bus when you are too late, and you carry a bag in your hands. The sun comes up in the east. Most people do not write with their left hand." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "map", "right": "you look at it to find a street in a new city" },
-      { "left": "right", "right": "the hand that most people write with", "type": "adjective" },
+      { "left": "right", "right": "most people draw pictures with this hand", "type": "adjective" },
       { "left": "slow", "right": "like a bus that takes two hours to go one mile" },
       { "left": "follow", "right": "to walk after a person to the same place" }
     ], "explanation": "A map is a drawing of streets and cities. Most people write with the right hand. Slow is not fast, and to follow is to go behind someone." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      { "left": "south", "right": "the way that is down on a map", "type": "noun" },
+      { "left": "south", "right": "the other way from north", "type": "noun" },
       { "left": "turn", "right": "to go in a new way, like a bus in a street", "type": "verb" },
-      { "left": "plan", "right": "to think about what you will do and then decide", "type": "verb" },
+      { "left": "plan", "right": "to say on Monday what you will do on Saturday", "type": "verb" },
       { "left": "quick", "right": "like a shower that takes only two minutes" }
     ], "explanation": "South is down on a map. To turn is to go in a new way, and to plan is to think and decide. Quick means taking a short time." }
   ],
@@ -190,7 +190,7 @@ Object.assign(GAME_DATA.questions, {
       { "left": "language", "right": "English, Spanish and French are three of these" },
       { "left": "quickly", "right": "in a fast way, with no waiting" },
       { "left": "tourist", "right": "a person who visits a new place on vacation and takes photos" },
-      { "left": "traffic", "right": "all the cars and buses on a road at the same time" }
+      { "left": "traffic", "right": "you wait in it when there are too many cars on the road" }
     ], "explanation": "English is a language. Quickly means fast. A tourist visits a new place on vacation, and traffic is all the cars on a road." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "culture", "right": "the songs, dishes and special days that people in one country share" },

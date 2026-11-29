@@ -162,23 +162,23 @@ Object.assign(GAME_DATA.questions, {
     ], "explanation": "A thick book is big from side to side. A look is the way a person seems, weight is how heavy a thing is, and wooden means made of wood." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "comfortable", "right": "nice to wear or to sit on", "type": "adjective"},
-      {"left": "pattern", "right": "lines or shapes that come back again and again"},
-      {"left": "curly", "right": "with many small circles, not straight", "type": "adjective"},
+      {"left": "pattern", "right": "lots of small hearts on a dress make one"},
+      {"left": "curly", "right": "like hair with many little rings in it", "type": "adjective"},
       {"left": "height", "right": "you say \"two meters\" when someone asks about this"}
     ], "explanation": "Comfortable means nice to wear. A pattern comes back again and again, curly is not straight, and height is how tall something is." }
   ],
   "A2|vocabulary|5|match|veryhard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "fashion", "right": "the styles that many people like at one time"},
-      {"left": "formal", "right": "right for an important time, like a job interview", "type": "adjective"},
-      {"left": "clothing", "right": "the things that people wear"},
+      {"left": "fashion", "right": "what people like to wear this year but maybe not next year"},
+      {"left": "formal", "right": "like the words in a letter to a bank, not in a text to a friend", "type": "adjective"},
+      {"left": "clothing", "right": "shirts, pants and coats are kinds of it"},
       {"left": "brush", "right": "to clean a coat or hair with a special tool", "type": "verb"}
     ], "explanation": "Fashion is the clothes people like now. Formal is for important times, clothing is what people wear, and to brush is to clean with a tool." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "attractive", "right": "nice to look at", "type": "adjective"},
+      {"left": "attractive", "right": "you can say this about a beautiful design or a pretty face", "type": "adjective"},
       {"left": "designer", "right": "a person who draws ideas for new clothes"},
-      {"left": "informal", "right": "relaxed and not serious", "type": "adjective"},
-      {"left": "appearance", "right": "the way a person or a thing looks to others"}
+      {"left": "informal", "right": "like jeans and an old T-shirt at a party with friends", "type": "adjective"},
+      {"left": "appearance", "right": "your hair, face and clothes give people an idea of this"}
     ], "explanation": "Attractive means nice to look at. A designer draws ideas, informal is relaxed, and appearance is the way something looks." }
   ]
 });

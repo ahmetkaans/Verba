@@ -82,6 +82,8 @@ const I18N = {
     nextTag: 'Next', secondsShort: '{n}s',
     sameDuration: 'Same duration per question across all difficulty settings',
     vocabButton: 'Word list',
+    dictButton: 'Dictionary', dictPlaceholder: 'Type a word', dictHint: 'Start typing to search {n} words.', dictStarts: 'Starts with "{q}"', dictInside: 'Has "{q}" inside',
+    dictNone: 'No word found for "{q}".', dictMore: 'More', dictClear: 'Clear', dictSearch: 'Search',
     vocabWords: '{n} words', vocabWordsOne: '1 word', vocabEmpty: 'There are no words here yet.', audioListen: 'Listen to {word}', audioMissing: 'No audio yet',
 
     homeTitle: 'Go to the main menu?', homeBody: 'You will go back to the level selection screen.', no: 'No', yes: 'Yes',
@@ -130,7 +132,7 @@ const I18N = {
     welcomeTour1: 'Choose your level, from A1 to C1.', welcomeTour2: 'Try four kinds of questions.',
     welcomeTour3: 'Pick a difficulty, from Easy to Very Hard.', welcomeTour4: 'Use the Word list to read meanings and hear each word.',
     welcomeGoodTitle: 'Before you start',
-    welcomeNoteFinished: 'Only A1 Vocabulary is finished. All its words have audio. More is coming soon.',
+    welcomeNoteFinished: 'A1 and A2 Vocabulary are finished. All their words have audio. More is coming soon.',
     welcomeNoteHistory: 'Your History is saved in this browser only. If you clear your browser data, it is gone.',
 
     treeTitle: 'Where you are',
@@ -224,6 +226,8 @@ const I18N = {
     nextTag: 'Sıradaki', secondsShort: '{n} sn',
     sameDuration: 'Tüm zorluk seviyelerinde soru başına aynı süre',
     vocabButton: 'Kelime Listesi',
+    dictButton: 'Sözlük', dictPlaceholder: 'Bir kelime yaz', dictHint: '{n} kelimede arama yapmak için yazmaya başla.', dictStarts: 'Başında "{q}" olanlar', dictInside: 'İçinde "{q}" olanlar',
+    dictNone: '"{q}" için kelime bulunamadı.', dictMore: 'Daha fazla', dictClear: 'Temizle', dictSearch: 'Ara',
     vocabWords: '{n} kelime', vocabWordsOne: '1 kelime', vocabEmpty: 'Burada henüz kelime yok.', audioListen: '{word} kelimesini dinle', audioMissing: 'Henüz ses yok',
 
     homeTitle: 'Ana menüye gitmek istiyor musun?', homeBody: 'Seviye seçim ekranına geri döneceksin.', no: 'Hayır', yes: 'Evet',
@@ -272,7 +276,7 @@ const I18N = {
     welcomeTour1: 'Seviyeni seç, A1\'den C1\'e kadar.', welcomeTour2: 'Dört farklı soru türünü dene.',
     welcomeTour3: 'Bir zorluk seç, Kolay\'dan Çok Zor\'a kadar.', welcomeTour4: 'Anlamları okumak ve her kelimeyi dinlemek için Kelime Listesi\'ni kullan.',
     welcomeGoodTitle: 'Başlamadan önce',
-    welcomeNoteFinished: 'Şimdilik yalnızca A1 Kelime Bilgisi hazır. Tüm kelimelerin sesi var. Yenileri yakında geliyor.',
+    welcomeNoteFinished: 'Şimdilik yalnızca A1 ve A2 Kelime Bilgisi hazır. Tüm kelimelerin sesi var. Yenileri yakında geliyor.',
     welcomeNoteHistory: 'Geçmişin yalnızca bu tarayıcıda saklanır. Tarayıcı verilerini silersen geçmişin de silinir.',
 
     treeTitle: 'Bulunduğun yer',

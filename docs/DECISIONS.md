@@ -43,8 +43,8 @@ What the owner has decided. Dates, old wording and the stories behind them: `doc
 
 ### Locked levels
 Owner; `js/dev-lock.js`, `CONFIG.LOCKED_LEVELS`, `CONFIG.LOCKED_PARTS`, `CONFIG.DEV_PASSWORD_HASH`.
-- A2, B1, B2 and C1 are not ready for players (A2 holds some questions the owner is not sure of).
-- A single part of an open level can be locked the same way: **A1 Grammar** is locked.
+- B1, B2 and C1 are not ready for players. A2 was opened by the owner (2026-11-30); its Grammar part stays locked.
+- A single part of an open level can be locked the same way: **A1 Grammar** and **A2 Grammar** are locked.
 - A level button, a Word list level tab and a "Next exercise" that leads into one of them open the **"Not ready yet" pop-up**: "Go back" (the main button) or the developer password. Escape, a click outside and the browser's Back mean "Go back".
 - The level buttons and tabs show a lock tag ("Locked" / "Kilitli").
 - For these levels the pop-up **replaces the "Not finished yet / Go there" question**. A level that is unlocked and has no real questions yet, such as B1, still uses the old question afterwards.
@@ -78,6 +78,12 @@ Why: with one meaning per word per level, a word that two themes test in differe
 4. A quiz that tests a word with several meanings must match exactly one tagged meaning; otherwise the check script reports an error ("a meaning was forgotten").
    - A meaning left out on purpose is written in `.gitignore/plans/questions/glossary_exceptions.txt` (word, word type, reason). A missing meaning that is not on that list is an error.
 - **Not decided:** a word with two meanings that the SAME quiz tests (the script reports it; the owner decides case by case).
+
+### Dictionary (owner)
+- A button next to Word list (under it on phones) opens a panel from the top with a search box; results show while typing.
+- A word shows **all its meanings across the game**. Level tags: when meanings come from different levels, one tag per level beside its meanings; otherwise one tag.
+- Only the glossary words. A tested-word meaning that is missing (*book* has no noun) is a separate, later job: each new meaning needs the owner's yes.
+- Details: `docs/GAME_SCREENS.md`, "Dictionary".
 
 ### Questions
 - Questions follow `docs/QUESTION_METHOD.md`, "Question content method": never ambiguous; target words split by difficulty, at least 8 per difficulty; expected progression; wrong options of the same word type, more similar at higher levels and difficulties; variable-length Matching; planned, smooth overlap; an approved target-word plan first.

@@ -194,9 +194,9 @@ Object.assign(GAME_DATA.questions, {
     ], "explanation": "The very small chip was a great invention. Without it, my cell could not send my response to you." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "connected", "right": "like a printer when it can get messages from your computer"},
-      {"left": "respond", "right": "to answer someone", "type": "verb"},
+      {"left": "respond", "right": "to send a message back after you get one", "type": "verb"},
       {"left": "electronic", "right": "like a book that you read on a screen"},
-      {"left": "invent", "right": "to make something completely new for the first time", "type": "verb"}
+      {"left": "invent", "right": "what someone did when they made the first telephone", "type": "verb"}
     ], "explanation": "People invent many electronic things. When these are connected, they can send messages, and we can respond fast." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "background", "right": "the part behind the main people in a photo"},

@@ -263,6 +263,17 @@ The **"Words in this game" pop-up** (`.word-list`) is a modal before every quiz 
 - A word with no recording keeps the button, muted and inactive, with the small muted note "No audio yet" / "Henüz ses yok" next to it.
 - It plays even when the sound switch is off.
 
+### Dictionary panel
+
+`#dict-overlay`, `.dict-sheet` (`css/dictionary.css`; owner's mock-up "tap to open").
+
+- A panel that slides down from the top (0.28s), 720px wide at most, 86% of the screen height, bottom corners 20px, over the dim backdrop. No motion with "reduce motion".
+- It belongs to no level: the **neutral accent**. Only the level tags and the word types in the meanings use level colors.
+- Search row: a rounded field with a clear button and a round 48px search button.
+- Results: one rounded list for each group under a small muted heading. A row is 52px or taller; the open row is lightly tinted and its meanings follow.
+- The typed letters have a soft highlight. A level tag is small, outlined and tinted in its level color.
+- In the Halloween theme the panel has the 2px orange outline.
+
 ### Word list notebook page
 
 The Word list screen (`#screen-vocab`, `.vocab-rings`, `.vocab-page`, `.vocab-ribbon`, `.vocab-sub`, `.vocab-topic`, `.vocab-tab`, `.vocab-words`; owner's design) is a **spiral-bound notebook page** with folder tabs.
@@ -317,6 +328,7 @@ The "Words in this game" pop-up keeps its own row look (see "Words pop-up rows")
 - Older versions are folded rows (`<details>`): a firm row with the number, the tagline, the date and a small arrow that turns when it opens.
 - The list area scrolls inside the pop-up (max height 90% of the screen minus 190px), so the main **Close** button (a 52px pill) stays in view.
 - Texts: `whatsNew`, `whatsNewLatest` in `I18N`; the versions are in `VERSIONS`.
+- v1.1 tagline: "A2 is here" / "A2 geldi" (approved by the owner, 2026-11-30).
 - v1.0 tagline: "The first version of Verba" / "Verba'nın ilk sürümü". Its 15 lines are in `js/versions.js`.
 - Turkish reviewed by the owner: lowercase feature names inside a sentence, "Telaffuz düğmesi" for the pronunciation button.
 
@@ -324,8 +336,8 @@ The "Words in this game" pop-up keeps its own row look (see "Words pop-up rows")
 
 `js/dev-lock.js`, the "Locked-level pop-up" rules in `css/dialogs.css`, `.lock-tag` in `css/layout.css` (owner).
 
-- A locked level button (A2 to C1) has the soft look of an unfinished button (`.is-unfinished`, its own level color, paler) and the pill tag "Locked" with a small lock icon in front (`.lock-tag`, 12px icon).
-- A single part of an open level can be locked the same way (`CONFIG.LOCKED_PARTS`: A1 Grammar).
+- A locked level button (B1 to C1) has the soft look of an unfinished button (`.is-unfinished`, its own level color, paler) and the pill tag "Locked" with a small lock icon in front (`.lock-tag`, 12px icon).
+- A single part of an open level can be locked the same way (`CONFIG.LOCKED_PARTS`: A1 Grammar, A2 Grammar).
 - A locked Word list level tab is pale like a grayed one (`.is-locked`).
 - A tap opens the normal pop-up (`openModal()`, dismissible: Escape, a click outside and Back mean "Go back").
 
@@ -337,7 +349,7 @@ The pop-up holds, in order:
 4. a red message line under it (`role="alert"`). A wrong password also turns the field's line red, so color is not the only signal;
 5. two 52px pill buttons: **Go back** (the accent main button, the one for normal players) and **Continue** (a firm button: `--ctrl-fill`, `--ctrl-line`, `--shadow-ctrl`).
 
-The keyboard focus starts in the password field, and Enter presses Continue. After a right password the pop-up closes, the lock tags go and the level opens.
+On a phone the pop-up stays above the keyboard. The keyboard focus starts in the password field, and Enter presses Continue. After a right password the pop-up closes, the lock tags go and the level opens.
 
 ### Welcome pop-up frame and buttons
 

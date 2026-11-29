@@ -70,7 +70,7 @@ The **Word list** (owner; `docs/ROADMAP.md` item 17; `js/vocab-list.js`, `#scree
 **The button:**
 - `#vocab-btn` is in the top bar: a long pill with a book icon, first of the right-hand buttons (left of History) on computers, alone on a second row under them on phones.
 - It is shown on every screen with the top bar. On the Word list itself it looks pressed and does nothing.
-- Its text is **"Word list" / "Kelime Listesi"** (owner). "Vocabulary" is already the category name, and "Glossary / Sözlük" would be a hard word for beginners and sounds like a dictionary.
+- Its text is **"Word list" / "Kelime Listesi"** (owner). "Vocabulary" is already the category name, and "Glossary / Sözlük" would be a hard word for beginners and sounds like a dictionary. "Dictionary" is now a feature of its own (see "Dictionary").
 
 **One screen, two steps** (the topics, then the list):
 - Its own state, `state.vocab = { step, level, theme, tab }`. It never touches `state.nav`, so the quiz path, the menu tree, Next exercise and History are not disturbed.
@@ -114,6 +114,31 @@ The **Word list** (owner; `docs/ROADMAP.md` item 17; `js/vocab-list.js`, `#scree
 - The language switch changes the screen in place (`refreshVocab()`).
 - The meanings stay in English, like the questions. The screen's own texts (`vocabButton`, `vocabWords`, `vocabWordsOne`, `vocabEmpty`) are in both languages.
 - A reload returns to the main menu, as everywhere.
+
+### Dictionary
+Owner; `js/dictionary.js`, `css/dictionary.css`, `#dict-btn`, `#dict-overlay`. Chosen from mock-ups: the style "tap to open".
+
+**The button:** a pill with a magnifier, "Dictionary" / "Sözlük", right after Word list on computers and under it on phones. It is on every screen with the top bar, so not during a quiz.
+
+**The panel** slides down from the top over the page (86% of the screen height): the title, Close, the search box with a clear button, a round search button, then the results.
+- It opens empty, with "Start typing to search {n} words.", and the cursor in the box.
+- Close, Escape, a click on the dim page and the browser's Back button close it. The page behind is `inert` and the focus returns to the Dictionary button.
+- It does not change the screen, and nothing is saved.
+- On a phone it is only as tall as the part the keyboard leaves free (`fitDictionary()`).
+
+**Search** (`dictionaryFind()`): the results change with every letter.
+- First the words that **start with** the letters, then the words that have them **inside**; each group with its count, in alphabetical order. A word typed completely is first.
+- Capital letters don't matter, and a Turkish İ or ı counts as i (`dictionaryKey()`).
+- A word typed completely, or the only result, **opens by itself**. A tap opens or closes a row; one row is open at a time.
+- `CONFIG.DICTIONARY_PAGE_SIZE` words are shown, then "More".
+- The search button and Enter only close the phone keyboard.
+
+**A word** (owner):
+- Its row: the word (typed letters marked), its word types, its level tags and the pronunciation button.
+- Open: **all its meanings of every level**, one line each (type, meaning).
+- Meanings from **different levels**: one tag for each level beside its meanings (the row's tags hide). **One level:** one tag next to the word, none beside the lines.
+
+**What is in it:** every word of the loaded glossaries (`dictionaryWords()`), built when first opened; a new level or meaning shows up by itself. Only meanings written in the glossaries, which are those of tested words. Capital letters (April, TV) come from how the questions write the word.
 
 ### Unfinished parts
 Owner; `hasRealQuizzes()` and `isInUnfinished()` in `questions.js`, the `unfinished` flag of `renderButtons()` in `navigation.js`, `openUnfinishedConfirm()` in `dialogs.js`.
@@ -176,12 +201,13 @@ Owner; `wasReloaded()` and `openReloadNotice()` in `dialogs.js`, called from `in
 - See "Word audio" in `docs/GAME_LANGUAGE_AND_LOOK.md`, "Theme, sound and confetti".
 
 ### Top bar
-`#topbar`. Five buttons, hidden on the quiz screen:
+`#topbar`. Six buttons, hidden on the quiz screen:
 
 | Button | Where, and what it looks like |
 |---|---|
 | **Main menu** (house) | first, alone at the left (see "Main menu button") |
 | **Word list** (pill) | first of the buttons on the right (see "Vocabulary screen") |
+| **Dictionary** (pill) | right after Word list; on phones under it (see "Dictionary") |
 | **History** | |
 | **Menu tree** (pine-tree icon) | see "Menu tree" |
 | **Settings** (gear) | |
@@ -212,6 +238,7 @@ Owner; `wasReloaded()` and `openReloadNotice()` in `dialogs.js`, called from `in
 `openModal()`, `closeModal()`, `updateInert()`.
 - While a pop-up or the menu tree is open, `#topbar`, `#app` and `#credits-footer` are `inert`, so Tab, Shift+Tab and screen readers cannot reach the page behind it. Otherwise a keyboard user could answer a question behind the "Time out" pop-up and then pay for extra time on an answered question.
 - `closeModal()` returns focus to the control that opened the pop-up (`modalState.opener`). `closeTree()` returns it to the tree button.
+- **Phone keyboard** (owner): a pop-up with a text field (the locked-level password) moves into the part of the screen the keyboard leaves free (`fitModalToKeyboard()`).
 - **Rule (owner): every pop-up, now and in the future, must behave like this.** Build new pop-ups with `openModal()`, which does all of the above by itself. An overlay that cannot use it must call `updateInert()` when it opens and closes, and return focus to its opener.
 
 ### Menu tree
@@ -255,12 +282,12 @@ Five pages in one pop-up:
 - While it is open, the reload notice is not shown and the Halloween walker waits, as for any pop-up.
 - **No contact line** (the owner will not create an e-mail address for now) and **no button to open it again** (owner).
 - Texts: the `welcome*` keys in `I18N` (the Turkish is for the owner's review). The Language, Theme and SmartBoard names and helps are the Settings texts, except the shorter SmartBoard sentence `welcomeSmartBoardHelp`.
-- The "only A1 is finished" note is the text `welcomeNoteFinished`, and the solid level codes come from `CONFIG.WELCOME_FINISHED_LEVELS`. Change both when another level is finished.
+- The "A1 and A2 are finished" note is the text `welcomeNoteFinished`, and the solid level codes come from `CONFIG.WELCOME_FINISHED_LEVELS`. Change both when another level is finished.
 - Color tokens for firm controls: `--ctrl-fill`, `--ctrl-line`, `--shadow-ctrl` (`css/colors.css`, `css/halloween.css`).
 
 ### Locked levels and parts
 `js/dev-lock.js`, `CONFIG.LOCKED_LEVELS`, `CONFIG.LOCKED_PARTS`, `CONFIG.DEV_PASSWORD_HASH`.
-- A locked level (A2 to C1) or part (A1 Grammar) opens the "Not ready yet" pop-up instead, with "Go back" (the main button) or the developer password.
+- A locked level (B1 to C1) or part (A1 Grammar, A2 Grammar) opens the "Not ready yet" pop-up instead, with "Go back" (the main button) or the developer password.
 - The full decision is in `docs/DECISIONS.md`, "Locked levels".
 
 ## State

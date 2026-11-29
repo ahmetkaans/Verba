@@ -1,5 +1,5 @@
 /* js/dialogs.js - the pop-up engine, the inert page behind it, the "not finished yet" question, the reload notice, Credits
-   Provides: updateInert, openModal, closeModal, openUnfinishedConfirm, wasReloaded, openReloadNotice, openCredits, openVoiceCredit, modalState
+   Provides: updateInert, openModal, closeModal, fitModalToKeyboard, openUnfinishedConfirm, wasReloaded, openReloadNotice, openCredits, openVoiceCredit, modalState
    Needs: el, $, t, CREDITS, VOICE_LINKS, stopWordAudio, walkerModalClosed, bhOverlayOpened, bhOverlayClosed */
 'use strict';
 /* =========================================================================
@@ -7,10 +7,10 @@
  * ========================================================================= */
 const modalState = { dismissible: false, opener: null, kind: null, onDismiss: null }; // kind: 'settings' while Settings is open (it is built again when the language changes)
 
-// While a pop-up or the menu tree is open, the page behind it can't be reached with the keyboard
-// (Tab, Shift+Tab) or a screen reader: it is made `inert`. Called whenever either one opens or closes.
+// While a pop-up, the menu tree or the Dictionary is open, the page behind it can't be reached with the keyboard
+// (Tab, Shift+Tab) or a screen reader: it is made `inert`. Called whenever one of them opens or closes.
 function updateInert() {
-  const active = !$('#modal-overlay').hidden || $('#tree-overlay').classList.contains('is-open');
+  const active = !$('#modal-overlay').hidden || ['#tree-overlay', '#dict-overlay'].some((sel) => $(sel).classList.contains('is-open'));
   ['#topbar', '#app', '#credits-footer'].forEach((sel) => { $(sel).inert = active; });
 }
 
@@ -47,6 +47,7 @@ function closeModal() {
   if ($('#modal-overlay').hidden) return;
   stopWordAudio();   // a pronunciation that is playing in the words pop-up stops with it
   $('#modal-overlay').hidden = true;
+  fitModalToKeyboard();   // the room for a phone keyboard goes with the pop-up
   modalState.kind = null;
   modalState.onDismiss = null;
   updateInert();
@@ -55,6 +56,20 @@ function closeModal() {
   modalState.opener = null;
   if (opener && opener.isConnected && !opener.disabled) opener.focus({ preventScroll: true });
   walkerModalClosed(); // Trick or Treat turned on in Settings: the walker's few seconds start now
+}
+
+// Phones: the keyboard covers the lower part of the page. A pop-up with a text field (the locked-level password) is centred in the part
+// that can still be seen. Not tied to the focus: a tap on a button below the field must not move that button away first.
+function fitModalToKeyboard() {
+  const view = window.visualViewport;
+  if (!view) return;
+  const overlay = $('#modal-overlay');
+  const field = overlay.hidden ? null : overlay.querySelector('#modal-body input');
+  const covered = field ? Math.max(0, Math.round(window.innerHeight - view.height - view.offsetTop)) : 0;
+  const open = covered > 80;   // less than that is a browser bar, not a keyboard
+  overlay.style.setProperty('--modal-kb', open ? `${covered}px` : '0px');
+  overlay.style.setProperty('--modal-top', open ? `${Math.round(view.offsetTop)}px` : '0px');
+  if (open && document.activeElement === field) field.scrollIntoView({ block: 'nearest' });
 }
 
 // Asks before entering a part that has no real questions yet (a grayed-out menu button, or Next exercise leading there).

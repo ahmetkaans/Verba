@@ -179,48 +179,48 @@ Object.assign(GAME_DATA.questions, {
   ],
   "A2|vocabulary|7|match|hard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "term", "right": "one of the parts of the school year", "type": "noun"},
-      {"left": "experiment", "right": "a test that you do to learn something new"},
-      {"left": "attend", "right": "to go to a school, a class or an event"},
-      {"left": "degree", "right": "a paper from a university that shows you finished your studies", "type": "noun"}
+      {"left": "term", "right": "in some schools, fall is one and spring is another", "type": "noun"},
+      {"left": "experiment", "right": "students put two things together in class to see what happens"},
+      {"left": "attend", "right": "to be in class on Monday, not at home"},
+      {"left": "degree", "right": "you get it after years of study at a university", "type": "noun"}
     ], "explanation": "A term is part of the school year. An experiment is a test to learn something, to attend is to go to a class, and a degree is from a university." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "identify", "right": "to say who a person is or what a thing is"},
-      {"left": "symbol", "right": "a sign that stands for an idea"},
-      {"left": "structure", "right": "the way the parts of something are put together"},
-      {"left": "achieve", "right": "to do something good after trying hard"}
+      {"left": "identify", "right": "to look at an old photo and say \"That is my uncle\""},
+      {"left": "symbol", "right": "a heart that means love, for example"},
+      {"left": "structure", "right": "like the beginning, middle and end of a story, and their order"},
+      {"left": "achieve", "right": "to finally get a very good test result after months of work"}
     ], "explanation": "To identify is to say who or what. A symbol stands for an idea, structure is how parts fit together, and to achieve is to do well after hard work." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "method", "right": "a way of doing something"},
-      {"left": "lecture", "right": "a long talk to a class about a subject", "type": "noun"},
-      {"left": "error", "right": "a mistake"},
-      {"left": "speaker", "right": "a person who gives a talk to a group of people"}
+      {"left": "method", "right": "you can learn words with cards or with songs: each one is this"},
+      {"left": "lecture", "right": "what students listen to when a professor talks for an hour", "type": "noun"},
+      {"left": "error", "right": "\"Two and two is five,\" for example"},
+      {"left": "speaker", "right": "the person at the front who is talking to the whole room"}
     ], "explanation": "A method is a way of doing something. A lecture is a long talk, an error is a mistake, and a speaker gives a talk." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "campus", "right": "the land and the buildings of a university"},
+      {"left": "campus", "right": "students walk from the library to their classes here"},
       {"left": "physics", "right": "the subject about light, sound and how things move"},
-      {"left": "author", "right": "a person who writes a book or a story"},
-      {"left": "column", "right": "one of the long parts of a page, with a line of words going down it", "type": "noun"}
+      {"left": "author", "right": "you see this person's name on the front of a book"},
+      {"left": "column", "right": "a newspaper page often has five or six, side by side", "type": "noun"}
     ], "explanation": "A campus is a university's land and buildings. Physics is about light and sound, an author writes books, and a column is a long part of a page." }
   ],
   "A2|vocabulary|7|match|veryhard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "chemistry", "right": "the subject about water, air and other things, and how they change when you put them together"},
-      {"left": "refer", "right": "to talk about a person or a thing"},
-      {"left": "predict", "right": "to say what will happen before it happens"},
-      {"left": "instructor", "right": "a person who teaches a skill, such as swimming"}
+      {"left": "chemistry", "right": "the class where students put things together and watch the changes"},
+      {"left": "refer", "right": "to say \"my boss\" when you are talking about one woman at work"},
+      {"left": "predict", "right": "to say today that it will rain on Saturday"},
+      {"left": "instructor", "right": "you learn to ski with this person's help"}
     ], "explanation": "Chemistry is about how things change when put together. To refer is to talk about something, to predict is to say what will happen, and an instructor teaches a skill." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "pronounce", "right": "to say a word with the right sounds"},
+      {"left": "pronounce", "right": "to say the first sound of \"three\" the right way"},
       {"left": "biology", "right": "the subject about plants, animals and other living things"},
-      {"left": "survey", "right": "a list of questions that you ask many people", "type": "noun"},
-      {"left": "essay", "right": "a short piece of writing about one subject for school"}
+      {"left": "survey", "right": "a paper with twenty things to answer about your TV habits", "type": "noun"},
+      {"left": "essay", "right": "two pages that a student writes about one idea for homework"}
     ], "explanation": "To pronounce is to say a word well. Biology is about living things, a survey asks many people, and an essay is school writing." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "instruction", "right": "words that tell you how to do something"},
-      {"left": "researcher", "right": "a person whose job is to find new facts"},
-      {"left": "number", "right": "to put 1, 2, 3 on each thing in a list", "type": "verb"},
-      {"left": "question", "right": "to ask a person many things to find facts", "type": "verb"}
+      {"left": "instruction", "right": "\"First, open the box\" is one"},
+      {"left": "researcher", "right": "this person does tests for years to learn new things"},
+      {"left": "number", "right": "to write 1, 2, 3 next to the lines on a page", "type": "verb"},
+      {"left": "question", "right": "what the police do when they ask a man \"Where were you?\" again and again", "type": "verb"}
     ], "explanation": "An instruction tells you how to do something. A researcher finds new facts, to number is to put 1, 2, 3 on things, and to question is to ask many things." }
   ]
 });

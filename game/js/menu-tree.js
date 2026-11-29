@@ -1,6 +1,6 @@
 /* js/menu-tree.js - the menu tree panel; also the pop-up listeners (initModal)
    Provides: treeSteps, renderTree, openTree, closeTree, initTree, initModal, TREE_STEPS, treeCloseTimer
-   Needs: CONFIG, el, state, $, t, ICONS, breadcrumbParts, showScreen, SCREEN_DEPTH, HISTORY_SCREENS, openHomeConfirm, updateInert, closeModal, modalState, bhOverlayOpened, bhOverlayClosed */
+   Needs: fitModalToKeyboard, CONFIG, el, state, $, t, ICONS, breadcrumbParts, showScreen, SCREEN_DEPTH, HISTORY_SCREENS, openHomeConfirm, updateInert, closeModal, modalState, bhOverlayOpened, bhOverlayClosed */
 'use strict';
 /* =========================================================================
  * MENU TREE  (the student's path through the menu; a chosen step opens that menu screen)
@@ -95,6 +95,10 @@ function initTree() {
 }
 
 function initModal() {
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', fitModalToKeyboard);
+    window.visualViewport.addEventListener('scroll', fitModalToKeyboard);
+  }
   $('#modal-back').innerHTML = ICONS.back;
   $('#modal-overlay').addEventListener('click', (e) => {
     if (e.target === e.currentTarget && modalState.dismissible) closeModal();

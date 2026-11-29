@@ -163,7 +163,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "bored", "right": "you have nothing to do, and the day is long" },
       { "left": "interested", "right": "you like a subject and want to learn about it" },
-      { "left": "thank", "right": "to tell someone you are happy about their help", "type": "verb" },
+      { "left": "thank", "right": "what you do after a friend gives you a present", "type": "verb" },
       { "left": "laugh", "right": "what you do when something is funny", "type": "verb" }
     ], "explanation": "With nothing to do, we are bored. We want to learn more when we are interested, we thank people for help, and we laugh at funny things." }
   ],

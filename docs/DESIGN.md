@@ -157,7 +157,7 @@ The **Halloween theme** (Trick or Treat in Settings; owner; `css/halloween.css`)
 | Shadows | none |
 | Pop-up dim | `rgba(0,0,0,.82)` |
 
-- **2px orange outline** (the token `--line`): cards, menu buttons, level buttons, the Word list page, Settings cards, History rows, pop-ups, the menu tree panel, the round top bar buttons and the Word list pill.
+- **2px orange outline** (the token `--line`): cards, menu buttons, level buttons, the Word list page, Settings cards, History rows, pop-ups, the menu tree panel, the round top bar buttons, the Word list and Dictionary pills and the Dictionary panel.
 - It is 2px because a 1px ring looked jagged on the round buttons. The dim `#5A3A14` dividers inside cards stay 1px.
 - **Unfinished buttons:** a dashed 2px amber outline (`#5A3A14`), gray text (`#8A8A8A`) and an amber tag.
 - Primary buttons are filled orange with black text.
@@ -241,7 +241,7 @@ They work like the game's own Back buttons (owner; `docs/ROADMAP.md`, item 15). 
 The top bar (`.topbar`) is shown on every screen **except the quiz screen**, to keep the quiz focused.
 
 - **Every button is always shown** and **the bar looks the same on every screen** (owner).
-- Order: **Main menu**, (Word list pill), **History**, **menu tree**, **Settings**.
+- Order: **Main menu**, (Word list pill), (Dictionary pill), **History**, **menu tree**, **Settings**.
 - The Main menu button is **alone in the upper left corner**; the other buttons are right-aligned (owner).
 - The button of the page you are on is `.is-current`: a pressed look (accent outline, accent-soft tint, a small inset shadow, full strength). It does nothing, with no hover or ripple.
 - The menu tree is never current: it always opens.
@@ -266,10 +266,17 @@ The **Word list button** (`#vocab-btn`, `.pill-btn`; owner; "Word list" / "Kelim
 
 - Style of the round buttons: 44px high, fully rounded, the same cream surface, border and soft shadow.
 - Inside: the book icon (inline SVG, 20px, accent color) and the words "Word list" in 0.9rem medium weight.
-- **Computers (600px and wider):** the first button of the right-hand group. From the left: Main menu alone at the edge; then on the right Word list, History, Menu tree, Settings.
+- **Computers (600px and wider):** the first button of the right-hand group. From the left: Main menu alone at the edge; then on the right Word list, Dictionary, History, Menu tree, Settings.
 - **Phones:** always alone on a second row under the round buttons, at the right (`.topbar-break` starts the row). The owner chose the second row for all phones.
 - Shown on every screen that has the top bar, the Word list itself included (there it looks pressed and does nothing).
 - It is not a level color, because it does not belong to one level.
+
+### Dictionary pill
+
+The **Dictionary button** (`#dict-btn`, `.pill-btn`; owner; "Dictionary" / "Sözlük") looks like the Word list pill, with a magnifier icon.
+
+- Computers: right after Word list.
+- Phones: on a third row under Word list; the two pills are equally wide (170px at least).
 
 ### Back button and footer
 

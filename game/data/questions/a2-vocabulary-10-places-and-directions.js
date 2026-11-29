@@ -175,14 +175,14 @@ Object.assign(GAME_DATA.questions, {
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "war", "right": "a long fight between countries"},
       {"left": "prison", "right": "a locked place for people who did very bad things"},
-      {"left": "law", "right": "a rule that everyone in a country must follow"},
-      {"left": "downtown", "right": "to or in the center of the city", "type": "adverb"}
+      {"left": "law", "right": "it says that drivers must stop at a red light"},
+      {"left": "downtown", "right": "where the big stores and offices of a city are", "type": "adverb"}
     ], "explanation": "During the war, many laws changed, and some people went to prison. Today we can walk downtown and read about it in a museum." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "soldier", "right": "a person who wears an army uniform"},
       {"left": "crime", "right": "something like taking money that is not yours"},
       {"left": "president", "right": "the person who leads a country for some years"},
-      {"left": "flat", "right": "with no hills", "type": "adjective"}
+      {"left": "flat", "right": "like a field where nothing goes up or down", "type": "adjective"}
     ], "explanation": "The president visited a young soldier on a flat piece of land. They talked about how to stop crime." }
   ],
   "A2|vocabulary|10|match|veryhard": [
@@ -202,7 +202,7 @@ Object.assign(GAME_DATA.questions, {
       {"left": "gun", "right": "something a police officer or a soldier may carry"},
       {"left": "public", "right": "open to everyone, like a city park", "type": "adjective"},
       {"left": "mayor", "right": "the leader of a town or a city"},
-      {"left": "further", "right": "more, extra"}
+      {"left": "further", "right": "added to what you already have, like new information"}
     ], "explanation": "The mayor opened a public museum with an old gun in it. For further information, visitors can ask a guide." }
   ]
 });

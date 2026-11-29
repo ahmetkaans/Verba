@@ -11,6 +11,31 @@
  * ========================================================================= */
 const VERSIONS = [
   {
+    id: 'v1.1',
+    date: '2026-11-30',
+    tagline: { en: 'A2 is here', tr: 'A2 geldi' },
+    features: {
+      en: [
+        'A2 Vocabulary is ready: learn words in 15 new themes, like Food and Cooking or Health and Body.',
+        'Press the pronunciation button to hear how the A2 words sound.',
+        'Try the new Dictionary: start typing a word to see its meanings and level, and hear it.',
+        'Many questions, explanations and word meanings are now clearer and more natural.',
+        'In Hard and Very Hard Matching, many clues are new and make you think about the meaning.',
+        'On phones, the blank now stays above the keyboard.',
+        'In a conversation, each speaker now has a separate line.',
+      ],
+      tr: [
+        'A2 Kelime Bilgisi hazır: 15 yeni temayla kelime öğren. Örneğin Food and Cooking ya da Health and Body.',
+        'Telaffuz düğmesine basıp A2 kelimelerinin nasıl okunduğunu dinle.',
+        'Yeni sözlük özelliğini dene: bir kelime yazmaya başla, anlamlarını ve seviyesini gör, nasıl okunduğunu dinle.',
+        'Birçok soru, açıklama ve kelime anlamı artık daha açık ve doğal.',
+        'Zor ve Çok Zor eşleştirmede birçok ipucu yenilendi ve artık anlamı düşünmeni istiyor.',
+        'Telefonda boşluk artık klavyenin üstünde kalıyor.',
+        'Konuşmalarda her konuşmacının sözü artık ayrı bir satırda.',
+      ],
+    },
+  },
+  {
     id: 'v1.0',
     date: '2026-11-24',
     tagline: { en: 'The first version of Verba', tr: 'Verba\'nın ilk sürümü' },

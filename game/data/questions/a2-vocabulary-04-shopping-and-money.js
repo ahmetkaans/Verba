@@ -42,7 +42,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "mc", "prompt": "We need a big ___ of rice for the party: thirty bags.", "options": ["quantity", "quality", "rate", "percent"], "explanation": "Quantity is how much or how many of something there is. Thirty bags of rice is a big quantity."},
     {"type": "mc", "prompt": "The world has about eight ___ people.", "options": ["billion", "five", "million", "zero"], "explanation": "A billion is a thousand million. About eight billion people live in the world."},
     {"type": "mc", "prompt": "Breakfast is ___ in the price of the room, so you do not pay extra.", "options": ["included", "busy", "open", "gold"], "targetType": "adjective", "explanation": "Included means part of the price. You do not pay more for it."},
-    {"type": "mc", "prompt": "Companies spend a lot of money on ___ on TV and the internet.", "options": ["advertising", "quality", "service", "quantity"], "explanation": "Advertising is the work of telling people about things to sell them."},
+    {"type": "mc", "prompt": "Companies pay a lot for the ___ that you watch between TV shows.", "options": ["advertising", "quality", "service", "quantity"], "explanation": "Advertising is the work of telling people about things to sell them."},
     {"type": "mc", "prompt": "The ___ on the side of the bus was a big photo of a new phone.", "options": ["advertisement", "tip", "website", "offer"], "explanation": "An advertisement tells people about something to sell. This one was a picture of a new phone."}
   ],
   "A2|vocabulary|4|fill|easy": [
@@ -156,13 +156,13 @@ Object.assign(GAME_DATA.questions, {
   "A2|vocabulary|4|match|hard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "charity", "right": "a group that uses people's money to help others"},
-      {"left": "rate", "right": "the price for one night or one hour"},
+      {"left": "rate", "right": "a hotel says that it is $90 a night"},
       {"left": "free", "right": "like a concert that costs zero dollars", "type": "adverb"},
       {"left": "deal", "right": "what a good clerk can do when a customer is angry", "type": "verb"}
     ], "explanation": "A charity helps others with money. A rate is a price for a night, free means without paying, and to deal is to take care." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "item", "right": "one thing in a group or on a list"},
-      {"left": "percent", "right": "a part out of 100", "type": "noun"},
+      {"left": "percent", "right": "half of something is fifty of these", "type": "noun"},
       {"left": "available", "right": "ready for you to buy or use", "type": "adjective"},
       {"left": "zero", "right": "what you have left when you spend your last dollar"}
     ], "explanation": "An item is one thing on a list. Percent is a part out of 100, available means you can buy it, and zero is 0." }
@@ -171,7 +171,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "pay", "right": "what your boss gives you at the end of the month", "type": "noun"},
       {"left": "quality", "right": "people say it is high when shoes are strong and last for years"},
-      {"left": "billion", "right": "a thousand million"},
+      {"left": "billion", "right": "a number with nine zeros"},
       {"left": "advertise", "right": "to tell people about a thing to sell it", "type": "verb"}
     ], "explanation": "Pay is money for work and quality is how good something is. A billion is a thousand million, and to advertise is to tell people about a thing." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [

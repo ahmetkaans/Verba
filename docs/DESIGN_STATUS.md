@@ -4,7 +4,7 @@
 
 What is decided about the design, the names fixed by the owner and the approved texts.
 
-- The visual design is **decided** and applied in [game/index.html](../game/index.html). All CSS lives in the seven files of [game/css/](../game/css/).
+- The visual design is **decided** and applied in [game/index.html](../game/index.html). All CSS lives in the eight files of [game/css/](../game/css/).
 - Text the owner has not named explicitly is still lorem ipsum.
 - Every text of the game has an English and a Turkish version in `I18N` in `game/js/texts.js` (see `docs/GAME_LANGUAGE_AND_LOOK.md`, "Language (English / Turkish)").
 - This page records the approved wording. A text marked "for the owner's review" has not been reviewed yet.
@@ -189,8 +189,23 @@ Five pages (owner; the Turkish is for the owner's review). No Skip button and no
 **Page 5**
 
 - Title: "Before you start" / "Başlamadan önce".
-- "Only A1 Vocabulary is finished. All its words have audio. More is coming soon." / "Şimdilik yalnızca A1 Kelime Bilgisi hazır. Tüm kelimelerin sesi var. Yenileri yakında geliyor." This changes as levels are finished.
+- "A1 and A2 Vocabulary are finished. All their words have audio. More is coming soon." / "Şimdilik yalnızca A1 ve A2 Kelime Bilgisi hazır. Tüm kelimelerin sesi var. Yenileri yakında geliyor." This changes as levels are finished.
 - "Your History is saved in this browser only. If you clear your browser data, it is gone." / "Geçmişin yalnızca bu tarayıcıda saklanır. Tarayıcı verilerini silersen geçmişin de silinir."
+
+### Dictionary texts
+
+Approved by the owner (2026-11-30), except the last row (screen reader names, for the owner's review).
+
+| Where | English | Turkish |
+|---|---|---|
+| Button and title | "Dictionary" | "Sözlük" |
+| Search box | "Type a word" | "Bir kelime yaz" |
+| Before typing | "Start typing to search {n} words." | "{n} kelimede arama yapmak için yazmaya başla." |
+| First group | "Starts with "{q}"" | "Başında "{q}" olanlar" |
+| Second group | "Has "{q}" inside" | "İçinde "{q}" olanlar" |
+| Nothing found | "No word found for "{q}"." | ""{q}" için kelime bulunamadı." |
+| Long lists, close | "More", "Close" | "Daha fazla", "Kapat" |
+| Clear and search buttons (not seen) | "Clear", "Search" | "Temizle", "Ara" |
 
 ### History screen texts
 

@@ -35,6 +35,7 @@ Still English in Turkish mode, as later, separate steps (not started): first the
 | `translateSettings()` | the Settings page |
 | `renderResultsContent()` | the results screen, when it is showing |
 | `refreshHistoryScreen()`, `refreshVocab()` | the History screens and the Word list |
+| (none) | the Dictionary sets its texts each time it opens (`openDictionary()`); the language can't change while it is open |
 
 - **`<html lang>` follows the language**, so Turkish capital letters work (`İ`, `ı` in the uppercase group headings).
 - English content carries its own `lang="en"`: the question area (`#quiz-question`), the topic buttons (`renderButtons` item `lang`) and the word list. Add `lang="en"` to any new place that shows English content on a Turkish page.
@@ -154,7 +155,7 @@ One `.mp3` per word in `game/audio/` (owner). The pronunciation buttons are buil
 | Level | Recordings |
 |---|---|
 | A1 | all 653 words have one |
-| A2 | 694 recordings of the A2 vocabulary-theme words are in `game/audio/`. A2 themes 2 to 8 are in the game, and each of their words has a recording |
+| A2 | all 733 words have one |
 | B1 to C1 | none |
 
 #### Pronunciation button
