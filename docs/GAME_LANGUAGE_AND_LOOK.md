@@ -182,7 +182,7 @@ One `.mp3` per word in `game/audio/` (owner). The pronunciation buttons are buil
 #### Voice
 - "Amy" (Piper, `en_US-amy-medium`). The licence of Amy's own recordings is not documented (see "Licence and credit").
 - Settings chosen by the owner after listening: 48 kbit/s mono 22050 Hz MP3 (about 7 KB per word), speed 1.08 (8 % slower), only the extra silence cut (120 ms before, 300 ms after, fades inside the silence), loudness levelled, no lift.
-- The recordings come from two versions of Piper: most A1 files from the older one (retired, in `.gitignore/archive/old_piper/`), the rest from the new one (`.gitignore/audio/piper15/`; the voice's model card says "Requires Piper 1.5 or higher").
+- The recordings come from two versions of Piper: most A1 files from the older one (retired and deleted), the rest from the new one (`.gitignore/audio/piper15/`; the voice's model card says "Requires Piper 1.5 or higher").
 
 #### Licence and credit
 No statement may overclaim (owner).

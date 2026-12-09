@@ -359,7 +359,6 @@ The Python question tools are ports of PowerShell scripts. The originals are ret
 | `.gitignore/audio/licence_evidence/` | private: copies of what the voice credit rests on; its README says what each is |
 | `.gitignore/audio/third_party/piper1-gpl_docs/` | private, not ours: the docs of the new Piper project, trimmed; read a named file only |
 | `.gitignore/audio/third_party/espeak-ng_docs/` | private, not ours: the README and licence files of espeak-ng, trimmed |
-| `.gitignore/archive/old_piper/` | private, history only: the retired old Piper program and scripts; never run (owner) |
 
 **Guide and log:** the guide holds the rules, where everything is, the workflow and the candidates rounds. The log holds patterns, one row per word and a watch-list.
 
@@ -374,15 +373,13 @@ The Python question tools are ports of PowerShell scripts. The originals are ret
 - `recordings/`: `A1_VOICES/` (empty: all published) and `A2_VOICES/` (waiting words and takes), `README_VOICE.md` (index and status).
 - `voices/amy/`: `en_US-amy-medium.onnx` and its json, the helper json copies made for the old Piper, a copy of the model card. Shared by both Pipers; licence: plan, decision 7.
 - `licence_evidence/`: the model card, Piper's licence pages and fingerprints of the voice files.
-- `old_piper/`: also its two voice helper files and the record of its per-word fixes, each under its old path.
 
 ### Archive and git leftovers
 
 | File | What and when |
 |---|---|
 | `.gitignore/archive/tools/serve.ps1` | the old test server (served only an `index.html` in the project folder), replaced by `serve_test.ps1` |
-| `.gitignore/archive/private_tools_backup_2026-11-24.zip` | a restore point of `tools/`, `plans/`, `drafts/` and `words/` (624 files, 2.2 MB, made right after commit b5b6387); never changed |
-| `.gitignore/archive/private_tools_backup_2026-11-25.zip` | a second restore point of the same folders; never changed |
+| `.gitignore/archive/private_tools_backup_2026-12-09.zip` | a restore point of `tools/`, `plans/`, `drafts/` and `words/` (1,840 files, 6 MB, made 2026-12-09 before the teacher-mode build); never changed |
 | `.gitignore/archive/tools/batch_themes_11_14/` | the batch helpers that wrote the A1 themes 11 to 14; retired, the themes are written |
 | `.gitignore/archive/single-file-2026-11-02/index.html` | the old single-file game with its notes and a READ_ME_FIRST.txt; never changed, never read for a task |
 | `.gitignore/archive/tools/dryrun_split.ps1` | dry run of the folder split into a scratch folder, with the text proofs |
