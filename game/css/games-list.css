@@ -1,0 +1,105 @@
+  /* Games lists (teacher mode, owner's mock-ups 1 and 6, 2026-12-09; js/games-list-ui.js) */
+
+  /* A menu card with a button on it: the card and the button are siblings inside this wrapper (a button cannot hold a button). */
+  .menu-btn-wrap { position: relative; display: flex; }
+  .menu-btn-wrap > .menu-btn { width: 100%; }
+  .menu-btn-wrap.has-add > .menu-btn { padding-right: 56px; }
+  .menu-btn-wrap.has-add .next-tag { right: 54px; }   /* the "Next" tag moves left of the "+" */
+
+  /* The round "+" / "-" in the top right of a difficulty card: the game's round icon button, drawn 36px; its touch area stays 44px (the ::after) */
+  .add-game { position: absolute; right: 8px; top: 8px; z-index: 1; width: 36px; height: 36px; min-height: 36px; }
+  .add-game::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; }
+  .add-game svg { width: 16px; height: 16px; }
+  .add-game.is-added { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .add-game.is-full { opacity: 0.45; cursor: default; }
+
+  /* The notification bar: dark, centered at the top, only as wide as its text; above the pop-up backdrop (layer 900) */
+  .note-bar {
+    position: fixed; left: 50%; top: 12px; transform: translateX(-50%); z-index: 1000;
+    width: max-content; max-width: calc(100vw - 28px); min-height: 52px; box-sizing: border-box;
+    display: flex; align-items: center; gap: 18px; overflow: hidden;
+    padding: 4px 18px; border-radius: var(--radius-sm);
+    background: var(--fg); color: var(--bg); box-shadow: var(--shadow-lg);
+    animation: note-slide 0.22s ease-out;
+  }
+  .note-bar span { font-size: 0.95rem; }
+  .note-undo { min-height: 44px; margin-right: -12px; padding: 0 14px; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+  .note-undo:hover { background: color-mix(in srgb, var(--bg) 18%, transparent); }
+  .note-drain { position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: color-mix(in srgb, var(--bg) 55%, transparent); transform-origin: left; animation: note-drain linear forwards; }
+  @keyframes note-slide { from { transform: translate(-50%, -140%); } }
+  @keyframes note-drain { to { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .note-bar { animation: note-fade 0.2s ease-out; }
+    @keyframes note-fade { from { opacity: 0; } }
+  }
+
+  /* The "My playlist" button in the top bar: a third pill. Phones: under Dictionary, equally wide. */
+  @media (max-width: 599px) {
+    #games-btn { order: 14; }
+    .topbar-break.is-third { order: 13; margin-top: -8px; }
+  }
+
+  /* The "My playlist" pop-up (js/games-list-popup.js; owner's mock-ups 2 and 9) */
+  .modal:has(.games-pop) { position: relative; }
+  .games-x { position: absolute; right: 12px; top: 14px; width: 44px; height: 44px; border: 0; background: none; box-shadow: none; color: var(--muted); font-size: 1.2rem; }
+  .games-pop .games-count { margin: 2px 0 0; color: var(--muted); font-size: 0.85rem; }
+  .games-pop .games-empty { margin: 14px 0 0; font-size: 0.9rem; line-height: 1.45; }
+  .games-rows { margin: 10px -8px 0 -6px; padding: 0 10px 8px 2px; max-height: min(46vh, 340px); overflow-y: auto; overflow-x: hidden; position: relative; }
+  .games-rows.is-dragging { overflow-y: hidden; }
+  .games-row { position: relative; user-select: none; -webkit-user-select: none; display: flex; align-items: center; gap: 8px; box-sizing: border-box; padding: 8px 6px 8px 10px; border-top: 1px solid var(--border); border-left: 4px solid var(--c); background: var(--surface); }
+  .games-row:first-child { border-top-color: transparent; }
+  .games-row.is-away .games-text { opacity: 0.55; }
+  .games-text { flex: 1; min-width: 0; }
+  .games-text b { display: block; font-size: 0.95rem; font-weight: 600; line-height: 1.25; }
+  .games-text small { display: block; margin-top: 1px; color: var(--muted); font-size: 0.76rem; line-height: 1.3; }
+  .games-level { font-weight: 600; color: var(--c); }
+  .games-ib { flex: none; width: 36px; height: 36px; min-height: 36px; }
+  .games-ib svg { width: 16px; height: 16px; }
+  .games-grip { position: relative; flex: none; width: 14px; height: 20px; min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; display: grid; grid-template-columns: repeat(2, 2px); grid-auto-rows: 2px; gap: 3px; justify-content: center; align-content: center; cursor: grab; touch-action: none; }
+  .games-grip::after { content: ""; position: absolute; inset: -12px -8px; }
+  .games-grip i { background: var(--muted); opacity: 0.75; border-radius: 50%; }
+  .games-row.is-dragged { z-index: 3; border-radius: 12px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); outline: 2px solid var(--accent); background: var(--ctrl-fill); }
+  .games-rows.is-dragging .games-row:not(.is-dragged) { opacity: 0.55; }
+
+  .games-wide { width: 100%; min-height: 52px; margin: 12px 0 4px; border-radius: 26px; font-weight: 600; }
+  .games-note { margin: 8px 0 0; color: var(--muted); font-size: 0.8rem; line-height: 1.4; }
+  .games-err { margin: 8px 0 0; color: var(--bad); font-size: 0.85rem; font-weight: 500; }
+  .games-codebox { margin: 12px 0 4px; padding: 16px 16px 14px; border: 1.5px solid var(--ctrl-line); border-radius: var(--radius-sm); background: var(--ctrl-fill); text-align: center; }
+  .games-code { display: block; font-size: 2rem; font-weight: 600; letter-spacing: 0.14em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .games-codebox.is-old .games-code { opacity: 0.45; }
+  .games-linkbtn { margin: 2px 0 10px; padding: 4px 8px; min-height: 36px; border: 0; background: none; box-shadow: none; color: var(--muted); font: inherit; font-size: 0.85rem; line-height: 1.25; text-decoration: underline; cursor: pointer; }
+  .games-copy-row { display: flex; gap: 8px; }
+  .games-copy-row button { flex: 1 1 0; min-width: 0; min-height: 48px; padding: 0 8px; border-radius: 24px; font-weight: 600; font-size: 0.92rem; }
+
+  /* Play from the list (js/games-list-popup.js, owner's mock-up 3): the top button, the play button, the tick, the "Up next" row */
+  .games-playall { width: 100%; min-height: 52px; margin: 12px 0 6px; border-radius: 26px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .games-tri { border-left: 11px solid var(--on-accent); border-top: 6.5px solid transparent; border-bottom: 6.5px solid transparent; }
+  .games-play.is-filled { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .games-play.is-filled svg { fill: currentColor; }
+  .games-tick { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; margin: 0 6px; border-radius: 50%; background: var(--ok); color: var(--on-accent); font-size: 0.85rem; font-weight: 700; }
+  .games-grip-gap { flex: none; width: 14px; }
+  .games-row.is-done .games-text { opacity: 0.55; }
+  .games-row.is-finishing .games-grip { opacity: 0; transition: opacity 0.3s; }
+  .games-row.is-finishing .games-tick { animation: games-fade 0.3s ease-out; }
+  .games-row.is-done .games-tick { animation: games-fade 0.3s ease-out; }
+  .games-row.is-next { background: var(--accent-soft); border-radius: 0 12px 12px 0; }
+  .games-uptag { display: inline-block; margin-left: 5px; padding: 0 5px; border-radius: 6px; background: var(--accent); color: var(--on-accent); font-size: 0.6rem; font-weight: 600; line-height: 1.5; vertical-align: 1px; white-space: nowrap; }
+  @keyframes games-fade { from { opacity: 0; } }
+  /* "Up next" changes hands after a move: the new row's tint grows in with a glow and its tag pops; the old row's tint fades out */
+  .games-row.is-gaining { animation: games-gain 0.6s ease-out; }
+  .games-row.is-gaining .games-uptag { animation: games-tag 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .games-row.is-gaining .games-play { animation: games-fade 0.5s ease-out; }
+  .games-row.is-losing { animation: games-lose 0.5s ease-out; }
+  @keyframes games-gain { from { background-color: transparent; box-shadow: 0 0 0 0 var(--accent); } 40% { box-shadow: 0 0 0 4px var(--accent-soft); } to { box-shadow: 0 0 0 0 transparent; } }
+  @keyframes games-tag { from { opacity: 0; transform: scale(0.4); } }
+  @keyframes games-lose { from { background-color: var(--accent-soft); } to { background-color: transparent; } }
+  @media (prefers-reduced-motion: reduce) { .games-row.is-gaining, .games-row.is-losing, .games-row.is-gaining .games-uptag, .games-row.is-gaining .games-play { animation: none; } }
+  /* Teacher's games tab, code field and "Open this list?" (js/games-teacher.js) */
+  .games-tabs { margin: 0 0 12px; }
+  .games-entry { display: flex; gap: 8px; margin-top: 12px; }
+  .games-entry input { flex: 1; min-width: 0; padding: 10px 12px; font: inherit; font-size: 1.1rem; letter-spacing: 0.1em; background: var(--surface); color: var(--fg); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  .games-boxes { display: grid; gap: 8px; margin: 12px 0; }
+  .games-found { display: grid; gap: 4px; padding: 12px 14px; background: var(--accent-soft); border-radius: var(--radius-sm); }
+  .games-found small { color: var(--muted); font-size: 0.85rem; }
+  .games-found-btns { display: grid; gap: 8px; }
+  .games-note-big { font-size: 0.9rem; color: var(--fg); }

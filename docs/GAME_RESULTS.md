@@ -66,6 +66,8 @@ Built by `buildPlayRecord()`.
 
 **Ways in:** the **History button** in the top bar (between the Word list and the tree) and the quiet link "See your history" on the results screen.
 
+**The "Teacher" tag:** a play started from the student's Teacher's games tab has the optional record field `teacher: true`; its row shows a small accent tag "Teacher" (Turkish "Öğretmen") right after the date. Older records have no field and no tag.
+
 **The list** (`openHistory()`, `#screen-history`):
 - It reads the saved plays (`readHistoryPlays()`; records of the wrong shape are skipped).
 - A blocked storage or a list of a newer version shows "The history can't be shown in this browser."

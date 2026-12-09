@@ -174,4 +174,5 @@ When `state.smartBoard` is on, `renderQuestion()` uses `renderFillTap()` instead
 - `rightOrder` is the shuffled display order of the right items; the correct pairing is `left i ↔ right i`.
 - **Grammar quizzes** have text on both sides (sentence halves), so the columns are equal (`.match-columns.halves`), also on a phone.
 - Paired items show the same number badge (`data-pair`, rendered via CSS `::after`).
+- **Tapping** (owner, 2026-12-09): either side can come first, the word then its meaning or the meaning then its word. The selected item is solid accent with light bold text (`.is-selected`), and a hint line says what to tap next ("Now choose its meaning." / "Now choose its word."; grammar halves: "Now choose its match."). A tap on the other side makes the pair; a tap on the same side moves the selection (the same item again clears it); a tap on a paired item undoes that pair.
 - On phones the badge sits on the box's top-right corner and the word column is only as wide as its longest word, so long meanings stay readable (`docs/DESIGN_COMPONENTS.md`, "Matching").

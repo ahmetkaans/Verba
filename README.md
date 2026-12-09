@@ -76,6 +76,7 @@ Sections that left this page keep their headings. A pointer or code comment that
 - Works **offline**, too: without internet, the game uses your device's own font instead of Inter.
 - Your settings (language, theme, sound, the same-duration switch, SmartBoard mode and Trick or Treat) are remembered in that browser. Open them with the **gear button** in the top corner.
 - The **Dictionary** button looks up any word of the game while you type: its types, meanings, levels and sound.
+- **My playlist** (the third button in the top bar): put games on a list with the round "+" on a difficulty card, play them in order, and see ticks for the finished ones. The list is saved in that browser. In **Student** mode a second tab, **Teacher's games**, opens a six-digit code (or a link ending in `#482913`) from a teacher; **Teacher** mode shows "Create code" to share a list. Codes need the share service (`CONFIG.GAMES_SERVICE_URL`); without it the game says it cannot reach the service.
 
 **Play online:** https://ahmetkaans.github.io/Verba/ (nothing to download).
 
@@ -114,6 +115,9 @@ All tunable numbers are in the `CONFIG` object in `js/config.js`:
 | `DEV_PASSWORD_HASH` | a short scrambled text | the developer password, scrambled by `devHash()` in `js/dev-lock.js`; the password is written nowhere in the game or the docs. To change it: run `devHash('new password')` in the browser's console and paste the result here. A curtain, not security |
 | `DICTIONARY_PAGE_SIZE` | 40 | Dictionary: results shown at first, and added by each press of "More" |
 | `DICTIONARY_CLOSE_MS` | 280 | how long the Dictionary's close animation runs before the panel is hidden (matches the CSS, 0.28 s) |
+| `GAMES_LIST_MAX` | 20 | the most games in My playlist or in the teacher's list (the share service allows the same) |
+| `GAMES_LIST_CATEGORY_CODES` | `v`, `g` | the letter of each category in a game key such as `A2.v3.mc.2`; never change a letter once codes exist |
+| `GAMES_SERVICE_URL` / `GAMES_SERVICE_TIMEOUT_MS` | empty / 10000 | the address of the share service (empty until the owner deploys it: codes then answer "no service") and how long to wait for it |
 | `WELCOME_FINISHED_LEVELS` | `['A1', 'A2']` | the welcome pop-up's last page: these level codes are shown solid, the others pale; change it together with the text `welcomeNoteFinished` when another level is finished |
 | `HALLOWEEN_WALKER_DELAY_SECONDS` | 3 | Trick or Treat: the walker starts this long after the page opens (or after the Settings page is left, when the switch was turned on there) |
 | `HALLOWEEN_WALKER_STOP_SECONDS` | 2.5 | it stops this long to look back |
@@ -150,6 +154,9 @@ All tunable numbers are in the `CONFIG` object in `js/config.js`:
 ## Testing
 
 AGENTS.md rule 6 lists what to check before handing over. The notes below are practical help.
+
+### Teacher lists, offline
+The share service is not needed to try the lists: run `py -I .gitignore/tools/share_fake_service.py 8787` and set `CONFIG.GAMES_SERVICE_URL` to `http://localhost:8787/` while testing (put it back before a commit). `py -I .gitignore/tools/test_share_service.py` tests the service; `.gitignore/tools/test_game_lists.html` is a browser test page for the list code and is opened by hand.
 
 ### Saved settings need a real web address
 A preview of the file (a `data:` address, or a file shown as a snapshot) blocks `localStorage`, so language, theme, sound, same-duration and SmartBoard mode cannot be tested there.

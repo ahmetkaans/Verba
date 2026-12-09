@@ -13,6 +13,8 @@ function startQuiz() {
   if (sinkWalker(startQuiz)) return; // Trick or Treat: a walker still on screen sinks into the ground first, then the quiz starts
   stopTimer();
   closeModal();
+  state.fromList = state.pendingList;   // a game started in the "My playlist" pop-up (js/games-list-popup.js); null for a Retry or a menu start
+  state.pendingList = null;
   const seed = Math.floor(Math.random() * 4294967296);   // a new random question order for every play (owner, 2026-11-12)
   const questions = prepareQuiz(getQuestions(state.nav), quizKey(state.nav), seed);
   state.quiz = {

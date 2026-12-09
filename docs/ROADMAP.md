@@ -19,7 +19,7 @@ Planned work. Items 10, 16, 19, 22, 23 to 26 and 31 are ideas. Nothing marked as
 | 7 | "Next exercise" button | built |
 | 8 | Credits | built |
 | 9 | Settings button | built |
-| 10 | Teacher mode and test maker | idea; switch and games lists planned (owner, 2026-12-09), needs mock-ups |
+| 10 | Teacher mode and test maker | mode switch, My playlist, teacher codes and Teacher's games built (2026-12-09; the Sheet is not deployed yet); test maker is an idea |
 | 11 | Website | published; some points open |
 | 12 | Menu tree | built |
 | 13 | Turkish language switch | built |
@@ -66,7 +66,8 @@ The maker is part of the game itself, not a separate file.
 - Teacher mode shows a clear label "Teacher mode" and one short line telling the teacher to keep the codes of important tests: the game has no server and the browser may lose its storage.
 
 ### Item 10 and 23: the games list and the mode switch (agreed)
-**The full design moved to `docs/ROADMAP_TEACHER_MODE.md` (2026-12-09)**, because this file passed its size limit. Status: the design, all seven mock-ups and all 33 English and Turkish texts are approved by the owner; the Google Sheets code is chosen as the first way to share; **nothing is built**. Planned in steps in `.gitignore/plans/PLAN_teacher_mode.md`; ask before every change of what students see or what is saved (AGENTS.md rules 1 and 17).
+**The full design moved to `docs/ROADMAP_TEACHER_MODE.md` (2026-12-09)**, because this file passed its size limit. Status: the design, all seven mock-ups and all 33 English and Turkish texts are approved by the owner; the Google Sheets code is chosen as the first way to share; **built 2026-12-09 (steps 1 to 7): the switch, My playlist, teacher codes, the Teacher's games tab, play from the list, the History tag**; the Sheet service is written but not deployed, and the test maker is not built.
+Planned in steps in `.gitignore/plans/PLAN_teacher_mode.md`; ask before every change of what students see or what is saved (AGENTS.md rules 1 and 17).
 
 ### Item 10: the test maker
 - The maker covers all four question types (owner).
@@ -224,7 +225,7 @@ Ask before building:
 Every game (a quiz: a topic, a question type and a difficulty) gets a button that copies a link; the link opens that very game. A second button adds games to a pop-up (a "playlist"), which makes one link for all of them; that link opens the same pop-up with the same games.
 - **Owner's wishes:** it works offline and online, and new themes and questions need nothing extra.
 - **Possible** with no server and no new data file.
-- **Changed by the owner on 2026-12-09:** the "+" / "−" button and a games list exist in **both** modes ("Games to Play" for a student). Only the **share link** is for teacher mode. A student who opens a teacher's link gets a separate "Games from the Teacher" list. Full plan: `docs/ROADMAP_TEACHER_MODE.md`.
+- **Changed by the owner on 2026-12-09:** the "+" / "−" button and a games list exist in **both** modes ("My playlist" for a student). Only the **share link** is for teacher mode. A student who opens a teacher's link gets a separate "Games from the Teacher" list. Full plan: `docs/ROADMAP_TEACHER_MODE.md`.
 - One code that works both online and offline (owner: a very good idea).
 - There is **a page where a code is entered** (owner). Suggestion: its button on the main menu, next to the Word list button.
 - **A link that carries the code** opens the game or playlist by itself; the teacher chooses whether to send the link or only the code.

@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-09
 
+### Teacher mode: My playlist, teacher codes and Teacher's games
+Adds the Student/Teacher mode switch, the My playlist pop-up (add, remove, reorder, play in order, ticks, Up next), teacher codes and links, the Teacher's games tab, and a Teacher tag in the History. Matching now accepts a tap on either side first with a solid selected look and a hint line. The share service is not set up yet, so codes need CONFIG.GAMES_SERVICE_URL.
+
 ### Leftover clean-up of the private folder (documentation only)
 The retired old Piper folder and two old tools backups were deleted, and a fresh tools backup was made. The file map, the audio guide and the language doc no longer name the deleted files.
 

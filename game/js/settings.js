@@ -1,13 +1,14 @@
 /* js/settings.js - the Settings page and the Language toggle
    Provides: refreshSettings, setSmartBoard, settingText, settingSwitch, languageToggle, translateSettings,
-             initSettings, openSettings, closeSettings, settingsUi, settingsFrom
+             initSettings, openSettings, closeSettings, settingsUi, settingsFrom, MODES, setMode
    Needs: CONFIG, el, savePref, state, $, setLanguage, setMuted, sound, t, LANGS, LANG_NAMES, setTheme, THEMES,
-          currentTheme, halloweenOn, setHalloween, ICONS, setSameDuration, showScreen, renderResultsContent */
+          currentTheme, halloweenOn, setHalloween, ICONS, setSameDuration, showScreen, renderResultsContent, saveGameMode, welcomeStorageWorks */
 'use strict';
 /* =========================================================================
  * SETTINGS  (a page of its own since 2026-11-21, before that a pop-up: language, theme, Trick or Treat, sound, same duration,
  *            SmartBoard mode; each remembered in localStorage)
  * ========================================================================= */
+const MODES = ['student', 'teacher']; // who is playing (owner, 2026-12-09; docs/ROADMAP_TEACHER_MODE.md)
 let settingsUi = null; // controls of the Settings page, kept in step by refreshSettings()
 
 function refreshSettings() {
@@ -27,10 +28,19 @@ function refreshSettings() {
   settingsUi.soundSwitch.checked = !sound.muted;
   settingsUi.durationSwitch.checked = state.nav.sameDuration;
   settingsUi.smartBoardSwitch.checked = state.smartBoard;
+  settingsUi.modeButtons.forEach((btn, i) => { btn.setAttribute('aria-pressed', String(MODES[i] === state.mode)); });
+  settingsUi.modeNote.hidden = state.mode !== 'teacher';
   // A quiz always runs in one mode: the switch is locked while a quiz is on screen.
   const locked = state.screen === 'quiz';
   settingsUi.smartBoardSwitch.disabled = locked;
   settingsUi.smartBoardLock.hidden = !locked;
+}
+
+// Student or Teacher. A browser that cannot save settings stays in Student mode (owner, 2026-12-09), so Teacher is grayed out there.
+function setMode(value, save = true) {
+  state.mode = value === 'teacher' && welcomeStorageWorks() ? 'teacher' : 'student';
+  if (save) saveGameMode(state.mode);
+  refreshSettings();
 }
 
 function setSmartBoard(value, save = true) {
@@ -119,7 +129,19 @@ function initSettings() {
   const smartBoardRow = settingSwitch(texts, 'setting-smartboard', 'smartBoardName', 'smartBoardHelp', null, (on) => setSmartBoard(on));
   const smartBoardLock = settingText(texts, 'p', { class: 'setting-help' }, 'smartBoardLock');
   smartBoardRow.row.append(smartBoardLock);
-  settingsUi = { texts, languageToggle: languageControl, themeButtons, themeHelp, halloweenSwitch: halloweenRow.input, soundSwitch: soundRow.input,
+  const modeButtons = MODES.map((m) => {
+    const btn = el('button', { type: 'button', 'aria-pressed': 'false', disabled: m === 'teacher' && !welcomeStorageWorks() }, [settingText(texts, 'span', {}, m === 'teacher' ? 'modeTeacher' : 'modeStudent')]);
+    btn.insertAdjacentHTML('afterbegin', ICONS[m === 'teacher' ? 'modeTeacher' : 'modeStudent']);
+    btn.addEventListener('click', () => setMode(m));
+    return btn;
+  });
+  const modeNote = settingText(texts, 'p', { class: 'setting-help', id: 'setting-mode-help' }, 'modeTeacherNote');
+  const modeRow = el('div', { class: 'setting' }, [
+    el('div', { class: 'setting-head' }, [settingText(texts, 'span', { class: 'setting-name', id: 'setting-mode-name' }, 'modeName')]),
+    el('div', { class: 'segmented', role: 'group', 'aria-labelledby': 'setting-mode-name', 'aria-describedby': 'setting-mode-help' }, modeButtons),
+    modeNote,
+  ]);
+  settingsUi = { texts, modeButtons, modeNote, languageToggle: languageControl, themeButtons, themeHelp, halloweenSwitch: halloweenRow.input, soundSwitch: soundRow.input,
     durationSwitch: durationRow.input, smartBoardSwitch: smartBoardRow.input, smartBoardLock };
   refreshSettings();
   const group = (key, rows) => [
@@ -129,7 +151,7 @@ function initSettings() {
   $('#settings-body').replaceChildren(
     ...group('settingsGroupLanguage', [languageRow]),
     ...group('settingsGroupLook', [themeRow, halloweenRow.row]),
-    ...group('settingsGroupPlay', [soundRow.row, durationRow.row, smartBoardRow.row]),
+    ...group('settingsGroupPlay', [modeRow, soundRow.row, durationRow.row, smartBoardRow.row]),
     settingText(texts, 'p', { class: 'settings-note' }, 'workInProgress'),
   );
   $('#settings-back').addEventListener('click', closeSettings);

@@ -133,6 +133,7 @@ Owner. `setHalloween` in `js/theme.js`, the walker in `js/halloween-walker.js`, 
 - `initSettings()` builds the page once, at start-up, and keeps references to its controls in `settingsUi`. `openSettings()` only shows the page.
 - Every text is made with `settingText()`, which remembers `[node, key, params]` in `settingsUi.texts`. So `translateSettings()` sets them all again in place, and the Language toggle keeps its focus and its slide plays.
 - Every setter (`setTheme`, `setHalloween`, `setMuted`, `setSameDuration`, `setSmartBoard`) ends with `refreshSettings()`, which sets the controls from the real values. So a change made anywhere shows everywhere.
+- Mode (Student / Teacher): `setMode()` saves `lg-mode` (through `saveGameMode()` in `js/game-lists.js`) and keeps `state.mode`; a browser that cannot save stays in Student mode (the Teacher button is grayed out). The Settings row sits at the top of the Play card; the teacher note shows only in Teacher mode. Nothing else reacts to the mode yet (teacher mode, build plan step 2).
 - SmartBoard: `setSmartBoard()` saves `lg-smartboard`. While `state.screen === 'quiz'` its switch is disabled and the note "You can change this between quizzes." shows (a safety guard: the top bar is hidden there anyway).
 
 **To add a setting:**

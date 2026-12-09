@@ -160,7 +160,9 @@ No title, one button; Escape and clicking outside close it (owner).
 
 ### Welcome pop-up texts
 
-Five pages (owner; the Turkish is for the owner's review). No Skip button and no contact line.
+Six pages (owner; the Turkish is for the owner's review). Page 6, "Who is playing?" (Student / Teacher, owner 2026-12-09), uses the `welcomeMode*` texts; the Settings Mode row uses `modeName`, `modeStudent`, `modeTeacher`, `modeTeacherNote`. No Skip button and no contact line.
+
+Names fixed by the owner for the games lists (2026-12-09): **My playlist** (the button and pop-up), **Teacher's games** (the Student tab, next to **My games**), the History tag **Teacher** / **Öğretmen**; the texts are the `games*`, `code*`, `entry*`, `found*`, `replace*` keys in `js/texts.js` (Turkish still to be reviewed by the owner).
 
 - Step line: "Step {n} of {total}" / "Adım {n} / {total}".
 - Buttons: "Next" / "Sonraki", and on the last page "Let's go" / "Hadi başlayalım". The Back button is an arrow with the screen-reader label "Back" / "Geri".

@@ -1,21 +1,21 @@
-/* js/welcome.js - the welcome pop-up: five pages shown once, on the first visit (and to a player of an earlier version who has not seen it)
+/* js/welcome.js - the welcome pop-up: six pages shown once, on the first visit (and to a player of an earlier version who has not seen it)
    Provides: WELCOME, WELCOME_PAGES, WELCOME_SEEN_KEY, WELCOME_PAGE_KEY, WELCOME_BUILDERS, welcomeStorageWorks, welcomeNeeded, wel, welcomeIcon,
-             welcomeLanguagePage, welcomeThemePage, welcomeSmartBoardPage, welcomeLevelChips, welcomeTourPage, welcomeGoodPage, welcomeGoToPage,
+             welcomeLanguagePage, welcomeThemePage, welcomeSmartBoardPage, welcomeLevelChips, welcomeTourPage, welcomeGoodPage, welcomeModePage, welcomeGoToPage,
              renderWelcome, openWelcome, refreshWelcome, finishWelcome
-   Needs: CONFIG, ICONS, THEMES, $, el, t, state, loadPref, savePref, openModal, closeModal, setLanguage, setTheme, setSmartBoard,
-          currentTheme, halloweenOn, LANGS, LANG_NAMES */
+   Needs: openPendingLinkCode, CONFIG, ICONS, THEMES, $, el, t, state, loadPref, savePref, openModal, closeModal, setLanguage, setTheme, setSmartBoard,
+          currentTheme, halloweenOn, LANGS, LANG_NAMES, MODES, setMode */
 'use strict';
 /* =========================================================================
  * WELCOME POP-UP  (`docs/ROADMAP.md`, "Welcome pop-up"; owner's idea 2026-11-23, mock-ups and decisions 2026-11-24)
- * Five pages in one pop-up: 1 Welcome + Language, 2 Theme, 3 SmartBoard mode, 4 What you can do, 5 Before you start.
- * The Language, Theme and SmartBoard controls change the real settings at once (saved like the Settings page). No Skip button, and it
+ * Six pages in one pop-up: 1 Welcome + Language, 2 Theme, 3 SmartBoard mode, 4 What you can do, 5 Before you start, 6 Who is playing? (Student / Teacher, 2026-12-09).
+ * The Language, Theme, SmartBoard and Mode controls change the real settings at once (saved like the Settings page). No Skip button, and it
  * can't be closed with Escape, a click outside or the browser's Back button: the only way out is the "Let's go" button of the last page.
  * Remembered in localStorage: "lg-welcome-seen" = "1" once the player has pressed "Let's go" (never shown again), and "lg-welcome-page" = the
  * page reached (a player who left halfway continues there). A player of an earlier version has neither, so sees it once.
  * Built on the pop-up engine (openModal) but with its own title row, step counter, progress bar and buttons.
  * ========================================================================= */
 const WELCOME = { open: false, page: 0, demoWord: null, root: null };
-const WELCOME_PAGES = 5;
+const WELCOME_PAGES = 6;
 const WELCOME_SEEN_KEY = 'lg-welcome-seen';
 const WELCOME_PAGE_KEY = 'lg-welcome-page';
 
@@ -201,7 +201,29 @@ function welcomeGoodPage() {
   ];
 }
 
-const WELCOME_BUILDERS = [welcomeLanguagePage, welcomeThemePage, welcomeSmartBoardPage, welcomeTourPage, welcomeGoodPage];
+// Page 6: who is playing. The same switch as in Settings (Student / Teacher); a card says what each side does. A browser that cannot save stays Student.
+function welcomeModePage() {
+  const buttons = MODES.map((m) => {
+    const key = m === 'teacher' ? 'modeTeacher' : 'modeStudent';
+    const btn = el('button', { type: 'button', 'aria-pressed': String(state.mode === m), 'data-mode': m, disabled: m === 'teacher' && !welcomeStorageWorks() }, [t(key)]);
+    btn.addEventListener('click', () => {
+      setMode(m);
+      renderWelcome(`.segmented button[data-mode="${m}"]`);
+    });
+    return btn;
+  });
+  const note = wel('div', 'welcome-note', [wel('span', 'welcome-note-icon', []), wel('p', '', [t(state.mode === 'teacher' ? 'welcomeModeTeacher' : 'welcomeModeStudent')])]);
+  note.querySelector('.welcome-note-icon').innerHTML = ICONS[state.mode === 'teacher' ? 'modeTeacher' : 'modeStudent'];
+  return [
+    wel('h2', 'welcome-title', [t('welcomeModeTitle')], { id: 'welcome-heading', tabindex: '-1' }),
+    wel('p', 'welcome-lead', [t('welcomeModeLead')]),
+    wel('div', 'segmented', buttons, { role: 'group', 'aria-label': t('welcomeModeTitle') }),
+    wel('div', 'welcome-card mode-card', [note]),
+    wel('p', 'welcome-help', [t('welcomeModeHelp')]),
+  ];
+}
+
+const WELCOME_BUILDERS = [welcomeLanguagePage, welcomeThemePage, welcomeSmartBoardPage, welcomeTourPage, welcomeGoodPage, welcomeModePage];
 
 function welcomeGoToPage(n) {
   WELCOME.page = Math.max(0, Math.min(WELCOME_PAGES - 1, n));
@@ -256,4 +278,5 @@ function finishWelcome() {
   WELCOME.open = false;
   $('#modal-actions').classList.remove('welcome-actions');
   closeModal();
+  openPendingLinkCode();   // a teacher's link that came with the first visit opens now (js/games-teacher.js)
 }

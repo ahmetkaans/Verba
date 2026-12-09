@@ -115,9 +115,13 @@ function historyPlayAgain(p) {
 // play with nothing saved to open (an older perfect play) is a plain box that says so.
 function historyRow(p) {
   if (p.end === 'quit') return historyQuitRow(p);
+  // The date line spans the row (the "Teacher" tag sits right after the date); the score stays at the top right, level with it (owner's mock-up 7, frame X)
+  const dateLine = el('span', { class: 'history-dline' }, [
+    el('span', { class: 'history-date', text: historyDate(p.at) }),
+    ...(p.teacher ? [el('span', { class: 'history-tag is-teacher', text: t('historyTeacherTag') })] : []),
+  ]);
   const top = el('span', { class: 'history-top' }, [
     el('span', {}, [
-      el('span', { class: 'history-date', text: historyDate(p.at) }),
       el('span', { class: 'history-path', text: historyPath(p) }),
       el('span', { class: 'history-meta', text: historyMeta(p) }),
     ]),
@@ -126,9 +130,9 @@ function historyRow(p) {
   const pills = el('span', { class: 'history-pills' }, historyCounts(p).map((text) => el('span', { text })));
   const perfect = el('span', { class: 'history-perfect', text: `✓ ${t('historyPerfect')}` });
   if (!p.missed.length && !(p.correct && p.correct.length)) {
-    return el('li', {}, [el('div', { class: 'history-row is-perfect', 'data-level': p.level }, [top, pills, perfect])]);
+    return el('li', {}, [el('div', { class: 'history-row is-perfect', 'data-level': p.level }, [dateLine, top, pills, perfect])]);
   }
-  const button = el('button', { class: 'history-row', type: 'button', 'data-level': p.level }, [top, pills, ...(p.missed.length ? [] : [perfect]), el('span', { class: 'history-arrow', 'aria-hidden': 'true', text: '›' })]);
+  const button = el('button', { class: 'history-row', type: 'button', 'data-level': p.level }, [dateLine, top, pills, ...(p.missed.length ? [] : [perfect]), el('span', { class: 'history-arrow', 'aria-hidden': 'true', text: '›' })]);
   button.addEventListener('click', () => openHistoryPlay(p.id));
   return el('li', {}, [button]);
 }

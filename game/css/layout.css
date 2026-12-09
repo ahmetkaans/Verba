@@ -157,10 +157,11 @@
   }
   #difficulty-buttons .menu-btn::before { --dot: color-mix(in srgb, var(--muted) 35%, var(--surface)); width: 44px; margin-bottom: 8px; }
   #difficulty-buttons .menu-btn::after { --dot: var(--accent); position: absolute; left: 16px; top: 16px; }
-  #difficulty-buttons .menu-btn:nth-child(1)::after { width: 11px; }
-  #difficulty-buttons .menu-btn:nth-child(2)::after { width: 22px; }
-  #difficulty-buttons .menu-btn:nth-child(3)::after { width: 33px; }
-  #difficulty-buttons .menu-btn:nth-child(4)::after { width: 44px; }
+  /* each card sits in a .menu-btn-wrap (js/navigation.js renderButtons, css/games-list.css), so the count is made on the wrapper */
+  #difficulty-buttons > :nth-child(1) > .menu-btn::after { width: 11px; }
+  #difficulty-buttons > :nth-child(2) > .menu-btn::after { width: 22px; }
+  #difficulty-buttons > :nth-child(3) > .menu-btn::after { width: 33px; }
+  #difficulty-buttons > :nth-child(4) > .menu-btn::after { width: 44px; }
   /* The quiz suggested by "Next exercise" on the Difficulty screen */
   .menu-btn.is-next { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
   .next-tag {

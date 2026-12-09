@@ -1,7 +1,7 @@
 /* js/navigation.js - screens, the path line, the button builder (with the gray "not finished" buttons), difficulty buttons, the same-duration switch
    Provides: breadcrumbParts, refreshBreadcrumb, markTopbarButton, showScreen, showScreenRaw, renderButtons, getQuestionSeconds, setSameDuration,
              renderDifficultyButtons, SCREEN_DEPTH
-   Needs: typeName, bhNavigate, walkerModalClosed, stopConfetti, stopWordAudio, clearQuizRun, HISTORY_SCREENS, vocabAccent, CONFIG, el, findById, savePref, state, $, t, getTopics, renderCategoryButtons,
+   Needs: gameAddButton, hideNote, typeName, bhNavigate, walkerModalClosed, stopConfetti, stopWordAudio, clearQuizRun, HISTORY_SCREENS, vocabAccent, CONFIG, el, findById, savePref, state, $, t, getTopics, renderCategoryButtons,
           renderTopicButtons, renderTypeButtons, openUnfinishedConfirm, refreshSettings, startQuiz, ICONS, openLockedLevel */
 'use strict';
 /* =========================================================================
@@ -60,6 +60,7 @@ function showScreenRaw(name) {
   // Credits and the theme/mute bar are shown on every page except the game (quiz) page.
   $('#credits-footer').hidden = name === 'quiz';
   $('#topbar').hidden = name === 'quiz';
+  hideNote();   // a notification never stays over another screen
   // The top bar looks the same on every screen that has it (owner, 2026-11-21): Main menu, Word list, History, the menu tree and Settings, always all five.
   // The button of the page you are on looks "current" (pressed) and does nothing. The menu tree always opens: on the quiz screens it shows the quiz
   // path, on the Word list, the Settings page and the History screens a SHORT path (js/menu-tree.js, treeSteps()).
@@ -80,6 +81,7 @@ function showScreenRaw(name) {
 
 // item.unfinished: the part behind the button has no real questions yet. The button is grayed, carries a small tag, and
 // asks "Go back / Go there" before it leads anywhere; it is a normal, clickable button (not disabled).
+// item.addon (a node, or null): the card is wrapped with a button on top of it (the "+" of a difficulty card); the wrapper is then the grid cell.
 function renderButtons(container, items, onClick) {
   container.replaceChildren(...items.map((item) => {
     const btn = el('button', { class: 'menu-btn' }, [item.label]);
@@ -105,7 +107,10 @@ function renderButtons(container, items, onClick) {
       else if (item.unfinished) openUnfinishedConfirm(() => onClick(item));
       else onClick(item);
     });
-    return btn;
+    if (!('addon' in item)) return btn;
+    const wrap = el('div', { class: `menu-btn-wrap${item.addon ? ' has-add' : ''}` }, [btn]);
+    if (item.addon) wrap.append(item.addon);
+    return wrap;
   }));
 }
 
@@ -129,6 +134,7 @@ function renderDifficultyButtons() {
     label: t(`difficulty.${d.id}`),
     sub: t('secondsShort', { n: state.nav.sameDuration ? CONFIG.SAME_DURATION_SECONDS : d.seconds }),
     tag: state.nextHint && state.nextHint.difficulty === d.id ? t('nextTag') : null,
+    addon: gameAddButton({ ...state.nav, difficulty: d.id }),   // the "+" / "-" that puts this game on My playlist (none when it cannot be played)
   }));
   renderButtons($('#difficulty-buttons'), items, (d) => {
     state.nav.difficulty = d.id;
