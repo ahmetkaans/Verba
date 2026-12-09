@@ -117,7 +117,7 @@ All tunable numbers are in the `CONFIG` object in `js/config.js`:
 | `DICTIONARY_CLOSE_MS` | 280 | how long the Dictionary's close animation runs before the panel is hidden (matches the CSS, 0.28 s) |
 | `GAMES_LIST_MAX` | 20 | the most games in My playlist or in the teacher's list (the share service allows the same) |
 | `GAMES_LIST_CATEGORY_CODES` | `v`, `g` | the letter of each category in a game key such as `A2.v3.mc.2`; never change a letter once codes exist |
-| `GAMES_SERVICE_URL` / `GAMES_SERVICE_TIMEOUT_MS` | empty / 10000 | the address of the share service (empty until the owner deploys it: codes then answer "no service") and how long to wait for it |
+| `GAMES_SERVICE_URL` / `GAMES_SERVICE_TIMEOUT_MS` | the owner's Google Apps Script address / 10000 | the address of the share service (Google Sheet + Apps Script, code in the private `.gitignore/drafts/sheet_service/`; empty means codes answer "no service") and how long to wait for it |
 | `WELCOME_FINISHED_LEVELS` | `['A1', 'A2']` | the welcome pop-up's last page: these level codes are shown solid, the others pale; change it together with the text `welcomeNoteFinished` when another level is finished |
 | `HALLOWEEN_WALKER_DELAY_SECONDS` | 3 | Trick or Treat: the walker starts this long after the page opens (or after the Settings page is left, when the switch was turned on there) |
 | `HALLOWEEN_WALKER_STOP_SECONDS` | 2.5 | it stops this long to look back |

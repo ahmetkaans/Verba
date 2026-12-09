@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-09
 
+### Share service address set and codes opened by POST
+The Google Apps Script share service is deployed and its address is in CONFIG.GAMES_SERVICE_URL. Opening a code is now a POST like creating one, because Google refused the GET with a longer code.
+
 ### Teacher mode: My playlist, teacher codes and Teacher's games
 Adds the Student/Teacher mode switch, the My playlist pop-up (add, remove, reorder, play in order, ticks, Up next), teacher codes and links, the Teacher's games tab, and a Teacher tag in the History. Matching now accepts a tap on either side first with a solid selected look and a hint line. The share service is not set up yet, so codes need CONFIG.GAMES_SERVICE_URL.
 

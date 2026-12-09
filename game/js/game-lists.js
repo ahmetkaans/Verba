@@ -225,7 +225,7 @@ function openCode(input, fetchFn = (typeof fetch === 'function' ? fetch : null))
   const code = parseCode(input);
   if (!code) return Promise.resolve({ ok: false, error: 'bad_code' });
   if (!fetchFn) return Promise.resolve({ ok: false, error: 'network' });
-  return serviceCall(`${CONFIG.GAMES_SERVICE_URL}?a=open&c=${code}`, { method: 'GET' }, fetchFn).then((answer) => {
+  return serviceCall(CONFIG.GAMES_SERVICE_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ a: 'open', code }) }, fetchFn).then((answer) => {
     if (answer && answer.ok === true) {
       if (answer.kind !== 'games' || answer.v !== 1 || typeof answer.data !== 'string') return { ok: false, error: 'unsupported' };
       const decoded = decodeGames(answer.data);

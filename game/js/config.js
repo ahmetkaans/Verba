@@ -67,7 +67,7 @@ const CONFIG = {
   DICTIONARY_CLOSE_MS: 280,      // Dictionary: how long the close animation runs before the panel is hidden (matches the CSS)
   GAMES_LIST_MAX: 20,            // My playlist and the teacher's list: the most games in one list (owner, 2026-12-09; the share service allows the same)
   GAMES_LIST_CATEGORY_CODES: { vocabulary: 'v', grammar: 'g' }, // the letter of each category in a game key such as "A2.v3.mc.2" (js/game-lists.js); never change a letter once codes exist
-  GAMES_SERVICE_URL: '',         // the web address of the share service (Google Apps Script); empty = not set up yet, so codes give "no_service". The owner gives the address after deploying (.gitignore/drafts/sheet_service/README.md)
+  GAMES_SERVICE_URL: 'https://script.google.com/macros/s/AKfycby9oFus-kIVP3_Gj355hxGsIn8GVQsuyu-az06nZNSOekF6vZ3hPAw3lJD4dBsoa-0PRw/exec',         // the web address of the share service (Google Apps Script); empty = not set up yet, so codes give "no_service". The owner gives the address after deploying (.gitignore/drafts/sheet_service/README.md)
   GAMES_SERVICE_TIMEOUT_MS: 10000, // how long to wait for the share service before saying "no internet"
   HISTORY_MAX: 500,              // finished plays kept in the history; when it is full the oldest are dropped first
   HISTORY_PAGE_SIZE: 10,         // History screen: rows shown at first, and added by each press of "More"
