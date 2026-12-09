@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-09
 
+### Turkish wording for the playlist texts
+The playlist name is now lowercase (Alıştırma listem), the teacher tab is Öğretmen listesi, the matching hint is Şimdi eşleştir. and the replace text is shorter. The English replace text is shorter too.
+
 ### Share service address set and codes opened by POST
 The Google Apps Script share service is deployed and its address is in CONFIG.GAMES_SERVICE_URL. Opening a code is now a POST like creating one, because Google refused the GET with a longer code.
 
