@@ -21,8 +21,9 @@ function wordAudioFile(word) {
   return word.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]/g, '-') + CONFIG.AUDIO_EXTENSION;
 }
 
-function wordAudioUrl(word) {
-  return CONFIG.AUDIO_FOLDER.replace(/\/?$/, '/') + wordAudioFile(word);
+// file: the name of a second recording of the word (owner, 2026-12-05: a word with two pronunciations, "close-2"); without it, the word's own file.
+function wordAudioUrl(word, file) {
+  return CONFIG.AUDIO_FOLDER.replace(/\/?$/, '/') + (file ? file + CONFIG.AUDIO_EXTENSION : wordAudioFile(word));
 }
 
 const audioHas = new Set();      // addresses found to exist
@@ -60,9 +61,10 @@ function wordAudioEnded(audio) {
   audioNow = null;
 }
 
-// One word: the button and, after it, the note that shows only when there is no recording. Returns the pair as one element.
-function wordAudioButton(word) {
-  const url = wordAudioUrl(word);
+// One word, or one meaning of it (file = the "audio" name of that meaning): the button and, after it, the note that shows only when there
+// is no recording. Returns the pair as one element.
+function wordAudioButton(word, file) {
+  const url = wordAudioUrl(word, file);
   const btn = el('button', { type: 'button', class: 'audio-btn', 'aria-label': t('audioListen', { word }) });
   btn.innerHTML = ICONS.volume + ICONS.volume2;
   const note = el('span', { class: 'audio-note', lang: state.lang, hidden: '' });

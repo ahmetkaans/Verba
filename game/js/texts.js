@@ -83,7 +83,7 @@ const I18N = {
     sameDuration: 'Same duration per question across all difficulty settings',
     vocabButton: 'Word list',
     dictButton: 'Dictionary', dictPlaceholder: 'Type a word', dictHint: 'Start typing to search {n} words.', dictStarts: 'Starts with "{q}"', dictInside: 'Has "{q}" inside',
-    dictNone: 'No word found for "{q}".', dictMore: 'More', dictClear: 'Clear', dictSearch: 'Search',
+    dictNone: 'No word found for "{q}".', dictExample: 'e.g.', dictMore: 'More', dictClear: 'Clear', dictSearch: 'Search',
     vocabWords: '{n} words', vocabWordsOne: '1 word', vocabEmpty: 'There are no words here yet.', audioListen: 'Listen to {word}', audioMissing: 'No audio yet',
 
     homeTitle: 'Go to the main menu?', homeBody: 'You will go back to the level selection screen.', no: 'No', yes: 'Yes',
@@ -227,7 +227,7 @@ const I18N = {
     sameDuration: 'Tüm zorluk seviyelerinde soru başına aynı süre',
     vocabButton: 'Kelime Listesi',
     dictButton: 'Sözlük', dictPlaceholder: 'Bir kelime yaz', dictHint: '{n} kelimede arama yapmak için yazmaya başla.', dictStarts: 'Başında "{q}" olanlar', dictInside: 'İçinde "{q}" olanlar',
-    dictNone: '"{q}" için kelime bulunamadı.', dictMore: 'Daha fazla', dictClear: 'Temizle', dictSearch: 'Ara',
+    dictNone: '"{q}" için kelime bulunamadı.', dictExample: 'örn.', dictMore: 'Daha fazla', dictClear: 'Temizle', dictSearch: 'Ara',
     vocabWords: '{n} kelime', vocabWordsOne: '1 kelime', vocabEmpty: 'Burada henüz kelime yok.', audioListen: '{word} kelimesini dinle', audioMissing: 'Henüz ses yok',
 
     homeTitle: 'Ana menüye gitmek istiyor musun?', homeBody: 'Seviye seçim ekranına geri döneceksin.', no: 'Hayır', yes: 'Evet',

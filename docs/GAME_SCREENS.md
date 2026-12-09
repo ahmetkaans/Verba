@@ -136,6 +136,7 @@ Owner; `js/dictionary.js`, `css/dictionary.css`, `#dict-btn`, `#dict-overlay`. C
 **A word** (owner):
 - Its row: the word (typed letters marked), its word types, its level tags and the pronunciation button.
 - Open: **all its meanings of every level**, one line each (type, meaning).
+- A meaning may have an **example sentence** (owner, 2026-12-05; optional field `example` of a glossary sense; not in the Word list or the quiz pop-up): a line under the meaning, a small label in the level color (`dictExample`: "e.g." / "örn.", follows the language setting) and the sentence in muted text. The sentence stays English. Style B of the owner's mock-up.
 - Meanings from **different levels**: one tag for each level beside its meanings (the row's tags hide). **One level:** one tag next to the word, none beside the lines.
 
 **What is in it:** every word of the loaded glossaries (`dictionaryWords()`), built when first opened; a new level or meaning shows up by itself. Only meanings written in the glossaries, which are those of tested words. Capital letters (April, TV) come from how the questions write the word.

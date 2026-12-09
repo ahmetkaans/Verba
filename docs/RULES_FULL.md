@@ -139,6 +139,7 @@ What to read for each kind of task: AGENTS.md, "What to read (and what not)".
     - A memory note or a plan / audit file may be written without asking (update the existing file; do not create a new one each time). Rule files, `docs/QUESTION_METHOD.md` and game files only as rules 1 and 17 allow. A `CHANGELOG.md` entry only together with a commit (rule 7).
     - Then end the report with a 3-line status block: `Saved to disk:` (what was written and where), `Uncommitted / open:` (changed files not yet committed, unfinished or unverified items), `Next step:` (the one thing to do next).
     - **Memory hygiene:** overwrite the state note, never append. A dated or finished note is retired in the same flush (moved to `.gitignore/archive/memory_retired/`). `MEMORY.md` stays at or below ~30 lines and 4 KB (each line ≤ 150 chars).
+    - **Memory upkeep (trim as you go):** at each flush, shorten any note over about 3 KB (the state note too) and retire finished ones to `.gitignore/archive/memory_retired/` (never delete). Never drop an open item, a reminder, an owner preference or a decision that nothing else records. Report what was shortened or retired in one line.
 20. **No helper agents (owner).** Do not use or recommend helper agents or sub-sessions for reviews or searches; do the work in the main conversation and split a big task into steps. The one exception is the helper review of a theme: one helper agent, once per theme (`docs/ADDING_QUESTIONS.md`, step 3b and "Helper review").
 
 ## Appendix A: Enforced by script

@@ -360,6 +360,13 @@ Personality and Feelings; Relationships and Life Events; Home and Cooking; Shopp
 Nature and Environment; Sport and Free Time; Arts and Entertainment; Media and Technology; Crime, Safety and Conflict; Society, Politics and Beliefs; Opinions and Communication; Describing Things;
 Ideas, Facts and Change.
 
+### B2 Vocabulary themes
+
+24, in this order; stored in `TOPICS_BY_SECTION['B2|vocabulary']`; the owner approved 18 names (2026-12-05) and asked to split the six biggest (same day):
+
+Travel, Tourism and Places; Personality and Character; Feelings and Reactions; Relationships and Family Life; Home, Food and Daily Life; Shopping, Money and Finance; Clothes, Appearance and Fashion; Health, Medicine and the Body; Education and Learning; Work and Careers; Business and Organizations; Environment and Nature; Sport, Leisure and Hobbies;
+Arts, Media and Entertainment; Science and Research; Technology and Computers; Crime, Law and Conflict; Politics, Government and Society; Communication and Opinion; Describing Things; Quality, Degree and Importance; Change and Development; Cause, Effect and Problems; Ideas, Facts and Evidence.
+
 ### A1 Grammar topics
 
 21, in this order; stored in `TOPICS_BY_SECTION['A1|grammar']`:

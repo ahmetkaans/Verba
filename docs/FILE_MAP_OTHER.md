@@ -37,6 +37,7 @@ Docs, tools and private files. The page, css, data and code files are in `docs/F
 | `docs/GAME_LANGUAGE_AND_LOOK.md` | the two languages; theme, sound, saved settings, confetti, word audio |
 | `docs/DECISIONS.md` | the "Confirmed decisions" section: what the owner has decided |
 | `docs/ROADMAP.md` | the "Roadmap" section: the "All items" table, the open items and ideas, the open questions, later ideas |
+| `docs/ROADMAP_TEACHER_MODE.md` | the agreed design of item 10 and 23 (the games list, the mode switch, shared codes), moved out of the roadmap on 2026-12-09 |
 
 ### Question docs
 

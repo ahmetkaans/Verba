@@ -90,7 +90,13 @@ function dictionaryItem(w, query, open) {
     el('span', { class: `dict-tags${mixed ? ' is-mixed' : ''}` }, w.levels.map((l) => dictionaryTag(l.level))),
   ]);
   const detail = el('div', { class: 'dict-detail' }, w.levels.map(({ level, senses }) => {
-    const lines = el('div', { class: 'dict-senses', lang: 'en' }, senses.map((s) => el('p', {}, [el('i', { text: s.type }), ` · ${s.meaning}`])));
+    const lines = el('div', { class: 'dict-senses', lang: 'en' }, senses.map((s) => el('p', {}, [
+      el('i', { text: s.type }), ` · ${s.meaning}`,
+      // A meaning said another way has its own recording and button ("audio" in the glossary; owner, 2026-12-05).
+      ...(s.audio ? [wordAudioButton(w.word, s.audio)] : []),
+      // An example sentence (owner, 2026-12-05): an optional "example" of a sense; the label follows the language setting, the sentence stays English.
+      ...(s.example ? [el('span', { class: 'dict-ex' }, [el('b', { text: t('dictExample'), lang: state.lang }), s.example])] : []),
+    ])));
     return el('div', { class: mixed ? 'dict-block is-mixed' : 'dict-block', style: `--chip: var(--lvl-${level})` }, mixed ? [dictionaryTag(level), lines] : [lines]);
   }));
   detail.hidden = !open;

@@ -112,6 +112,7 @@ function wordRow(word, senses, used, key) {
     ...ordered.map((s, i) => el('p', { class: 'word-sense' }, [
       el('span', { class: 'word-type', text: s.type }),
       ` ${s.meaning}${tested >= 0 && i === 0 ? ' *' : ''}`,   // a no-break space: the * never stands alone at the start of a line
+      ...(s.audio ? [wordAudioButton(word, s.audio)] : []),   // a meaning said another way has its own recording (owner, 2026-12-05)
     ])),
   ]);
 }

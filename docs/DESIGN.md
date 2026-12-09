@@ -295,6 +295,16 @@ The **Dictionary button** (`#dict-btn`, `.pill-btn`; owner; "Dictionary" / "Söz
 
 For dialogue questions (`questionNodes()` in `js/core.js`, `.speaker` in `css/quiz.css`), each speaker starts on a new line and the name is 600. The spoken words are 500 in a prompt, so the name stays clearly bolder.
 
+## Making a mock-up
+
+A mock-up is a private HTML page in `.gitignore/drafts/mockups/` (never published). Its job is to show the owner what a change will really look like, so it must look like the game.
+
+- **Look at the real screen first**, then build from the game's own CSS files and class names. A hand-drawn lookalike shows the wrong buttons, spacing and colors, and the owner's approval does not carry over to the real game.
+- **Show phone layouts in a 375 px wide frame** (an iframe), opened through the preview server (`verba-static`), so the game's phone rules apply. Start from `.gitignore/drafts/mockups/_template_frame.html`; its comments list the browser tool tips.
+- **Use real texts, the real date format and the longest names** (question types, difficulties, months), in light and dark and with "reduce motion".
+- **Show two or three variants** when a placement or wording is open, so the owner can compare.
+- **Say what was not tested** (for example a real mouse drag), and **write each approval into `docs/ROADMAP.md` at once**.
+
 ## Open design work
 
 - Topic names for B2–C1, and B1 grammar (still lorem placeholders; A2 and B1 vocabulary are named).

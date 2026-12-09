@@ -270,7 +270,7 @@ The **"Words in this game" pop-up** (`.word-list`) is a modal before every quiz 
 - A panel that slides down from the top (0.28s), 720px wide at most, 86% of the screen height, bottom corners 20px, over the dim backdrop. No motion with "reduce motion".
 - It belongs to no level: the **neutral accent**. Only the level tags and the word types in the meanings use level colors.
 - Search row: a rounded field with a clear button and a round 48px search button.
-- Results: one rounded list for each group under a small muted heading. A row is 52px or taller; the open row is lightly tinted and its meanings follow.
+- Results: one rounded list for each group under a small muted heading. A row is 52px or taller; the open row is lightly tinted and its meanings follow. An example sentence is one line under its meaning: a small level-colored label (e.g. / örn.), then muted text (`.dict-ex`).
 - The typed letters have a soft highlight. A level tag is small, outlined and tinted in its level color.
 - In the Halloween theme the panel has the 2px orange outline.
 

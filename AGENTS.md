@@ -14,6 +14,7 @@ Don't change AGENTS.md or `docs/RULES_FULL.md` unless asked. When a rule changes
   2. Read the README / `docs/` sections that row points to.
   3. Before the change, also read `docs/DECISIONS.md` and the matching "Change together" row (section E of the map; B is `docs/FILE_MAP_GAME.md`, D is `docs/FILE_MAP_OTHER.md`).
 - **A plain question about how things work:** you may skip "Confirmed decisions" and "Change together". When unsure, read more, not less.
+- **A mock-up:** `docs/DESIGN.md`, "Making a mock-up"; start from `.gitignore/drafts/mockups/_template_frame.html`.
 - **Audio** (making, listening to, fixing, copying or deleting word recordings): read `.gitignore/plans/audio/AUDIO_GUIDE.md` completely, then `.gitignore/plans/audio/audio_pronunciation_log.md` (rule 14). Nothing else is needed.
 
 ### Reading one section
@@ -25,7 +26,7 @@ Don't change AGENTS.md or `docs/RULES_FULL.md` unless asked. When a rule changes
 - A whole theme file or glossary file `game/data/glossary/*.js`. Search them with `.gitignore/tools/bank_index.py --word <word>`.
 - `.gitignore/archive/`, `docs/archive/`, `.gitignore/drafts/**/*_ALL.json`, `.gitignore/tools/playthrough.js`.
 - The `.mp3` and `.wav` files of `.gitignore/audio/` (its `.md` notes are fine), `.gitignore/audio/voices/`, `.gitignore/audio/piper15/venv/`.
-- Of `.gitignore/audio/third_party/` read only a named file (the trimmed docs are small).
+- Of `.gitignore/audio/third_party/` read only a named file.
 - `CHANGELOG.md`: add an entry with `changelog_add.py` (see Commands).
 
 ### Reports and doc edits
@@ -68,7 +69,7 @@ Rules a script checks fully (12, 13, 16 c, 16 d) are in Appendix A; their number
     - Small, needed fix: do and report (rule 17). A new guard (check plus self-test, tighter rule): propose and wait.
     - Never weaken a check, cap or CEFR ceiling to pass.
     - **Guard what you touch (also rule 16):** check changed parts for modularity, layout, duplicate facts, size limits, hardcoded level/theme counts, token bloat; scripts check the rest. Tiny fix there: do and report (17). Structural or risky: ask first.
-    - **Spotted while working:** note stale paths or docs, inconsistencies and clear token or speed gains seen in files the task already needs (no extra reads). Report them in a short note of that name at handoff; touch nothing outside the task until the owner approves.
+    - **Spotted while working:** note stale paths or docs, inconsistencies and clear token or speed gains seen in files the task already needs (no extra reads); report them in a short note at handoff; touch nothing else until the owner approves.
 11. **Change a rule everywhere.** Grep for every place a rule, name, number or fact appears:
     - AGENTS.md, `docs/RULES_FULL.md`, `docs/ADDING_QUESTIONS.md`, README, `docs/FILE_MAP*.md`, `docs/GAME_*.md`, `docs/QUESTION_*.md`, `docs/DESIGN*.md`;
     - the game files, the check scripts, the private files (never `A1_WORDS.md` or another original word list) and memory notes.
@@ -111,7 +112,7 @@ Rules a script checks fully (12, 13, 16 c, 16 d) are in Appendix A; their number
 19. **Clean-desk flush (owner).** Before the final reply of a finished task, save its lessons, open items and state in their permanent file.
     - A memory note or plan file needs no permission. Rule files, `docs/QUESTION_METHOD.md` and game files only as rules 1 and 17 allow. `CHANGELOG.md` only with a commit (rule 7).
     - End the reply with 3 lines: `Saved to disk`, `Uncommitted / open`, `Next step`.
-    - Overwrite the state note, never append. Retire a dated or finished note in the same flush. `MEMORY.md`: about 30 lines and 4 KB at most, each line 150 characters at most.
+    - Overwrite the state note, never append. Retire a dated or finished note in the same flush `MEMORY.md`: about 30 lines, 4 KB, 150 characters a line. Upkeep: RULES_FULL rule 19.
 20. **No helper agents (owner).** No helper agents or sub-sessions for reviews or searches, and don't recommend them. Split a big task into steps.
     - One exception: the helper review of a theme, one agent, once per theme (`docs/ADDING_QUESTIONS.md`, step 3b and "Helper review").
 
@@ -127,7 +128,7 @@ The script judges: don't re-check by hand; read only the failing lines.
 | 16 (d) | zero regressions after any script, data or game-code change | `python -I .gitignore/tools/run_all_tests.py` (`--quick` while working only) |
 | 7 gate | **fast** = whole bank + sync + versions + file map + repetition (+ draft check with `--prefix`); **full** = the whole suite + repetition; a stage that read nothing fails | `python -I .gitignore/tools/questions/theme_gate.py --tier fast\|full [--prefix <Prefix>]` |
 
-## Reader-only checklist (no script can check these; writer and reviewer read, with a quote as evidence)
+## Reader-only checklist (no script checks these; read each, with a quote as evidence)
 1. **One right answer:** every wrong option argued against, a quote each, **again after every later change** (full: RULES_FULL, Appendix B).
 2. **Natural collocations and native-speaker English:** the answer sits in a natural pairing; read the finished sentence aloud (step 6).
 3. **Word type and grammar at the level:** the word is used in the tested type; no grammar above the level (the scripts see only the listed patterns).
@@ -141,13 +142,13 @@ The script judges: don't re-check by hand; read only the failing lines.
 
 ### Question check
 - Short view for chat: `python -I .gitignore/tools/questions/check_brief.py --only 'A1|vocabulary|4|'`.
-- Same arguments and exit code as `check_questions.py`; prints the summary, every error, warnings per check and what is new. Full report: `%TEMP%\check_brief_full.txt`.
+- Same options as `check_questions.py`. Full report: `%TEMP%\check_brief_full.txt`.
 - Full report: `python -I .gitignore/tools/check_questions.py [--only ...]` (no option: the whole bank). Options: `docs/CHECK_SCRIPT.md`, "Check script".
 
 ### Other tools
 - Changelog entry (rule 7): `python -I .gitignore/tools/changelog_add.py --title "Short title (documentation only)" --body "Two or three plain sentences."`
-  - Options `--date YYYY-MM-DD`, `--dry-run`. It writes under the newest date or makes a new date heading. Add the commit ID by hand after the commit.
-- Bank index (counts, line of each quiz, where a word is used): `.gitignore/tools/bank_index.py`.
+  - Options `--date YYYY-MM-DD`, `--dry-run`. Add the commit ID by hand after the commit.
+- Bank index (counts, quiz lines, where a word is used): `.gitignore/tools/bank_index.py`.
 
 ### New theme drafts
 - `pool_check.py`, `draft_check.py`, `risk_table.py`: `docs/QUESTION_METHOD.md`, "The tools".

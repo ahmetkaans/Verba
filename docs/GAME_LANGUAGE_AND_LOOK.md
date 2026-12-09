@@ -172,6 +172,9 @@ One `.mp3` per word in `game/audio/` (owner). The pronunciation buttons are buil
 #### File names and the audio folder
 - **File names** (every tool and the game must use the same rule): the word in lower case, apostrophes removed (*o'clock* → `oclock.mp3`), every other character that is not a letter or digit becomes `-` (*t-shirt* → `t-shirt.mp3`). Only `a-z`, `0-9`, `-`.
 - In the game the name comes from ONE function, `wordAudioFile(word)`.
+- **A word with two pronunciations** (owner, 2026-12-05: *close*, *use*, *live*): the word's own file keeps the first (`close.mp3`); a meaning said another way has a second file (`close-2.mp3`) and the optional glossary field `"audio": "close-2"` on that meaning.
+  - The word's button plays its own file; that meaning gets its own small button after its line in the Dictionary, the Word list and the pop-up (`wordAudioButton(word, file)`).
+  - `sync_check.py` fails when an `audio` name has no file. `index.json` lists only the word's own file.
 - `game/audio/index.json` maps each glossary word that has a recording to its file. The game does not read it.
 - **The folder is set in ONE place,** `CONFIG.AUDIO_FOLDER` (relative to `index.html`, or a full web address). `CONFIG.AUDIO_EXTENSION` is the file ending.
 - **To move the recordings** (the owner will announce it): move the folder with its licence and model card files, change `AUDIO_FOLDER`, and update the table in README "Configuration". Nothing else in the game knows the folder. For a web address, test from the website and from a double-clicked `index.html` before relying on it.

@@ -381,6 +381,7 @@
   button.audio-btn.is-missing, button.audio-btn.is-missing:hover:not(:disabled), button.audio-btn.is-missing:active:not(:disabled) {
     color: var(--muted); background: transparent; border-color: var(--border); cursor: default; transform: none;
   }
+  .word-sense .audio-wrap, .vocab-sense .audio-wrap, .dict-senses .audio-wrap { margin-left: 8px; vertical-align: middle; }   /* a meaning with its own recording */
   .audio-note { color: var(--muted); font-size: 0.8rem; font-style: normal; font-weight: 400; }
   @media (max-width: 359px) {
     .vocab-page { padding: 34px 14px 16px; }
