@@ -66,6 +66,10 @@ Built by `buildPlayRecord()`.
 
 **Ways in:** the **History button** in the top bar (between the Word list and the tree) and the quiet link "See your history" on the results screen.
 
+**The "Teacher" tag:** a play started from the student's Teacher's games tab has the optional record field `teacher: true`; its row shows a small accent tag "Teacher" (Turkish "Öğretmen") right after the date. Older records have no field and no tag.
+
+**The filter:** when at least one play has the Teacher tag, a two-button switch "All plays | Teacher" sits above the list (`#history-filter`). "Teacher" shows only those plays and the count follows ("Showing 2 of 2"); the overall result is not affected. The History starts on "All plays" each time it opens.
+
 **The list** (`openHistory()`, `#screen-history`):
 - It reads the saved plays (`readHistoryPlays()`; records of the wrong shape are skipped).
 - A blocked storage or a list of a newer version shows "The history can't be shown in this browser."
@@ -269,7 +273,7 @@ Two quiet red text buttons (`.link-btn.history-danger`) at the very bottom of th
 - The whole row is hidden when both are hidden.
 - Each **asks first** in a pop-up with approved texts. **Cancel is the main button** (like the Quit pop-up); Escape or a click outside cancels.
 - Both texts say it can't be undone. Clear history says the overall result stays. Reset calculation says the saved plays stay, and that the tips start again (owner).
-- Achievements (an idea) are never touched by either button (owner).
+- Achievements are never touched by either button (owner); they have their own store.
 - Afterwards the list, the block and the buttons are built again (`showHistoryAfterReset()`), the page goes to the top, and the keyboard focus goes to the title.
 
 Tests: play-through sections "Overall result: totals, weights, seeding, resets", "Overall result: the numbers for the tips (version 2)", "Overall result: the block on the History screen" and "History: Clear history and Reset calculation".
@@ -340,3 +344,39 @@ Tests: play-through sections "Tips: the rules", "Tips: the texts" and "Tips: the
 - no sentence is left with a hole;
 - every `{d}`, `{from}` and `{to}` in Turkish is followed by " seviye" or " tür";
 - exact finished sentences in both languages.
+
+### Achievements (roadmap item 16, owner's decisions and approved mock-up 2026-12-10)
+- 26 achievements, Steam style: a name and a tagline; six are hidden and show "?????" until earned. The list and rules are in `js/achievements-data.js`, the texts in `js/texts-achievements.js` (the Turkish is still a first draft for the owner), the pop-up, page and hooks in `js/achievements.js`.
+- **Store:** `lg-achievements` (earned dates, play counter, the types, difficulties, levels, topics and days played, the biggest Words to Focus list). It has a key of its own: "Clear history" and "Reset calculation" never touch it. The first time the game starts with it, the plays already in the History give their trophies silently (Last Second and Speed Reader need data the History never kept, so they count from now on).
+- **What counts:** every finished real quiz (grammar too). A teacher-made test counts only for the play counts, the days and Night Owl. A try-out counts for nothing except Test Pilot (a try-out played to the end). A quiz that ended by game over earns no Comeback, Flawless or Speed Reader.
+- **The rules (plays):** First Steps (1 quiz); Warming Up, Regular, Dedicated, Centurion (10, 25, 50, 100 quizzes); Flawless (score 100); No Mercy (100 on Very Hard); Comeback (first three questions wrong or skipped, then finished); Four of a Kind (every type); All Gears (every difficulty); Topic Master (every real quiz of one topic: each type and difficulty); Level Up (two levels).
+- **The rules (days and times):** Three in a Row and Week Warrior (3 and 7 days in a row, by the device's local midnight); Skip Day (5 questions skipped); Night Owl (finished between 00:00 and 04:59); Speed Reader (8 questions in under 60 seconds); Last Second (a right answer with under 3 seconds left).
+- **The rules (events):** Hello Verba (Word list opened); Word Detective (a Dictionary word opened); Clean Slate (Words to Focus emptied after 10 words); Second Chance (a listed word answered right); Test Pilot (see above); Class Is Open (a test code made); Spooky Season (Halloween turned on); Behind the Scenes (credits opened).
+- **Pop-up:** bottom right, on the results screen (an achievement earned during a quiz waits for it), never during a quiz. A dark card slides in, a shine crosses the icon, it fades after `CONFIG.ACH_TOAST_MS`. At most `ACH_TOAST_MAX` (2) show; the rest is a button "and n more" that adds the next ones under the cards shown. No keyboard focus, no blocked taps. "Reduce motion": a plain fade.
+- **Sound:** the owner's copyright-free `game/sounds/achievement.mp3` (rule 2, with a licence note), played with the pop-up and with each press of "and n more"; not when the game is muted.
+- **Color (owner, 2026-12-10):** a trophy keeps the CEFR level it was earned in (`lv` in the store) and its pop-up frame, icon and page row use that level's color (A1 teal, A2 blue ...). Event trophies with no level (Word list, Dictionary, Halloween, credits, test code, Clean Slate) stay neutral; Second Chance and Test Pilot take the level of the quiz.
+- **Hidden ones (owner's design A, 2026-12-10):** the card says "Secret achievement unlocked", has a gold frame and icon whatever the level, and slides in as "?????" with a "?" icon; after about a second the icon turns into a trophy and the real name and tagline fade in. "Reduce motion": the real words at once.
+- **Page:** the first row of the History screen ("Achievements 9 / 24") opens it; earned ones in color with their date, the others gray with their tagline. The Teacher mode group shows only in Teacher mode, or once earned; the counter counts what is shown.
+
+### Words to Focus (roadmap item 22, owner's idea and answers 2026-12-10)
+- The game keeps the list itself (`js/focus-words.js`, saved as `lg-focus`, at most `CONFIG.FOCUS_MAX` = 200 words, one list for all levels, newest first). Only a real vocabulary quiz feeds it, in Student and in Teacher mode (not grammar, not teacher-made games, not a try-out).
+- **In:** the target word(s) of a question answered wrong, skipped, or the one the time ran out on; in Matching only the words of the wrong pairs. Each row says why: "You answered it wrong", "You skipped it", "Time ran out".
+- **Out:** the student removes it (the round "-" on its row), or answers it right in Multiple Choice, Fill in the Blanks or Matching (a right pair in Matching). A right True or False answer does not clear a word (a guess is 50%); a Fill answer with a spelling slip changes nothing.
+- **Where:** the first row of the Word list's topic step ("Words to Focus", with the count) opens a page of its own (`state.vocab.step = 'focus'`): the Word list's rows with the level and the reason, "Clear the list" (asks first). The button's final place is still open ("we will see").
+- **No practice quiz:** the owner dropped the idea (2026-12-10). The list only shows and removes words.
+
+### A teacher-made test (roadmap item 10, owner's decisions 2026-12-10)
+- It runs as a game of its own kind: `state.nav` = level of the test, category `test` ("Teacher-made"), topic 0 (the test's name), type `mixed` ("Mixed"), difficulty = the teacher's label; `state.testNow` holds the test. `startTest(test)` starts it; there is no menu path to it yet (the paste box and the form come later).
+- **Start pop-up instead of "Words in this game":** the test's name as its title, "Teacher-made", "Made by {teacher}", "{n} questions", "{n} seconds for each question", and Start. The arrow and Back leave to the main menu.
+- **Time per question:** the test's `TIME:`, or the seconds of its difficulty when it has none.
+- **Points:** every question is worth 100 ÷ its number of questions (3 to 20) and a wrong answer costs the same share of the −6 (`pointsRight()`, `pointsWrong()` in `js/choice.js`), so a perfect test is always 100. Matching keeps its own rule.
+- **Code (stage 2):** a test gets a six-digit code like a games list: the share service has a second kind, `test`, whose data is the test's plain text (max 20 000 characters, must start with `TEST:`), so every reader checks it with the same strict parser (`createTestCode()`, `openCode()` in `js/game-lists.js`). The same text gives the same code.
+  - A code or a link of a test starts the test (the start pop-up) in either mode.
+  - **The Google script must be updated and deployed again** (`.gitignore/drafts/sheet_service/Code.gs`) before a test code works on the real service.
+- **The test maker (stage 3, owner's form, approved on a working mock-up 2026-12-10):** the button "Create your own game" is in the My playlist pop-up, Teacher mode only (`js/test-maker.js`, drafts and the text writer in `js/test-maker-data.js`, texts in `js/texts-maker.js`, css `test-maker.css`).
+  - Pages: name of the game + her name + level → type → difficulty + seconds (a number box, 5 to 300; the difficulty's usual time until she types her own) + number of questions (3 to 20) → one page per question → ready → code. Next sits at the bottom of the pop-up, dimmed until the page is full; the last page says Finish. The explanation is never required; an empty one shows no line to students (feedback, results, History).
+  - A page is judged by the same parser as a pasted test (`makerProblem` writes the page in the stored format and asks `parseTestText`), plus the two signs the format cannot see: `=` in a left word and `|` in the word bank. A question has at most 4 options.
+  - Saved at every change (`lg-maker-draft`). At the next start-up in Teacher mode, or on the entry button, "Continue / Remove that game" asks what to do with an unfinished game. A game with a code is not offered again.
+  - **Try it myself first:** plays the game as a student (`state.testTry`; `quizIsReal` is false, so nothing is saved: no History row, no overall result, no quit note). The start pop-up and the results say it is a try-out; the ready pop-up opens over the results page at once (owner, 2026-12-10); "Back to my game" (and the arrows, Quit) return to the ready page.
+- **Results:** no "Next exercise" and no "+ Add to My playlist"; the path line reads Level › Teacher-made › name › type › difficulty (the one type of its questions, "Mixed" for a pasted test with several). Quit goes to the main menu.
+- **History and overall result:** the play is saved as any play, with the whole test in `p.testData`; the History line shows the teacher's name after the difficulty. The play counts in the overall result by its difficulty label. A quit test has no "Play again" (no test saved with a quit note).

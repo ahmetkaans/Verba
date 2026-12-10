@@ -5,7 +5,7 @@ History and old wording: `docs/archive/ROADMAP_HISTORY.md`. Built items as first
 
 ## Roadmap
 
-Planned work. Items 10, 16, 19, 22 and 23 to 26 are ideas. Nothing marked as an idea or as not built is started without asking: ask the owner about every open question first (AGENTS.md rules 1 and 4).
+Planned work. Items 10, 16, 19, 22, 23 to 26 and 31 are ideas. Nothing marked as an idea or as not built is started without asking: ask the owner about every open question first (AGENTS.md rules 1 and 4).
 
 ### All items
 | Item | What | State |
@@ -19,19 +19,19 @@ Planned work. Items 10, 16, 19, 22 and 23 to 26 are ideas. Nothing marked as an 
 | 7 | "Next exercise" button | built |
 | 8 | Credits | built |
 | 9 | Settings button | built |
-| 10 | Teacher mode and test maker | idea, needs asking |
+| 10 | Teacher mode and test maker | mode switch, My playlist, codes, Teacher's games and the test maker form built and live (2026-12-10); the paste box is open |
 | 11 | Website | published; some points open |
 | 12 | Menu tree | built |
 | 13 | Turkish language switch | built |
 | 14 | Helper agents and a file map | file map and tools built; helper agents dropped |
 | 15 | Browser Back and Forward buttons | built |
-| 16 | Achievements | idea |
+| 16 | Achievements | built |
 | 17 | Word lists, like the pages at the back of a textbook (`docs/GAME_SCREENS.md`, "Screen flow", Vocabulary screen) | built |
 | 18 | Random question order, alphabetical pop-up, played order in History, the view pill | built |
 | 19 | A "not reviewed yet" switch for the History list | idea |
 | 20 | Quit plays also when a tab or the browser is closed | built |
-| 21 | The check script understands a whole theme number | not built |
-| 22 | A "words I don't know" list in the Word list | idea |
+| 21 | The check script understands a whole theme number | built |
+| 22 | "Words to Focus": missed words kept by the game | built; no practice quiz |
 | 23 | Share a game or a list of games with a link or a code | idea, needs asking |
 | 24 | Results go to the teacher automatically | idea, needs asking |
 | 25 | The History kept on a server | idea, needs asking |
@@ -39,6 +39,8 @@ Planned work. Items 10, 16, 19, 22 and 23 to 26 are ideas. Nothing marked as an 
 | 27 | Word audio: what is left | open points |
 | 28 | A welcome pop-up on the first visit | built |
 | 29 | "What's new?" and the version list | built |
+| 30 | Dictionary: search every word of the game while typing (`docs/GAME_SCREENS.md`, "Screen flow", Dictionary) | built |
+| 31 | Clean-up of leftover files: unused ones and ones that will not be used | idea |
 
 The full first text of the built items 3 to 9, 12, 13, 15, 17, 18, 20, 28 and 29 is in `docs/archive/ROADMAP_DONE.md`, under the same item number.
 
@@ -58,29 +60,44 @@ The maker is part of the game itself, not a separate file.
 - **No password** (owner): nothing in the game is secret, so a lock is not needed.
 - Student mode is the game as it is, plus the code page and links that carry a code (item 23).
 - Teacher mode shows everything a student sees, plus the share button on every game, the playlist (item 23), **Make a test** and later the class results (item 24).
-- **The mode question:** a pop-up with two buttons, Student and Teacher, appears the first time the game opens on a device only. The choice is remembered and can be changed in Settings, like the theme choice.
-- A student who opens a link with a code skips the question and goes in as a student. A device already set to Teacher stays Teacher.
+- **The mode switch (owner, 2026-12-09; replaces the first idea of a two-button pop-up):** a switch with Student and Teacher sides, **Student is the default**. It is on the welcome pop-up (new visitors only) and in Settings (everyone). The choice is remembered, like the theme choice. See `docs/ROADMAP_TEACHER_MODE.md`.
+- A student who opens a link with a code stays a student. A device already set to Teacher stays Teacher.
 - **Switching mode never deletes anything** (owner): the mode only shows or hides the teacher parts. My tests, saved playlists and the History stay and are shared. No scary "Are you sure?", only a short note such as "Your tests stay saved".
 - Teacher mode shows a clear label "Teacher mode" and one short line telling the teacher to keep the codes of important tests: the game has no server and the browser may lose its storage.
+
+### Item 10 and 23: the games list and the mode switch (agreed)
+**The full design moved to `docs/ROADMAP_TEACHER_MODE.md` (2026-12-09)**, because this file passed its size limit. Status: the design, all seven mock-ups and all 33 English and Turkish texts are approved by the owner; the Google Sheets code is chosen as the first way to share; **built 2026-12-09 (steps 1 to 7): the switch, My playlist, teacher codes, the Teacher's games tab, play from the list, the History tag**; the Sheet service is written but not deployed, and the test maker is not built.
+Planned in steps in `.gitignore/plans/PLAN_teacher_mode.md`; ask before every change of what students see or what is saved (AGENTS.md rules 1 and 17).
 
 ### Item 10: the test maker
 - The maker covers all four question types (owner).
 - The teacher chooses the level (color and label), a test name, the question types, the number of questions and of options, whether to write explanations, the time per question and a **difficulty label**.
 - Why the label: the overall result counts plays by difficulty, so a very easy or very hard teacher test would distort it.
 - Two ways to make a test: a form, and a paste box with a simple text format (a teacher can ask an LLM to write the test in that format).
-- **Saving:** in the browser ("My tests"), turned into a **long code with the whole test inside**.
-- The long code is compressed text, very roughly 1.5 to 3 thousand characters for 10 questions with four options (an estimate). It is too long to write on a board: it works as a link or pasted text, and a small file can back up a big test.
-- Two kinds of codes: the **short code** names a built-in game (item 23); the **long code** is a teacher's own test.
+- **Decisions (owner, 2026-12-10):**
+  - **Storage:** a teacher test is saved on our share service (the Google Sheet of My playlist) and gets the same **six-digit code**, so no long code is needed. It needs the internet to open the first time.
+  - **First stage:** the text format and the player that plays it, tested with hand-written tests. The form and the paste box come after and only have to produce the same format.
+  - **History, Play again:** the History row keeps the whole test, so Play again works even when the code is gone.
+  - **Text format, limits, difficulty label (owner said "okay", 2026-12-10):** the format of the plan file (headers `TEST:`, `TEACHER:`, `LEVEL:`, `DIFFICULTY:`, `TIME:`, then `MC:`, `TF:`, `FILL:`, `MATCH:` blocks with `EXPLAIN:`), its limits (3 to 20 questions, 3 or 4 options, Match 4 pairs, plain text only); the **teacher chooses the difficulty label** freely.
+  - **Built (2026-12-10), stages 1 and 2:** the parser (`js/test-format.js`, with a `TEACHER:` header), the player and its start pop-up (`js/test-play.js`; counts in the overall result: owner said yes) and the share service kind `test` (the Google script is deployed, version 2). No menu path yet.
+  - **The form (owner, 2026-12-10; her first mock-up was a paste box, which she did not want):** a button in the My playlist pop-up (Teacher mode only) opens a pop-up "let's create a game for your students" that asks the name, her name and the level.
+  - Then she picks the game type (Multiple Choice, True or False, Matching, Fill in the Blanks), the difficulty shown to students, the seconds per question (a number box) and how many questions (3 to 20, chosen first).
+  - Then one page per question (question, each option, explanation "not necessary"; an empty one is hidden from students). Next is at the bottom, dimmed until the page is full; the last page has Finish. One game has one type; the form writes the stored text format.
+  - **Cut-off:** the half-written game is kept in the browser; at the next start a pop-up says she was creating a game and offers **Continue** or **Remove that game**.
+  - Form details (owner, 2026-12-10): the four type buttons have no extra lines; a Fill page shows a live "Students will read" line; a question has at most 4 options.
+  - Approved: "Try it myself first" plays the game as a student, not saved in the History; results say "Back to my game".
+  - Mock-up `.gitignore/drafts/mockups/test_maker/maker_demo.html` APPROVED 2026-12-10; the form is built (stage 3, `GAME_RESULTS.md`). A paste box may come later.
+  - Plan and the draft of the text format: `.gitignore/plans/PLAN_test_maker.md`.
 - The code starts with a version number so old tests keep opening. It is read strictly and every text in it is shown as plain text (never HTML), so a code can run nothing.
 
 ### Item 10: teacher tests in the game
 - They **appear in the History and the overall result with a "Teacher-made" line** (owner).
 - No "Words in this game" pop-up (owner): too much work for the teacher.
-- Suggestion: a small start pop-up instead (test name, number of questions, the "Teacher-made" line, Start).
-- Honest notes: the answers are inside the code, so a student can look. It is for practice, not exams; the mode is not a lock.
-- AGENTS.md rules 2, 3 and 11 may need an extra line when this starts (ask first).
+- A small start pop-up instead (built): test name, number of questions, "Teacher-made", teacher, time, Start.
+- Honest notes: the answers are inside the code, so a student can look. It is for practice, not exams.
+- AGENTS.md rules 2, 3 and 11 may need an extra line (ask first).
 
-**Still to ask:** how History's Play again works for a teacher test (keep the test in the row, or in My tests, or hide the button); the rules for the difficulty label; the limits (most questions and options); the Turkish texts (shown to the owner first); mock-ups of the form and of the mode pop-up; whether the form shows a live preview.
+**Still to ask:** the Turkish texts (owner first), a live preview, a Play again button in the History.
 
 **Stages (suggested):**
 1. The share code for built-in games and the code page (item 23).
@@ -157,12 +174,12 @@ Ideas for question tooling, not built: a `-Brief` working set for one theme, `-F
 Other savings (no rule change needed): start a fresh session at natural breaks; test with console scripts that read every text instead of screenshots; show only what changed when asking for approval.
 
 ### Item 16: achievements
-**An idea only: nothing is built, ask before building.** Like Steam: a menu listing every achievement, and a pop-up when one is earned.
+**Built 2026-12-10** (`GAME_RESULTS.md`, "Achievements"). Like Steam: a page listing every achievement, and a pop-up when one is earned.
 - Menu: earned ones in a good color with the date; others grayish with a line saying how to earn them. Maybe a few hidden ones shown as "???" (undecided).
 
 Decisions so far (owner):
 - The pop-up sits in the bottom right corner and shows on the **results screen**, never during a quiz.
-- Its style stands out but keeps the clean look; a mock-up must be approved.
+- **Mock-up approved (owner, 2026-12-10, "It looks niceee")**: `.gitignore/drafts/mockups/achievements/ach_demo.html`. Dark card slides in from the right, a shine crosses the icon, then it fades. At most 2 show; "and n more" is a button that adds the next ones under them. The owner's copyright-free sound plays with it. Hidden ones: design A "Reveal" (gold card, ????? turns into the name). List: 26 achievements (6 hidden, teacher ones included), plan in `.gitignore/plans/PLAN_achievements.md`.
 - It does not block taps, fades after a few seconds, shows at most 2 at a time (then "and n more").
 - It is announced politely without taking the keyboard focus, and follows "reduce motion" and the Halloween theme.
 - Achievements are **one-time events**. Confirmed examples: the first finished quiz; the 10th, 25th, 50th and 100th play; a perfect score; a perfect score on Very Hard; all four question types tried; all difficulties tried; three days in a row; finishing a whole topic.
@@ -171,7 +188,7 @@ Decisions so far (owner):
 - The menu starts as a **link on the History screen**.
 - Plays that already exist earn achievements **silently** the first time (no wall of pop-ups).
 - They come after the tips (done). Publishing does not wait for them.
-- No image or audio files: inline icons, at most the game's own synthesized sound.
+- No image files: inline icons. One sound file, the owner's copyright-free `achievement.mp3` (rule 2).
 
 Still to do, in this order:
 1. The list, with a name and a "how to earn it" line each, in English and Turkish, drafted in `.gitignore/drafts/` for the owner's review (about 15 to 20 to start; the rules decided with it).
@@ -194,32 +211,18 @@ Ask before building:
 - whether the review tip uses the same mark (its count and which play it points to).
 
 ### Item 21: the check script and whole theme numbers
-**Not built: do not build without asking** (owner: a probable future update).
-- Why: `--only 'A1|vocabulary|1'` matches the start of theme 1's keys and also theme 10's. The report mixes both, and checks 12, 22 and 25 mix two themes without any error. The same happens to themes 2 and 20 when a level has 20 themes.
-- Today: end a theme number in `--only` with `|` (`'A1|vocabulary|1|'`). `docs/CHECK_SCRIPT.md`, "Check script", the script header, `make_readable.py` and the self-test say so.
-- Later option: the script treats an `--only` text of three parts (level, category, theme) as a whole theme, so the old form keeps working, and warns when a text matches keys of more than one theme.
-- Then (AGENTS.md rule 13): a self-test, a before and after comparison of the whole report, and updates of the script header, that guide and this item.
+**Built (owner said do it, 2026-12-10).** An `--only` text of three parts (level|category|number) is one whole theme: `'A1|vocabulary|1'` never takes theme 10. Other texts stay a plain start of a key. Self-tests added (139 pass); the whole-bank report is byte-identical before and after. `docs/CHECK_SCRIPT.md`, "Check script", says so.
 
-### Item 22: "words I don't know" list
-**An idea only: nothing is built, ask before building** (owner's idea). A button next to every word of the Word list sends it to a personal list of unknown words, with a page to see the list.
-- Why: it turns the Word list from a page to read into a study tool.
-- Possible with no new data file: the marked words (level and word) are saved in the browser like the History, and the page uses the Word list's notebook look.
-
-Ask before building:
-- where the button goes on a row (a small icon at the right, at least 44px to tap, without crowding the page);
-- where the list opens (a button on the Word list's first step, or on the main menu);
-- what the student can do with it (at least: see the words with meanings and remove a word; a practice or quiz from the list is a separate, bigger step);
-- one mark for the whole word or one per word type (the whole word is simpler);
-- whether the list is kept per level;
-- the limits: lost when browser data is cleared, a size limit, a "clear the list" button that asks first, like the History;
-- the names in English and Turkish (Turkish shown to the owner first).
+### Item 22: "Words to Focus" (owner's idea, 2026-12-10; the list is built, `GAME_RESULTS.md`)
+The game fills the list itself (wrong, skipped or timed-out vocabulary words); a word leaves when removed or answered right (not in True or False). One list for all levels, a reason on each row, the first row of the Word list's topic step opens it.
+- Open: where the button finally goes ("we will see"); Turkish texts (owner first). A practice quiz from the list was dropped (owner, 2026-12-10: "I don't want such a thing").
 
 ### Item 23: the idea
 **An idea only: nothing is decided or built, ask before building** (owner's idea).
 Every game (a quiz: a topic, a question type and a difficulty) gets a button that copies a link; the link opens that very game. A second button adds games to a pop-up (a "playlist"), which makes one link for all of them; that link opens the same pop-up with the same games.
 - **Owner's wishes:** it works offline and online, and new themes and questions need nothing extra.
 - **Possible** with no server and no new data file.
-- **The share buttons and the playlist button belong to teacher mode** (owner, item 10). Student mode has only the code page and the links.
+- **Changed by the owner on 2026-12-09:** the "+" / "−" button and a games list exist in **both** modes ("My playlist" for a student). Only the **share link** is for teacher mode. A student who opens a teacher's link gets a separate "Games from the Teacher" list. Full plan: `docs/ROADMAP_TEACHER_MODE.md`.
 - One code that works both online and offline (owner: a very good idea).
 - There is **a page where a code is entered** (owner). Suggestion: its button on the main menu, next to the Word list button.
 - **A link that carries the code** opens the game or playlist by itself; the teacher chooses whether to send the link or only the code.
@@ -379,11 +382,16 @@ The pronunciation buttons, the A1 recordings and the audio workflow are built: `
   - It needs a file naming rule, a link from each glossary meaning to its file, tool support and a game change.
   - To decide: one button per pronunciation in the Word list? Ask the owner when the first such word appears; no A1 word needs it.
 - **The audio folder will move** (the owner will say when and where): change `CONFIG.AUDIO_FOLDER` only ("Word audio" has the steps).
-- **Still to test:** a double-clicked `index.html` (offline, the "is there a file?" check loads the start of each file), Firefox, Safari and a phone (some phones only find out at the first tap).
+- **Tested by the owner (2026-12-10):** a double-clicked `index.html` works offline, and the game works on a real phone. **Still to test:** Firefox and Safari.
 - The browser console shows a 404 for each word with no recording; that is expected. If it ever matters, a generated list of existing files could avoid the 404s.
 
 ### Welcome pop-up (item 28)
 Built: `docs/GAME_SCREENS.md`, "Screen flow". First text: `docs/archive/ROADMAP_DONE.md`, item 28.
+
+### Item 31: clean-up of leftover files (idea, owner)
+- Remove the files that are unused, and the ones that will not be used any more, in the project folders (`game/`, `docs/`, the private `.gitignore/`).
+- Not started. Nothing is deleted without the owner's yes: a list comes first, and finished or retired files go to the archive, not to the bin (AGENTS.md rules 16 a and 14).
+- Open to ask when it starts: which folders are included, how "will not be used" is decided, and whether a script should find the candidates.
 
 ### Open questions (ask the owner before building)
 | About | State |

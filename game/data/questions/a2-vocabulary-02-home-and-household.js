@@ -41,7 +41,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "mc", "prompt": "Can you help me put this big ___ of my favorite band on the wall?", "options": ["poster", "trash", "furniture", "closet"], "explanation": "A poster is a big picture for a wall."},
     {"type": "mc", "prompt": "We bought new ___ for the house because we needed a table and chairs.", "options": ["furniture", "washing", "poster", "mirror"], "explanation": "Furniture means things like tables, chairs and beds. We say furniture, not furnitures."},
     {"type": "mc", "prompt": "Careful! The ___ is hot because the soup is on it.", "options": ["stove", "fork", "refrigerator", "lamp"], "explanation": "A stove is the top of a cooker. It gets hot when you cook."},
-    {"type": "mc", "prompt": "Dad built this ___ table from a tree.", "options": ["wooden", "silver", "electrical", "comfortable"], "explanation": "Wooden means from wood. Dad used a tree to build this table."},
+    {"type": "mc", "prompt": "Dad built this ___ table from a tree.", "options": ["wooden", "silver", "electrical", "soft"], "explanation": "Wooden means from wood. Dad used a tree to build this table."},
     {"type": "mc", "prompt": "Why is the small child sitting on the second ___? He is waiting for his mom.", "options": ["stair", "bathroom", "roof", "hall"], "explanation": "A stair is one step of the stairs in a house."},
     {"type": "mc", "prompt": "Never touch ___ machines with wet hands, because water and power are dangerous together.", "options": ["electrical", "dry", "old", "wooden"], "explanation": "Electrical means using electricity. Water and electricity together are dangerous."}
   ],
@@ -158,12 +158,12 @@ Object.assign(GAME_DATA.questions, {
       {"left": "closet", "right": "a place in a wall for your clothes"},
       {"left": "guest", "right": "a person who visits and stays at your house"},
       {"left": "spoon", "right": "you eat soup or put sugar in tea with it"},
-      {"left": "garbage", "right": "things that you do not want and throw away"}
+      {"left": "garbage", "right": "old food and empty boxes that go out of the house"}
     ], "explanation": "A closet is for clothes and a guest visits your home. A spoon is a small tool for eating. Garbage is what you throw away." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "repair", "right": "to make something that is broken work again", "type": "verb"},
+      {"left": "repair", "right": "what you do to a broken chair so that you can sit on it again", "type": "verb"},
       {"left": "metal", "right": "a hard material that feels cold, like gold or silver"},
-      {"left": "light", "right": "to make a fire start to burn", "type": "verb"},
+      {"left": "light", "right": "to start the fire before you cook outside", "type": "verb"},
       {"left": "fork", "right": "a tool with points for eating food"}
     ], "explanation": "To repair is to make a broken thing work again. Metal is hard and cold. To light a fire is to make it burn, and a fork has points." }
   ],
@@ -171,14 +171,14 @@ Object.assign(GAME_DATA.questions, {
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "oven", "right": "a hot box in the kitchen where you cook a cake"},
       {"left": "electric", "right": "working with power from the wall", "type": "adjective"},
-      {"left": "poster", "right": "a big picture that you put on a wall"},
+      {"left": "poster", "right": "a large paper with a photo of your favorite singer for your bedroom wall"},
       {"left": "washing", "right": "what dirty clothes need, with water and soap"}
     ], "explanation": "An oven cooks a cake. Electric things work with power. A poster is a big picture, and washing makes dirty clothes clean." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "stove", "right": "the hot top of the kitchen machine where you put your soup"},
       {"left": "furniture", "right": "tables, chairs and beds in a house"},
       {"left": "wooden", "right": "from a tree", "type": "adjective"},
-      {"left": "electricity", "right": "the power that makes lights and machines work"}
+      {"left": "electricity", "right": "your lamp and TV stop working when there is none of it"}
     ], "explanation": "You cook on a stove. Furniture is tables, chairs and beds. Wooden means from wood, and electricity is power." }
   ]
 });

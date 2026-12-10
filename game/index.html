@@ -17,24 +17,32 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/colors.css?v=ab5397b8">
-<link rel="stylesheet" href="css/layout.css?v=e07774e6">
-<link rel="stylesheet" href="css/quiz.css?v=85e595f9">
+<link rel="stylesheet" href="css/colors.css?v=6aa9688a">
+<link rel="stylesheet" href="css/layout.css?v=774a4428">
+<link rel="stylesheet" href="css/quiz.css?v=0a094a78">
 <link rel="stylesheet" href="css/results.css?v=7af3835d">
-<link rel="stylesheet" href="css/history.css?v=c84e19aa">
-<link rel="stylesheet" href="css/dialogs.css?v=20b058cc">
-<link rel="stylesheet" href="css/halloween.css?v=91949f6b">
+<link rel="stylesheet" href="css/history.css?v=6372ab7e">
+<link rel="stylesheet" href="css/dialogs.css?v=780a5fae">
+<link rel="stylesheet" href="css/games-list.css?v=0df341bd">
+<link rel="stylesheet" href="css/test-maker.css?v=1b01a187">
+<link rel="stylesheet" href="css/achievements.css?v=e3a71807">
+<link rel="stylesheet" href="css/dictionary.css?v=53d3d9a9">
+<link rel="stylesheet" href="css/halloween.css?v=b52a93e9">
 </head>
 <body>
 
 <header class="topbar" id="topbar">
   <button class="icon-btn" id="home-btn" type="button" title="Main menu" aria-label="Main menu" data-i18n-label="mainMenu"></button>
   <span class="topbar-ghost" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 27 V14 C7 8.5 11 5 16 5 C21 5 25 8.5 25 14 V27 L21.5 24 L18.5 27 L16 24.5 L13.5 27 L10.5 24 Z"/><circle cx="12.5" cy="14" r="1.6" fill="currentColor"/><circle cx="19.5" cy="14" r="1.6" fill="currentColor"/><path d="M13.5 19 Q16 21 18.5 19"/></svg></span>
-  <button class="pill-btn" id="vocab-btn" type="button"><span class="pill-btn-icon" id="vocab-btn-icon" aria-hidden="true"></span><span data-i18n="vocabButton">Word list</span></button>
+  <span class="topbar-brand" aria-hidden="true">Verba</span>
+  <div class="topbar-tools" id="topbar-tools">
+    <button class="pill-btn" id="vocab-btn" type="button"><span class="pill-btn-icon" id="vocab-btn-icon" aria-hidden="true"></span><span data-i18n="vocabButton">Word list</span></button>
+    <button class="pill-btn" id="dict-btn" type="button"><span class="pill-btn-icon" id="dict-btn-icon" aria-hidden="true"></span><span data-i18n="dictButton">Dictionary</span></button>
+    <button class="pill-btn" id="games-btn" type="button"><span class="pill-btn-icon" id="games-btn-icon" aria-hidden="true"></span><span data-i18n="gamesTitle">My playlist</span></button>
+  </div>
   <button class="icon-btn" id="history-btn" type="button" title="History" aria-label="History" data-i18n-label="historyTitle"></button>
   <button class="icon-btn" id="tree-btn" type="button" title="Menu tree" aria-label="Menu tree" data-i18n-label="menuTree"></button>
   <button class="icon-btn" id="settings-btn" type="button" title="Settings" aria-label="Settings" data-i18n-label="settings"></button>
-  <span class="topbar-break" aria-hidden="true"></span>
 </header>
 
 <main id="app">
@@ -110,9 +118,12 @@
       <ul class="results-summary" id="results-summary"></ul>
       <div class="actions">
         <button class="primary" id="results-next" data-i18n="nextExercise">Next exercise</button>
+        <button class="primary" id="results-tryback" data-i18n="mkTryBack" hidden>Back to my game</button>
         <button id="results-retry" data-i18n="retry">Retry</button>
         <button id="results-home" data-i18n="mainMenu">Main menu</button>
       </div>
+      <p class="view-note" id="results-trynote" data-i18n="mkTryDone" hidden>This was a try-out. It is not saved in your History.</p>
+      <button class="link-btn" id="results-add" type="button" hidden></button>
       <button class="link-btn history-link" id="results-history" type="button"><span class="history-link-icon" id="results-history-icon" aria-hidden="true"></span><span data-i18n="historyLink">See your history</span></button>
     </div>
     <div class="card tips results-tip" id="results-tip" hidden>
@@ -128,6 +139,7 @@
     <button class="back-btn" id="history-back" type="button" data-i18n="backArrow">&larr; Back</button>
     <h1 data-i18n="historyTitle">History</h1>
     <p class="subtitle" data-i18n="historySubtitle">Your previous plays, newest first.</p>
+    <button class="history-ach" id="history-ach" type="button"><span class="history-ach-icon" id="history-ach-icon" aria-hidden="true"></span><span data-i18n="achLink">Achievements</span><span class="history-ach-count" id="history-ach-count"></span></button>
     <p class="history-quit-count" id="history-quit-count" hidden></p>
     <div class="card overall" id="overall" hidden>
       <p class="overall-title" id="overall-title" data-i18n="overallTitle">Your overall result</p>
@@ -152,6 +164,10 @@
       <ul class="tips-list" id="tips-list" aria-labelledby="tips-title"></ul>
     </div>
     <p class="history-message" id="history-message" hidden></p>
+    <div class="segmented history-filter" id="history-filter" role="group" data-i18n-label="historyFilterLabel" hidden>
+      <button type="button" id="history-filter-all" aria-pressed="true" data-i18n="overallAll">All plays</button>
+      <button type="button" id="history-filter-teacher" aria-pressed="false" data-i18n="historyTeacherTag">Teacher</button>
+    </div>
     <ol class="history-list" id="history-list"></ol>
     <p class="history-count" id="history-count" tabindex="-1" aria-live="polite"></p>
     <button class="history-more" id="history-more" type="button" data-i18n="historyMore">More</button>
@@ -168,6 +184,15 @@
       <button type="button" class="link-btn history-danger" id="history-clear" data-i18n="historyClearButton">Clear history</button>
       <button type="button" class="link-btn history-danger" id="history-reset" data-i18n="overallResetButton">Reset calculation</button>
     </div>
+  </section>
+
+  <!-- Screen: Achievements (reached from the History screen; built by js/achievements.js) -->
+  <section id="screen-achievements" class="screen" hidden>
+    <button class="back-btn" id="ach-back" type="button" data-i18n="backArrow">&larr; Back</button>
+    <h1 data-i18n="achTitle">Achievements</h1>
+    <div class="ach-head"><span class="ach-count" id="ach-count"></span></div>
+    <div class="ach-bar" aria-hidden="true"><i class="ach-bar-fill" id="ach-bar-fill"></i></div>
+    <div id="ach-list"></div>
   </section>
 
   <!-- Screen: one play of the history (the summary and the questions to review) -->
@@ -215,6 +240,7 @@
 </footer>
 
 <div class="walker" id="walker" aria-hidden="true" hidden></div>
+<div id="ach-toasts" role="status" aria-live="polite"></div>
 
 <div class="tree-overlay" id="tree-overlay" hidden>
   <aside class="tree-panel" role="dialog" aria-modal="true" aria-labelledby="tree-title">
@@ -224,6 +250,25 @@
     </div>
     <ol class="tree" id="tree-list"></ol>
   </aside>
+</div>
+
+<div class="dict-overlay" id="dict-overlay" hidden>
+  <div class="dict-sheet" role="dialog" aria-modal="true" aria-labelledby="dict-title">
+    <div class="dict-head">
+      <div class="dict-title">
+        <h2 id="dict-title" data-i18n="dictButton">Dictionary</h2>
+        <button type="button" class="dict-close" id="dict-close" data-i18n="close">Close</button>
+      </div>
+      <form class="dict-search" id="dict-form" role="search">
+        <span class="dict-field">
+          <input id="dict-input" type="text" lang="en" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+          <button type="button" class="dict-clear" id="dict-clear" hidden>&times;</button>
+        </span>
+        <button type="submit" class="dict-go" id="dict-search"></button>
+      </form>
+    </div>
+    <div class="dict-results" id="dict-results"></div>
+  </div>
 </div>
 
 <div class="modal-overlay" id="modal-overlay" hidden>
@@ -238,75 +283,89 @@
 </div>
 
 <script src="data/start.js?v=6505360a"></script>
-<script src="data/questions/a1-vocabulary-00-greetings-and-feelings.js?v=157bbe70"></script>
+<script src="data/questions/a1-vocabulary-00-greetings-and-feelings.js?v=555b59f5"></script>
 <script src="data/questions/a1-vocabulary-01-numbers-and-amounts.js?v=2a06943c"></script>
 <script src="data/questions/a1-vocabulary-02-people-and-family.js?v=d15f7962"></script>
 <script src="data/questions/a1-vocabulary-03-school-and-classroom.js?v=91286b83"></script>
 <script src="data/questions/a1-vocabulary-04-time-and-dates.js?v=9ef6e15f"></script>
-<script src="data/questions/a1-vocabulary-05-home-and-daily-routine.js?v=b9c741c6"></script>
-<script src="data/questions/a1-vocabulary-06-food-and-drink.js?v=cad35c4f"></script>
+<script src="data/questions/a1-vocabulary-05-home-and-daily-routine.js?v=c9704b8d"></script>
+<script src="data/questions/a1-vocabulary-06-food-and-drink.js?v=3d89a8e5"></script>
 <script src="data/questions/a1-vocabulary-07-clothes-and-colors.js?v=9df4d70c"></script>
-<script src="data/questions/a1-vocabulary-08-town-and-shopping.js?v=f44bc794"></script>
-<script src="data/questions/a1-vocabulary-09-free-time-and-sports.js?v=bb822d0c"></script>
+<script src="data/questions/a1-vocabulary-08-town-and-shopping.js?v=8a80c5c0"></script>
+<script src="data/questions/a1-vocabulary-09-free-time-and-sports.js?v=87df7378"></script>
 <script src="data/questions/a1-vocabulary-10-body-and-health.js?v=73722eeb"></script>
-<script src="data/questions/a1-vocabulary-11-nature-and-animals.js?v=8f042119"></script>
-<script src="data/questions/a1-vocabulary-12-travel-and-the-world.js?v=d8381c3f"></script>
-<script src="data/questions/a1-vocabulary-13-jobs-and-technology.js?v=fd33cd3f"></script>
-<script src="data/questions/a1-vocabulary-14-learning-and-ideas.js?v=6e84b990"></script>
+<script src="data/questions/a1-vocabulary-11-nature-and-animals.js?v=ee0a5ab6"></script>
+<script src="data/questions/a1-vocabulary-12-travel-and-the-world.js?v=b8bb2c6c"></script>
+<script src="data/questions/a1-vocabulary-13-jobs-and-technology.js?v=af6397c9"></script>
+<script src="data/questions/a1-vocabulary-14-learning-and-ideas.js?v=7ec749e3"></script>
 <script src="data/questions/a2-vocabulary-00-personality-and-relationships.js?v=3c16df81"></script>
 <script src="data/questions/a2-vocabulary-01-daily-life-and-habits.js?v=686ba210"></script>
-<script src="data/questions/a2-vocabulary-02-home-and-household.js?v=da6ad32d"></script>
-<script src="data/questions/a2-vocabulary-03-food-and-cooking.js?v=cec21c87"></script>
-<script src="data/questions/a2-vocabulary-04-shopping-and-money.js?v=eb8a9548"></script>
-<script src="data/questions/a2-vocabulary-05-clothes-and-appearance.js?v=8349ff85"></script>
-<script src="data/questions/a2-vocabulary-06-health-and-body.js?v=7360d23d"></script>
-<script src="data/questions/a2-vocabulary-07-school-and-learning.js?v=355be69c"></script>
+<script src="data/questions/a2-vocabulary-02-home-and-household.js?v=9f5977a2"></script>
+<script src="data/questions/a2-vocabulary-03-food-and-cooking.js?v=9c8b22b8"></script>
+<script src="data/questions/a2-vocabulary-04-shopping-and-money.js?v=f8f158a3"></script>
+<script src="data/questions/a2-vocabulary-05-clothes-and-appearance.js?v=2f8f5aaf"></script>
+<script src="data/questions/a2-vocabulary-06-health-and-body.js?v=a27d7027"></script>
+<script src="data/questions/a2-vocabulary-07-school-and-learning.js?v=d41a1827"></script>
 <script src="data/questions/a2-vocabulary-08-work-and-careers.js?v=145cabb3"></script>
 <script src="data/questions/a2-vocabulary-09-travel-and-transport.js?v=eadfa8bc"></script>
-<script src="data/questions/a2-vocabulary-10-places-and-directions.js?v=1ce2e47e"></script>
-<script src="data/questions/a2-vocabulary-11-weather-nature-and-environment.js?v=8fe5d840"></script>
-<script src="data/questions/a2-vocabulary-12-free-time-and-entertainment.js?v=6728122e"></script>
-<script src="data/questions/a2-vocabulary-13-media-technology-and-communication.js?v=6779b09b"></script>
-<script src="data/questions/a2-vocabulary-14-opinions-ideas-and-experiences.js?v=2bd971a8"></script>
-<script src="data/glossary/a1.js?v=81013102"></script>
-<script src="data/glossary/a2.js?v=b2576c30"></script>
+<script src="data/questions/a2-vocabulary-10-places-and-directions.js?v=330f3127"></script>
+<script src="data/questions/a2-vocabulary-11-weather-nature-and-environment.js?v=91b4f169"></script>
+<script src="data/questions/a2-vocabulary-12-free-time-and-entertainment.js?v=4bb71711"></script>
+<script src="data/questions/a2-vocabulary-13-media-technology-and-communication.js?v=c9708759"></script>
+<script src="data/questions/a2-vocabulary-14-opinions-ideas-and-experiences.js?v=5155335a"></script>
+<script src="data/glossary/a1.js?v=36dca461"></script>
+<script src="data/glossary/a2.js?v=fea0ce4a"></script>
 <script src="data/grammar/a1.js?v=f3579ebe"></script>
 
-<script src="js/config.js?v=83f8ed19"></script>
-<script src="js/texts.js?v=8ace1e17"></script>
-<script src="js/topics.js?v=0ebf4d0d"></script>
-<script src="js/core.js?v=b6ff0d06"></script>
+<script src="js/config.js?v=579cee41"></script>
+<script src="js/texts.js?v=f8d63760"></script>
+<script src="js/texts-maker.js?v=4088ffe7"></script>
+<script src="js/texts-achievements.js?v=8aee29b6"></script>
+<script src="js/topics.js?v=b7a1e49a"></script>
+<script src="js/core.js?v=f2b7d8ae"></script>
 <script src="js/language.js?v=3e84ae3b"></script>
-<script src="js/theme.js?v=8ec0f0bd"></script>
+<script src="js/theme.js?v=a924fb0e"></script>
 <script src="js/sound.js?v=f2f23934"></script>
-<script src="js/word-audio.js?v=e32a9b0a"></script>
+<script src="js/word-audio.js?v=73679893"></script>
 <script src="js/confetti.js?v=3a827c02"></script>
-<script src="js/halloween-walker.js?v=76324868"></script>
-<script src="js/questions.js?v=281ce9b2"></script>
-<script src="js/navigation.js?v=4f247bcf"></script>
+<script src="js/halloween-walker.js?v=dba00c86"></script>
+<script src="js/questions.js?v=a418cdd4"></script>
+<script src="js/navigation.js?v=8b9554da"></script>
 <script src="js/next-exercise.js?v=cfa63053"></script>
-<script src="js/menu-buttons.js?v=36039766"></script>
-<script src="js/dialogs.js?v=e6f8179e"></script>
-<script src="js/settings.js?v=b0a7ff5d"></script>
-<script src="js/versions.js?v=67c7f48b"></script>
-<script src="js/dev-lock.js?v=274230a8"></script>
-<script src="js/welcome.js?v=96478de7"></script>
-<script src="js/menu-tree.js?v=c33aaa43"></script>
+<script src="js/menu-buttons.js?v=7356d62a"></script>
+<script src="js/dialogs.js?v=c9c5b962"></script>
+<script src="js/settings.js?v=764cd0f0"></script>
+<script src="js/versions.js?v=d6a6167f"></script>
+<script src="js/dev-lock.js?v=5700c1a0"></script>
+<script src="js/game-lists.js?v=8281f6a5"></script>
+<script src="js/test-format.js?v=f92ce303"></script>
+<script src="js/test-play.js?v=5c001e26"></script>
+<script src="js/test-maker-data.js?v=a3531a57"></script>
+<script src="js/test-maker.js?v=1579ebd0"></script>
+<script src="js/games-list-ui.js?v=c4fe3426"></script>
+<script src="js/games-list-popup.js?v=c0914e8f"></script>
+<script src="js/games-teacher.js?v=fb3223a2"></script>
+<script src="js/welcome.js?v=712fd0a8"></script>
+<script src="js/menu-tree.js?v=1ed56db4"></script>
 <script src="js/grammar-popup.js?v=d8ef84e9"></script>
-<script src="js/quiz-flow.js?v=1e8285a8"></script>
-<script src="js/timer.js?v=beca99a2"></script>
-<script src="js/choice.js?v=e7fbbce2"></script>
-<script src="js/fill.js?v=35a839ad"></script>
-<script src="js/match.js?v=98875678"></script>
-<script src="js/history.js?v=3b18112c"></script>
+<script src="js/quiz-flow.js?v=89d58f04"></script>
+<script src="js/timer.js?v=d17dc3bc"></script>
+<script src="js/choice.js?v=5fbd7548"></script>
+<script src="js/fill.js?v=5554b797"></script>
+<script src="js/match.js?v=314b5f09"></script>
+<script src="js/history.js?v=7e013b22"></script>
 <script src="js/overall.js?v=141df766"></script>
 <script src="js/tips.js?v=c54a7e5a"></script>
-<script src="js/results.js?v=3a0b2f78"></script>
-<script src="js/history-screen.js?v=8bd15a48"></script>
-<script src="js/vocab-list.js?v=fd6bcfd5"></script>
+<script src="js/results.js?v=290d3ded"></script>
+<script src="js/history-screen.js?v=96204e8c"></script>
+<script src="js/vocab-list.js?v=0673ee11"></script>
+<script src="js/focus-words.js?v=3b0d3358"></script>
+<script src="js/achievements-data.js?v=84a46d42"></script>
+<script src="js/achievements.js?v=e387fa5e"></script>
+<script src="js/dictionary.js?v=8b9390df"></script>
 <script src="js/ui-effects.js?v=76800e65"></script>
-<script src="js/browser-history.js?v=e6c1cd6c"></script>
+<script src="js/browser-history.js?v=d2db8962"></script>
 <script src="js/demo-data.js?v=60117df4"></script>
-<script src="js/init.js?v=2a4274cd"></script>
+<script src="js/init.js?v=3c274364"></script>
 </body>
 </html>

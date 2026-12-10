@@ -1,8 +1,8 @@
 /* js/menu-buttons.js - the topic, level, category and type buttons (with the gray "not finished" ones); menu start-up
    Provides: renderTopicButtons, renderCategoryButtons, renderTypeButtons, renderLevelGroups, renderMenus, initMenus
    Needs: typeName, CONFIG, el, loadPref, state, $, t, getTopics, ICONS, hasRealQuizzes, showScreen, renderButtons,
-          setSameDuration, goHome, openNextExercise, openCredits, setSmartBoard, openSettings, startQuiz, goNext,
-          requestQuit, isLevelLocked, isPartLocked */
+          setSameDuration, goHome, openNextExercise, openCredits, setSmartBoard, openSettings, setMode, loadGameMode, loadGameLists, startQuiz, goNext,
+          requestQuit, isLevelLocked, isPartLocked, isTestGame, makerAfterTry */
 'use strict';
 /* =========================================================================
  * MENU BUTTONS (topic, level, category and question type buttons; the menus' start-up)
@@ -76,13 +76,18 @@ function initMenus() {
   setSameDuration(loadPref('lg-same-duration', '0') === '1', false);
   sw.addEventListener('change', () => setSameDuration(sw.checked));
   setSmartBoard(loadPref('lg-smartboard', '0') === '1', false);
+  setMode(loadGameMode(), false);
+  state.lists = loadGameLists();
 
   const settingsBtn = $('#settings-btn');
   settingsBtn.innerHTML = ICONS.settings;
   settingsBtn.addEventListener('click', openSettings);
 
   document.querySelectorAll('[data-back]').forEach((btn) => {
-    btn.addEventListener('click', () => showScreen(btn.dataset.back));
+    btn.addEventListener('click', () => {
+      showScreen(btn.dataset.back === 'difficulty' && isTestGame(state.nav) ? 'level' : btn.dataset.back);   // a test has no Difficulty screen
+      if (state.testTry && btn.dataset.back === 'difficulty') makerAfterTry();   // the arrow of a try-out's results: back to the test maker
+    });
   });
 
   $('#credits-btn').addEventListener('click', openCredits);
@@ -90,6 +95,7 @@ function initMenus() {
   $('#quiz-next').addEventListener('click', goNext);
   $('#results-next').addEventListener('click', openNextExercise);
   $('#results-retry').addEventListener('click', startQuiz);
+  $('#results-tryback').addEventListener('click', () => { showScreen('level'); makerAfterTry(); });
   $('#results-home').addEventListener('click', goHome);
 }
 

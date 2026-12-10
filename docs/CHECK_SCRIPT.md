@@ -40,7 +40,7 @@ Example: `python -I .gitignore/tools/check_questions.py --only 'A1|vocabulary|2|
 **`--only`**
 
 - Use a **whole theme** (the first three parts of a key) when you need checks 12, 22 and 25, because they compare the quizzes of one theme.
-- **End a theme number with `|`** (owner): `'A1|vocabulary|1'` is also the start of theme 10, so the report would say 32 quizzes and not 16.
+- **Three parts mean one whole theme** (owner, built 2026-12-10): `'A1|vocabulary|1'` and `'A1|vocabulary|1|'` both check the 16 quizzes of theme 1, never theme 10. With more or fewer parts the text is a plain start of a key (`'A1|vocabulary|1|mc'`, `'A1|vocabulary'`).
 
 **`--draft`**
 
@@ -207,6 +207,14 @@ ERROR (owner); vocabulary Matching quizzes only, every level. The explanation us
 - A phrase needs all its parts in order, with up to 2 words between them (*put her coat on*). A list note in brackets is not part of the word.
 - It cannot see the sense: a reader checks that the word is used in its tested meaning.
 - If a real form is not recognized, use the base form in the sentence. Do not weaken the check.
+
+#### Check 44: a Matching meaning copied from the pop-up
+
+Warning (owner, 2026-11-30); vocabulary Matching quizzes at Hard and Very Hard, every level. A pair's meaning is compared with every pop-up meaning of its word at that level.
+
+- It warns when the meaning is identical, has the same content words, is nearly the same, or is a piece cut from the pop-up meaning (the rules: `.gitignore/tools/lib/copied_clue.py`).
+- A meaning that is the pop-up meaning plus a situation or an example is not warned: `bulk.py` lists it for a reader.
+- It cannot see a copy made with other words (synonyms): a reader does.
 
 #### Grammar quizzes: checks 4, 12, 14, 23 and 26
 

@@ -2,7 +2,7 @@
    Provides: quizKey, hasRealQuizzes, isInUnfinished, quizIsReal, getQuestions, generateLoremQuestions, prepareQuiz,
              orderQuestions, balancedPositions, runTooLong, mcPositions, editDistance, normalizeAnswer, fillAnswers, alsoCorrectForms, judgeFill,
              tfLabels, questionText, correctAnswerText
-   Needs: CONFIG, hashString, mulberry32, makeLorem, QUESTION_BANK, fillBefore, fillAfter */
+   Needs: CONFIG, state, hashString, mulberry32, makeLorem, QUESTION_BANK, fillBefore, fillAfter */
 'use strict';
 /* =========================================================================
  * QUESTIONS
@@ -27,6 +27,7 @@ function isInUnfinished(nav) {
 // True when this exact quiz (a full nav) has real questions in the bank, so getQuestions() does not fall back to lorem ipsum.
 // (Unlike isInUnfinished(), which asks about a whole part: a real part can still hold a lorem quiz.) The history records only real quizzes.
 function quizIsReal(nav) {
+  if (nav.category === 'test') return nav === state.nav && Boolean(state.testNow) && !state.testTry;   // a teacher-made test: only the running one (js/test-play.js)
   const bank = QUESTION_BANK[quizKey(nav)];
   return Boolean(bank) && bank.length >= (nav.type === 'match' ? CONFIG.MATCH_MIN_QUESTIONS : CONFIG.QUESTIONS_PER_QUIZ);
 }

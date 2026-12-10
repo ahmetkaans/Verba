@@ -161,7 +161,7 @@ Object.assign(GAME_DATA.questions, {
       { "left": "sunny", "right": "a day with a lot of sun and no rain" }
     ], "explanation": "Water becomes ice when it is very cold. A bird above the trees is high. The ocean is very big, and a sunny day has a lot of sun." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      { "left": "river", "right": "water that goes across the land in a long line" },
+      { "left": "river", "right": "it goes through a city, and fish live in it" },
       { "left": "warm", "right": "how your bed is on a cold night" },
       { "left": "umbrella", "right": "you open it over your head when it rains" },
       { "left": "star", "right": "at night, you can see thousands of these far above you" }

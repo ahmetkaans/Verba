@@ -77,6 +77,7 @@ If a script is the only way:
 | Change a question type, answer checking or scoring | `QUESTIONS`, `RENDERERS`, `QUIZ FLOW`, `CONFIG` (`POINTS_CORRECT`, `POINTS_INCORRECT`, `SPELL_EXACT_MAX_LENGTH`, `SPELL_SHORT_MAX_LENGTH`, `SPELL_MAX_EDITS_SHORT`, `SPELL_MAX_EDITS_LONG`) | `docs/QUESTION_TYPES.md` Question types (with "Typed Fill in the Blanks"); `docs/GAME_SCREENS.md` Scoring algorithm, Answer feedback |
 | Change the timer or the time-out | `TIMER`, `TEXTS` (its pop-up texts), `CONFIG` (`EXTENSION_SECONDS`, `EXTENSION_PENALTY`) | `docs/GAME_SCREENS.md` Timer and time-out algorithm |
 | Change the results screen | `RESULTS` | `docs/GAME_SCREENS.md` Answer feedback, Screen flow |
+| Change the Dictionary | `DICTIONARY`, `CONFIG` (`DICTIONARY_PAGE_SIZE`, `DICTIONARY_CLOSE_MS`), `TEXTS`; css `Dictionary` | `docs/GAME_SCREENS.md` Screen flow (Dictionary); DESIGN_COMPONENTS Components |
 | Change what is saved of a finished play (the history) | `HISTORY`, `RESULTS` (where `recordPlay()` is called), `QUESTIONS` (`quizIsReal`), `CONFIG` (`HISTORY_MAX`) | `docs/GAME_RESULTS.md` History |
 | Change the overall result (the totals, the weights, the maths) | `OVERALL RESULT`, `HISTORY` (where `recordStats()` is called), `CONFIG` (`DIFFICULTIES[].weight`) | `docs/GAME_RESULTS.md` Overall result, History |
 | Change the tips (which tips show, the thresholds) | `TIPS`, `OVERALL RESULT` (`last`, `best`, `byType`), `CONFIG` (`TIPS_*`) | `docs/GAME_RESULTS.md` Tips, Overall result |
@@ -116,6 +117,7 @@ If a script is the only way:
 | `Sound` | `docs/DESIGN.md` | sounds |
 | `Controls placement` | `docs/DESIGN.md` | top bar, Back button, footer |
 | `Components` | `docs/DESIGN_COMPONENTS.md` | any button, switch, pop-up, toggle or card |
+| `Making a mock-up` | `docs/DESIGN.md` | a mock-up to show the owner before a change |
 | `Open design work` | `docs/DESIGN.md` | planning design |
 | `Screen flow` | `docs/GAME_SCREENS.md` | any screen, pop-up, menu, tree or navigation change |
 | `State` | `docs/GAME_SCREENS.md` | the state or a quiz record changes |
@@ -135,7 +137,7 @@ If a script is the only way:
 | `The tools (private, in `.gitignore/tools/`; run every command from the project folder)` | `docs/QUESTION_METHOD.md` | running a question tool |
 | `The level rule (owner)` | `docs/QUESTION_METHOD.md` | wrong options and word levels at A2 and higher |
 | `The two word rules (owner)` | `docs/QUESTION_METHOD.md` | wrong options and word levels at A2 and higher |
-| `Level settings` | `docs/QUESTION_METHOD.md` | sentence length, grammar words, closeness numbers |
+| `Level settings` | `docs/QUESTION_METHOD.md` | sentence length, grammar words, closeness numbers, B2 B1-word preference |
 | `Steps (one theme per fresh window; the owner opens it)` | `docs/QUESTION_METHOD.md` | the order of work on a theme |
 | `Unattended bulk runs (owner)` | `docs/QUESTION_METHOD.md` | drafting several themes in one run |
 | `Dual working principle (owner; AGENTS.md rules 15 and 16)` | `docs/QUESTION_METHOD.md` | a change that touches code and teaching |
@@ -145,6 +147,7 @@ If a script is the only way:
 | `Open questions (ask the owner; do not decide)` | `docs/QUESTION_WORKFLOW.md` | what the method leaves open |
 | `Confirmed decisions` | `docs/DECISIONS.md` | before you change something (not needed for a plain question) |
 | `Roadmap` | `docs/ROADMAP.md` | planning, owner's ideas, history design, the file split |
+| `Roadmap: teacher mode and the games list` | `docs/ROADMAP_TEACHER_MODE.md` | the agreed teacher-mode design, mock-ups and texts (before building it) |
 
 Sub-sections (`###`) you may need, inside the sections above. The map check does not list them, so check the name when you search.
 
@@ -171,7 +174,8 @@ Sub-sections (`###`) you may need, inside the sections above. The map check does
 | A vocabulary theme | `TOPICS_BY_SECTION`, a new file in `game/data/questions/` (name, keys, script tag in the page, row in the Data file table), the level file in `game/data/glossary/`, the plan file, DESIGN_STATUS names list; run the question check. **The Vocabulary lists need nothing** (they are built from the questions and the glossary when asked); look at the new topic's list in the Vocabulary screen to see its word count |
 | The Vocabulary screen or lists: the code | `VOCAB LIST` and `VOCABULARY SCREEN` in `js/vocab-list.js`; `renderLevelGroups` (`MENU BUTTONS`), `showScreen` (`NAVIGATION / MENUS`: own accent), `treeSteps` (`MENU TREE`: Main menu + the page), `setLanguage` (`LANGUAGE`: `refreshVocab`), `state.vocab` (`STATE`); `#screen-vocab`, `#vocab-btn` |
 | The Vocabulary screen or lists: the rest | `vocab*` texts (both languages); the `Vocabulary lists` css; `docs/GAME_SCREENS.md` Screen flow; `docs/ROADMAP.md` item 17; DESIGN Controls placement; DESIGN_COMPONENTS |
-| The pronunciation button or the audio folder: the code | `WORD AUDIO` in `js/word-audio.js`; `CONFIG.AUDIO_FOLDER` and `AUDIO_EXTENSION`; the rows `vocabRow` (`VOCAB LIST`) and `wordRow` (`QUIZ FLOW`); `showScreenRaw` (`NAVIGATION / MENUS`), `closeModal` (`MODAL`) and `renderVocabList` stop the sound |
+| The Dictionary | `DICTIONARY` in `js/dictionary.js`, `css/dictionary.css`, `#dict-overlay`; `updateInert` (`MODAL`), `bhCloseOverlayByBack` (`BROWSER HISTORY`), `startWalker`; the `dict*` texts (both languages); `docs/GAME_SCREENS.md` Screen flow; DESIGN Controls placement; DESIGN_COMPONENTS; DESIGN_STATUS Status; README Configuration |
+| The pronunciation button or the audio folder: the code | `WORD AUDIO` in `js/word-audio.js` (`wordAudioButton(word, file)`: a meaning's own recording); `CONFIG.AUDIO_FOLDER` and `AUDIO_EXTENSION`; the rows `vocabRow` (`VOCAB LIST`) and `wordRow` (`QUIZ FLOW`); `showScreenRaw` (`NAVIGATION / MENUS`), `closeModal` (`MODAL`) and `renderVocabList` stop the sound |
 | The pronunciation button or the audio folder: the rest | the `audio*` texts in both languages; the `Vocabulary lists` css (`.audio-btn`); the script line in the page; `docs/GAME_LANGUAGE_AND_LOOK.md` "Word audio"; README Configuration; DESIGN_COMPONENTS Components; the file names must follow `piper15/make_audio.py` and `publish_audio.ps1` |
 | The shape of a question | `docs/QUESTION_TYPES.md` Question types, the renderers, `generateLoremQuestions`, the check script |
 | A screen | its HTML section, `SCREEN_DEPTH`, `showScreen`, the menu tree steps; `docs/GAME_SCREENS.md` Screen flow |
@@ -215,7 +219,7 @@ A name used only as an object key, or inside a string or comment, does not count
 - a function name written in backticks with round brackets right after it;
 - an UPPER_CASE name written alone in backticks.
 
-The docs read this way: README.md, AGENTS.md, the section docs (`docs/FILE_MAP*.md`, `docs/DESIGN*.md`, `docs/GAME_*.md`, `docs/QUESTION_*.md`, `docs/DECISIONS.md`, `docs/ROADMAP.md`) and `docs/CHECK_SCRIPT.md`.
+The docs read this way: README.md, AGENTS.md, the section docs (`docs/FILE_MAP*.md`, `docs/DESIGN*.md`, `docs/GAME_*.md`, `docs/QUESTION_*.md`, `docs/DECISIONS.md`, `docs/ROADMAP*.md`) and `docs/CHECK_SCRIPT.md`.
 
 CSS words that look like calls (`rgba`, `scale` …) and names the docs mention on purpose (such as the removed `THEME_LABELS`) are in two lists at the top of the script, `$DOC_ALLOWED_CALLS` and `$DOC_REMOVED_NAMES`. Add to them when the check gives a false alarm. Names of the private question tools that the docs mention are in `$DOC_PRIVATE_NAMES`: the check looks for their definition in those tools.
 

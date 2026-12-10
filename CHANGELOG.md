@@ -2,9 +2,78 @@
 
 What changed in Verba, in plain language. The newest change is at the top. Every commit adds one entry here: its date, a short title and two or three sentences about what was added or changed. The code in brackets is the commit's ID on GitHub, so you can open that exact version.
 
+## 2026-12-10
+
+### Hidden achievements get their own pop-up (`4fa38a6`)
+A hidden achievement now slides in as ????? with a question mark, then the icon turns into a trophy and the real name appears, in a gold card that says Secret achievement unlocked. With reduce motion the real words show at once.
+
+### Achievements: 26 trophies, a Steam-style pop-up and a page (`24148d6`)
+The game now gives 26 achievements (six hidden) for plays, scores, variety, habits, words, teacher tools and a few surprises. A card slides in on the results screen with the owner's sound, and "and n more" adds the next ones under it. The page opens from the first row of the History screen; each trophy wears the colour of the level it was earned in.
+
+### One achievement sound allowed; practice quiz dropped (documentation only) (`f8b2795`)
+Rule 2 now allows one copyright-free achievement sound next to the word recordings. The roadmap and results notes say the Words to Focus practice quiz was dropped.
+
+### Words to Focus: the game keeps the words a student missed (`e357c89`)
+In vocabulary quizzes the game now lists each word answered wrong, skipped or timed out, with the reason. A word leaves the list when the student removes it or answers it right in Multiple Choice, Fill or Matching. The list opens from the first row of the Word list, and teachers and students see different explanations.
+
+### Teacher games show their real type (documentation and a tool fix) (`30710ad`)
+A game made with the test maker now shows its own type, for example True or False, instead of Mixed. The roadmap table is up to date, and the question check script now treats level, category and theme number as one whole theme.
+
+### Commit IDs for the test maker entries (documentation only)
+The changelog entries for the teacher check pop-ups, the test codes and the test maker now name their commit IDs.
+
+### Test maker: the ready pop-up opens over the try-out results (`7c09b46`)
+After a teacher plays her own game with Try it myself first, the Your game is ready pop-up now opens right over the results page. Closing it leaves the results page with Back to my game.
+
+### The test maker form (third stage) (`c4b2d2c`)
+In Teacher mode, My playlist has a new button, Create your own game. A teacher fills in pop-ups for the name, type, difficulty, time and questions, then makes a code or tries the game herself first (a try-out is not saved in the History). An unfinished game is remembered and offered again with Continue or Remove. A question with no explanation shows no Explanation line to students.
+
+### Codes for teacher-made tests (second stage) (`b1d7e7d`)
+A teacher-made test can get a six-digit code on the share service, and typing that code or opening its link starts the test. The service saves the test as plain text and the game checks it with the same strict reader. The Google script must be deployed again for it to work on the real service.
+
+### Teacher check pop-ups and the test player (first stage) (`bb92079`)
+A teacher who opens a game list link now sees the list to check it, and a first-time player sees a two-language note before the welcome page. A teacher-made test can be parsed from a plain text format and played as a game: start pop-up, points of 100 divided by the questions, History and overall result. There is no menu path to it yet.
+
+### Commit IDs added to the changelog (documentation only) (`f715946`)
+The entries since version 1.1 now name their commit IDs, so each one opens its exact version on GitHub.
+
+### New level buttons and release version 1.2 (`f6efec8`)
+The level buttons on the home screen are now wide rows with the level colour glowing in from the left: white in light mode and charcoal in dark mode, with a springy hover. Version 1.2, Make your own playlist, is added to the What's new list with six lines in English and Turkish.
+
+### Home top bar, History filter, loading state and a new share note (`53138ed`)
+The home screen shows Verba next to the Main menu button, and Word list, Dictionary and My playlist are one rounded bar of three cells. The History has an All plays or Teacher switch when a teacher play exists. Looking up a teacher code shows a spinner, and the Create code note has new English and Turkish wording.
+
+## 2026-12-09
+
+### Turkish wording for the playlist texts (`7893106`)
+The playlist name is now lowercase (Alıştırma listem), the teacher tab is Öğretmen listesi, the matching hint is Şimdi eşleştir. and the replace text is shorter. The English replace text is shorter too.
+
+### Share service address set and codes opened by POST (`2891df5`)
+The Google Apps Script share service is deployed and its address is in CONFIG.GAMES_SERVICE_URL. Opening a code is now a POST like creating one, because Google refused the GET with a longer code.
+
+### Teacher mode: My playlist, teacher codes and Teacher's games (`b642fe4`)
+Adds the Student/Teacher mode switch, the My playlist pop-up (add, remove, reorder, play in order, ticks, Up next), teacher codes and links, the Teacher's games tab, and a Teacher tag in the History. Matching now accepts a tap on either side first with a solid selected look and a hint line. The share service is not set up yet, so codes need CONFIG.GAMES_SERVICE_URL.
+
+### Leftover clean-up of the private folder (documentation only) (`5901f34`)
+The retired old Piper folder and two old tools backups were deleted, and a fresh tools backup was made. The file map, the audio guide and the language doc no longer name the deleted files.
+
+### Dictionary examples, a recording per meaning, mock-up rules and teacher-mode plan (`ef41b8c`)
+The Dictionary and Word list now show an example sentence for a meaning, and a meaning that is said another way can have its own sound button. New rules for making mock-ups (a starter frame, the real game styles and a checklist) are added to the docs, and the whole teacher-mode design, its mock-ups and its Turkish texts are written into the roadmap. B2 theme names are added to the topic list; B2 stays locked. The teacher-mode design moves into its own doc (`docs/ROADMAP_TEACHER_MODE.md`) to keep the roadmap small. Five golden outputs of the option check (A1 themes 3, 8, 9 and 12) are rebaselined with the owner's yes, because the wider B2 word groups changed the average closeness of those themes by 0.1 to 0.3.
+
+## 2026-11-30
+
+### Add a dictionary and release version 1.1 (`5cbb48b`)
+A new Dictionary button opens a search panel that shows every glossary word with all its meanings, levels and sound while you type. The developer password pop-up now stays above a phone keyboard. Version 1.1 is added to What's new.
+
+### Open A2 Vocabulary and write fresh Hard Matching clues (`389fffa`)
+A2 Vocabulary is now open to players, A2 Grammar stays locked, and the welcome pop-up says that A1 and A2 Vocabulary are finished. 88 Hard and Very Hard Matching clues in A1 and A2 that copied the pop-up meaning are rewritten, and a new check (44) warns about such copies; the saved reference outputs of 14 test cases were updated for it. A Matching explanation may now be two short unrelated sentences when the four words share no scene.
+
 ## 2026-11-29
 
-### Review follow-up fixes, a review tool and a repetition gate
+### Argue every wrong option again after a change (`2cbb53c`)
+The rules now say that after any change to an option or sentence, every wrong option is argued against again. Three A1 and A2 questions where a second answer could not be ruled out are fixed.
+
+### Review follow-up fixes, a review tool and a repetition gate (`0055365`)
 More A1 and A2 questions and pop-up meanings are fixed after the outside review, and the word pop-up now finds words written with capitals, such as IT. The commit gate also fails when a changed theme repeats an overused wrong option more than before. Two saved word-meaning reports were rebaselined with the owner's yes for the new pop-up wordings.
 
 ### External review fixes for A1 and A2 questions and pop-up meanings (`e16cbf9`)

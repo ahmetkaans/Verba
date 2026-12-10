@@ -1,7 +1,7 @@
 /* js/vocab-list.js - the Vocabulary lists: which words a topic (or one quiz) tests, with their meanings (data in, lists out), and the Vocabulary screen
    Provides: vocabularyWords, vocabAccent, vocabCount, vocabSub, vocabRow, vocabTabs, selectVocabTab, renderVocabList, vocabLevelTabs, selectVocabLevel, renderVocabTopics, renderVocab, openVocab, vocabBack, refreshVocab, initVocab
-   Needs: bhNavigate, CONFIG, QUESTION_BANK, GLOSSARY, ICONS, $, el, t, state, getTopics, hasRealQuizzes, showScreen,
-          quizTargetWords, openUnfinishedConfirm, wordAudioButton, stopWordAudio, isLevelLocked, openLockedLevel */
+   Needs: achEvent, bhNavigate, CONFIG, QUESTION_BANK, GLOSSARY, ICONS, $, el, t, state, getTopics, hasRealQuizzes, showScreen,
+          quizTargetWords, focusCount, renderFocusList, openUnfinishedConfirm, wordAudioButton, stopWordAudio, isLevelLocked, openLockedLevel */
 'use strict';
 /* =========================================================================
  * VOCAB LIST  (docs/ROADMAP.md, Roadmap item 17; decided 2026-11-16. The lists come first, the screen (the Vocabulary button) is below.)
@@ -73,6 +73,7 @@ function vocabCount(n) {
 // result: the list (vocabularyWords) when the step is the list, else null.
 function vocabSub(result) {
   const v = state.vocab;
+  if (v.step === 'focus') return vocabCount(focusCount());
   if (v.step === 'theme') return `${v.level} · ${t(`levelName.${v.level}`)}`;
   const count = result.total ? ` · ${vocabCount(result.total)}` : '';
   return t('vocabButton') + count;
@@ -83,7 +84,7 @@ function vocabSub(result) {
 function vocabRow(w) {
   return el('li', {}, [
     el('div', { class: 'word-line' }, [el('span', { class: 'word', text: w.word }), wordAudioButton(w.word)]),
-    ...w.senses.map((s) => el('p', { class: 'vocab-sense' }, [el('i', { class: 'vocab-type', text: s.type }), ` · ${s.meaning}`])),
+    ...w.senses.map((s) => el('p', { class: 'vocab-sense' }, [el('i', { class: 'vocab-type', text: s.type }), ` · ${s.meaning}`, ...(s.audio ? [wordAudioButton(w.word, s.audio)] : [])])),
   ]);
 }
 
@@ -182,14 +183,18 @@ function selectVocabLevel(level) {
 function renderVocabTopics(box) {
   const v = state.vocab;
   const levelFinished = hasRealQuizzes(v.level, 'vocabulary');
+  // Words to Focus (js/focus-words.js): the first row of every level's topic step
+  const focusRowBtn = el('button', { type: 'button', class: 'vocab-topic vocab-focus-entry' }, [el('span', { class: 'vocab-topic-name', text: t('focusTitle') }), el('span', { class: 'vocab-topic-count', text: String(focusCount()) })]);
+  focusRowBtn.addEventListener('click', () => { v.step = 'focus'; renderVocab(); bhNavigate(); });
   if (!levelFinished) {
     box.replaceChildren(
+      focusRowBtn,
       el('p', { class: 'vocab-empty', text: t('vocabEmpty') }),
       el('span', { class: 'unfinished-tag vocab-level-tag', lang: state.lang, text: t('unfinishedTag') }),
     );
     return;
   }
-  box.replaceChildren(...getTopics({ level: v.level, category: 'vocabulary' }).map((name, i) => {
+  box.replaceChildren(focusRowBtn, ...getTopics({ level: v.level, category: 'vocabulary' }).map((name, i) => {
     const unfinished = levelFinished && !hasRealQuizzes(v.level, 'vocabulary', i);
     const total = vocabularyWords(v.level, 'vocabulary', i).total;
     const row = el('button', { type: 'button', class: `vocab-topic${unfinished ? ' is-unfinished' : ''}` }, [
@@ -215,22 +220,26 @@ function renderVocab(focus = true) {
   vocabAccent();
   const topic = v.theme === null ? '' : getTopics({ level: v.level, category: 'vocabulary' })[v.theme];
   const onList = v.step === 'list';
+  const onFocus = v.step === 'focus';   // Words to Focus: a page of its own, for all levels (js/focus-words.js)
   const title = $('#vocab-title');
-  title.textContent = onList ? topic : t('vocabButton');
+  title.textContent = onFocus ? t('focusTitle') : onList ? topic : t('vocabButton');
   title.lang = onList ? 'en' : state.lang;   // topic names are not translated
   const result = onList ? vocabularyWords(v.level, 'vocabulary', v.theme) : null;
   $('#vocab-sub').textContent = vocabSub(result);
   const ribbon = $('#vocab-ribbon');
-  ribbon.hidden = !onList;   // on the topic step the level tabs already show the level
+  ribbon.hidden = !onList;   // on the topic step the level tabs already show the level; Words to Focus has a level on each row
   ribbon.textContent = v.level || '';
   $('#screen-vocab').dataset.step = v.step;
   const box = $('#vocab-buttons');
-  box.hidden = onList;
-  $('#vocab-list').hidden = !onList;
+  box.hidden = onList || onFocus;
+  $('#vocab-list').hidden = !(onList || onFocus);
   box.className = 'vocab-topics';
   const tabs = $('#vocab-levels');
-  tabs.hidden = onList;
-  if (onList) {
+  tabs.hidden = onList || onFocus;
+  if (onFocus) {
+    stopWordAudio();
+    renderFocusList($('#vocab-list'), () => renderVocab(false));
+  } else if (onList) {
     renderVocabList(result);
   } else {
     vocabLevelTabs(tabs);
@@ -244,6 +253,7 @@ function renderVocab(focus = true) {
 
 // The Word list button: always starts at the topic step of the first level (A1); the level tabs change the level.
 function openVocab() {
+  achEvent('helloVerba');   // Achievements (js/achievements.js)
   Object.assign(state.vocab, { step: 'theme', level: CONFIG.LEVELS[0], theme: null, tab: null });
   showScreen('vocab');
   renderVocab();

@@ -63,6 +63,24 @@ const CONFIG = {
   CONFETTI_COUNT: 90,
   CONFETTI_MS: 2800,
   TREE_CLOSE_MS: 280,            // menu tree: how long the close animation runs before the panel is hidden (matches the CSS)
+  DICTIONARY_PAGE_SIZE: 40,      // Dictionary: results shown at first, and added by each press of "More"
+  DICTIONARY_CLOSE_MS: 280,      // Dictionary: how long the close animation runs before the panel is hidden (matches the CSS)
+  TEST_LIMITS: {                 // a teacher-made test (js/test-format.js; owner's limits, 2026-12-10)
+    minQuestions: 3, maxQuestions: 20, maxName: 40, maxPrompt: 300, maxExplain: 200, maxOption: 60, maxBankWord: 30, maxPair: 50,
+    mcMin: 3, mcMax: 4, bankMin: 3, bankMax: 4, pairs: 4, minSeconds: 5, maxSeconds: 300, maxChars: 20000,
+  },
+  GAMES_LIST_MAX: 20,            // My playlist and the teacher's list: the most games in one list (owner, 2026-12-09; the share service allows the same)
+  GAMES_LIST_CATEGORY_CODES: { vocabulary: 'v', grammar: 'g' }, // the letter of each category in a game key such as "A2.v3.mc.2" (js/game-lists.js); never change a letter once codes exist
+  GAMES_SERVICE_URL: 'https://script.google.com/macros/s/AKfycby9oFus-kIVP3_Gj355hxGsIn8GVQsuyu-az06nZNSOekF6vZ3hPAw3lJD4dBsoa-0PRw/exec',         // the web address of the share service (Google Apps Script); empty = not set up yet, so codes give "no_service". The owner gives the address after deploying (.gitignore/drafts/sheet_service/README.md)
+  GAMES_SERVICE_TIMEOUT_MS: 10000, // how long to wait for the share service before saying "no internet"
+  FOCUS_MAX: 200,                // Words to Focus: the most words kept (owner's idea, 2026-12-10); when it is full the oldest are dropped first
+  ACH_TOAST_MAX: 2,              // Achievements: the most pop-ups shown at once; the rest is behind "and n more" (owner's mock-up, 2026-12-10)
+  ACH_TOAST_MS: 5200,            // Achievements: how long a pop-up stays (8 s when it has an "and n more" button)
+  ACH_TOAST_MORE_MS: 8000,
+  ACH_TOAST_OUT_MS: 500,         // the fade-out (matches the CSS)
+  ACH_SOUND: 'sounds/achievement.mp3',   // the one sound file besides the word recordings (owner, 2026-12-10)
+  ACH_CLEAN_SLATE_WORDS: 10,     // Clean Slate: the Words to Focus list must have had this many words
+  ACH_LAST_SECOND_MS: 3000,      // Last Second: a right answer with less than this left
   HISTORY_MAX: 500,              // finished plays kept in the history; when it is full the oldest are dropped first
   HISTORY_PAGE_SIZE: 10,         // History screen: rows shown at first, and added by each press of "More"
   OVERALL_RECENT_COUNT: 10,      // overall result: the "Recent plays" view uses this many of the newest finished plays
@@ -82,10 +100,10 @@ const CONFIG = {
   TIPS_TYPE_SHARE: 0.6,          // ... and this share of them in one question type
   AUDIO_FOLDER: 'audio/',        // the word recordings (pronunciation buttons, js/word-audio.js): the folder, relative to index.html or a full web address; the ONLY place that knows it (docs/GAME_LANGUAGE_AND_LOOK.md "Word audio")
   AUDIO_EXTENSION: '.mp3',       // the file ending of a recording; the file name is made from the word by wordAudioFile()
-  LOCKED_LEVELS: ['A2', 'B1', 'B2', 'C1'], // levels a normal player can't enter: they ask for the developer password (js/dev-lock.js; owner, 2026-11-24). Empty the list to open them all.
-  LOCKED_PARTS: [{ level: 'A1', category: 'grammar' }], // single parts of an open level that are locked the same way (owner, 2026-11-25): the Grammar button of A1 and "Next exercise" into it. Empty the list to open them.
+  LOCKED_LEVELS: ['B1', 'B2', 'C1'], // levels a normal player can't enter: they ask for the developer password (js/dev-lock.js; owner, 2026-11-24). Empty the list to open them all.
+  LOCKED_PARTS: [{ level: 'A1', category: 'grammar' }, { level: 'A2', category: 'grammar' }], // single parts of an open level that are locked the same way (owner, 2026-11-25): the Grammar buttons of A1 and A2 and "Next exercise" into them. Empty the list to open them.
   DEV_PASSWORD_HASH: '289n62pun6a', // the scrambled developer password (not the password itself; made by devHash() in js/dev-lock.js). A curtain against casual players, not real security: the files are public.
-  WELCOME_FINISHED_LEVELS: ['A1'], // the welcome pop-up's last page: these level codes are shown solid, the others pale ("only A1 is finished"); the sentence itself is a text (welcomeNoteFinished). Change both when another level is finished.
+  WELCOME_FINISHED_LEVELS: ['A1', 'A2'], // the welcome pop-up's last page: these level codes are shown solid, the others pale ("A1 and A2 are finished"); the sentence itself is a text (welcomeNoteFinished). Change both when another level is finished.
   HALLOWEEN_WALKER_DELAY_SECONDS: 3,      // Trick or Treat: the walker starts this long after the page opens (or after the switch is turned on)
   HALLOWEEN_WALKER_STOP_SECONDS: 2.5,       // it stops this long, and looks back
   HALLOWEEN_WALKER_SPEED: 28,               // walking speed in px per second, the same on every screen width (a calm walk; its feet and rope are made for it)

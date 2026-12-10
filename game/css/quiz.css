@@ -156,7 +156,13 @@
   .match-item { position: relative; min-height: 52px; padding: 10px 12px; text-align: left; overflow-wrap: anywhere; }
   .match-col:first-child .match-item { overflow-wrap: normal; }
   .match-item[data-pair] { border-color: var(--accent-line); }
-  .match-item.is-selected { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+  /* The selected item (a word or a meaning, either side first) is SOLID accent with light bold text, so a tap is never in doubt; the hover and
+     press rules of css/layout.css ("Buttons on a computer") are beaten on purpose, or they would wash it out. The hint line says what to tap next. */
+  .match-item.is-selected,
+  .match-item.is-selected:hover:not(:disabled):not(.is-correct):not(.is-wrong),
+  .match-item.is-selected:active:not(:disabled) { border-color: var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 600; box-shadow: none; }
+  .match-hint { margin: -6px 0 12px; min-height: 1.3em; font-size: 0.9rem; color: var(--muted); }
+  .match-hint.is-on { color: var(--fg); font-weight: 500; }
   .match-item[data-pair]::after {
     content: attr(data-pair);
     position: absolute;

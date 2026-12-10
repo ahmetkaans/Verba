@@ -14,9 +14,9 @@ The shared look is "Warm paper" (owner):
 
 - Warm cream cards (`.card`, menu buttons) on a neutral cream page, soft shadows.
 - Hairline borders (1.5px on buttons and answer options). Rounded corners: 16px on cards, 12px on controls.
-- A level card has a 5px stripe on its left edge in its level color (owner), the code in 600 and the name small and muted.
+- A level button is one wide row (owner's styles 17 for light and 15 for dark, 2026-12-10): the level color glows in from the left edge of a white (light) or charcoal (dark) card, the code is large and bold in the level color, the name is smaller, and an arrow sits at the right. Details: DESIGN_COMPONENTS, Level button.
 - A small teal dot sits before "Verba" on the level screen.
-- A marker only ever means the level: the stripe on level cards and History rows.
+- A marker only ever means the level: the glow on level buttons and the stripe on History rows.
 - The round top bar buttons have the soft shadow.
 
 ### Menu and results cards
@@ -106,7 +106,7 @@ Each level's color is the accent (`--accent`) on **every screen inside that leve
 | C1 gold | `#946006` | `#E7B54F` |
 
 - **Level selection screen** (no level chosen yet): a neutral warm ink accent (`--neutral-accent`: `#3A332A` / `#D8CFBF`, owner). Its contrast is 12.2 on the cream card and 10.7 on the graphite card.
-- Each level button is tinted in its own level color as a preview (`.level-btn`, `--chip`).
+- Each level button glows in its own level color as a preview (`.level-btn`, `--chip`).
 - **Backgrounds:** the page is a neutral cream (`--tint: 0%`, so `--page-bg` equals `--bg`). The level color shows on the bar and code of its card, on buttons, timer and focus, not on the page.
 - `--accent-soft` (hover, selection; ~12% light, ~18% dark) is a `color-mix()` tint.
 - Text on accent-colored buttons (`--on-accent`): white in light mode, near-black in dark mode, because the dark-mode level colors are light.
@@ -157,7 +157,7 @@ The **Halloween theme** (Trick or Treat in Settings; owner; `css/halloween.css`)
 | Shadows | none |
 | Pop-up dim | `rgba(0,0,0,.82)` |
 
-- **2px orange outline** (the token `--line`): cards, menu buttons, level buttons, the Word list page, Settings cards, History rows, pop-ups, the menu tree panel, the round top bar buttons and the Word list pill.
+- **2px orange outline** (the token `--line`): cards, menu buttons, level buttons, the Word list page, Settings cards, History rows, pop-ups, the menu tree panel, the round top bar buttons, the Word list and Dictionary pills and the Dictionary panel.
 - It is 2px because a 1px ring looked jagged on the round buttons. The dim `#5A3A14` dividers inside cards stay 1px.
 - **Unfinished buttons:** a dashed 2px amber outline (`#5A3A14`), gray text (`#8A8A8A`) and an amber tag.
 - Primary buttons are filled orange with black text.
@@ -241,7 +241,7 @@ They work like the game's own Back buttons (owner; `docs/ROADMAP.md`, item 15). 
 The top bar (`.topbar`) is shown on every screen **except the quiz screen**, to keep the quiz focused.
 
 - **Every button is always shown** and **the bar looks the same on every screen** (owner).
-- Order: **Main menu**, (Word list pill), **History**, **menu tree**, **Settings**.
+- Order: **Main menu**, (Word list pill), (Dictionary pill), **History**, **menu tree**, **Settings**.
 - The Main menu button is **alone in the upper left corner**; the other buttons are right-aligned (owner).
 - The button of the page you are on is `.is-current`: a pressed look (accent outline, accent-soft tint, a small inset shadow, full strength). It does nothing, with no hover or ripple.
 - The menu tree is never current: it always opens.
@@ -266,10 +266,17 @@ The **Word list button** (`#vocab-btn`, `.pill-btn`; owner; "Word list" / "Kelim
 
 - Style of the round buttons: 44px high, fully rounded, the same cream surface, border and soft shadow.
 - Inside: the book icon (inline SVG, 20px, accent color) and the words "Word list" in 0.9rem medium weight.
-- **Computers (600px and wider):** the first button of the right-hand group. From the left: Main menu alone at the edge; then on the right Word list, History, Menu tree, Settings.
-- **Phones:** always alone on a second row under the round buttons, at the right (`.topbar-break` starts the row). The owner chose the second row for all phones.
+- **Computers (600px and wider):** the first button of the right-hand group. From the left: Main menu alone at the edge; then on the right Word list, Dictionary, History, Menu tree, Settings.
+- **Phones (design F, 2026-12-10):** the three tools are ONE rounded bar of three cells with thin dividers (`#topbar-tools`), alone on a second row at the full width. On the home screen "Verba" sits right of the Main menu button in the first row (`.topbar-brand`).
 - Shown on every screen that has the top bar, the Word list itself included (there it looks pressed and does nothing).
 - It is not a level color, because it does not belong to one level.
+
+### Dictionary pill
+
+The **Dictionary button** (`#dict-btn`, `.pill-btn`; owner; "Dictionary" / "Sözlük") looks like the Word list pill, with a magnifier icon.
+
+- Computers: right after Word list.
+- Phones: on a third row under Word list; the two pills are equally wide (170px at least).
 
 ### Back button and footer
 
@@ -287,6 +294,16 @@ The **Word list button** (`#vocab-btn`, `.pill-btn`; owner; "Word list" / "Kelim
 ### Dialogue question lines
 
 For dialogue questions (`questionNodes()` in `js/core.js`, `.speaker` in `css/quiz.css`), each speaker starts on a new line and the name is 600. The spoken words are 500 in a prompt, so the name stays clearly bolder.
+
+## Making a mock-up
+
+A mock-up is a private HTML page in `.gitignore/drafts/mockups/` (never published). Its job is to show the owner what a change will really look like, so it must look like the game.
+
+- **Look at the real screen first**, then build from the game's own CSS files and class names. A hand-drawn lookalike shows the wrong buttons, spacing and colors, and the owner's approval does not carry over to the real game.
+- **Show phone layouts in a 375 px wide frame** (an iframe), opened through the preview server (`verba-static`), so the game's phone rules apply. Start from `.gitignore/drafts/mockups/_template_frame.html`; its comments list the browser tool tips.
+- **Use real texts, the real date format and the longest names** (question types, difficulties, months), in light and dark and with "reduce motion".
+- **Show two or three variants** when a placement or wording is open, so the owner can compare.
+- **Say what was not tested** (for example a real mouse drag), and **write each approval into `docs/ROADMAP.md` at once**.
 
 ## Open design work
 

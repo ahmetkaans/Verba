@@ -1,23 +1,23 @@
 /* js/history-screen.js - the History screens: the overall result block, the list of finished plays, one play in detail, and the buttons that open them
-   Provides: HISTORY_SCREENS, OVERALL_VIEW_KEY, historyView, overallView, renderOverall, setOverallView,
+   Provides: historyShown, updateHistoryFilter, setHistoryFilter, HISTORY_SCREENS, OVERALL_VIEW_KEY, historyView, overallView, renderOverall, setOverallView,
              tipWithAction, renderTips, updateHistoryResets, askHistoryReset, showHistoryAfterReset, askClearHistory, askResetCalculation, isPlayRecord, readHistoryPlays, historyDate, historyPath, historyMeta, historyCounts,
              historyScore, historyTag, historyRow, appendHistoryRows, updateHistoryFooter, renderHistoryList, renderHistoryDetail,
              historyQuitRow, historyPlayAgain, updateHistoryQuitCount, refreshHistoryScreen, openHistory, closeHistory, openHistoryPlay,
              backToHistoryList, showMoreHistory, initHistory
-   Needs: typeName, CONFIG, el, fmt, englishText, questionSpan, noteText, state, $, t, ICONS, loadHistory, clearHistory, loadStats, resetStats, overallResult, overallBand,
+   Needs: renderAchievements, refreshAchLink, typeName, CONFIG, el, fmt, englishText, questionSpan, noteText, state, $, t, ICONS, loadHistory, clearHistory, loadStats, resetStats, overallResult, overallBand,
           loadPref, savePref, currentTips, tipElement, showAllQuestions, updateViewPill, allCorrectCard, openModal, closeModal,
           showScreen, renderResultsContent, getTopics,
-          quizIsReal, startQuiz */
+          quizIsReal, startQuiz, isTestData, testTypeName, startTest */
 'use strict';
 /* =========================================================================
  * HISTORY SCREEN  (list newest first, "More" shows CONFIG.HISTORY_PAGE_SIZE rows each press; a row opens that play;
  * Back returns to the same rows at the same scroll position; docs/GAME_RESULTS.md, "History")
  * ========================================================================= */
-const HISTORY_SCREENS = ['history', 'history-detail'];
+const HISTORY_SCREENS = ['history', 'history-detail', 'achievements'];
 const OVERALL_VIEW_KEY = 'lg-overall-view'; // 'all' or 'recent': the last choice of the switch in the overall result block
 // plays: the saved plays read when the screen was opened; shown: rows on the list; scrollY: where the list was left when a play was opened;
 // openId: the play shown in detail; from: the screen the History was opened from (Back goes there)
-const historyView = { plays: [], ok: true, shown: 0, scrollY: 0, openId: null, from: 'level' };
+const historyView = { plays: [], ok: true, shown: 0, scrollY: 0, openId: null, from: 'level', only: 'all' };   // only: 'all' | 'teacher' (the filter above the list, js/games-teacher.js plays)
 
 // Saved data can be damaged or edited by hand: only records of the expected shape are used.
 function isPlayRecord(p) {
@@ -52,7 +52,7 @@ function historyPath(p) {
 }
 
 function historyMeta(p) {
-  return `${typeName(p.type, p.category)} · ${t(`difficulty.${p.difficulty}`)}`;
+  return `${p.testData && isTestData(p.testData) ? testTypeName(p.testData) : typeName(p.type, p.category)} · ${t(`difficulty.${p.difficulty}`)}${p.testData && p.testData.teacher ? ` · ${p.testData.teacher}` : ''}`;
 }
 
 // The counts of the results screen: Correct, Misspelled / Partly correct (only when above 0), Incorrect, Skipped, Not answered.
@@ -107,6 +107,7 @@ function historyQuitRow(p) {
 
 // Play again: the same quiz (level, category, topic, type, difficulty), with the same-duration setting as it is now.
 function historyPlayAgain(p) {
+  if (p.testData) { if (isTestData(p.testData)) startTest(p.testData); return; }   // a teacher-made test carries its own questions (js/test-play.js)
   Object.assign(state.nav, { level: p.level, category: p.category, topic: p.topic, type: p.type, difficulty: p.difficulty });
   startQuiz();
 }
@@ -115,9 +116,13 @@ function historyPlayAgain(p) {
 // play with nothing saved to open (an older perfect play) is a plain box that says so.
 function historyRow(p) {
   if (p.end === 'quit') return historyQuitRow(p);
+  // The date line spans the row (the "Teacher" tag sits right after the date); the score stays at the top right, level with it (owner's mock-up 7, frame X)
+  const dateLine = el('span', { class: 'history-dline' }, [
+    el('span', { class: 'history-date', text: historyDate(p.at) }),
+    ...(p.teacher ? [el('span', { class: 'history-tag is-teacher', text: t('historyTeacherTag') })] : []),
+  ]);
   const top = el('span', { class: 'history-top' }, [
     el('span', {}, [
-      el('span', { class: 'history-date', text: historyDate(p.at) }),
       el('span', { class: 'history-path', text: historyPath(p) }),
       el('span', { class: 'history-meta', text: historyMeta(p) }),
     ]),
@@ -126,15 +131,15 @@ function historyRow(p) {
   const pills = el('span', { class: 'history-pills' }, historyCounts(p).map((text) => el('span', { text })));
   const perfect = el('span', { class: 'history-perfect', text: `✓ ${t('historyPerfect')}` });
   if (!p.missed.length && !(p.correct && p.correct.length)) {
-    return el('li', {}, [el('div', { class: 'history-row is-perfect', 'data-level': p.level }, [top, pills, perfect])]);
+    return el('li', {}, [el('div', { class: 'history-row is-perfect', 'data-level': p.level }, [dateLine, top, pills, perfect])]);
   }
-  const button = el('button', { class: 'history-row', type: 'button', 'data-level': p.level }, [top, pills, ...(p.missed.length ? [] : [perfect]), el('span', { class: 'history-arrow', 'aria-hidden': 'true', text: '›' })]);
+  const button = el('button', { class: 'history-row', type: 'button', 'data-level': p.level }, [dateLine, top, pills, ...(p.missed.length ? [] : [perfect]), el('span', { class: 'history-arrow', 'aria-hidden': 'true', text: '›' })]);
   button.addEventListener('click', () => openHistoryPlay(p.id));
   return el('li', {}, [button]);
 }
 
 function appendHistoryRows(from, to) {
-  $('#history-list').append(...historyView.plays.slice(from, to).map(historyRow));
+  $('#history-list').append(...historyShown().slice(from, to).map(historyRow));
 }
 
 // ---- The overall result block (the maths is in js/overall.js) ----
@@ -244,6 +249,28 @@ function askResetCalculation() {
   askHistoryReset({ title: 'overallResetTitle', body: 'overallResetBody', button: 'overallResetButton' }, resetStats);
 }
 
+// The plays the list shows: all of them, or only the ones played from a teacher's list (only while at least one exists).
+function historyShown() {
+  const view = historyView;
+  return view.only === 'teacher' ? view.plays.filter((p) => p.teacher) : view.plays;
+}
+
+// The "All plays | Teacher" switch above the list: only when a teacher play exists; the overall result is not affected.
+function updateHistoryFilter() {
+  const view = historyView;
+  const has = view.ok && view.plays.some((p) => p.teacher);
+  if (!has) view.only = 'all';
+  $('#history-filter').hidden = !has;
+  $('#history-filter-all').setAttribute('aria-pressed', String(view.only === 'all'));
+  $('#history-filter-teacher').setAttribute('aria-pressed', String(view.only === 'teacher'));
+}
+
+function setHistoryFilter(only) {
+  historyView.only = only;
+  historyView.shown = CONFIG.HISTORY_PAGE_SIZE;
+  renderHistoryList();
+}
+
 // "Quit: n" under the subtitle, only when there is a quit play in the list.
 function updateHistoryQuitCount() {
   const quits = historyView.plays.filter((p) => p.end === 'quit').length;
@@ -252,7 +279,7 @@ function updateHistoryQuitCount() {
 }
 
 function updateHistoryFooter() {
-  const total = historyView.plays.length;
+  const total = historyShown().length;
   const shown = Math.min(historyView.shown, total);
   $('#history-count').textContent = t('historyShowing', { shown, total });
   $('#history-more').hidden = shown >= total;
@@ -261,8 +288,10 @@ function updateHistoryFooter() {
 // Builds the list again: the first `shown` rows, the count, the note, or a message when there is nothing to show.
 function renderHistoryList() {
   const view = historyView;
-  const hasList = view.ok && view.plays.length > 0;
+  const list = historyShown();
+  const hasList = view.ok && list.length > 0;
   $('#history-list').replaceChildren();
+  updateHistoryFilter();
   $('#history-message').textContent = view.ok ? t('historyEmpty') : t('historyUnavailable');
   $('#history-message').hidden = hasList;
   $('#history-count').hidden = !hasList;
@@ -273,7 +302,7 @@ function renderHistoryList() {
   renderTips();
   updateHistoryResets();
   if (!hasList) { $('#history-more').hidden = true; return; }
-  appendHistoryRows(0, Math.min(view.shown, view.plays.length));
+  appendHistoryRows(0, Math.min(view.shown, list.length));
   updateHistoryFooter();
 }
 
@@ -309,7 +338,7 @@ function renderHistoryDetail() {
     ];
     if (m.note) children.push(row(t('note'), noteText(m.note)));
     if (m.extensionUsed) children.push(row(t('extraTime'), t('used')));
-    children.push(row(t('explanation'), englishText(m.explanation)));
+    if (m.explanation) children.push(row(t('explanation'), englishText(m.explanation)));
     return el('li', { class: `st-${m.status}` }, children);
   }));
 }
@@ -319,14 +348,16 @@ function refreshHistoryScreen() {
   const y = window.scrollY;
   if (state.screen === 'history') renderHistoryList();
   else if (state.screen === 'history-detail') renderHistoryDetail();
+  else if (state.screen === 'achievements') renderAchievements();
   else return;
   window.scrollTo(0, y);
 }
 
 function openHistory() {
   if (!HISTORY_SCREENS.includes(state.screen)) historyView.from = state.screen;
-  Object.assign(historyView, readHistoryPlays(), { shown: CONFIG.HISTORY_PAGE_SIZE, scrollY: 0, openId: null });
+  Object.assign(historyView, readHistoryPlays(), { shown: CONFIG.HISTORY_PAGE_SIZE, scrollY: 0, openId: null, only: 'all' });
   renderHistoryList();
+  refreshAchLink();
   showScreen('history');
 }
 
@@ -356,8 +387,8 @@ function backToHistoryList() {
 // "More": the next rows are added below the ones shown; nothing is redrawn and the page does not move.
 function showMoreHistory() {
   const view = historyView;
-  const from = Math.min(view.shown, view.plays.length);
-  view.shown = Math.min(from + CONFIG.HISTORY_PAGE_SIZE, view.plays.length);
+  const from = Math.min(view.shown, historyShown().length);
+  view.shown = Math.min(from + CONFIG.HISTORY_PAGE_SIZE, historyShown().length);
   appendHistoryRows(from, view.shown);
   updateHistoryFooter();
   if ($('#history-more').hidden) $('#history-count').focus(); // the button is gone: keep the keyboard focus on the page
@@ -371,6 +402,8 @@ function initHistory() {
   $('#history-back').addEventListener('click', closeHistory);
   $('#history-detail-back').addEventListener('click', backToHistoryList);
   $('#history-more').addEventListener('click', showMoreHistory);
+  $('#history-filter-all').addEventListener('click', () => setHistoryFilter('all'));
+  $('#history-filter-teacher').addEventListener('click', () => setHistoryFilter('teacher'));
   $('#overall-all').addEventListener('click', () => setOverallView('all'));
   $('#overall-recent').addEventListener('click', () => setOverallView('recent'));
   $('#history-clear').addEventListener('click', askClearHistory);

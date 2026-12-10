@@ -4,7 +4,7 @@
 
 The page is `game/index.html`:
 - its `<head>` script applies the saved theme before the first paint;
-- it links the seven CSS files of `game/css/` (colors, layout, quiz, results, history, dialogs, halloween);
+- it links the eight CSS files of `game/css/` (colors, layout, quiz, results, history, dialogs, dictionary, halloween);
 - its `<body>` holds the screens;
 - then come the script tags of the data files (`game/data/`, the Data file table) and of the code files (`game/js/`, in load order, the Banner tables).
 
@@ -22,6 +22,8 @@ A banner is the first uppercase words of a `/* ===` comment. A function belongs 
 |---|---|---|---|---|
 | `CONFIG` | every tunable number, level groups, categories, types, difficulties | - | CONFIG | `js/config.js` |
 | `TEXTS` | the English and Turkish texts and the text function | t, typeName | LANGS, LANG_NAMES, I18N | `js/texts.js` |
+| `MAKER TEXTS` | the English and Turkish texts of the test maker form (first drafts; the owner reads every Turkish word) |  | MAKER_TEXTS | `js/texts-maker.js` |
+| `ACHIEVEMENT TEXTS` | the English and Turkish names and taglines of the achievements (first drafts; the owner reads every Turkish word) |  | ACH_TEXTS | `js/texts-achievements.js` |
 | `TOPICS AND DATA` | topic names, credits, the two lists the data files fill, lorem words, icons | getTopics | DEFAULT_TOPICS, TOPICS_BY_SECTION, CREDITS, VOICE_LINKS, QUESTION_BANK, GLOSSARY, LOREM_WORDS, ICONS | `js/topics.js` |
 | `STATE` | the state object | - | state | `js/core.js` |
 | `HELPERS` | element builder, number format, storage, seeded random | el, fmt, englishText, questionNodes, questionSpan, noteText, clampScore, findById, loadPref, savePref, prefersReducedMotion, hashString, mulberry32, makeLorem | - | `js/core.js` |
@@ -40,18 +42,26 @@ A banner is the first uppercase words of a `/* ===` comment. A function belongs 
 | `NAVIGATION / MENUS` | screens, path line, button builder, difficulty, same duration | breadcrumbParts, refreshBreadcrumb, markTopbarButton, showScreen, showScreenRaw, renderButtons, getQuestionSeconds, setSameDuration, renderDifficultyButtons | SCREEN_DEPTH | `js/navigation.js` |
 | `NEXT EXERCISE` | order of the next quiz (asks first before an unfinished part), main menu pop-up, end-of-category pop-up | getNextExercise, levelCategoryLabel, openHomeConfirm, goHome, goToNextExercise, goToNextExerciseAsking, openNextExercise | - | `js/next-exercise.js` |
 | `MENU BUTTONS` | topic, level, category and type buttons (with the gray "not finished" ones; the level buttons in their groups are a function the Vocabulary screen uses too); menu start-up | renderTopicButtons, renderCategoryButtons, renderTypeButtons, renderLevelGroups, renderMenus, initMenus | - | `js/menu-buttons.js` |
-| `MODAL` | pop-up engine, inert page behind it, the "not finished yet" question, the reload notice, Credits | updateInert, openModal, closeModal, openUnfinishedConfirm, wasReloaded, openReloadNotice, openCredits, openVoiceCredit | modalState | `js/dialogs.js` |
-| `SETTINGS` | the Settings page (a page of its own, not a pop-up) and the Language toggle | refreshSettings, setSmartBoard, settingText, settingSwitch, languageToggle, translateSettings, initSettings, openSettings, closeSettings | settingsUi, settingsFrom | `js/settings.js` |
+| `MODAL` | pop-up engine, inert page behind it, the "not finished yet" question, the reload notice, Credits | updateInert, openModal, closeModal, fitModalToKeyboard, openUnfinishedConfirm, wasReloaded, openReloadNotice, openCredits, openVoiceCredit | modalState | `js/dialogs.js` |
+| `SETTINGS` | the Settings page (a page of its own, not a pop-up) and the Language toggle | refreshSettings, setMode, setSmartBoard, settingText, settingSwitch, languageToggle, translateSettings, initSettings, openSettings, closeSettings | settingsUi, settingsFrom | `js/settings.js` |
 | `VERSIONS` | the version list for players, in very plain words, and the "What's new?" pop-up beside Credits (Roadmap item 29) | versionDate, versionNode, openWhatsNew, initWhatsNew | VERSIONS, WHATS_NEW_MONTHS | `js/versions.js` |
 | `DEV LOCK` | the locked levels and parts, the "Not ready yet" pop-up; a curtain, not security | cyrb53, devHash, devUnlocked, isLevelLocked, isPartLocked, openLockedLevel | DEV_LOCK_KEY, devUnlockedInMemory | `js/dev-lock.js` |
-| `WELCOME` | the welcome pop-up on the first visit | welcomeStorageWorks, welcomeNeeded, wel, welcomeIcon, welcomeLanguagePage, welcomeThemePage, welcomeSmartBoardPage, welcomeLevelChips, welcomeTourPage, welcomeGoodPage, welcomeGoToPage, renderWelcome, openWelcome, refreshWelcome, finishWelcome | WELCOME, WELCOME_PAGES, WELCOME_SEEN_KEY, WELCOME_PAGE_KEY, WELCOME_BUILDERS | `js/welcome.js` |
+| `GAME LISTS` | games lists and share codes | gameKey, parseGameKey, gameStatus, emptyGameList, addGame, removeGame, restoreGame, moveGame, finishGame, clearFinished, nextGame, gameCounts, cleanGameList, encodeGames, decodeGames, parseCode, codeFromHash, makeTeacherList, loadGameLists, saveGameLists, loadGameMode, saveGameMode, serviceCall, serviceError, createCode, createTestCode, openCode | GAME_LISTS_KEY, GAME_MODE_KEY, GAME_KEY_RE, SIX_DIGITS_RE, HASH_CODE_RE | `js/game-lists.js` |
+| `TEST FORMAT` | the plain-text format of a teacher-made test: text in, a test object or a list of errors out (pure; roadmap item 10) | parseTestText |  | `js/test-format.js` |
+| `TEST PLAY` | playing a teacher-made test: the start pop-up, the start of the game, the check of a saved test (roadmap item 10) | isTestGame, testTypeName, startTest, openTestStart, isTestData |  | `js/test-play.js` |
+| `TEST MAKER DATA` | the test maker's saved draft, blank questions, the check of one page and the writer of the stored text format (pure; roadmap item 10, stage 3) | makerNew, makerLoad, makerSave, makerClear, makerHasDraft, makerBlankQuestion, makerOneLine, makerFull, makerQuestionText, makerToText, makerProblem | MAKER_KEY, MAKER_TYPES | `js/test-maker-data.js` |
+| `TEST MAKER` | the form a teacher fills in to make a game: first pop-up, type, difficulty and time, one page per question, ready page, code page, the resume question and the try-out return | mkSave, mkLabel, mkField, mkHint, mkShow, mkGo, mkRender, makerEntryButton, openMaker, openMakerResume, mkStepA, mkStepB, mkStepC, mkStepQ, mkSummary, mkTest, mkStepReady, mkMakeCode, mkStepCode, makerAfterTry, makerShowReady | MK | `js/test-maker.js` |
+| `GAMES LIST SCREENS` | the "+" / "-" of a difficulty card and the notification bar (more screens in later steps) | gameInList, gameAddButton, refreshGameAddButton, toggleGameInList, refreshResultsAdd, initResultsAdd, showNote, hideNote | NOTE_MS | `js/games-list-ui.js` |
+| `PLAYLIST POPUP` | the playlist pop-up | gameRowInfo, shareLinkFor, copyText, openGamesList, closeGamesList, saveListChange, gameIsDone, listNextKey, startFromList, afterListGame, listSource, gamesTabs, finishAnimation, renderGamesList, gameRow, gamesCodeBox, makeCode, removeListGame, startRowDrag, moveRowWithKey, renderAfterMove, initGamesList | listPop, GAMES_LIST_COPIED_MS, GAMES_LIST_DONE_MS, GAMES_LIST_GLIDE_MS | `js/games-list-popup.js` |
+| `TEACHER LISTS` | the student side of the playlist: the code field, "Open this list?" and replace screens, clear, a #code link at start-up; in Teacher mode a link shows a read-only check view | fmtCode, gamesEntryError, gamesTeacherNodes, openEntryCode, gamesFoundView, gamesCheckView, acceptFound, declineFound, clearTeacherList, takeLinkCode, openLinkCode, openPendingLinkCode |  | `js/games-teacher.js` |
+| `WELCOME` | the welcome pop-up on the first visit | welcomeStorageWorks, welcomeNeeded, wel, welcomeIcon, welcomeLanguagePage, welcomeThemePage, welcomeSmartBoardPage, welcomeLevelChips, welcomeTourPage, welcomeGoodPage, welcomeModePage, welcomeGoToPage, renderWelcome, openWelcome, openWelcomeNotice, endWelcomeNotice, refreshWelcome, finishWelcome | WELCOME, WELCOME_PAGES, WELCOME_SEEN_KEY, WELCOME_PAGE_KEY, WELCOME_BUILDERS | `js/welcome.js` |
 | `MENU TREE` | menu tree panel (full path on the quiz screens, Main menu + the page on the Word list, Settings and History); also initModal (the pop-up's listeners) | treeSteps, renderTree, openTree, closeTree, initTree, initModal | TREE_STEPS, treeCloseTimer | `js/menu-tree.js` |
 | `GRAMMAR POPUP` | the pop-up before a grammar quiz: Use, Form, Examples, Watch out | grammarEntry, loremGrammar, markedNodes, grammarBody, openGrammarPopup | - | `js/grammar-popup.js` |
 
 More on single banners:
 - `VERSIONS` (owner): the list is newest first; each version has a number, a date, a tagline and a list, in English and Turkish.
-- `DEV LOCK` (owner): A2, B1, B2, C1 and the A1 Grammar part (`CONFIG.LOCKED_PARTS`) ask for a developer password until the tab is closed.
-- `WELCOME` (owner): five pages in one pop-up: Welcome and Language; Theme as preview tiles; SmartBoard mode with a small demo; What you can do; Before you start.
+- `DEV LOCK` (owner): B1, B2, C1 and the A1 and A2 Grammar parts (`CONFIG.LOCKED_PARTS`) ask for a developer password until the tab is closed.
+- `WELCOME` (owner): six pages in one pop-up: Welcome and Language; Theme as preview tiles; SmartBoard mode with a small demo; What you can do; Before you start; Who is playing? (Student / Teacher).
   It has a step counter, a progress bar, a round Back arrow and a wide Next / "Let's go" button. Only "Let's go" closes it, and it remembers the page reached.
 
 ### Banners: quiz, history and results
@@ -60,12 +70,12 @@ More on single banners:
 |---|---|---|---|---|
 | `QUIZ FLOW` | start a quiz, word pre-view pop-up, one question, answer, quit | startQuiz, questionTargets, quizTargetWords, glossarySenses, testedSenseIndex, wordRow, openWordPreview, currentQuestion, currentRecord, renderQuestion, updateScoreDisplay, submitAnswer, goNext, skipQuestion, requestQuit | - | `js/quiz-flow.js` |
 | `TIMER` | timer, time-out pop-up, extra time, game over | startTimer, resumeTimer, pauseTimer, stopTimer, tick, renderTimer, onTimeUp, useExtension, gameOver | - | `js/timer.js` |
-| `RENDERERS` | one renderer per question type | renderChoiceButtons, choicePoints, submitChoice, renderMC, renderTF, fillBefore, fillAfter, renderFill, keepBlankAboveKeyboard, renderFillTap, renderMatch | RENDERERS | `js/choice.js`, `js/fill.js`, `js/match.js` |
+| `RENDERERS` | one renderer per question type | renderChoiceButtons, pointsRight, pointsWrong, choicePoints, submitChoice, renderMC, renderTF, fillBefore, fillAfter, renderFill, keepBlankAboveKeyboard, renderFillTap, renderMatch | RENDERERS | `js/choice.js`, `js/fill.js`, `js/match.js` |
 | `HISTORY` | the history of finished plays: one record per finished real quiz, saved in the browser (recording; the History screens are in `HISTORY SCREEN`) | newPlayId, buildPlayRecord, loadHistory, saveHistory, clearHistory, recordPlay, saveQuizRun, clearQuizRun, buildQuitRecord, quizRunKeys, addQuitPlay, recordInterruptedQuiz | HISTORY_KEY, HISTORY_BACKUP_KEY, HISTORY_VERSION, QUIZ_RUN_KEY, ownQuizRunKey | `js/history.js` |
 | `OVERALL RESULT` | the overall result: running totals of the finished plays per difficulty, saved in the browser, and the weighted maths | emptyStats, cleanLast, cleanStats, addToStats, statsFromPlays, saveStats, loadStats, recordStats, resetStats, overallBand, overallResult | STATS_KEY, STATS_BACKUP_KEY, STATS_VERSION, isPercent | `js/overall.js` |
 | `TIPS` | the rules of the tips ("Tips for you"): which tips fit the totals, by priority (pure: numbers in, tips out), a tip's sentence, one tip on the screen | daysSince, countPlaysToReview, tipNewBest, tipWelcomeBack, tipRetry, tipReview, tipDifficulty, tipType, tipTrend, tipsFor, pickTips, currentTips, tipQuizExists, resultsTips, tipElement, tipKey, tipParams, tipText | TIP_KINDS, DAY_MS, TIP_RULES, TIP_VERSIONS, RESULTS_TIP_KINDS, TIP_LOOK | `js/tips.js` |
 | `RESULTS` | the results screen, and the view pill (which questions the cards show) shared with the History detail page | statusLabel, renderResultsContent, renderResultsList, renderResultsTip, showAllQuestions, updateViewPill, allCorrectCard, toggleViewPill, initViewPills, showResults | SHOW_ALL_KEY | `js/results.js` |
-| `HISTORY SCREEN` | the History screens (list, one play) and the buttons that open them | isPlayRecord, readHistoryPlays, historyDate, historyPath, historyMeta, historyCounts, historyScore, historyTag, historyRow, historyQuitRow, historyPlayAgain, appendHistoryRows, updateHistoryQuitCount, updateHistoryFooter, renderHistoryList, renderHistoryDetail, overallView, renderOverall, setOverallView, tipWithAction, renderTips, updateHistoryResets, askHistoryReset, showHistoryAfterReset, askClearHistory, askResetCalculation, refreshHistoryScreen, openHistory, closeHistory, openHistoryPlay, backToHistoryList, showMoreHistory, initHistory | HISTORY_SCREENS, OVERALL_VIEW_KEY, historyView | `js/history-screen.js` |
+| `HISTORY SCREEN` | the History screens (list, one play) and the buttons that open them | isPlayRecord, readHistoryPlays, historyDate, historyPath, historyMeta, historyCounts, historyScore, historyTag, historyRow, historyQuitRow, historyPlayAgain, appendHistoryRows, updateHistoryQuitCount, historyShown, updateHistoryFilter, setHistoryFilter, updateHistoryFooter, renderHistoryList, renderHistoryDetail, overallView, renderOverall, setOverallView, tipWithAction, renderTips, updateHistoryResets, askHistoryReset, showHistoryAfterReset, askClearHistory, askResetCalculation, refreshHistoryScreen, openHistory, closeHistory, openHistoryPlay, backToHistoryList, showMoreHistory, initHistory | HISTORY_SCREENS, OVERALL_VIEW_KEY, historyView | `js/history-screen.js` |
 
 More on single banners:
 - `TIPS`: the tips card is in `HISTORY SCREEN`.
@@ -77,6 +87,10 @@ More on single banners:
 |---|---|---|---|---|
 | `VOCAB LIST` | the Vocabulary lists (Roadmap item 17): the words a topic or one quiz tests, with their meanings | vocabularyWords | - | `js/vocab-list.js` |
 | `VOCABULARY SCREEN` | the Word list screen on a notebook page | vocabAccent, vocabCount, vocabSub, vocabRow, vocabTabs, selectVocabTab, renderVocabList, vocabLevelTabs, selectVocabLevel, renderVocabTopics, renderVocab, openVocab, vocabBack, refreshVocab, initVocab | - | `js/vocab-list.js` |
+| `FOCUS WORDS` | Words to Focus: the missed vocabulary words the game keeps by itself, and their page in the Word list (roadmap item 22) | focusLoad, focusSave, focusAdd, focusRemove, focusCount, focusActive, focusAnswered, focusMissed, focusRow, renderFocusList, askClearFocus | FOCUS_KEY, focusSame, focusText | `js/focus-words.js` |
+| `ACHIEVEMENT RULES` | the 26 achievements, their saved store (`lg-achievements`) and the rules: which finished quiz or event earns which one | achBlank, achLoad, achSave, achDayKey, achStreak, achTopicNeeded, achPlayFromQuiz, achPlayFromRecord, achApplyPlay, achBackfill, achEarnOne | ACH_KEY, ACH_LIST, ACH_GROUPS, achGroupIds | `js/achievements-data.js` |
+| `ACHIEVEMENTS SCREEN` | the Steam-style pop-up (with "and n more"), the sound, the achievements page and the hooks the game calls | achSoundPlay, achSecretCard, achToastCard, achGain, achRow, achEvent, achQuizFinished, achFocusSize, achToast, achFlush, achVisible, achCountText, refreshAchLink, renderAchievements, openAchievements, initAchievements | ACH_PENDING, achAudio, achTimer, achEarnedAt, achDate | `js/achievements.js` |
+| `DICTIONARY` | the Dictionary panel: every glossary word with all its meanings, searched while typing | dictionaryCasing, dictionaryWords, dictionaryKey, dictionaryFind, dictionaryMark, dictionaryTag, dictionaryItem, dictionaryToggle, renderDictionary, searchDictionary, fitDictionary, openDictionary, closeDictionary, initDictionary | dictState | `js/dictionary.js` |
 | `UI EFFECTS` | small effects for mouse users (owner): the ripple and the lift of a button | initButtonRipple | RIPPLE_TARGETS | `js/ui-effects.js` |
 | `BROWSER HISTORY` | the browser's Back and Forward buttons (Roadmap item 15) | bhView, bhSame, bhFail, bhPush, bhReplace, bhGo, bhBack, bhDo, bhFlush, bhNavigate, bhNavNow, bhOverlayOpened, bhOverlayClosed, bhCloseOverlayByBack, bhShow, bhApply, bhPop, initBrowserHistory | BH | `js/browser-history.js` |
 | `DEMO DATA` | **HIDDEN, KEEP** (owner: do not delete before publishing): the owner's test helper | demoWrongAnswer, makeDemoPlay, rebuildDemoStats, addDemoPlays, backupRealData, restoreRealData, demoRecord, buildScenario, addManualPlay, setNewestPlayDaysAgo, describeTips, removeDemoData, initDemoData | DEMO_PLAY_COUNT, DEMO_DAYS, DEMO_BACKUP_KEY, DEMO_HOUR, DEMO_DAY, DEMO_SCENARIOS, DEMO_BUTTON_STYLE, DEMO_FIELD_STYLE, demoPick, demoRepeat, demoTypeAt | `js/demo-data.js` |
@@ -88,9 +102,9 @@ More on single banners:
   a ribbon with the level code on the list, topic rows and difficulty tabs. It has its own state `state.vocab` and its own level accent.
 - `UI EFFECTS`: one click listener spreads a soft circle from the click point. The lift (a button rises 3px with a deeper shadow under the pointer) is css,
   `layout.css` "Buttons on a computer". Nothing happens on touch screens, with "reduce motion", for keyboard clicks or on disabled buttons.
-- `BROWSER HISTORY`: every screen, pop-up and the menu tree is a step in the browser's history (`history.pushState`, the same web address).
-  One `popstate` handler shows the view of a step. `showScreen()` ends with `bhNavigate()`; `openModal` / `openTree` call `bhOverlayOpened`,
-  and `closeModal` / `closeTree` call `bhOverlayClosed`.
+- `BROWSER HISTORY`: every screen, pop-up, the menu tree and the Dictionary is a step in the browser's history (`history.pushState`, the same web address).
+  One `popstate` handler shows the view of a step. `showScreen()` ends with `bhNavigate()`; `openModal` / `openTree` / `openDictionary` call `bhOverlayOpened`,
+  and their close functions call `bhOverlayClosed`.
 - `DEMO DATA`: a small box with buttons that fill the History with fake plays (random ones or a scenario for each tip), add one play,
   age the newest play and show the tips and numbers as text. It is **not shown on load**; the code stays and `initDemoData()` shows the box
   (README, "Testing", "Hidden test buttons").
@@ -115,11 +129,13 @@ More on single banners:
 | `history-review-title` | the heading above the cards of one History play ("Questions to review", or "All questions" when the pill shows all); `history-view` is the bar with the view pill (`history-view-pill`), `history-view-note` the note for an older play without saved correct questions |
 | `history-resets` | the two quiet buttons at the bottom of the History screen (Clear history, Reset calculation) |
 | `screen-history-detail` | one play of the history: summary and the questions to review |
+| `screen-achievements` | Achievements: the counter, the bar and the trophies in groups (reached from the History screen) |
 | `screen-settings` | the Settings page (owner): the back button `settings-back`, the title `settings-title` and `settings-body`, which `js/settings.js` fills with three cards (Language; Look; Play) |
 | `screen-vocab` | the Word list screen: the notebook page (the ribbon `vocab-ribbon`, the title `vocab-title`, the small line `vocab-sub`), the step buttons and topic rows (`vocab-buttons`), the list with its difficulty tabs and words (`vocab-list`); opened by the Word list button `vocab-btn` on the level screen |
 | `walker` | the strip along the bottom where the Halloween walker is drawn (empty and hidden except during its one pass) |
 | `credits-footer` | footer with the Credits link and, next to it, the "What's new?" button `whatsnew-btn` (with a dot between them) |
 | `tree-overlay` | menu tree panel |
+| `dict-overlay` | the Dictionary panel (the button `dict-btn` in the top bar): the title `dict-title`, `dict-close`, the search form `dict-form` (`dict-input`, `dict-clear`, `dict-search`) and `dict-results` |
 | `modal-overlay` | the one pop-up used by every dialog |
 
 ### Data files
@@ -165,7 +181,7 @@ They are in `game/data/`. The page loads them with script tags, in this order, b
 
 ### CSS anchors
 
-Each is the start of a `/* ... */` comment in one of the seven files of `game/css/`.
+Each is the start of a `/* ... */` comment in one of the eight files of `game/css/`.
 The look itself is described in docs/DESIGN.md and docs/DESIGN_COMPONENTS.md.
 
 | CSS anchor | File | Covers |
@@ -190,9 +206,13 @@ The look itself is described in docs/DESIGN.md and docs/DESIGN_COMPONENTS.md.
 | `Matching` | `quiz.css` | two-column matching |
 | `Results` | `results.css` | results hero and cards |
 | `History` | `history.css` | the top bar History button, the overall result block, the list of plays, one play in detail, the quiet link on the results screen |
+| `Achievements` | `achievements.css` | the History screen's Achievements row, the achievements page, the pop-up that slides in on the results screen |
 | `Footer / credits` | `results.css` | footer link |
 | `Modal` | `dialogs.css` | pop-up |
 | `Settings page` | `dialogs.css` | Settings cards, headings, rows, segmented control |
 | `Language toggle` | `dialogs.css` | the sliding English / Türkçe pill |
 | `Welcome pop-up` | `dialogs.css` | the welcome pop-up: step counter, progress bar, theme tiles, SmartBoard demo, tour samples, notes, round Back and wide Next buttons (uses the firm-control tokens `--ctrl-fill`, `--ctrl-line`, `--shadow-ctrl`) |
 | `Menu tree` | `dialogs.css` | menu tree drawer and sheet |
+| `Dictionary` | `dictionary.css` | the Dictionary panel, its search box, result rows, meanings and level tags |
+| `Games lists` | `games-list.css` | the card wrapper and the round "+" / "-" of a difficulty card, the notification bar, the "My playlist" top-bar pill and its pop-up (rows, handle, code box) |
+| `Test maker` | `test-maker.css` | the test maker form: labels, boxes, level chips, type buttons, the question page, and the line of a try-out |

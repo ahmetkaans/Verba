@@ -40,7 +40,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "mc", "prompt": "This old ___ shows my grandmother as a young girl.", "options": ["photograph", "piano", "ball", "guitar"], "explanation": "A photograph is a picture that a camera makes. Many families keep old photographs for many years." },
     { "type": "mc", "prompt": "Our team plays a ___ against the red team on Sunday.", "options": ["match", "rule", "ball", "band"], "targetType": "noun", "explanation": "A match is a game between two teams or two players." },
     { "type": "mc", "prompt": "I can hear a ___ in the kitchen.", "options": ["sound", "picture", "magazine", "ball"], "targetType": "noun", "explanation": "A sound is something that you hear." },
-    { "type": "mc", "prompt": "The ___ game of the year is on Sunday. After it, there are no more games.", "options": ["final", "real", "popular", "favorite"], "explanation": "Final means last, at the end. The last game of the year is the final game." },
+    { "type": "mc", "prompt": "The ___ game of the year is on Sunday. It is the last game.", "options": ["final", "real", "popular", "favorite"], "explanation": "Final means last, at the end. The last game of the year is the final game." },
     { "type": "mc", "prompt": "Everybody likes this singer's songs, so she is very ___.", "options": ["popular", "terrible", "real", "boring"], "explanation": "Popular means that many people like it or like her." },
     { "type": "mc", "prompt": "The concert was ___! I loved it.", "options": ["fantastic", "terrible", "boring", "hungry"], "explanation": "Fantastic means very, very good. You loved the concert, so it was a very good one." },
     { "type": "mc", "prompt": "We had a ___ day at the beach. I want to go again.", "options": ["wonderful", "terrible", "boring", "slow"], "explanation": "Wonderful means very good, and it makes you happy. You want to go again after a wonderful day." }
@@ -224,9 +224,9 @@ Object.assign(GAME_DATA.questions, {
     ], "explanation": "The final is the last one. A real thing is not only an idea. A lot of people want a popular thing, and something fantastic is very, very good." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "point", "right": "a number that a player gets in a game for doing something well" },
-      { "left": "terrible", "right": "very, very bad" },
+      { "left": "terrible", "right": "like a day when you are sick and you lose your bag" },
       { "left": "action", "right": "when people run and cars go very fast, a movie has a lot of this" },
-      { "left": "wonderful", "right": "very good, and it makes you happy" }
+      { "left": "wonderful", "right": "like a vacation with sun, good food and nice friends" }
     ], "explanation": "A player gets a point for doing well. Terrible is very, very bad. An action movie is fast and exciting, and something wonderful makes you happy." }
   ]
 });

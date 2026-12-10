@@ -1,8 +1,8 @@
 /* js/results.js - the results screen
    Provides: statusLabel, renderResultsContent, renderResultsList, renderResultsTip, SHOW_ALL_KEY, showAllQuestions, updateViewPill, allCorrectCard,
              toggleViewPill, initViewPills, showResults
-   Needs: launchConfetti, CONFIG, el, fmt, englishText, questionSpan, noteText, clampScore, state, $, t, questionText, loadPref, savePref, ICONS, renderHistoryDetail,
-          correctAnswerText, showScreen, getNextExercise, stopTimer, recordPlay, resultsTips, tipElement */
+   Needs: achQuizFinished, launchConfetti, CONFIG, el, fmt, englishText, questionSpan, noteText, clampScore, state, $, t, questionText, loadPref, savePref, ICONS, renderHistoryDetail,
+          correctAnswerText, showScreen, getNextExercise, stopTimer, recordPlay, resultsTips, tipElement, afterListGame, refreshResultsAdd, isTestGame, makerShowReady */
 'use strict';
 /* =========================================================================
  * RESULTS
@@ -38,7 +38,10 @@ function renderResultsContent() {
 
   renderResultsList();
 
-  $('#results-next').hidden = !getNextExercise(state.nav);   // hidden after the very last quiz
+  $('#results-next').hidden = isTestGame(state.nav) || !getNextExercise(state.nav);   // hidden after the very last quiz
+  $('#results-tryback').hidden = !state.testTry;   // a try-out from the test maker: "Back to my game" and a note that it was not saved
+  $('#results-trynote').hidden = !state.testTry;
+  refreshResultsAdd();   // Teacher mode: "+ Add to My playlist" for this game
   renderResultsTip();
 }
 
@@ -92,7 +95,7 @@ function renderResultsList() {
     if (rec.extensionUsed) {
       children.push(row(t('extraTime'), quiz.graded ? `${t('used')} (${fmt(rec.penalty)})` : t('used')));
     }
-    children.push(row(t('explanation'), englishText(q.explanation)));
+    if (q.explanation) children.push(row(t('explanation'), englishText(q.explanation)));   // none (a teacher's choice): no row
     return el('li', { class: `st-${rec.status}` }, children);
   });
   $('#results-list').replaceChildren(...(cards.length ? cards : [allCorrectCard()]));
@@ -124,8 +127,11 @@ function showResults() {
   recordPlay();
   renderResultsContent();
   showScreen('results');
+  achQuizFinished();   // Achievements (js/achievements.js): counts this quiz, shows what it earned
   const finalScore = clampScore(quiz.score);
   const minScore = state.nav.type === 'match' ? CONFIG.CONFETTI_MIN_MATCH_SCORE : CONFIG.CONFETTI_MIN_SCORE;
   if (quiz.graded && finalScore >= minScore) launchConfetti();
+  if (state.testTry) makerShowReady();   // a try-out: the test maker's ready pop-up opens over the results (js/test-maker.js)
+  afterListGame();   // a game from "My playlist": the list opens over the results (owner's mock-up 3)
 }
 

@@ -11,7 +11,7 @@ What to read for each kind of task: AGENTS.md, "What to read (and what not)".
    - Made without asking first: the small fixes of rule 17 (made and reported), and the memory notes and plan files that rule 19 lets you write.
 2. **Plain files, no build step.** The game is plain files in `game/`: `index.html`, `css/`, `js/`, `data/` and `audio/`.
    - No build step, no tools that must run before the game opens.
-   - No image files, and no audio files except the word recordings in `game/audio/` (owner): one .mp3 per tested word, named after the word, made once by the private audio tools (rule 14) and shipped with a `LICENSE` file. The game only plays them.
+   - No image files, and no audio files except the word recordings in `game/audio/` (owner): one .mp3 per tested word, named after the word, made once by the private audio tools (rule 14) and shipped with a `LICENSE` file. The game only plays them. One more file is allowed (owner, 2026-12-10): the achievement sound, copyright free, in its own folder game/sounds with a short licence note.
    - It must open by double-click from the folder, offline. The only external resource is the Inter font from Google Fonts.
    - File names are lowercase. Private material lives only in `.gitignore/`.
 3. **Placeholder content.** Any text the owner has not explicitly named stays lorem ipsum. The list of names fixed by the owner is in `docs/DESIGN_STATUS.md`.
@@ -139,6 +139,7 @@ What to read for each kind of task: AGENTS.md, "What to read (and what not)".
     - A memory note or a plan / audit file may be written without asking (update the existing file; do not create a new one each time). Rule files, `docs/QUESTION_METHOD.md` and game files only as rules 1 and 17 allow. A `CHANGELOG.md` entry only together with a commit (rule 7).
     - Then end the report with a 3-line status block: `Saved to disk:` (what was written and where), `Uncommitted / open:` (changed files not yet committed, unfinished or unverified items), `Next step:` (the one thing to do next).
     - **Memory hygiene:** overwrite the state note, never append. A dated or finished note is retired in the same flush (moved to `.gitignore/archive/memory_retired/`). `MEMORY.md` stays at or below ~30 lines and 4 KB (each line ≤ 150 chars).
+    - **Memory upkeep (trim as you go):** at each flush, shorten any note over about 3 KB (the state note too) and retire finished ones to `.gitignore/archive/memory_retired/` (never delete). Never drop an open item, a reminder, an owner preference or a decision that nothing else records. Report what was shortened or retired in one line.
 20. **No helper agents (owner).** Do not use or recommend helper agents or sub-sessions for reviews or searches; do the work in the main conversation and split a big task into steps. The one exception is the helper review of a theme: one helper agent, once per theme (`docs/ADDING_QUESTIONS.md`, step 3b and "Helper review").
 
 ## Appendix A: Enforced by script
@@ -169,6 +170,7 @@ Script: `.gitignore/tools/questions/theme_gate.py` (owner). Self-test: `question
 ## Appendix B: Reader-only checklist (what no script can check)
 The writer and the reviewer read, with a quote as evidence (rule 9); a script result is evidence, never approval.
 1. **One right answer:** every wrong option argued against, a quote each; `risk_table.py` points to where to look (`docs/QUESTION_METHOD.md` steps 3 and 6).
+   - **Again after every change (owner),** also a small fix: a new or moved option, bank word, Matching meaning or sentence. Put each wrong option into the finished sentence and write why it cannot be right. If you cannot, the change is not done. Show this list with the change. A script PASS says nothing about it.
 2. **Natural collocations and native-speaker English:** the answer sits in a natural pairing (*measure height*, not *a big height*); read the finished sentence aloud (step 6).
 3. **Word type and grammar at the level:** the word is used in the tested type; no grammar above the level (the scripts see only the listed patterns, checks 29 and 36 to 40).
 4. **Fresh contexts across modes:** the same target word in Multiple Choice and Fill gets different settings, actors and sentence frames (step 4); check 22 sees only identical sentences.

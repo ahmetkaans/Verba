@@ -4,7 +4,7 @@
    Needs: CONFIG, wordAudioButton, el, fmt, englishText, noteText, hashString, mulberry32, makeLorem, state, $, playSound, t, GLOSSARY,
           quizKey, getQuestions, prepareQuiz, correctAnswerText, showScreen, getQuestionSeconds, openModal,
           closeModal, startTimer, resumeTimer, pauseTimer, stopTimer, renderFillTap, RENDERERS, showResults, sinkWalker, saveQuizRun, newPlayId,
-          openGrammarPopup */
+          openGrammarPopup, isTestGame, openTestStart, makerAfterTry, focusAnswered, focusMissed */
 'use strict';
 /* =========================================================================
  * QUIZ FLOW
@@ -13,8 +13,10 @@ function startQuiz() {
   if (sinkWalker(startQuiz)) return; // Trick or Treat: a walker still on screen sinks into the ground first, then the quiz starts
   stopTimer();
   closeModal();
+  state.fromList = state.pendingList;   // a game started in the "My playlist" pop-up (js/games-list-popup.js); null for a Retry or a menu start
+  state.pendingList = null;
   const seed = Math.floor(Math.random() * 4294967296);   // a new random question order for every play (owner, 2026-11-12)
-  const questions = prepareQuiz(getQuestions(state.nav), quizKey(state.nav), seed);
+  const questions = prepareQuiz(isTestGame(state.nav) ? state.testNow.questions : getQuestions(state.nav), quizKey(state.nav), seed);
   state.quiz = {
     seed,
     playId: newPlayId(),                        // the game's identity: on its note, its quit row and its finished record (js/history.js)
@@ -37,13 +39,16 @@ function startQuiz() {
     recorded: false,                            // true once recordPlay() has saved this play in the history
     playAt: null,                               // the time of the play recordPlay() saved (the results screen shows a tip only for this play)
     ui: {},                                     // per-question renderer state
+    startedAt: null,                            // the time the first question began (Speed Reader, js/achievements-data.js)
+    lastSecond: false,                          // a right answer came with less than CONFIG.ACH_LAST_SECOND_MS left (Last Second)
+    achDone: false,                             // js/achievements.js has counted this quiz
   };
   showScreen('quiz');
   // The pop-up comes first (also on Retry): "Words in this game", or the grammar pop-up. The timer starts when it closes.
   $('#quiz-question').replaceChildren();
   $('#quiz-feedback').hidden = true;
   $('#quiz-next').hidden = true;
-  openWordPreview(() => { closeModal(); renderQuestion(); });
+  openWordPreview(() => { closeModal(); state.quiz.startedAt = Date.now(); renderQuestion(); });
 }
 
 // The words ONE question tests: [{ word, type }]. type = the word type the question names (q.targetType / pair.type; needed
@@ -112,6 +117,7 @@ function wordRow(word, senses, used, key) {
     ...ordered.map((s, i) => el('p', { class: 'word-sense' }, [
       el('span', { class: 'word-type', text: s.type }),
       ` ${s.meaning}${tested >= 0 && i === 0 ? ' *' : ''}`,   // a no-break space: the * never stands alone at the start of a line
+      ...(s.audio ? [wordAudioButton(word, s.audio)] : []),   // a meaning said another way has its own recording (owner, 2026-12-05)
     ])),
   ]);
 }
@@ -119,7 +125,11 @@ function wordRow(word, senses, used, key) {
 function openWordPreview(start) {
   // The arrow leaves before the quiz begins: same place as Quit, the Difficulty screen (nothing was answered yet).
   // The browser's Back button does the same.
-  const leave = () => { closeModal(); state.quiz = null; showScreen('difficulty'); };
+  const leave = () => { closeModal(); state.quiz = null; showScreen(isTestGame(state.nav) ? 'level' : 'difficulty'); if (state.testTry) makerAfterTry(); };
+  if (isTestGame(state.nav)) {   // a teacher-made test: its own start pop-up (js/test-play.js)
+    openTestStart(start, leave);
+    return;
+  }
   if (state.nav.category === 'grammar') {   // grammar topics have no word list
     openGrammarPopup(start, leave);
     return;
@@ -181,6 +191,7 @@ function submitAnswer(outcome, userAnswer, points, note = null) {
   const quiz = state.quiz;
   if (!quiz || quiz.answered) return;
   quiz.answered = true;
+  if (outcome === 'correct' && quiz.timer.remainingMs > 0 && quiz.timer.remainingMs < CONFIG.ACH_LAST_SECOND_MS) quiz.lastSecond = true;   // Last Second (achievements)
   stopTimer();
 
   const q = currentQuestion();
@@ -192,6 +203,7 @@ function submitAnswer(outcome, userAnswer, points, note = null) {
     rec.points = points;
     quiz.score += rec.points;
   }
+  focusAnswered(q, outcome, quiz.ui);   // Words to Focus (js/focus-words.js)
   updateScoreDisplay();
   playSound({ correct: 'correct', partial: 'partial', incorrect: 'wrong' }[outcome]);
 
@@ -213,7 +225,7 @@ function submitAnswer(outcome, userAnswer, points, note = null) {
     if (!(note && note.key === 'alsoCorrect')) lines.push(labelled('answer', correctAnswerText(q)));
   } else {
     lines.push(labelled('correctAnswer', correctAnswerText(q)));
-    lines.push(labelled('explanation', q.explanation));
+    if (q.explanation) lines.push(labelled('explanation', q.explanation));   // a teacher-made question may have none: then no line
   }
   if (quiz.graded) lines.push(el('p', { class: 'points', text: `${t('points')}: ${points > 0 ? '+' : ''}${fmt(points)}` }));
   fb.replaceChildren(...lines);
@@ -239,6 +251,7 @@ function skipQuestion() {
   const quiz = state.quiz;
   quiz.answered = true;
   currentRecord().status = 'skipped';
+  focusMissed(currentQuestion(), 'skipped');   // Words to Focus (js/focus-words.js)
   goNext();
 }
 
@@ -251,7 +264,7 @@ function requestQuit() {
     body: t('quitBody'),
     buttons: [
       { label: t('cancel'), primary: true, onClick: () => { closeModal(); if (wasRunning) resumeTimer(); } },
-      { label: t('quit'), onClick: () => { closeModal(); stopTimer(); state.quiz = null; showScreen('difficulty'); } },
+      { label: t('quit'), onClick: () => { closeModal(); stopTimer(); state.quiz = null; showScreen(isTestGame(state.nav) ? 'level' : 'difficulty'); if (state.testTry) makerAfterTry(); } },
     ],
     // The browser's Back button does the same as Cancel (the timer goes on)
     onDismiss: () => { closeModal(); if (wasRunning) resumeTimer(); },

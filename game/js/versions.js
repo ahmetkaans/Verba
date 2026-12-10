@@ -11,6 +11,54 @@
  * ========================================================================= */
 const VERSIONS = [
   {
+    id: 'v1.2',
+    date: '2026-12-10',
+    tagline: { en: 'Make your own playlist', tr: 'Kendi alıştırma listeni yap' },
+    features: {
+      en: [
+        'Build your own playlist: add games, put them in order and play them one after another.',
+        'Teachers can share a list with a six-digit code. Students type the code and play the games the teacher chose.',
+        'In your History, switch between all your plays and the ones from your teacher.',
+        'Matching is easier: tap either side first.',
+        'A new home screen: the title and the Word list, Dictionary and My playlist buttons sit together at the top.',
+        'New level buttons that glow in the colour of each level.',
+      ],
+      tr: [
+        'Kendi alıştırma listeni oluştur: alıştırma ekle, sırala ve birbiri ardına oyna.',
+        'Öğretmenler listeyi altı haneli bir kodla paylaşabilir. Öğrenciler kodu yazıp öğretmenin seçtiği alıştırmaları oynar.',
+        'Geçmişinde tüm oyunların ile öğretmeninden gelenler arasında geçiş yap.',
+        'Eşleştirme daha kolay: istediğin taraftan başlayıp dokunabilirsin.',
+        'Yeni ana ekran: başlık ile Kelime Listesi, Sözlük ve Alıştırma listem düğmeleri üstte bir arada.',
+        'Her seviyenin renginde parlayan yeni seviye düğmeleri.',
+      ],
+    },
+  },
+  {
+    id: 'v1.1',
+    date: '2026-11-30',
+    tagline: { en: 'A2 is here', tr: 'A2 geldi' },
+    features: {
+      en: [
+        'A2 Vocabulary is ready: learn words in 15 new themes, like Food and Cooking or Health and Body.',
+        'Press the pronunciation button to hear how the A2 words sound.',
+        'Try the new Dictionary: start typing a word to see its meanings and level, and hear it.',
+        'Many questions, explanations and word meanings are now clearer and more natural.',
+        'In Hard and Very Hard Matching, many clues are new and make you think about the meaning.',
+        'On phones, the blank now stays above the keyboard.',
+        'In a conversation, each speaker now has a separate line.',
+      ],
+      tr: [
+        'A2 Kelime Bilgisi hazır: 15 yeni temayla kelime öğren. Örneğin Food and Cooking ya da Health and Body.',
+        'Telaffuz düğmesine basıp A2 kelimelerinin nasıl okunduğunu dinle.',
+        'Yeni sözlük özelliğini dene: bir kelime yazmaya başla, anlamlarını ve seviyesini gör, nasıl okunduğunu dinle.',
+        'Birçok soru, açıklama ve kelime anlamı artık daha açık ve doğal.',
+        'Zor ve Çok Zor eşleştirmede birçok ipucu yenilendi ve artık anlamı düşünmeni istiyor.',
+        'Telefonda boşluk artık klavyenin üstünde kalıyor.',
+        'Konuşmalarda her konuşmacının sözü artık ayrı bir satırda.',
+      ],
+    },
+  },
+  {
     id: 'v1.0',
     date: '2026-11-24',
     tagline: { en: 'The first version of Verba', tr: 'Verba\'nın ilk sürümü' },

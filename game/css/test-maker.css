@@ -1,0 +1,37 @@
+  /* Test maker (js/test-maker.js; owner's working mock-up, 2026-12-10): the pop-ups a teacher fills in to make her own game */
+  .maker-pop .mk-lead { margin: 6px 0 0; font-size: 0.95rem; line-height: 1.45; }
+  .mk-label { display: block; margin: 14px 0 4px; font-size: 0.82rem; font-weight: 600; }
+  .mk-label small { font-weight: 400; color: var(--muted); }
+  .mk-label.is-right { color: var(--ok); }
+  .mk-field { display: block; width: 100%; box-sizing: border-box; min-height: 46px; padding: 10px 12px; font: inherit; font-size: 1rem; color: var(--fg); background: var(--ctrl-fill); border: 1.5px solid var(--ctrl-line); border-radius: var(--radius-sm); }
+  textarea.mk-field { min-height: 76px; resize: vertical; }
+  .mk-field::placeholder { color: var(--muted); }
+  .mk-field.is-right { border-color: var(--ok); }
+  .mk-field.is-bad { border-color: var(--bad); }
+  .mk-field:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 2px; }
+  .mk-hint { margin: 6px 0 0; font-size: 0.8rem; line-height: 1.4; color: var(--muted); }
+  .mk-hint.is-bad { color: var(--bad); }
+  .mk-hint b { color: var(--fg); font-weight: 600; }
+  .mk-chips, .mk-seg { display: grid; gap: 8px; }
+  .mk-chips { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .mk-seg { grid-template-columns: 1fr 1fr; }
+  .mk-chip, .mk-seg button, .mk-big button, .mk-round { min-height: 46px; font: inherit; font-weight: 600; color: var(--fg); background: var(--ctrl-fill); border: 1.5px solid var(--ctrl-line); cursor: pointer; }
+  .mk-chip, .mk-seg button { border-radius: 23px; }
+  .mk-chip[aria-pressed="true"] { border-color: var(--c); background: var(--c); color: #fff; }
+  .mk-seg button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+  .mk-big { display: grid; gap: 8px; margin-top: 12px; }
+  .mk-big button { padding: 16px 14px; text-align: left; border-radius: var(--radius-sm); font-size: 1rem; }
+  .mk-inline { display: flex; align-items: center; gap: 8px; }
+  .mk-seconds { width: 96px; flex: none; text-align: center; font-weight: 600; }
+  .mk-round { width: 46px; flex: none; border-radius: 23px; font-size: 1.3rem; padding: 0; }
+  .mk-count { min-width: 44px; text-align: center; font-size: 1.4rem; font-weight: 600; }
+  .mk-progress { margin: 8px 0 0; color: var(--muted); font-size: 0.85rem; }
+  .mk-bar { height: 4px; margin: 8px 0 2px; border-radius: 2px; background: var(--border); overflow: hidden; }
+  .mk-bar i { display: block; height: 100%; background: var(--accent); }
+  .mk-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .mk-link { display: inline-block; margin: 8px 0 0; padding: 6px 0; min-height: 36px; border: 0; background: none; box-shadow: none; color: var(--accent); font: inherit; font-size: 0.88rem; font-weight: 600; text-decoration: underline; cursor: pointer; }
+  .mk-sum { margin: 12px 0 0; padding: 12px 14px; border: 1.5px solid var(--ctrl-line); border-radius: var(--radius-sm); background: var(--ctrl-fill); color: var(--fg); }
+  .mk-sum b { display: block; font-size: 1.05rem; }
+  .mk-sum small { display: block; margin-top: 3px; color: var(--muted); font-size: 0.84rem; line-height: 1.4; }
+  .mk-tag { color: var(--accent); font-weight: 600; }
+  .test-start-note { margin: 12px 0 0; color: var(--muted); font-size: 0.8rem; line-height: 1.4; }   /* the line of a try-out (js/test-play.js) */

@@ -75,6 +75,8 @@ Sections that left this page keep their headings. A pointer or code comment that
 - The game works on **phones and computers**.
 - Works **offline**, too: without internet, the game uses your device's own font instead of Inter.
 - Your settings (language, theme, sound, the same-duration switch, SmartBoard mode and Trick or Treat) are remembered in that browser. Open them with the **gear button** in the top corner.
+- The **Dictionary** button looks up any word of the game while you type: its types, meanings, levels and sound.
+- **My playlist** (the third button in the top bar): put games on a list with the round "+" on a difficulty card, play them in order, and see ticks for the finished ones. The list is saved in that browser. In **Student** mode a second tab, **Teacher's games**, opens a six-digit code (or a link ending in `#482913`) from a teacher; **Teacher** mode shows "Create code" to share a list. Codes need the share service (`CONFIG.GAMES_SERVICE_URL`); without it the game says it cannot reach the service.
 
 **Play online:** https://ahmetkaans.github.io/Verba/ (nothing to download).
 
@@ -108,15 +110,23 @@ All tunable numbers are in the `CONFIG` object in `js/config.js`:
 | `CONFETTI_MIN_MATCH_SCORE` | 75 | Matching: confetti when final score ≥ this |
 | `CONFETTI_COUNT` / `CONFETTI_MS` | 90 / 2800 | confetti pieces and duration |
 | `AUDIO_FOLDER` / `AUDIO_EXTENSION` | `audio/` / `.mp3` | the folder of the word recordings (relative to `index.html`, or a full web address) and their file ending. The only place that knows the folder; file names come from `wordAudioFile()` (`docs/GAME_LANGUAGE_AND_LOOK.md` "Word audio") |
-| `LOCKED_LEVELS` | `['A2', 'B1', 'B2', 'C1']` | the levels that ask for the developer password (level buttons, Word list level tabs, "Next exercise" into them); empty the list to open them all (`docs/DECISIONS.md`, "Locked levels") |
-| `LOCKED_PARTS` | `[{ level: 'A1', category: 'grammar' }]` | single parts of an open level that ask for the same password (the category button, "Next exercise" into it; owner); empty the list to open them |
+| `LOCKED_LEVELS` | `['B1', 'B2', 'C1']` | the levels that ask for the developer password (level buttons, Word list level tabs, "Next exercise" into them); empty the list to open them all (`docs/DECISIONS.md`, "Locked levels") |
+| `LOCKED_PARTS` | `[{ level: 'A1', category: 'grammar' }, { level: 'A2', category: 'grammar' }]` | single parts of an open level that ask for the same password (the category button, "Next exercise" into it; owner); empty the list to open them |
 | `DEV_PASSWORD_HASH` | a short scrambled text | the developer password, scrambled by `devHash()` in `js/dev-lock.js`; the password is written nowhere in the game or the docs. To change it: run `devHash('new password')` in the browser's console and paste the result here. A curtain, not security |
-| `WELCOME_FINISHED_LEVELS` | `['A1']` | the welcome pop-up's last page: these level codes are shown solid, the others pale; change it together with the text `welcomeNoteFinished` when another level is finished |
+| `DICTIONARY_PAGE_SIZE` | 40 | Dictionary: results shown at first, and added by each press of "More" |
+| `DICTIONARY_CLOSE_MS` | 280 | how long the Dictionary's close animation runs before the panel is hidden (matches the CSS, 0.28 s) |
+| `TEST_LIMITS` | see `js/config.js` | the limits of a teacher-made test: 3 to 20 questions, name 40 characters, question 300, explanation 200, option 60, 3 or 4 options, 4 pairs, 5 to 300 seconds, 20 000 characters in all |
+| `GAMES_LIST_MAX` | 20 | the most games in My playlist or in the teacher's list (the share service allows the same) |
+| `GAMES_LIST_CATEGORY_CODES` | `v`, `g` | the letter of each category in a game key such as `A2.v3.mc.2`; never change a letter once codes exist |
+| `GAMES_SERVICE_URL` / `GAMES_SERVICE_TIMEOUT_MS` | the owner's Google Apps Script address / 10000 | the address of the share service (Google Sheet + Apps Script, code in the private `.gitignore/drafts/sheet_service/`; empty means codes answer "no service") and how long to wait for it |
+| `WELCOME_FINISHED_LEVELS` | `['A1', 'A2']` | the welcome pop-up's last page: these level codes are shown solid, the others pale; change it together with the text `welcomeNoteFinished` when another level is finished |
 | `HALLOWEEN_WALKER_DELAY_SECONDS` | 3 | Trick or Treat: the walker starts this long after the page opens (or after the Settings page is left, when the switch was turned on there) |
 | `HALLOWEEN_WALKER_STOP_SECONDS` | 2.5 | it stops this long to look back |
 | `HALLOWEEN_WALKER_SPEED` | 28 | walking speed in px per second, the same on every screen width (about 22 s for a pass on a 340 px phone, about 55 s on a 1280 px screen) |
 | `HALLOWEEN_WALKER_TUGS_BEFORE_STOP` / `_TUGS_AFTER_STOP` | [2.5, 5.8] / [3.5, 8] | seconds (from the start / from walking on again) when it tugs the rope hard |
 | `HALLOWEEN_WALKER_SINK_SECONDS` | 2.2 | sinking into the ground when a quiz starts (the quiz waits this long) |
+| `FOCUS_MAX` | 200 | Words to Focus: the most words kept; the oldest go first |
+| `ACH_*` | see `js/config.js` | Achievements: pop-up, sound, two limits |
 | `HISTORY_MAX` | 500 | finished plays kept in the history; when it is full the oldest are dropped first |
 | `HISTORY_PAGE_SIZE` | 10 | History screen: rows shown at first, and added by each press of "More" |
 | `OVERALL_MIN_PLAYS` | 3 | overall result: with fewer plays than this in the shown view there is **no comment** under the number, and the line "Play a few more quizzes for a fairer picture." shows (one or two plays can't say whether to try harder quizzes; owner) |
@@ -147,6 +157,9 @@ All tunable numbers are in the `CONFIG` object in `js/config.js`:
 ## Testing
 
 AGENTS.md rule 6 lists what to check before handing over. The notes below are practical help.
+
+### Teacher lists, offline
+The share service is not needed to try the lists: run `py -I .gitignore/tools/share_fake_service.py 8787` and set `CONFIG.GAMES_SERVICE_URL` to `http://localhost:8787/` while testing (put it back before a commit). `py -I .gitignore/tools/test_share_service.py` tests the service; `.gitignore/tools/test_game_lists.html` is a browser test page for the list code and is opened by hand.
 
 ### Saved settings need a real web address
 A preview of the file (a `data:` address, or a file shown as a snapshot) blocks `localStorage`, so language, theme, sound, same-duration and SmartBoard mode cannot be tested there.

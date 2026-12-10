@@ -6,14 +6,15 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    /* --modal-kb, --modal-top: the part a phone keyboard covers (fitModalToKeyboard) */
+    padding: calc(16px + var(--modal-top, 0px)) 16px calc(16px + var(--modal-kb, 0px));
     background: var(--overlay);
     animation: fade 0.2s ease-out;
   }
   .modal {
     width: 100%;
     max-width: 440px;
-    max-height: 90vh;
+    max-height: min(90vh, 100%);
     overflow: auto;
     padding: 24px;
     background: var(--surface);
@@ -258,6 +259,7 @@
   .modal .welcome-note p { margin: 0; }
   .welcome-note-icon { flex: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--accent); background: color-mix(in srgb, var(--fg) 7%, var(--surface)); }
   .welcome-note-icon svg { width: 19px; height: 19px; }
+  .mode-card .welcome-note p { font-size: 0.92rem; }   /* welcome page 6: the card under the Student / Teacher switch */
   .welcome-levels { display: flex; gap: 6px; margin: 10px 0 0 48px; }
   /* The buttons: a round Back arrow and a wide Next / "Let's go" */
   .actions.welcome-actions { flex-wrap: nowrap; gap: 12px; margin-top: 14px; }
@@ -402,3 +404,9 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
+  /* The two-language note shown before the welcome pop-up when a game list link came with the first visit (js/welcome.js, openWelcomeNotice) */
+  .welcome-notice p { margin: 0; font-size: 1rem; line-height: 1.5; }
+  .welcome-notice p + p { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--muted); }
+  /* The start pop-up of a teacher-made test (js/test-play.js, openTestStart) */
+  .test-start-tag { margin: 0 0 10px; color: var(--accent); font-size: 0.85rem; font-weight: 600; }
+  .test-start-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }

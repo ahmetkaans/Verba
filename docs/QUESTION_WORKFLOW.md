@@ -201,7 +201,7 @@ It also covers the mistakes language models typically make (section 10).
   - The meanings say how the word relates to *you* or to a named person ("the woman who has you as her child", "the man that Anna is married to"), so that no meaning can fit two words.
   - When two words must share a question (*title* and *phrase*), make the meanings as exclusive as possible and tell the owner (owner).
 - [ ] The meaning never contains any of the question's 4 words (or an obvious form of them), except on purpose at Very Hard (*boring ↔ "it makes people feel bored"*).
-- [ ] **At Hard and Very Hard, the Matching meaning is not the same as the pop-up meaning** (also not nearly the same). Otherwise Matching only tests memory of the pop-up. Use a situation, an example or a related word (*hi ↔ a short, friendly "hello"*).
+- [ ] **At Hard and Very Hard, the Matching meaning is not the same as the pop-up meaning** (also not nearly the same, and not a piece cut from it; check 44 warns). Otherwise Matching only tests memory of the pop-up. Use a situation, an example or a related word (*hi ↔ a short, friendly "hello"*).
   - At Easy and Medium the same wording as the pop-up is fine, because seeing it again helps students remember (owner, 2026-11-29).
 
 ### 6. Difficulty
@@ -259,6 +259,8 @@ It also covers the mistakes language models typically make (section 10).
 - Report: the changes (problem → new version, and why), anything kept on purpose and why, and anything you are unsure about (ask the owner instead of guessing).
 - A review report lists, for each hard item, the checklist section, the **quoted** sentence or option, and what you found (fine, changed, or asked the owner).
 - Then wait for the owner's go-ahead (see "Workflow" above).
+- **After any later change to options, bank words, Matching meanings or sentences** (owner): argue every wrong option again, one by one, and show the reasons (AGENTS.md, "Reader-only checklist", item 1).
+  `review_tool.py try` lists the finished sentences to argue.
 - After writing: run the check script (no options), read **every warning** as a teacher, and play the quizzes in the browser.
 
 ## Open questions (ask the owner; do not decide)

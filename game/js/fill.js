@@ -1,6 +1,6 @@
 /* js/fill.js - the question screens, part 2: Fill in the Blanks, typed and tapped (SmartBoard)
    Provides: fillBefore, fillAfter, renderFill, keepBlankAboveKeyboard, renderFillTap
-   Needs: CONFIG, el, questionNodes, state, t, normalizeAnswer, alsoCorrectForms, judgeFill, submitAnswer */
+   Needs: CONFIG, el, questionNodes, state, t, normalizeAnswer, alsoCorrectForms, judgeFill, submitAnswer, pointsRight, pointsWrong */
 'use strict';
 // Typed fill: the word bank is shown above the sentence; the student types one word into the blank.
 // Spaces around the blank like normal print: none after an opening quote ("___) and none before
@@ -29,14 +29,14 @@ function renderFill(q, area) {
       input.classList.add('is-correct');
       // Typed an accepted form (not the main answer): full points, plus the note "Also correct: ..." with the other form(s).
       const others = alsoCorrectForms(typed, q);
-      submitAnswer('correct', typed, CONFIG.POINTS_CORRECT, others.length ? { key: 'alsoCorrect', params: { answer: others.join(', ') } } : null);
+      submitAnswer('correct', typed, pointsRight(), others.length ? { key: 'alsoCorrect', params: { answer: others.join(', ') } } : null);
     } else if (result === 'misspelled') {
       input.classList.add('is-partial');
-      submitAnswer('partial', typed, CONFIG.POINTS_CORRECT * CONFIG.FILL_MISSPELLED_SHARE,
+      submitAnswer('partial', typed, pointsRight() * CONFIG.FILL_MISSPELLED_SHARE,
         { key: 'spellingWarning', params: { answer: q.answer, typed } });
     } else {
       input.classList.add('is-wrong');
-      submitAnswer('incorrect', typed, -CONFIG.POINTS_INCORRECT);
+      submitAnswer('incorrect', typed, -pointsWrong());
     }
   };
   input.addEventListener('input', () => { check.disabled = !input.value.trim(); });
@@ -112,10 +112,10 @@ function renderFillTap(q, area) {
     const word = q.bank[ui.placed];
     if (normalizeAnswer(word) === normalizeAnswer(q.answer)) {
       slot.classList.add('is-correct');
-      submitAnswer('correct', word, CONFIG.POINTS_CORRECT);
+      submitAnswer('correct', word, pointsRight());
     } else {
       slot.classList.add('is-wrong');
-      submitAnswer('incorrect', word, -CONFIG.POINTS_INCORRECT);
+      submitAnswer('incorrect', word, -pointsWrong());
     }
   });
   area.append(

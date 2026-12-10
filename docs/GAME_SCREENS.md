@@ -18,6 +18,7 @@ Level (A1 A2 B1 B2 C1)
 - Back buttons use `data-back="NAME"`: a fixed parent screen, not a history stack. The level screen is the root and has no Back button.
 - **Screens with their own Back handlers:**
   - History (`#history-back`, `#history-detail-back`): Back goes to the screen History was opened from, or to the list. See `docs/GAME_RESULTS.md`, "History".
+  - Achievements (`#screen-achievements`, `#ach-back`): opened by the first row of the History screen; Back returns to History. A History screen for the top bar and the menu tree.
   - The Word list (`#vocab-back`): see "Vocabulary screen".
   - The Settings page (`#settings-back`): see "Top bar".
 - The quiz screen's Back button opens a "Quit quiz?" confirm, with the timer paused. Quit goes to the Difficulty screen and the progress is lost. Cancel resumes the timer.
@@ -58,6 +59,7 @@ Level (A1 A2 B1 B2 C1)
 - See `docs/GAME_LANGUAGE_AND_LOOK.md`, "Theme, sound and confetti".
 
 ### Level screen
+- **The title (owner's design F, 2026-12-10):** "Verba" with its dot is `.topbar-brand` in the top bar, right of the Main menu button (shown while `#topbar` has `.is-home`, set by `showScreen()`). The old big title and "Choose your level." line stay in the page for screen readers only. Word list, Dictionary and My playlist are one rounded bar of three cells (`#topbar-tools`): one row on computers, a second row on phones.
 - `#level-buttons` is built by `renderMenus()`, which `initMenus()` calls and which runs again when the language changes.
 - The five levels are shown in three headed groups from `CONFIG.LEVEL_GROUPS` (A: A1, A2; B: B1, B2; C: C1).
 - The group headings (`levelGroup.A` …: A - Basic user, B - Independent user, C - Proficient user) and the level names under the codes (`levelName.A1` …: Beginner, Elementary, Intermediate, Upper Intermediate, Advanced) are `I18N` texts, in both languages.
@@ -68,9 +70,9 @@ Level (A1 A2 B1 B2 C1)
 The **Word list** (owner; `docs/ROADMAP.md` item 17; `js/vocab-list.js`, `#screen-vocab`). It shows the words that the game tests, without starting a quiz.
 
 **The button:**
-- `#vocab-btn` is in the top bar: a long pill with a book icon, first of the right-hand buttons (left of History) on computers, alone on a second row under them on phones.
+- `#vocab-btn` is in the top bar: a long pill with a book icon, the first cell of the tools bar `#topbar-tools` (with Dictionary and My playlist), left of History on computers, alone on a second row on phones.
 - It is shown on every screen with the top bar. On the Word list itself it looks pressed and does nothing.
-- Its text is **"Word list" / "Kelime Listesi"** (owner). "Vocabulary" is already the category name, and "Glossary / Sözlük" would be a hard word for beginners and sounds like a dictionary.
+- Its text is **"Word list" / "Kelime Listesi"** (owner). "Vocabulary" is already the category name, and "Glossary / Sözlük" would be a hard word for beginners and sounds like a dictionary. "Dictionary" is now a feature of its own (see "Dictionary").
 
 **One screen, two steps** (the topics, then the list):
 - Its own state, `state.vocab = { step, level, theme, tab }`. It never touches `state.nav`, so the quiz path, the menu tree, Next exercise and History are not disturbed.
@@ -115,6 +117,32 @@ The **Word list** (owner; `docs/ROADMAP.md` item 17; `js/vocab-list.js`, `#scree
 - The meanings stay in English, like the questions. The screen's own texts (`vocabButton`, `vocabWords`, `vocabWordsOne`, `vocabEmpty`) are in both languages.
 - A reload returns to the main menu, as everywhere.
 
+### Dictionary
+Owner; `js/dictionary.js`, `css/dictionary.css`, `#dict-btn`, `#dict-overlay`. Chosen from mock-ups: the style "tap to open".
+
+**The button:** a pill with a magnifier, "Dictionary" / "Sözlük", right after Word list on computers and under it on phones. It is on every screen with the top bar, so not during a quiz.
+
+**The panel** slides down from the top over the page (86% of the screen height): the title, Close, the search box with a clear button, a round search button, then the results.
+- It opens empty, with "Start typing to search {n} words.", and the cursor in the box.
+- Close, Escape, a click on the dim page and the browser's Back button close it. The page behind is `inert` and the focus returns to the Dictionary button.
+- It does not change the screen, and nothing is saved.
+- On a phone it is only as tall as the part the keyboard leaves free (`fitDictionary()`).
+
+**Search** (`dictionaryFind()`): the results change with every letter.
+- First the words that **start with** the letters, then the words that have them **inside**; each group with its count, in alphabetical order. A word typed completely is first.
+- Capital letters don't matter, and a Turkish İ or ı counts as i (`dictionaryKey()`).
+- A word typed completely, or the only result, **opens by itself**. A tap opens or closes a row; one row is open at a time.
+- `CONFIG.DICTIONARY_PAGE_SIZE` words are shown, then "More".
+- The search button and Enter only close the phone keyboard.
+
+**A word** (owner):
+- Its row: the word (typed letters marked), its word types, its level tags and the pronunciation button.
+- Open: **all its meanings of every level**, one line each (type, meaning).
+- A meaning may have an **example sentence** (owner, 2026-12-05; optional field `example` of a glossary sense; not in the Word list or the quiz pop-up): a line under the meaning, a small label in the level color (`dictExample`: "e.g." / "örn.", follows the language setting) and the sentence in muted text. The sentence stays English. Style B of the owner's mock-up.
+- Meanings from **different levels**: one tag for each level beside its meanings (the row's tags hide). **One level:** one tag next to the word, none beside the lines.
+
+**What is in it:** every word of the loaded glossaries (`dictionaryWords()`), built when first opened; a new level or meaning shows up by itself. Only meanings written in the glossaries, which are those of tested words. Capital letters (April, TV) come from how the questions write the word.
+
 ### Unfinished parts
 Owner; `hasRealQuizzes()` and `isInUnfinished()` in `questions.js`, the `unfinished` flag of `renderButtons()` in `navigation.js`, `openUnfinishedConfirm()` in `dialogs.js`.
 - A menu button whose part has no real questions yet is **grayed** (`.is-unfinished`: softer colors, no shadow, a small tag "Not finished" / "Henüz bitmedi"). A level button keeps its own level color, only paler. It stays a normal, clickable button.
@@ -150,6 +178,33 @@ Owner; `wasReloaded()` and `openReloadNotice()` in `dialogs.js`, called from `in
 - The result cards show only the questions that were not fully correct, until the student switches the view pill (`docs/GAME_RESULTS.md`, "History").
 - Buttons: Back (to the Difficulty screen), **Next exercise** (primary), Retry (same settings), Main menu (to the level screen).
 
+**The "My playlist" button and pop-up** (teacher mode, step 4; `js/games-list-popup.js`):
+- `#games-btn` is a third pill in the top bar (after Dictionary; under it on phones). Both modes use the same button and title, "My playlist" / "Alıştırma listem". It opens a pop-up (`openModal`, kind `playlist`, dismissible: the browser's Back button closes it) with a count line ("4 of 20 games") and the list in `state.lists.mine`. Only the X closes it.
+- One row per game: bold topic title; under it "level · question type · difficulty" (level in its color); a round "-" (takes it off, then the notification bar offers **Undo**, which puts the row back in its place); a six-dot handle (drag with a finger or the mouse; the other rows slide, no slide with "reduce motion"; Arrow up/down on the handle moves it one place). Every change is saved at once.
+- Teacher mode only: **Create code** above the rows (`createCode`, `docs/ROADMAP_TEACHER_MODE.md`, mock-up 9). The box shows the six digits, "Create a new code", "Copy the link" (not on a folder copy) and "Copy the code". A list changed after that turns the code gray with a note; putting the list back makes it fresh again. Errors: no internet / no service address, or busy.
+- **Playing from the list** (step 5): each row has a play button (none on a game that cannot be played yet). It closes the pop-up and opens "Words in this game", then the quiz (`startFromList()`, which sets `state.pendingList`; `startQuiz()` moves it to `state.fromList`, so a Retry or a menu start is never "from the list").
+- The top button: "Play all in order" (starts the first game not finished), after a game "Start next game", when every game is finished "Play all again" (starts from the top and changes no ticks; then "Start next game" goes on with the row after the game just played).
+- When a game from the list finishes, the pop-up opens over the results screen (`afterListGame()` in `showResults()`).
+- **Student mode only:** half a second later the play button and handle fade and a green tick takes the play button's place; then the row glides to the end of the list (0.65 s), dimmed. The count reads "3 of 20 games · 1 finished".
+- The next row has an "Up next" tag and a soft tint whenever the list has a tick (owner, 2026-12-09: also after the browser was closed, so a returning student sees where they stopped), and right after a played game. When a move changes which row is next, the new row glows in and the old one fades. With "reduce motion" the row only jumps. Leaving early (Quit, the arrow) ticks nothing.
+- Ticks are saved with the student's own list (`lg-games`, `mine.finished`). In Teacher mode the own list never gets ticks (a teacher only tries a game); a removed-and-added game is a new entry without a tick.
+- **Student mode** adds two tabs at the top, "My games | Teacher's games" (`listSource()` says which list shows). The teacher tab has the same rows (read-only: play and ticks, no "-" or handle), "Play all in order", a code field with "Open", and "Clear the teacher's list" (gone at once, Undo in the note bar).
+- A typed code is looked up first and shown on "Open this list?" (games found, how many cannot be played yet).
+- With an old teacher list the screen is "Open the new list?": it says the old list and its ticks are replaced, the own list stays, buttons "Replace it" / "Keep the old one". The same code again changes nothing; a failed lookup shows its reason under the field.
+- While a code is looked up (typed or from a link) the pop-up shows a spinner and "Looking for the list…"; a link opens the pop-up at once. With "reduce motion" the ring does not turn.
+- **A link** (page address + `#482913`, `js/games-teacher.js`) is read once at start-up, the address is cleaned, and the pop-up opens on the Teacher's games tab at "Open this list?".
+  - On a first visit the link waits for the welcome pop-up, and a two-language note comes first (`openWelcomeNotice()`, owner's request 2026-12-10): "You opened a game list link. Please see the welcome page first. The list will open right after it." with the Turkish line under it and one "OK · Tamam" button, because the language is not chosen yet.
+  - In Teacher mode (owner's request, 2026-12-10) the link opens a read-only **check view** instead (`gamesCheckView()`): the title "Check this list", the sentence "You are in Teacher mode and you opened a game list link. Here are the games in this list, so you can check them.", the code, the games as rows without play buttons or ticks, and Close.
+  - Nothing is opened, saved or replaced. A wrong code shows the error and Close.
+
+**The "+" on a Difficulty card** (teacher mode, step 3):
+- Every card that can be played has a round "+" in its top right. It puts exactly that game on **My playlist** (at most `CONFIG.GAMES_LIST_MAX`, 20) and then shows "-" to take it off. The card itself still starts the quiz.
+- Each change is saved (`lg-games`) and shown in the notification bar ("Added to your list", "Removed from your list", "Your list is full (20 games)"). The list pop-up and the menu button follow in step 4.
+
+**The add line on the results screen** (teacher mode, step 6; `refreshResultsAdd()` in `js/games-list-ui.js`):
+- **Teacher mode only** (a student never sees it): a plain link-style line `#results-add` under the buttons, above "See your history": "+ Add to My playlist", which becomes "− Remove from My playlist" once the game is on the list.
+- It adds or removes the game just played, with the same notification as the "+" on the cards ("Your list is full (20 games)" at 20). A game that cannot be played has no line.
+
 **Next exercise** (`getNextExercise()`, `openNextExercise()`, `goToNextExercise()`; button `#results-next`, on every results page, hidden after the very last quiz):
 - It opens the **Difficulty screen of the next quiz, with that quiz marked "Next"** (accent outline and a small tag; `state.nextHint`). The student presses it to start.
 - Order: the next difficulty (Easy → Very Hard). After Very Hard, the next question type (Multiple Choice, Fill in the Blanks, True or False, Matching) at Easy. After the last type, the next topic (Multiple Choice, Easy).
@@ -176,12 +231,13 @@ Owner; `wasReloaded()` and `openReloadNotice()` in `dialogs.js`, called from `in
 - See "Word audio" in `docs/GAME_LANGUAGE_AND_LOOK.md`, "Theme, sound and confetti".
 
 ### Top bar
-`#topbar`. Five buttons, hidden on the quiz screen:
+`#topbar`. Six buttons, hidden on the quiz screen:
 
 | Button | Where, and what it looks like |
 |---|---|
 | **Main menu** (house) | first, alone at the left (see "Main menu button") |
 | **Word list** (pill) | first of the buttons on the right (see "Vocabulary screen") |
+| **Dictionary** (pill) | right after Word list; on phones under it (see "Dictionary") |
 | **History** | |
 | **Menu tree** (pine-tree icon) | see "Menu tree" |
 | **Settings** (gear) | |
@@ -212,6 +268,7 @@ Owner; `wasReloaded()` and `openReloadNotice()` in `dialogs.js`, called from `in
 `openModal()`, `closeModal()`, `updateInert()`.
 - While a pop-up or the menu tree is open, `#topbar`, `#app` and `#credits-footer` are `inert`, so Tab, Shift+Tab and screen readers cannot reach the page behind it. Otherwise a keyboard user could answer a question behind the "Time out" pop-up and then pay for extra time on an answered question.
 - `closeModal()` returns focus to the control that opened the pop-up (`modalState.opener`). `closeTree()` returns it to the tree button.
+- **Phone keyboard** (owner): a pop-up with a text field (the locked-level password) moves into the part of the screen the keyboard leaves free (`fitModalToKeyboard()`).
 - **Rule (owner): every pop-up, now and in the future, must behave like this.** Build new pop-ups with `openModal()`, which does all of the above by itself. An overlay that cannot use it must call `updateInert()` when it opens and closes, and return focus to its opener.
 
 ### Menu tree
@@ -234,7 +291,7 @@ Owner; `wasReloaded()` and `openReloadNotice()` in `dialogs.js`, called from `in
 ### Welcome pop-up on the first visit
 `js/welcome.js`; CSS in `css/dialogs.css`, "Welcome pop-up". `init.js` opens it before the reload notice.
 
-Five pages in one pop-up:
+Six pages in one pop-up:
 
 | Page | Content |
 |---|---|
@@ -243,24 +300,25 @@ Five pages in one pop-up:
 | 3 | SmartBoard mode (the switch and a small working demo) |
 | 4 | What you can do: levels, four question types, difficulties and a Word list row with its sound button, each with a small sample |
 | 5 | Before you start: what is finished, and where History is kept |
+| 6 | Who is playing? A Student / Teacher switch (the same as the Mode row in Settings) and a card that says what the chosen side does (teacher mode: `docs/ROADMAP_TEACHER_MODE.md`) |
 
 - A step counter, a progress bar, a round Back arrow and a wide Next button that says "Let's go" on the last page.
-- The Language, Theme and SmartBoard controls are the real settings, saved at once as in Settings (`setLanguage`, `setTheme`, `setSmartBoard`). The Settings page's texts are set again after every language change.
+- The Language, Theme, SmartBoard and Mode controls are the real settings, saved at once as in Settings (`setLanguage`, `setTheme`, `setSmartBoard`, `setMode`). The Settings page's texts are set again after every language change.
 - **No Skip button, and it cannot be closed** with Escape, a click outside or the browser's Back button (like the Time out pop-up). The only way out is "Let's go".
 - **Saved in localStorage:**
   - `lg-welcome-seen` = `1` once "Let's go" is pressed. Then it never shows again.
-  - `lg-welcome-page` = the page reached, 0 to 4. The pop-up continues there after a reload or a new visit. Set to 0 at the end.
-- A player of an earlier version has neither, so sees it once.
+  - `lg-welcome-page` = the page reached, 0 to 5. The pop-up continues there after a reload or a new visit. Set to 0 at the end.
+- A player of an earlier version has neither, so sees it once. (Page 6 was added later: a player who already pressed "Let's go" never sees it, starts in Student mode and finds the switch in Settings.)
 - A browser that cannot save (private mode) never shows it (`welcomeStorageWorks()`), because it could not remember.
 - While it is open, the reload notice is not shown and the Halloween walker waits, as for any pop-up.
 - **No contact line** (the owner will not create an e-mail address for now) and **no button to open it again** (owner).
 - Texts: the `welcome*` keys in `I18N` (the Turkish is for the owner's review). The Language, Theme and SmartBoard names and helps are the Settings texts, except the shorter SmartBoard sentence `welcomeSmartBoardHelp`.
-- The "only A1 is finished" note is the text `welcomeNoteFinished`, and the solid level codes come from `CONFIG.WELCOME_FINISHED_LEVELS`. Change both when another level is finished.
+- The "A1 and A2 are finished" note is the text `welcomeNoteFinished`, and the solid level codes come from `CONFIG.WELCOME_FINISHED_LEVELS`. Change both when another level is finished.
 - Color tokens for firm controls: `--ctrl-fill`, `--ctrl-line`, `--shadow-ctrl` (`css/colors.css`, `css/halloween.css`).
 
 ### Locked levels and parts
 `js/dev-lock.js`, `CONFIG.LOCKED_LEVELS`, `CONFIG.LOCKED_PARTS`, `CONFIG.DEV_PASSWORD_HASH`.
-- A locked level (A2 to C1) or part (A1 Grammar) opens the "Not ready yet" pop-up instead, with "Go back" (the main button) or the developer password.
+- A locked level (B1 to C1) or part (A1 Grammar, A2 Grammar) opens the "Not ready yet" pop-up instead, with "Go back" (the main button) or the developer password.
 - The full decision is in `docs/DECISIONS.md`, "Locked levels".
 
 ## State
@@ -269,6 +327,8 @@ Five pages in one pop-up:
 state.nav  = { level, category, topic /* index */, type, difficulty, sameDuration }   // sameDuration is remembered: localStorage "lg-same-duration"
 state.lang = 'en'          // language of menus, buttons and pop-ups: 'en' or 'tr'; remembered ("lg-lang")
 state.smartBoard = false   // SmartBoard mode (Settings); remembered ("lg-smartboard")
+state.lists = { mine: { keys: [] }, teacher: null }   // My playlist and the teacher's list (js/game-lists.js); loaded by initMenus(); saved at every change ("lg-games")
+state.mode = 'student'     // who is playing: 'student' or 'teacher' (Settings, welcome page 6); remembered ("lg-mode"); setMode() in js/settings.js; a browser that cannot save stays 'student'
 state.screen = 'level'     // the screen being shown (set by showScreen); the menu tree reads it with SCREEN_DEPTH
 state.nextHint = null      // { difficulty }: the quiz "Next exercise" marks on the Difficulty screen; cleared on any other screen except History
 state.vocab = { step, level, theme, tab }   // the Word list (see "Vocabulary screen"): its own path, never state.nav; step = theme or list; tab = the open difficulty tab (nothing is remembered)
@@ -300,6 +360,7 @@ record = { status: 'correct'|'partial'|'incorrect'|'skipped'|'unanswered', userA
   - A Matching question is worth **100 ÷ the number of questions** in that Matching quiz, so the maximum is still 100. Matching quizzes have a variable length (`docs/QUESTION_METHOD.md`, "Question content method").
   - **Partial points:** each correct pair earns a quarter of the question's points. Example: 2 questions → 50 points each → 12.5 per pair; 2 of 4 pairs right = 25 points (status `partial`).
   - **No penalty:** wrong pairs take no points away (not −6). One mistake usually breaks two pairs at once, and with only 2–4 questions a penalty would swing the score too much.
+- **A teacher-made test:** every question is worth 100 ÷ its number of questions (`docs/GAME_RESULTS.md`, "A teacher-made test"). Normal quizzes are unchanged.
 - **Time extension:** `−10` in every question type.
 - Renderers compute the points and call `submitAnswer(outcome, userAnswer, points, note)`. `choicePoints()` gives +12.5 / −6.
 - The score is kept exact (3 × 33.33… = 100). `fmt()` removes float noise and shows at most 2 decimals (6.25, 33.33; in Turkish with a comma, 6,25 and 33,33, display only).

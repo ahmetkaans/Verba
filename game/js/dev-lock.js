@@ -1,10 +1,10 @@
-/* js/dev-lock.js - the locked levels: A2 to C1 ask for a developer password until the tab is closed
+/* js/dev-lock.js - the locked levels: B1 to C1 ask for a developer password until the tab is closed
    Provides: devUnlockedInMemory, DEV_LOCK_KEY, cyrb53, devHash, devUnlocked, isLevelLocked, isPartLocked, openLockedLevel
    Needs: CONFIG, ICONS, el, t, openModal, closeModal, renderMenus */
 'use strict';
 /* =========================================================================
  * DEV LOCK  (owner's request and mock-up, 2026-11-24; `docs/DECISIONS.md`, "Locked levels")
- * The levels in CONFIG.LOCKED_LEVELS (A2, B1, B2, C1) are not ready for players. A level button, a Word list level tab and "Next exercise"
+ * The levels in CONFIG.LOCKED_LEVELS (B1, B2, C1) are not ready for players. A level button, a Word list level tab and "Next exercise"
  * that leads into one of them open the "Not ready yet" pop-up instead: "Go back" (the main button) or the developer password.
  * A right password unlocks every locked level until the tab is closed (sessionStorage "lg-dev"; if the browser can't save, a variable in memory).
  * This is a curtain against casual players, NOT security: the game is plain files, so the scrambled password (CONFIG.DEV_PASSWORD_HASH) and

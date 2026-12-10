@@ -9,11 +9,18 @@
 const state = {
   nav: { level: null, category: null, topic: null, type: null, difficulty: null, sameDuration: false },
   quiz: null, // created by startQuiz()
+  testTry: false, // true while the teacher plays her own game from the test maker ("Try it myself first"): nothing of it is saved (js/test-play.js)
+  testNow: null, // the teacher-made test that is playing or just finished (js/test-play.js); the game's nav has category 'test' then
+  lists: { mine: { keys: [], finished: [] }, teacher: null }, // the games lists (js/game-lists.js): My playlist and the teacher's list; loaded by initMenus(), saved at every change ('lg-games')
+  pendingLinkCode: null, // a six-digit code from the page address that waits for the welcome pop-up to end (js/games-teacher.js)
+  pendingList: null, // set by startFromList() just before startQuiz(): { key, all, replay } for a game that starts in the "My playlist" pop-up
+  fromList: null, // the same, on the running quiz: when it finishes, the pop-up opens on the results page (afterListGame); null for every other quiz
+  mode: 'student', // who is playing (Settings, welcome page 6): 'student' or 'teacher'; remembered ('lg-mode'); set by setMode() in js/settings.js
   smartBoard: false, // SmartBoard mode (Settings): Fill in the Blanks uses taps instead of typing; remembered ('lg-smartboard')
   lang: 'en', // language of menus, buttons and pop-ups (Settings): 'en' or 'tr'; remembered ('lg-lang'); set by initLanguage()
   screen: 'level', // the screen being shown (set by showScreen)
   nextHint: null, // { difficulty }: the quiz "Next exercise" suggests; marked on the Difficulty screen, cleared on any other screen
-  vocab: { step: 'theme', level: null, theme: null, tab: null }, // the Word list screen (js/vocab-list.js): its own path, never state.nav; step = theme (with the level tabs) or list; level = the chosen level tab (the Word list button sets the first level); tab = the open difficulty tab of the list
+  vocab: { step: 'theme', level: null, theme: null, tab: null }, // (step 'focus' = Words to Focus, js/focus-words.js) the Word list screen (js/vocab-list.js): its own path, never state.nav; step = theme (with the level tabs) or list; level = the chosen level tab (the Word list button sets the first level); tab = the open difficulty tab of the list
 };
 
 /* =========================================================================

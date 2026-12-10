@@ -1,17 +1,17 @@
 /* js/browser-history.js - the browser's Back and Forward buttons: every screen (and every open pop-up or the menu tree) is a step in the browser's history
    Provides: BH, bhView, bhSame, bhFail, bhPush, bhReplace, bhGo, bhBack, bhDo, bhFlush, bhNavigate, bhNavNow, bhOverlayOpened, bhOverlayClosed, bhCloseOverlayByBack,
              bhShow, bhApply, bhPop, initBrowserHistory
-   Needs: state, historyView, modalState, $, closeModal, closeTree, requestQuit, showScreenRaw, renderVocab, renderHistoryList, renderHistoryDetail,
+   Needs: renderAchievements, state, historyView, modalState, $, closeModal, closeTree, closeDictionary, requestQuit, showScreenRaw, renderVocab, renderHistoryList, renderHistoryDetail,
           renderResultsContent */
 'use strict';
 /* =========================================================================
  * BROWSER HISTORY  (docs/ROADMAP.md, Roadmap item 15; the owner's answers, 2026-11-21)
  * The game is one page, so the browser's Back button used to leave it. Now each view is a step in the browser's history, added with
- * history.pushState and the SAME web address (no # in it). A view is a screen, plus an open pop-up or the menu tree (an "overlay").
+ * history.pushState and the SAME web address (no # in it). A view is a screen, plus an open pop-up, the menu tree or the Dictionary (an "overlay").
  *   - showScreen() ends with bhNavigate(): a new screen adds a step, EXCEPT that going to the screen of the PREVIOUS step is a
  *     history.back() (so the game's own Back buttons walk back through the history instead of piling up steps), and the quiz step is
  *     replaced by the next view (results, or the difficulty screen after Quit).
- *   - openModal / openTree call bhOverlayOpened (a step); closeModal / closeTree call bhOverlayClosed (back one step).
+ *   - openModal / openTree / openDictionary call bhOverlayOpened (a step); their close functions call bhOverlayClosed (back one step).
  *   - history.back() and history.go() are asynchronous: until their popstate arrives (BH.pending), the next history change waits in a queue.
  *   - The browser's Back / Forward (popstate) show the view of that step (bhApply): Back closes a pop-up first (a pop-up that must be
  *     answered, Time out and Game over, stays); Back during a quiz asks "Quit quiz?"; a quiz step, or a results step whose play is gone,
@@ -31,7 +31,7 @@ const BH = {
   walls: 0,         // how many steps of an earlier page load Back has gone through
 };
 
-// What a step shows: the screen, an open overlay ('modal' or 'tree'), the Word list step, the History play.
+// What a step shows: the screen, an open overlay ('modal', 'tree' or 'dict'), the Word list step, the History play.
 function bhView(overlay = null) {
   const v = state.vocab;
   return {
@@ -46,7 +46,7 @@ function bhView(overlay = null) {
 function bhSame(a, b) {
   if (!a || !b || a.screen !== b.screen || a.overlay !== b.overlay || a.openId !== b.openId) return false;
   if (!a.vocab || !b.vocab) return !a.vocab && !b.vocab;
-  return a.vocab.step === b.vocab.step && (a.vocab.step === 'theme' || (a.vocab.level === b.vocab.level && a.vocab.theme === b.vocab.theme));
+  return a.vocab.step === b.vocab.step && (a.vocab.step === 'theme' || a.vocab.step === 'focus' || (a.vocab.level === b.vocab.level && a.vocab.theme === b.vocab.theme));
 }
 
 function bhFail() {
@@ -166,6 +166,8 @@ function bhCloseOverlayByBack(overlay) {
   try {
     if (overlay === 'tree') {
       closeTree();
+    } else if (overlay === 'dict') {
+      closeDictionary();
     } else if (!$('#modal-overlay').hidden) {
       const dismiss = modalState.onDismiss || (modalState.dismissible ? closeModal : null);
       if (!dismiss) return false;
@@ -186,6 +188,7 @@ function bhShow(view) {
     if (view.screen === 'vocab') renderVocab();
     else if (view.screen === 'history') renderHistoryList();
     else if (view.screen === 'history-detail') renderHistoryDetail();
+    else if (view.screen === 'achievements') renderAchievements();
     else if (view.screen === 'results') renderResultsContent();
   } catch (err) {
     showScreenRaw('level');
