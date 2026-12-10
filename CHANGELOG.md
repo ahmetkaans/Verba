@@ -4,7 +4,7 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-10
 
-### Hidden achievements get their own pop-up
+### Hidden achievements get their own pop-up (`4fa38a6`)
 A hidden achievement now slides in as ????? with a question mark, then the icon turns into a trophy and the real name appears, in a gold card that says Secret achievement unlocked. With reduce motion the real words show at once.
 
 ### Achievements: 26 trophies, a Steam-style pop-up and a page (`24148d6`)
