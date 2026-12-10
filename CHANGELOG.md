@@ -4,7 +4,7 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-10
 
-### One achievement sound allowed; practice quiz dropped (documentation only)
+### One achievement sound allowed; practice quiz dropped (documentation only) (`f8b2795`)
 Rule 2 now allows one copyright-free achievement sound next to the word recordings. The roadmap and results notes say the Words to Focus practice quiz was dropped.
 
 ### Words to Focus: the game keeps the words a student missed (`e357c89`)
