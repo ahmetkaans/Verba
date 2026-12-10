@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-10
 
+### The test maker form (third stage)
+In Teacher mode, My playlist has a new button, Create your own game. A teacher fills in pop-ups for the name, type, difficulty, time and questions, then makes a code or tries the game herself first (a try-out is not saved in the History). An unfinished game is remembered and offered again with Continue or Remove. A question with no explanation shows no Explanation line to students.
+
 ### Codes for teacher-made tests (second stage)
 A teacher-made test can get a six-digit code on the share service, and typing that code or opening its link starts the test. The service saves the test as plain text and the game checks it with the same strict reader. The Google script must be deployed again for it to work on the real service.
 

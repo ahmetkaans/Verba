@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="css/history.css?v=6372ab7e">
 <link rel="stylesheet" href="css/dialogs.css?v=780a5fae">
 <link rel="stylesheet" href="css/games-list.css?v=0df341bd">
+<link rel="stylesheet" href="css/test-maker.css?v=1b01a187">
 <link rel="stylesheet" href="css/dictionary.css?v=53d3d9a9">
 <link rel="stylesheet" href="css/halloween.css?v=b52a93e9">
 </head>
@@ -116,9 +117,11 @@
       <ul class="results-summary" id="results-summary"></ul>
       <div class="actions">
         <button class="primary" id="results-next" data-i18n="nextExercise">Next exercise</button>
+        <button class="primary" id="results-tryback" data-i18n="mkTryBack" hidden>Back to my game</button>
         <button id="results-retry" data-i18n="retry">Retry</button>
         <button id="results-home" data-i18n="mainMenu">Main menu</button>
       </div>
+      <p class="view-note" id="results-trynote" data-i18n="mkTryDone" hidden>This was a try-out. It is not saved in your History.</p>
       <button class="link-btn" id="results-add" type="button" hidden></button>
       <button class="link-btn history-link" id="results-history" type="button"><span class="history-link-icon" id="results-history-icon" aria-hidden="true"></span><span data-i18n="historyLink">See your history</span></button>
     </div>
@@ -304,32 +307,35 @@
 
 <script src="js/config.js?v=f035f815"></script>
 <script src="js/texts.js?v=faf698d9"></script>
+<script src="js/texts-maker.js?v=4088ffe7"></script>
 <script src="js/topics.js?v=027330dd"></script>
-<script src="js/core.js?v=26dc9920"></script>
+<script src="js/core.js?v=9d9d7dfe"></script>
 <script src="js/language.js?v=3e84ae3b"></script>
 <script src="js/theme.js?v=8ec0f0bd"></script>
 <script src="js/sound.js?v=f2f23934"></script>
 <script src="js/word-audio.js?v=73679893"></script>
 <script src="js/confetti.js?v=3a827c02"></script>
 <script src="js/halloween-walker.js?v=dba00c86"></script>
-<script src="js/questions.js?v=c0459b75"></script>
+<script src="js/questions.js?v=a418cdd4"></script>
 <script src="js/navigation.js?v=77b28f36"></script>
 <script src="js/next-exercise.js?v=cfa63053"></script>
-<script src="js/menu-buttons.js?v=142f6324"></script>
+<script src="js/menu-buttons.js?v=7356d62a"></script>
 <script src="js/dialogs.js?v=97c01bf3"></script>
 <script src="js/settings.js?v=764cd0f0"></script>
 <script src="js/versions.js?v=d6a6167f"></script>
 <script src="js/dev-lock.js?v=5700c1a0"></script>
 <script src="js/game-lists.js?v=8281f6a5"></script>
 <script src="js/test-format.js?v=f92ce303"></script>
-<script src="js/test-play.js?v=86e62f18"></script>
+<script src="js/test-play.js?v=539496b9"></script>
+<script src="js/test-maker-data.js?v=a3531a57"></script>
+<script src="js/test-maker.js?v=1a21130b"></script>
 <script src="js/games-list-ui.js?v=c4fe3426"></script>
-<script src="js/games-list-popup.js?v=315bb8ca"></script>
+<script src="js/games-list-popup.js?v=c0914e8f"></script>
 <script src="js/games-teacher.js?v=fb3223a2"></script>
 <script src="js/welcome.js?v=712fd0a8"></script>
 <script src="js/menu-tree.js?v=1ed56db4"></script>
 <script src="js/grammar-popup.js?v=d8ef84e9"></script>
-<script src="js/quiz-flow.js?v=03104297"></script>
+<script src="js/quiz-flow.js?v=2bcc3416"></script>
 <script src="js/timer.js?v=beca99a2"></script>
 <script src="js/choice.js?v=5fbd7548"></script>
 <script src="js/fill.js?v=5554b797"></script>
@@ -337,13 +343,13 @@
 <script src="js/history.js?v=7e013b22"></script>
 <script src="js/overall.js?v=141df766"></script>
 <script src="js/tips.js?v=c54a7e5a"></script>
-<script src="js/results.js?v=4d4669db"></script>
-<script src="js/history-screen.js?v=b25cba3e"></script>
+<script src="js/results.js?v=47890d8a"></script>
+<script src="js/history-screen.js?v=44c24df1"></script>
 <script src="js/vocab-list.js?v=0ad991d0"></script>
 <script src="js/dictionary.js?v=b80b4ff3"></script>
 <script src="js/ui-effects.js?v=76800e65"></script>
 <script src="js/browser-history.js?v=1c40a255"></script>
 <script src="js/demo-data.js?v=60117df4"></script>
-<script src="js/init.js?v=6d795d86"></script>
+<script src="js/init.js?v=19dabceb"></script>
 </body>
 </html>

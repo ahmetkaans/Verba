@@ -28,8 +28,10 @@ function isTestData(d) {
 }
 
 // test = the object from parseTestText (or a saved copy). The start pop-up comes first, then the game runs as any quiz.
-function startTest(test) {
+// tryout: the teacher plays her own game from the test maker: it is not a real quiz (quizIsReal is false), so nothing is saved.
+function startTest(test, tryout) {
   state.testNow = test;
+  state.testTry = Boolean(tryout);
   Object.assign(state.nav, { level: test.level, category: 'test', topic: 0, type: 'mixed', difficulty: test.difficulty, sameDuration: false });
   startQuiz();
 }
@@ -45,6 +47,7 @@ function openTestStart(start, leave) {
       el('li', { text: t('testCountLine', { n: test.questions.length }) }),
       el('li', { text: t('testTimeLine', { n: seconds }) }),
     ]),
+    ...(state.testTry ? [el('p', { class: 'test-start-note', text: t('mkTryNote') })] : []),
   ]);
   openModal({ title: test.name, body, buttons: [{ label: t('start'), primary: true, onClick: start }], onBack: leave, onDismiss: leave });
 }

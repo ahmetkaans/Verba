@@ -74,27 +74,30 @@ Planned in steps in `.gitignore/plans/PLAN_teacher_mode.md`; ask before every ch
 - The teacher chooses the level (color and label), a test name, the question types, the number of questions and of options, whether to write explanations, the time per question and a **difficulty label**.
 - Why the label: the overall result counts plays by difficulty, so a very easy or very hard teacher test would distort it.
 - Two ways to make a test: a form, and a paste box with a simple text format (a teacher can ask an LLM to write the test in that format).
-- **Saving:** in the browser ("My tests"), turned into a **long code with the whole test inside**.
-- The long code is compressed text, very roughly 1.5 to 3 thousand characters for 10 questions with four options (an estimate). It is too long to write on a board: it works as a link or pasted text, and a small file can back up a big test.
-- Two kinds of codes: the **short code** names a built-in game (item 23); the **long code** is a teacher's own test.
 - **Decisions (owner, 2026-12-10):**
-  - **Storage:** a teacher test is saved on our share service (the Google Sheet of My playlist) and gets the same **six-digit code**, so the long code is not needed (the lines about a long code above are the old plan). It needs the internet to open the first time.
+  - **Storage:** a teacher test is saved on our share service (the Google Sheet of My playlist) and gets the same **six-digit code**, so no long code is needed. It needs the internet to open the first time.
   - **First stage:** the text format and the player that plays it, tested with hand-written tests. The form and the paste box come after and only have to produce the same format.
   - **History, Play again:** the History row keeps the whole test, so Play again works even when the code is gone.
-  - **Text format, limits and difficulty label (owner said "okay" to my proposal, 2026-12-10):** the plain-text format of the plan file (`TEST:`, `TEACHER:`, `LEVEL:`, `DIFFICULTY:`, `TIME:`, then `MC:`, `TF:`, `FILL:`, `MATCH:` blocks with `EXPLAIN:`; in MC the right option starts with `*`, the wrong ones with `-`); the limits of the plan file (3 to 20 questions, 3 or 4 options, Match exactly 4 pairs, plain text only); the **teacher chooses the difficulty label** freely.
-  - **Built (2026-12-10), stage 1:** `js/test-format.js` (parser, header `TEACHER:` added at the owner's request), `js/test-play.js` (start pop-up with name, "Teacher-made", teacher, number of questions and time; counts in the overall result: owner said yes). Tested with hand-written tests; no menu path yet.
-  - **Stage 2 built (2026-12-10):** the share service kind `test` (plain text as data), `createTestCode()`, a test code or link starts the test. Needs the Google script deployed again by the owner; tested with the fake service.
+  - **Text format, limits, difficulty label (owner said "okay", 2026-12-10):** the format of the plan file (headers `TEST:`, `TEACHER:`, `LEVEL:`, `DIFFICULTY:`, `TIME:`, then `MC:`, `TF:`, `FILL:`, `MATCH:` blocks with `EXPLAIN:`), its limits (3 to 20 questions, 3 or 4 options, Match 4 pairs, plain text only); the **teacher chooses the difficulty label** freely.
+  - **Built (2026-12-10), stages 1 and 2:** the parser (`js/test-format.js`, with a `TEACHER:` header), the player and its start pop-up (`js/test-play.js`; counts in the overall result: owner said yes) and the share service kind `test` (the Google script is deployed, version 2). No menu path yet.
+  - **The form (owner, 2026-12-10; her first mock-up was a paste box, which she did not want):** a button in the My playlist pop-up (Teacher mode only) opens a pop-up "let's create a game for your students" that asks the name, her name and the level.
+  - Then she picks the game type (Multiple Choice, True or False, Matching, Fill in the Blanks), the difficulty shown to students, the seconds per question (a number box) and how many questions (3 to 20, chosen first).
+  - Then one page per question (question, each option, explanation "not necessary"; an empty one is hidden from students). Next is at the bottom, dimmed until the page is full; the last page has Finish. One game has one type; the form writes the stored text format.
+  - **Cut-off:** the half-written game is kept in the browser; at the next start a pop-up says she was creating a game and offers **Continue** or **Remove that game**.
+  - Form details (owner, 2026-12-10): the four type buttons have no extra lines; a Fill page shows a live "Students will read" line; a question has at most 4 options.
+  - Approved: "Try it myself first" plays the game as a student, not saved in the History; results say "Back to my game".
+  - Mock-up `.gitignore/drafts/mockups/test_maker/maker_demo.html` APPROVED 2026-12-10; the form is built (stage 3, `GAME_RESULTS.md`). A paste box may come later.
   - Plan and the draft of the text format: `.gitignore/plans/PLAN_test_maker.md`.
 - The code starts with a version number so old tests keep opening. It is read strictly and every text in it is shown as plain text (never HTML), so a code can run nothing.
 
 ### Item 10: teacher tests in the game
 - They **appear in the History and the overall result with a "Teacher-made" line** (owner).
 - No "Words in this game" pop-up (owner): too much work for the teacher.
-- Suggestion: a small start pop-up instead (test name, number of questions, the "Teacher-made" line, Start).
-- Honest notes: the answers are inside the code, so a student can look. It is for practice, not exams; the mode is not a lock.
-- AGENTS.md rules 2, 3 and 11 may need an extra line when this starts (ask first).
+- A small start pop-up instead (built): test name, number of questions, "Teacher-made", teacher, time, Start.
+- Honest notes: the answers are inside the code, so a student can look. It is for practice, not exams.
+- AGENTS.md rules 2, 3 and 11 may need an extra line (ask first).
 
-**Still to ask:** how History's Play again works for a teacher test (keep the test in the row, or in My tests, or hide the button); the rules for the difficulty label; the limits (most questions and options); the Turkish texts (shown to the owner first); mock-ups of the form and of the mode pop-up; whether the form shows a live preview.
+**Still to ask:** the Turkish texts (owner first), a live preview, a Play again button in the History.
 
 **Stages (suggested):**
 1. The share code for built-in games and the code page (item 23).

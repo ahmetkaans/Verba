@@ -1,7 +1,7 @@
 /* js/init.js - start-up: the order in which the parts are started
    Provides: (none)
    Needs: initLanguage, recordInterruptedQuiz, wasReloaded, openReloadNotice, welcomeNeeded, openWelcome, openWelcomeNotice, refreshWelcome, initWhatsNew, applyStaticTexts, initSound, initTheme, showScreen, initMenus, initTree,
-          initHistory, initVocab, initDictionary, initGamesList, takeLinkCode, openPendingLinkCode, WELCOME, state, initSettings, initViewPills, initModal, initBrowserHistory, initButtonRipple */
+          initHistory, initVocab, initDictionary, initGamesList, takeLinkCode, openPendingLinkCode, openMakerResume, $, WELCOME, state, initSettings, initViewPills, initModal, initBrowserHistory, initButtonRipple */
 'use strict';
 /* =========================================================================
  * INIT
@@ -31,3 +31,4 @@ showScreen('level');
 initButtonRipple(); // the ripple on buttons for mouse users (js/ui-effects.js)
 initBrowserHistory(); // the browser's Back and Forward buttons (js/browser-history.js); after the first screen is shown
 if (!WELCOME.open && !WELCOME.notice) openPendingLinkCode(); // with the welcome pop-up open, the link waits for its end (finishWelcome)
+if (!WELCOME.open && !WELCOME.notice && state.mode === 'teacher' && $('#modal-overlay').hidden) openMakerResume(); // a game that was being made when the page closed: "Continue / Remove that game" (js/test-maker.js)

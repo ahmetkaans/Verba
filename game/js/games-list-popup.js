@@ -1,6 +1,6 @@
 /* js/games-list-popup.js - the "My playlist" menu button and its pop-up: the games in clear rows, remove with Undo, drag to reorder, the teacher's code (teacher mode, build plan step 4)
    Provides: listPop, listSource, renderAfterMove, gamesTabs, GAMES_LIST_COPIED_MS, GAMES_LIST_DONE_MS, GAMES_LIST_GLIDE_MS, gameIsDone, listNextKey, startFromList, afterListGame, finishAnimation, gameRowInfo, shareLinkFor, copyText, openGamesList, closeGamesList, renderGamesList, gameRow, gamesCodeBox, removeListGame, startRowDrag, moveRowWithKey, saveListChange, makeCode, initGamesList
-   Needs: gamesTeacherNodes, gamesFoundView, gamesCheckView, refreshResultsAdd, initResultsAdd, finishGame, startQuiz, ICONS, el, $, t, state, typeName, getTopics, parseGameKey, gameStatus, removeGame, restoreGame, moveGame, saveGameLists, createCode, CONFIG, showNote, hideNote, refreshGameAddButton, openModal, closeModal, modalState */
+   Needs: makerEntryButton, gamesTeacherNodes, gamesFoundView, gamesCheckView, refreshResultsAdd, initResultsAdd, finishGame, startQuiz, ICONS, el, $, t, state, typeName, getTopics, parseGameKey, gameStatus, removeGame, restoreGame, moveGame, saveGameLists, createCode, CONFIG, showNote, hideNote, refreshGameAddButton, openModal, closeModal, modalState */
 'use strict';
 /* =========================================================================
  * PLAYLIST POPUP  (owner's mock-ups 2 and 9, 2026-12-09: docs/ROADMAP_TEACHER_MODE.md)
@@ -181,6 +181,7 @@ function renderGamesList() {
   if (state.mode === 'student') root.append(gamesTabs());
   if (keys.length) root.append(el('p', { class: 'games-count', text: t(done ? 'gamesCountDone' : 'gamesCount', { n: keys.length, max: CONFIG.GAMES_LIST_MAX, f: done }) }));
   if (source === 'mine' && state.mode === 'teacher' && keys.length) root.append(...gamesCodeBox());
+  if (source === 'mine' && state.mode === 'teacher') root.append(makerEntryButton());   // the test maker (js/test-maker.js)
   if (!keys.length && source === 'mine') root.append(el('p', { class: 'games-empty', text: t('gamesEmpty') }));
   if (keys.length) {
     const next = listNextKey(source);

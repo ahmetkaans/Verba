@@ -39,6 +39,8 @@ function renderResultsContent() {
   renderResultsList();
 
   $('#results-next').hidden = isTestGame(state.nav) || !getNextExercise(state.nav);   // hidden after the very last quiz
+  $('#results-tryback').hidden = !state.testTry;   // a try-out from the test maker: "Back to my game" and a note that it was not saved
+  $('#results-trynote').hidden = !state.testTry;
   refreshResultsAdd();   // Teacher mode: "+ Add to My playlist" for this game
   renderResultsTip();
 }
@@ -93,7 +95,7 @@ function renderResultsList() {
     if (rec.extensionUsed) {
       children.push(row(t('extraTime'), quiz.graded ? `${t('used')} (${fmt(rec.penalty)})` : t('used')));
     }
-    children.push(row(t('explanation'), englishText(q.explanation)));
+    if (q.explanation) children.push(row(t('explanation'), englishText(q.explanation)));   // none (a teacher's choice): no row
     return el('li', { class: `st-${rec.status}` }, children);
   });
   $('#results-list').replaceChildren(...(cards.length ? cards : [allCorrectCard()]));

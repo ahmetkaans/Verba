@@ -338,7 +338,7 @@ function renderHistoryDetail() {
     ];
     if (m.note) children.push(row(t('note'), noteText(m.note)));
     if (m.extensionUsed) children.push(row(t('extraTime'), t('used')));
-    children.push(row(t('explanation'), englishText(m.explanation)));
+    if (m.explanation) children.push(row(t('explanation'), englishText(m.explanation)));
     return el('li', { class: `st-${m.status}` }, children);
   }));
 }
