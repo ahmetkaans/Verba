@@ -4,7 +4,7 @@
              historyScore, historyTag, historyRow, appendHistoryRows, updateHistoryFooter, renderHistoryList, renderHistoryDetail,
              historyQuitRow, historyPlayAgain, updateHistoryQuitCount, refreshHistoryScreen, openHistory, closeHistory, openHistoryPlay,
              backToHistoryList, showMoreHistory, initHistory
-   Needs: typeName, CONFIG, el, fmt, englishText, questionSpan, noteText, state, $, t, ICONS, loadHistory, clearHistory, loadStats, resetStats, overallResult, overallBand,
+   Needs: renderAchievements, refreshAchLink, typeName, CONFIG, el, fmt, englishText, questionSpan, noteText, state, $, t, ICONS, loadHistory, clearHistory, loadStats, resetStats, overallResult, overallBand,
           loadPref, savePref, currentTips, tipElement, showAllQuestions, updateViewPill, allCorrectCard, openModal, closeModal,
           showScreen, renderResultsContent, getTopics,
           quizIsReal, startQuiz, isTestData, testTypeName, startTest */
@@ -13,7 +13,7 @@
  * HISTORY SCREEN  (list newest first, "More" shows CONFIG.HISTORY_PAGE_SIZE rows each press; a row opens that play;
  * Back returns to the same rows at the same scroll position; docs/GAME_RESULTS.md, "History")
  * ========================================================================= */
-const HISTORY_SCREENS = ['history', 'history-detail'];
+const HISTORY_SCREENS = ['history', 'history-detail', 'achievements'];
 const OVERALL_VIEW_KEY = 'lg-overall-view'; // 'all' or 'recent': the last choice of the switch in the overall result block
 // plays: the saved plays read when the screen was opened; shown: rows on the list; scrollY: where the list was left when a play was opened;
 // openId: the play shown in detail; from: the screen the History was opened from (Back goes there)
@@ -348,6 +348,7 @@ function refreshHistoryScreen() {
   const y = window.scrollY;
   if (state.screen === 'history') renderHistoryList();
   else if (state.screen === 'history-detail') renderHistoryDetail();
+  else if (state.screen === 'achievements') renderAchievements();
   else return;
   window.scrollTo(0, y);
 }
@@ -356,6 +357,7 @@ function openHistory() {
   if (!HISTORY_SCREENS.includes(state.screen)) historyView.from = state.screen;
   Object.assign(historyView, readHistoryPlays(), { shown: CONFIG.HISTORY_PAGE_SIZE, scrollY: 0, openId: null, only: 'all' });
   renderHistoryList();
+  refreshAchLink();
   showScreen('history');
 }
 

@@ -1,7 +1,7 @@
 /* js/browser-history.js - the browser's Back and Forward buttons: every screen (and every open pop-up or the menu tree) is a step in the browser's history
    Provides: BH, bhView, bhSame, bhFail, bhPush, bhReplace, bhGo, bhBack, bhDo, bhFlush, bhNavigate, bhNavNow, bhOverlayOpened, bhOverlayClosed, bhCloseOverlayByBack,
              bhShow, bhApply, bhPop, initBrowserHistory
-   Needs: state, historyView, modalState, $, closeModal, closeTree, closeDictionary, requestQuit, showScreenRaw, renderVocab, renderHistoryList, renderHistoryDetail,
+   Needs: renderAchievements, state, historyView, modalState, $, closeModal, closeTree, closeDictionary, requestQuit, showScreenRaw, renderVocab, renderHistoryList, renderHistoryDetail,
           renderResultsContent */
 'use strict';
 /* =========================================================================
@@ -188,6 +188,7 @@ function bhShow(view) {
     if (view.screen === 'vocab') renderVocab();
     else if (view.screen === 'history') renderHistoryList();
     else if (view.screen === 'history-detail') renderHistoryDetail();
+    else if (view.screen === 'achievements') renderAchievements();
     else if (view.screen === 'results') renderResultsContent();
   } catch (err) {
     showScreenRaw('level');

@@ -18,6 +18,7 @@ Level (A1 A2 B1 B2 C1)
 - Back buttons use `data-back="NAME"`: a fixed parent screen, not a history stack. The level screen is the root and has no Back button.
 - **Screens with their own Back handlers:**
   - History (`#history-back`, `#history-detail-back`): Back goes to the screen History was opened from, or to the list. See `docs/GAME_RESULTS.md`, "History".
+  - Achievements (`#screen-achievements`, `#ach-back`): opened by the first row of the History screen; Back returns to History. A History screen for the top bar and the menu tree.
   - The Word list (`#vocab-back`): see "Vocabulary screen".
   - The Settings page (`#settings-back`): see "Top bar".
 - The quiz screen's Back button opens a "Quit quiz?" confirm, with the timer paused. Quit goes to the Difficulty screen and the progress is lost. Cancel resumes the timer.

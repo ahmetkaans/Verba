@@ -74,6 +74,13 @@ const CONFIG = {
   GAMES_SERVICE_URL: 'https://script.google.com/macros/s/AKfycby9oFus-kIVP3_Gj355hxGsIn8GVQsuyu-az06nZNSOekF6vZ3hPAw3lJD4dBsoa-0PRw/exec',         // the web address of the share service (Google Apps Script); empty = not set up yet, so codes give "no_service". The owner gives the address after deploying (.gitignore/drafts/sheet_service/README.md)
   GAMES_SERVICE_TIMEOUT_MS: 10000, // how long to wait for the share service before saying "no internet"
   FOCUS_MAX: 200,                // Words to Focus: the most words kept (owner's idea, 2026-12-10); when it is full the oldest are dropped first
+  ACH_TOAST_MAX: 2,              // Achievements: the most pop-ups shown at once; the rest is behind "and n more" (owner's mock-up, 2026-12-10)
+  ACH_TOAST_MS: 5200,            // Achievements: how long a pop-up stays (8 s when it has an "and n more" button)
+  ACH_TOAST_MORE_MS: 8000,
+  ACH_TOAST_OUT_MS: 500,         // the fade-out (matches the CSS)
+  ACH_SOUND: 'sounds/achievement.mp3',   // the one sound file besides the word recordings (owner, 2026-12-10)
+  ACH_CLEAN_SLATE_WORDS: 10,     // Clean Slate: the Words to Focus list must have had this many words
+  ACH_LAST_SECOND_MS: 3000,      // Last Second: a right answer with less than this left
   HISTORY_MAX: 500,              // finished plays kept in the history; when it is full the oldest are dropped first
   HISTORY_PAGE_SIZE: 10,         // History screen: rows shown at first, and added by each press of "More"
   OVERALL_RECENT_COUNT: 10,      // overall result: the "Recent plays" view uses this many of the newest finished plays

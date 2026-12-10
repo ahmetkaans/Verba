@@ -1,6 +1,6 @@
 /* js/vocab-list.js - the Vocabulary lists: which words a topic (or one quiz) tests, with their meanings (data in, lists out), and the Vocabulary screen
    Provides: vocabularyWords, vocabAccent, vocabCount, vocabSub, vocabRow, vocabTabs, selectVocabTab, renderVocabList, vocabLevelTabs, selectVocabLevel, renderVocabTopics, renderVocab, openVocab, vocabBack, refreshVocab, initVocab
-   Needs: bhNavigate, CONFIG, QUESTION_BANK, GLOSSARY, ICONS, $, el, t, state, getTopics, hasRealQuizzes, showScreen,
+   Needs: achEvent, bhNavigate, CONFIG, QUESTION_BANK, GLOSSARY, ICONS, $, el, t, state, getTopics, hasRealQuizzes, showScreen,
           quizTargetWords, focusCount, renderFocusList, openUnfinishedConfirm, wordAudioButton, stopWordAudio, isLevelLocked, openLockedLevel */
 'use strict';
 /* =========================================================================
@@ -253,6 +253,7 @@ function renderVocab(focus = true) {
 
 // The Word list button: always starts at the topic step of the first level (A1); the level tabs change the level.
 function openVocab() {
+  achEvent('helloVerba');   // Achievements (js/achievements.js)
   Object.assign(state.vocab, { step: 'theme', level: CONFIG.LEVELS[0], theme: null, tab: null });
   showScreen('vocab');
   renderVocab();

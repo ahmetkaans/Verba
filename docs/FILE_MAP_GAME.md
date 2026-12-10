@@ -23,6 +23,7 @@ A banner is the first uppercase words of a `/* ===` comment. A function belongs 
 | `CONFIG` | every tunable number, level groups, categories, types, difficulties | - | CONFIG | `js/config.js` |
 | `TEXTS` | the English and Turkish texts and the text function | t, typeName | LANGS, LANG_NAMES, I18N | `js/texts.js` |
 | `MAKER TEXTS` | the English and Turkish texts of the test maker form (first drafts; the owner reads every Turkish word) |  | MAKER_TEXTS | `js/texts-maker.js` |
+| `ACHIEVEMENT TEXTS` | the English and Turkish names and taglines of the achievements (first drafts; the owner reads every Turkish word) |  | ACH_TEXTS | `js/texts-achievements.js` |
 | `TOPICS AND DATA` | topic names, credits, the two lists the data files fill, lorem words, icons | getTopics | DEFAULT_TOPICS, TOPICS_BY_SECTION, CREDITS, VOICE_LINKS, QUESTION_BANK, GLOSSARY, LOREM_WORDS, ICONS | `js/topics.js` |
 | `STATE` | the state object | - | state | `js/core.js` |
 | `HELPERS` | element builder, number format, storage, seeded random | el, fmt, englishText, questionNodes, questionSpan, noteText, clampScore, findById, loadPref, savePref, prefersReducedMotion, hashString, mulberry32, makeLorem | - | `js/core.js` |
@@ -87,6 +88,8 @@ More on single banners:
 | `VOCAB LIST` | the Vocabulary lists (Roadmap item 17): the words a topic or one quiz tests, with their meanings | vocabularyWords | - | `js/vocab-list.js` |
 | `VOCABULARY SCREEN` | the Word list screen on a notebook page | vocabAccent, vocabCount, vocabSub, vocabRow, vocabTabs, selectVocabTab, renderVocabList, vocabLevelTabs, selectVocabLevel, renderVocabTopics, renderVocab, openVocab, vocabBack, refreshVocab, initVocab | - | `js/vocab-list.js` |
 | `FOCUS WORDS` | Words to Focus: the missed vocabulary words the game keeps by itself, and their page in the Word list (roadmap item 22) | focusLoad, focusSave, focusAdd, focusRemove, focusCount, focusActive, focusAnswered, focusMissed, focusRow, renderFocusList, askClearFocus | FOCUS_KEY, focusSame, focusText | `js/focus-words.js` |
+| `ACHIEVEMENT RULES` | the 26 achievements, their saved store (`lg-achievements`) and the rules: which finished quiz or event earns which one | achBlank, achLoad, achSave, achDayKey, achStreak, achTopicNeeded, achPlayFromQuiz, achPlayFromRecord, achApplyPlay, achBackfill, achEarnOne | ACH_KEY, ACH_LIST, ACH_GROUPS, achGroupIds | `js/achievements-data.js` |
+| `ACHIEVEMENTS SCREEN` | the Steam-style pop-up (with "and n more"), the sound, the achievements page and the hooks the game calls | achSoundPlay, achToastCard, achGain, achRow, achEvent, achQuizFinished, achFocusSize, achToast, achFlush, achVisible, achCountText, refreshAchLink, renderAchievements, openAchievements, initAchievements | ACH_PENDING, achAudio, achTimer, achEarnedAt, achDate | `js/achievements.js` |
 | `DICTIONARY` | the Dictionary panel: every glossary word with all its meanings, searched while typing | dictionaryCasing, dictionaryWords, dictionaryKey, dictionaryFind, dictionaryMark, dictionaryTag, dictionaryItem, dictionaryToggle, renderDictionary, searchDictionary, fitDictionary, openDictionary, closeDictionary, initDictionary | dictState | `js/dictionary.js` |
 | `UI EFFECTS` | small effects for mouse users (owner): the ripple and the lift of a button | initButtonRipple | RIPPLE_TARGETS | `js/ui-effects.js` |
 | `BROWSER HISTORY` | the browser's Back and Forward buttons (Roadmap item 15) | bhView, bhSame, bhFail, bhPush, bhReplace, bhGo, bhBack, bhDo, bhFlush, bhNavigate, bhNavNow, bhOverlayOpened, bhOverlayClosed, bhCloseOverlayByBack, bhShow, bhApply, bhPop, initBrowserHistory | BH | `js/browser-history.js` |
@@ -126,6 +129,7 @@ More on single banners:
 | `history-review-title` | the heading above the cards of one History play ("Questions to review", or "All questions" when the pill shows all); `history-view` is the bar with the view pill (`history-view-pill`), `history-view-note` the note for an older play without saved correct questions |
 | `history-resets` | the two quiet buttons at the bottom of the History screen (Clear history, Reset calculation) |
 | `screen-history-detail` | one play of the history: summary and the questions to review |
+| `screen-achievements` | Achievements: the counter, the bar and the trophies in groups (reached from the History screen) |
 | `screen-settings` | the Settings page (owner): the back button `settings-back`, the title `settings-title` and `settings-body`, which `js/settings.js` fills with three cards (Language; Look; Play) |
 | `screen-vocab` | the Word list screen: the notebook page (the ribbon `vocab-ribbon`, the title `vocab-title`, the small line `vocab-sub`), the step buttons and topic rows (`vocab-buttons`), the list with its difficulty tabs and words (`vocab-list`); opened by the Word list button `vocab-btn` on the level screen |
 | `walker` | the strip along the bottom where the Halloween walker is drawn (empty and hidden except during its one pass) |
@@ -202,6 +206,7 @@ The look itself is described in docs/DESIGN.md and docs/DESIGN_COMPONENTS.md.
 | `Matching` | `quiz.css` | two-column matching |
 | `Results` | `results.css` | results hero and cards |
 | `History` | `history.css` | the top bar History button, the overall result block, the list of plays, one play in detail, the quiet link on the results screen |
+| `Achievements` | `achievements.css` | the History screen's Achievements row, the achievements page, the pop-up that slides in on the results screen |
 | `Footer / credits` | `results.css` | footer link |
 | `Modal` | `dialogs.css` | pop-up |
 | `Settings page` | `dialogs.css` | Settings cards, headings, rows, segmented control |

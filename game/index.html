@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="css/dialogs.css?v=780a5fae">
 <link rel="stylesheet" href="css/games-list.css?v=0df341bd">
 <link rel="stylesheet" href="css/test-maker.css?v=1b01a187">
+<link rel="stylesheet" href="css/achievements.css?v=0d89e880">
 <link rel="stylesheet" href="css/dictionary.css?v=53d3d9a9">
 <link rel="stylesheet" href="css/halloween.css?v=b52a93e9">
 </head>
@@ -138,6 +139,7 @@
     <button class="back-btn" id="history-back" type="button" data-i18n="backArrow">&larr; Back</button>
     <h1 data-i18n="historyTitle">History</h1>
     <p class="subtitle" data-i18n="historySubtitle">Your previous plays, newest first.</p>
+    <button class="history-ach" id="history-ach" type="button"><span class="history-ach-icon" id="history-ach-icon" aria-hidden="true"></span><span data-i18n="achLink">Achievements</span><span class="history-ach-count" id="history-ach-count"></span></button>
     <p class="history-quit-count" id="history-quit-count" hidden></p>
     <div class="card overall" id="overall" hidden>
       <p class="overall-title" id="overall-title" data-i18n="overallTitle">Your overall result</p>
@@ -182,6 +184,15 @@
       <button type="button" class="link-btn history-danger" id="history-clear" data-i18n="historyClearButton">Clear history</button>
       <button type="button" class="link-btn history-danger" id="history-reset" data-i18n="overallResetButton">Reset calculation</button>
     </div>
+  </section>
+
+  <!-- Screen: Achievements (reached from the History screen; built by js/achievements.js) -->
+  <section id="screen-achievements" class="screen" hidden>
+    <button class="back-btn" id="ach-back" type="button" data-i18n="backArrow">&larr; Back</button>
+    <h1 data-i18n="achTitle">Achievements</h1>
+    <div class="ach-head"><span class="ach-count" id="ach-count"></span></div>
+    <div class="ach-bar" aria-hidden="true"><i class="ach-bar-fill" id="ach-bar-fill"></i></div>
+    <div id="ach-list"></div>
   </section>
 
   <!-- Screen: one play of the history (the summary and the questions to review) -->
@@ -229,6 +240,7 @@
 </footer>
 
 <div class="walker" id="walker" aria-hidden="true" hidden></div>
+<div id="ach-toasts" role="status" aria-live="polite"></div>
 
 <div class="tree-overlay" id="tree-overlay" hidden>
   <aside class="tree-panel" role="dialog" aria-modal="true" aria-labelledby="tree-title">
@@ -305,13 +317,14 @@
 <script src="data/glossary/a2.js?v=fea0ce4a"></script>
 <script src="data/grammar/a1.js?v=f3579ebe"></script>
 
-<script src="js/config.js?v=446165fe"></script>
+<script src="js/config.js?v=579cee41"></script>
 <script src="js/texts.js?v=f8d63760"></script>
 <script src="js/texts-maker.js?v=4088ffe7"></script>
-<script src="js/topics.js?v=027330dd"></script>
+<script src="js/texts-achievements.js?v=b9532f1e"></script>
+<script src="js/topics.js?v=b7a1e49a"></script>
 <script src="js/core.js?v=f2b7d8ae"></script>
 <script src="js/language.js?v=3e84ae3b"></script>
-<script src="js/theme.js?v=8ec0f0bd"></script>
+<script src="js/theme.js?v=a924fb0e"></script>
 <script src="js/sound.js?v=f2f23934"></script>
 <script src="js/word-audio.js?v=73679893"></script>
 <script src="js/confetti.js?v=3a827c02"></script>
@@ -320,7 +333,7 @@
 <script src="js/navigation.js?v=8b9554da"></script>
 <script src="js/next-exercise.js?v=cfa63053"></script>
 <script src="js/menu-buttons.js?v=7356d62a"></script>
-<script src="js/dialogs.js?v=97c01bf3"></script>
+<script src="js/dialogs.js?v=c9c5b962"></script>
 <script src="js/settings.js?v=764cd0f0"></script>
 <script src="js/versions.js?v=d6a6167f"></script>
 <script src="js/dev-lock.js?v=5700c1a0"></script>
@@ -328,14 +341,14 @@
 <script src="js/test-format.js?v=f92ce303"></script>
 <script src="js/test-play.js?v=5c001e26"></script>
 <script src="js/test-maker-data.js?v=a3531a57"></script>
-<script src="js/test-maker.js?v=c627ac13"></script>
+<script src="js/test-maker.js?v=1579ebd0"></script>
 <script src="js/games-list-ui.js?v=c4fe3426"></script>
 <script src="js/games-list-popup.js?v=c0914e8f"></script>
 <script src="js/games-teacher.js?v=fb3223a2"></script>
 <script src="js/welcome.js?v=712fd0a8"></script>
 <script src="js/menu-tree.js?v=1ed56db4"></script>
 <script src="js/grammar-popup.js?v=d8ef84e9"></script>
-<script src="js/quiz-flow.js?v=b064b474"></script>
+<script src="js/quiz-flow.js?v=89d58f04"></script>
 <script src="js/timer.js?v=d17dc3bc"></script>
 <script src="js/choice.js?v=5fbd7548"></script>
 <script src="js/fill.js?v=5554b797"></script>
@@ -343,14 +356,16 @@
 <script src="js/history.js?v=7e013b22"></script>
 <script src="js/overall.js?v=141df766"></script>
 <script src="js/tips.js?v=c54a7e5a"></script>
-<script src="js/results.js?v=e4c2f06c"></script>
-<script src="js/history-screen.js?v=6be47bc7"></script>
-<script src="js/vocab-list.js?v=2e3a07aa"></script>
-<script src="js/focus-words.js?v=82ae931d"></script>
-<script src="js/dictionary.js?v=b80b4ff3"></script>
+<script src="js/results.js?v=290d3ded"></script>
+<script src="js/history-screen.js?v=96204e8c"></script>
+<script src="js/vocab-list.js?v=0673ee11"></script>
+<script src="js/focus-words.js?v=3b0d3358"></script>
+<script src="js/achievements-data.js?v=84a46d42"></script>
+<script src="js/achievements.js?v=57023498"></script>
+<script src="js/dictionary.js?v=8b9390df"></script>
 <script src="js/ui-effects.js?v=76800e65"></script>
-<script src="js/browser-history.js?v=1dc6c212"></script>
+<script src="js/browser-history.js?v=d2db8962"></script>
 <script src="js/demo-data.js?v=60117df4"></script>
-<script src="js/init.js?v=19dabceb"></script>
+<script src="js/init.js?v=3c274364"></script>
 </body>
 </html>

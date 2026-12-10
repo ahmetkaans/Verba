@@ -1,6 +1,6 @@
 /* js/dialogs.js - the pop-up engine, the inert page behind it, the "not finished yet" question, the reload notice, Credits
    Provides: updateInert, openModal, closeModal, fitModalToKeyboard, openUnfinishedConfirm, wasReloaded, openReloadNotice, openCredits, openVoiceCredit, modalState
-   Needs: el, $, t, CREDITS, VOICE_LINKS, stopWordAudio, walkerModalClosed, bhOverlayOpened, bhOverlayClosed */
+   Needs: achEvent, el, $, t, CREDITS, VOICE_LINKS, stopWordAudio, walkerModalClosed, bhOverlayOpened, bhOverlayClosed */
 'use strict';
 /* =========================================================================
  * MODAL
@@ -106,6 +106,7 @@ function openReloadNotice() {
 }
 
 function openCredits() {
+  achEvent('behindTheScenes');   // Achievements (js/achievements.js)
   openModal({
     title: t('credits'),
     body: el('ul', { class: 'credits' }, CREDITS.map(({ name, role }) => el('li', {}, [

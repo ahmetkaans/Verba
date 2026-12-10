@@ -1,7 +1,7 @@
 /* js/init.js - start-up: the order in which the parts are started
    Provides: (none)
    Needs: initLanguage, recordInterruptedQuiz, wasReloaded, openReloadNotice, welcomeNeeded, openWelcome, openWelcomeNotice, refreshWelcome, initWhatsNew, applyStaticTexts, initSound, initTheme, showScreen, initMenus, initTree,
-          initHistory, initVocab, initDictionary, initGamesList, takeLinkCode, openPendingLinkCode, openMakerResume, $, WELCOME, state, initSettings, initViewPills, initModal, initBrowserHistory, initButtonRipple */
+          initHistory, initVocab, initAchievements, initDictionary, initGamesList, takeLinkCode, openPendingLinkCode, openMakerResume, $, WELCOME, state, initSettings, initViewPills, initModal, initBrowserHistory, initButtonRipple */
 'use strict';
 /* =========================================================================
  * INIT
@@ -20,6 +20,7 @@ initModal();
 initTree();
 initHistory();
 initVocab();
+initAchievements();
 initDictionary();
 initGamesList();
 initSettings(); // the Settings page is built once

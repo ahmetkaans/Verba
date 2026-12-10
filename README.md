@@ -125,7 +125,8 @@ All tunable numbers are in the `CONFIG` object in `js/config.js`:
 | `HALLOWEEN_WALKER_SPEED` | 28 | walking speed in px per second, the same on every screen width (about 22 s for a pass on a 340 px phone, about 55 s on a 1280 px screen) |
 | `HALLOWEEN_WALKER_TUGS_BEFORE_STOP` / `_TUGS_AFTER_STOP` | [2.5, 5.8] / [3.5, 8] | seconds (from the start / from walking on again) when it tugs the rope hard |
 | `HALLOWEEN_WALKER_SINK_SECONDS` | 2.2 | sinking into the ground when a quiz starts (the quiz waits this long) |
-| `FOCUS_MAX` | 200 | Words to Focus: the most missed words kept; when it is full the oldest are dropped first |
+| `FOCUS_MAX` | 200 | Words to Focus: the most words kept; the oldest go first |
+| `ACH_*` | see `js/config.js` | Achievements: pop-up, sound, two limits |
 | `HISTORY_MAX` | 500 | finished plays kept in the history; when it is full the oldest are dropped first |
 | `HISTORY_PAGE_SIZE` | 10 | History screen: rows shown at first, and added by each press of "More" |
 | `OVERALL_MIN_PLAYS` | 3 | overall result: with fewer plays than this in the shown view there is **no comment** under the number, and the line "Play a few more quizzes for a fairer picture." shows (one or two plays can't say whether to try harder quizzes; owner) |

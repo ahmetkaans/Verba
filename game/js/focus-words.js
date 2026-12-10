@@ -1,6 +1,6 @@
 /* js/focus-words.js - "Words to Focus": the vocabulary words a student missed, kept by the game itself (roadmap item 22), and the page that shows them
    Provides: FOCUS_KEY, focusSame, focusText, focusLoad, focusSave, focusAdd, focusRemove, focusCount, focusActive, focusAnswered, focusMissed, focusRow, renderFocusList, askClearFocus
-   Needs: CONFIG, loadPref, savePref, questionTargets, glossarySenses, vocabRow, el, t, state, quizIsReal, openModal, closeModal, ICONS */
+   Needs: achEvent, achFocusSize, CONFIG, loadPref, savePref, questionTargets, glossarySenses, vocabRow, el, t, state, quizIsReal, openModal, closeModal, ICONS */
 'use strict';
 /* =========================================================================
  * FOCUS WORDS  (owner's idea and answers, 2026-12-10: docs/ROADMAP.md item 22)
@@ -24,6 +24,7 @@ function focusLoad() {
 
 function focusSave(words) {
   savePref(FOCUS_KEY, JSON.stringify({ v: 1, words }));
+  achFocusSize(words.length);   // Achievements: Clean Slate (js/achievements.js)
 }
 
 const focusSame = (w, level, word) => w.level === level && w.word.toLowerCase() === word.toLowerCase();
@@ -53,18 +54,25 @@ function focusAnswered(q, outcome, ui) {
   const level = state.nav.level;
   let words = focusLoad();
   const before = words;
+  let cleared = false;
   const targets = questionTargets(q);
   if (q.type === 'match') {
     q.pairs.forEach((pair, i) => {
       const ok = ui && ui.pairs && ui.pairs.get(i) === i;
+      if (ok && words.some((w) => focusSame(w, level, pair.left))) cleared = true;
       words = ok ? focusRemove(words, level, pair.left) : focusAdd(words, level, pair.left, pair.type, 'wrong');
     });
   } else if (outcome === 'incorrect') {
     targets.forEach(({ word, type }) => { if (word) words = focusAdd(words, level, word, type, 'wrong'); });
   } else if (outcome === 'correct' && q.type !== 'tf') {
-    targets.forEach(({ word }) => { if (word) words = focusRemove(words, level, word); });
+    targets.forEach(({ word }) => {
+      if (!word) return;
+      if (words.some((w) => focusSame(w, level, word))) cleared = true;
+      words = focusRemove(words, level, word);
+    });
   }
   if (words !== before) focusSave(words);
+  if (cleared) achEvent('secondChance', level);   // a listed word answered right (js/achievements.js)
 }
 
 // A skipped question, or the one the time ran out on (reason 'skipped' | 'timeout').

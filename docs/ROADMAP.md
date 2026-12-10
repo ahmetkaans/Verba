@@ -25,7 +25,7 @@ Planned work. Items 10, 16, 19, 22, 23 to 26 and 31 are ideas. Nothing marked as
 | 13 | Turkish language switch | built |
 | 14 | Helper agents and a file map | file map and tools built; helper agents dropped |
 | 15 | Browser Back and Forward buttons | built |
-| 16 | Achievements | idea |
+| 16 | Achievements | built |
 | 17 | Word lists, like the pages at the back of a textbook (`docs/GAME_SCREENS.md`, "Screen flow", Vocabulary screen) | built |
 | 18 | Random question order, alphabetical pop-up, played order in History, the view pill | built |
 | 19 | A "not reviewed yet" switch for the History list | idea |
@@ -174,12 +174,12 @@ Ideas for question tooling, not built: a `-Brief` working set for one theme, `-F
 Other savings (no rule change needed): start a fresh session at natural breaks; test with console scripts that read every text instead of screenshots; show only what changed when asking for approval.
 
 ### Item 16: achievements
-**An idea only: nothing is built, ask before building.** Like Steam: a menu listing every achievement, and a pop-up when one is earned.
+**Built 2026-12-10** (`GAME_RESULTS.md`, "Achievements"). Like Steam: a page listing every achievement, and a pop-up when one is earned.
 - Menu: earned ones in a good color with the date; others grayish with a line saying how to earn them. Maybe a few hidden ones shown as "???" (undecided).
 
 Decisions so far (owner):
 - The pop-up sits in the bottom right corner and shows on the **results screen**, never during a quiz.
-- Its style stands out but keeps the clean look; a mock-up must be approved.
+- **Mock-up approved (owner, 2026-12-10, "It looks niceee")**: `.gitignore/drafts/mockups/achievements/ach_demo.html`. Dark card slides in from the right, a shine crosses the icon, then it fades. At most 2 show; "and n more" is a button that adds the next ones under them. The owner's copyright-free sound plays with it. List: 26 achievements (6 hidden "?????", teacher ones included), plan in `.gitignore/plans/PLAN_achievements.md`.
 - It does not block taps, fades after a few seconds, shows at most 2 at a time (then "and n more").
 - It is announced politely without taking the keyboard focus, and follows "reduce motion" and the Halloween theme.
 - Achievements are **one-time events**. Confirmed examples: the first finished quiz; the 10th, 25th, 50th and 100th play; a perfect score; a perfect score on Very Hard; all four question types tried; all difficulties tried; three days in a row; finishing a whole topic.

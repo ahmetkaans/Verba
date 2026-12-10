@@ -1,7 +1,7 @@
 /* js/dictionary.js - the Dictionary: every word of the glossaries with all its meanings, found while you type, in a panel that slides down from the top
    Provides: dictState, dictionaryCasing, dictionaryWords, dictionaryKey, dictionaryFind, dictionaryMark, dictionaryTag, dictionaryItem, dictionaryToggle,
              renderDictionary, searchDictionary, fitDictionary, openDictionary, closeDictionary, initDictionary
-   Needs: CONFIG, QUESTION_BANK, GLOSSARY, ICONS, $, el, t, state, questionTargets, wordAudioButton, stopWordAudio, updateInert,
+   Needs: achEvent, CONFIG, QUESTION_BANK, GLOSSARY, ICONS, $, el, t, state, questionTargets, wordAudioButton, stopWordAudio, updateInert,
           walkerModalClosed, bhOverlayOpened, bhOverlayClosed */
 'use strict';
 /* =========================================================================
@@ -112,6 +112,7 @@ function dictionaryItem(w, query, open) {
 // sound that is playing goes on.
 function dictionaryToggle(item, word) {
   const open = !item.classList.contains('is-open');
+  if (open) achEvent('wordDetective');   // Achievements (js/achievements.js)
   dictState.open = open ? word : '';
   document.querySelectorAll('#dict-results .dict-item').forEach((other) => {
     const on = open && other === item;

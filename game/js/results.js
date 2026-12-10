@@ -1,7 +1,7 @@
 /* js/results.js - the results screen
    Provides: statusLabel, renderResultsContent, renderResultsList, renderResultsTip, SHOW_ALL_KEY, showAllQuestions, updateViewPill, allCorrectCard,
              toggleViewPill, initViewPills, showResults
-   Needs: launchConfetti, CONFIG, el, fmt, englishText, questionSpan, noteText, clampScore, state, $, t, questionText, loadPref, savePref, ICONS, renderHistoryDetail,
+   Needs: achQuizFinished, launchConfetti, CONFIG, el, fmt, englishText, questionSpan, noteText, clampScore, state, $, t, questionText, loadPref, savePref, ICONS, renderHistoryDetail,
           correctAnswerText, showScreen, getNextExercise, stopTimer, recordPlay, resultsTips, tipElement, afterListGame, refreshResultsAdd, isTestGame, makerShowReady */
 'use strict';
 /* =========================================================================
@@ -127,6 +127,7 @@ function showResults() {
   recordPlay();
   renderResultsContent();
   showScreen('results');
+  achQuizFinished();   // Achievements (js/achievements.js): counts this quiz, shows what it earned
   const finalScore = clampScore(quiz.score);
   const minScore = state.nav.type === 'match' ? CONFIG.CONFETTI_MIN_MATCH_SCORE : CONFIG.CONFETTI_MIN_SCORE;
   if (quiz.graded && finalScore >= minScore) launchConfetti();

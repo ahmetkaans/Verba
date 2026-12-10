@@ -39,13 +39,16 @@ function startQuiz() {
     recorded: false,                            // true once recordPlay() has saved this play in the history
     playAt: null,                               // the time of the play recordPlay() saved (the results screen shows a tip only for this play)
     ui: {},                                     // per-question renderer state
+    startedAt: null,                            // the time the first question began (Speed Reader, js/achievements-data.js)
+    lastSecond: false,                          // a right answer came with less than CONFIG.ACH_LAST_SECOND_MS left (Last Second)
+    achDone: false,                             // js/achievements.js has counted this quiz
   };
   showScreen('quiz');
   // The pop-up comes first (also on Retry): "Words in this game", or the grammar pop-up. The timer starts when it closes.
   $('#quiz-question').replaceChildren();
   $('#quiz-feedback').hidden = true;
   $('#quiz-next').hidden = true;
-  openWordPreview(() => { closeModal(); renderQuestion(); });
+  openWordPreview(() => { closeModal(); state.quiz.startedAt = Date.now(); renderQuestion(); });
 }
 
 // The words ONE question tests: [{ word, type }]. type = the word type the question names (q.targetType / pair.type; needed
@@ -188,6 +191,7 @@ function submitAnswer(outcome, userAnswer, points, note = null) {
   const quiz = state.quiz;
   if (!quiz || quiz.answered) return;
   quiz.answered = true;
+  if (outcome === 'correct' && quiz.timer.remainingMs > 0 && quiz.timer.remainingMs < CONFIG.ACH_LAST_SECOND_MS) quiz.lastSecond = true;   // Last Second (achievements)
   stopTimer();
 
   const q = currentQuestion();

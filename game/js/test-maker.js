@@ -1,6 +1,6 @@
 /* js/test-maker.js - the test maker: the pop-ups a teacher fills in to make a game of her own (Teacher mode; roadmap item 10, stage 3)
    Provides: MK, mkSave, mkLabel, mkField, mkHint, mkShow, mkGo, mkRender, makerEntryButton, openMaker, openMakerResume, mkStepA, mkStepB, mkStepC, mkStepQ, mkSummary, mkTest, mkStepReady, mkMakeCode, mkStepCode, makerAfterTry, makerShowReady
-   Needs: CONFIG, MAKER_TYPES, makerNew, makerLoad, makerSave, makerClear, makerHasDraft, makerBlankQuestion, makerFull, makerProblem, makerToText, makerOneLine, parseTestText, createTestCode, startTest, shareLinkFor, copyText, typeName, el, $, t, state, openModal, closeModal, modalState, GAMES_LIST_COPIED_MS */
+   Needs: achEvent, CONFIG, MAKER_TYPES, makerNew, makerLoad, makerSave, makerClear, makerHasDraft, makerBlankQuestion, makerFull, makerProblem, makerToText, makerOneLine, parseTestText, createTestCode, startTest, shareLinkFor, copyText, typeName, el, $, t, state, openModal, closeModal, modalState, GAMES_LIST_COPIED_MS */
 'use strict';
 /* =========================================================================
  * TEST MAKER  (owner's flow, approved on the working mock-up, 2026-12-10: docs/ROADMAP.md item 10)
@@ -292,7 +292,7 @@ function mkMakeCode() {
   mkRender();
   createTestCode(makerToText(MK.d)).then((answer) => {
     MK.busy = false;
-    if (answer.ok) { MK.d.code = answer.code; MK.d.step = 'code'; mkSave(); }
+    if (answer.ok) { MK.d.code = answer.code; MK.d.step = 'code'; mkSave(); achEvent('classIsOpen'); }
     else MK.error = ['busy', 'try_again', 'full'].includes(answer.error) ? 'codeErrorBusy' : 'codeErrorNetwork';
     if (modalState.kind === 'maker') mkRender();
   });
