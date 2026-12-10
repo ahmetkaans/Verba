@@ -7,7 +7,11 @@ How each button, switch, pop-up, toggle and card looks and behaves. Colors, moti
 ### Menu and level buttons
 
 - **Menu button** (`.menu-btn`): a card button in a grid, with an optional `<small>` sub-label (seconds on difficulty buttons).
-- **Level button** (`.level-btn`): bigger and tinted in its own level color. The level code is in large type, with its name below in a small, softer line.
+- **Level button** (`.level-btn`; owner's styles 17 for light and 15 for dark, 2026-12-10): one wide row per level on every width, in a grid of code, name and arrow.
+  - The card is white (light) or charcoal (dark). The level color glows in from the left edge: a radial gradient drawn once from the border box, or it shows again as a thin color on the right edge.
+  - The code is 1.45rem bold in the level color (in dark it also glows). The name is smaller and an arrow (›) sits at the right. 16px radius, 1px edge, a soft colored shadow (light only).
+  - Hover (mouse only, not with "reduce motion"): the button tilts 1° and grows 2% with a springy overshoot, plus a colored ring (light) or glow (dark).
+  - The values are the `--lb-*` variables in `css/colors.css`. In Halloween the dashed locked cards of the theme stay.
   - The buttons sit in three groups (`.level-group`), 28px apart, each with a small muted uppercase heading (`.level-group-title`).
 - **Next-quiz mark** (`.menu-btn.is-next`, `.next-tag`): after Next exercise, the suggested difficulty on the Difficulty screen gets an accent outline and a small accent pill "Next" in its top right corner. It disappears when the student leaves the screen.
 
@@ -33,8 +37,8 @@ How each button, switch, pop-up, toggle and card looks and behaves. Colors, moti
 `.menu-btn.is-unfinished`, `.level-btn.is-unfinished`, `.unfinished-tag` (owner): a menu or level button whose part has no real questions yet.
 
 - Softer, **not disabled**: muted text, a flat surface a little closer to the page color, no shadow, a thin neutral border.
-- A level button keeps its **own level color**, only paler: the code is 70% level color mixed with the muted gray, and the stripe is at half strength.
-- **No opacity**, so the text keeps its contrast. The button stays a normal, focusable, clickable button. Hover makes it a little less pale.
+- A level button keeps the same card and its own level color, only fainter (**opacity 0.62**, an exception to the rule below, chosen by the owner with the mock-up) with a muted name; the lock tag says it in words.
+- **No opacity** on the menu buttons, so the text keeps its contrast (level buttons: see above). The button stays a normal, focusable, clickable button. Hover makes it a little less pale.
 - A small neutral pill tag in words ("Not finished" / "Henüz bitmedi", 0.75rem, muted, 1px border) sits in the button's own column under the label. So a long name never runs under it, and color is never the only signal.
 - A click opens the "Not finished yet" pop-up (a normal modal; Go back is the primary button).
 
@@ -348,6 +352,7 @@ The "Words in this game" pop-up keeps its own row look (see "Words pop-up rows")
 - The list area scrolls inside the pop-up (max height 90% of the screen minus 190px), so the main **Close** button (a 52px pill) stays in view.
 - Texts: `whatsNew`, `whatsNewLatest` in `I18N`; the versions are in `VERSIONS`.
 - v1.1 tagline: "A2 is here" / "A2 geldi" (approved by the owner, 2026-11-30).
+- v1.2 tagline: "Make your own playlist" / "Kendi alıştırma listeni yap" (my proposal, 2026-12-10: the owner has not named it yet; the Turkish lines are not reviewed yet). Its 6 lines are in `js/versions.js`.
 - v1.0 tagline: "The first version of Verba" / "Verba'nın ilk sürümü". Its 15 lines are in `js/versions.js`.
 - Turkish reviewed by the owner: lowercase feature names inside a sentence, "Telaffuz düğmesi" for the pronunciation button.
 

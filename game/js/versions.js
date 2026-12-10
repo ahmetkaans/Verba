@@ -11,6 +11,29 @@
  * ========================================================================= */
 const VERSIONS = [
   {
+    id: 'v1.2',
+    date: '2026-12-10',
+    tagline: { en: 'Make your own playlist', tr: 'Kendi alıştırma listeni yap' },
+    features: {
+      en: [
+        'Build your own playlist: add games, put them in order and play them one after another.',
+        'Teachers can share a list with a six-digit code. Students type the code and play the games the teacher chose.',
+        'In your History, switch between all your plays and the ones from your teacher.',
+        'Matching is easier: tap either side first.',
+        'A new home screen: the title and the Word list, Dictionary and My playlist buttons sit together at the top.',
+        'New level buttons that glow in the colour of each level.',
+      ],
+      tr: [
+        'Kendi alıştırma listeni oluştur: alıştırma ekle, sırala ve birbiri ardına oyna.',
+        'Öğretmenler listeyi altı haneli bir kodla paylaşabilir. Öğrenciler kodu yazıp öğretmenin seçtiği alıştırmaları oynar.',
+        'Geçmişinde tüm oyunların ile öğretmeninden gelenler arasında geçiş yap.',
+        'Eşleştirme daha kolay: istediğin taraftan başlayıp dokunabilirsin.',
+        'Yeni ana ekran: başlık ile Kelime Listesi, Sözlük ve Alıştırma listem düğmeleri üstte bir arada.',
+        'Her seviyenin renginde parlayan yeni seviye düğmeleri.',
+      ],
+    },
+  },
+  {
     id: 'v1.1',
     date: '2026-11-30',
     tagline: { en: 'A2 is here', tr: 'A2 geldi' },

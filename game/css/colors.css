@@ -34,6 +34,10 @@
     --radius-sm: 12px;
     --gap: 12px;
     --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    /* Level buttons (owner's styles 17 for light and 15 for dark, 2026-12-10; css/layout.css .level-btn): a card with the level color glowing in from the left */
+    --lb-base: #FFFFFF; --lb-glow: 30%; --lb-edge: rgba(0, 0, 0, 0.08); --lb-edge-top: rgba(0, 0, 0, 0.08);
+    --lb-code-pct: 88%; --lb-code-mix: #000; --lb-code-glow: 0px; --lb-hi: #FFFFFF; --lb-s1: rgba(0, 0, 0, 0.06); --lb-drop: 14%;
+    --lb-name: #26231D; --lb-name-locked: #7B766A; --lb-ring: 3px; --lb-lift-y: 10px; --lb-lift-b: 26px; --lb-lift-pct: 28%; --lb-hover-pct: 55%; --lb-hover-mix: #FFFFFF;
     color-scheme: light;
   }
 
@@ -64,6 +68,10 @@
       --shadow-ctrl: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.35);
       --tint: 0%;
       --soft: 18%;
+      /* Level buttons (owner's styles 17 for light and 15 for dark, 2026-12-10; css/layout.css .level-btn): a card with the level color glowing in from the left */
+      --lb-base: #1A1B1E; --lb-glow: 38%; --lb-edge: rgba(255, 255, 255, 0.09); --lb-edge-top: rgba(255, 255, 255, 0.22);
+      --lb-code-pct: 100%; --lb-code-mix: #000; --lb-code-glow: 16px; --lb-hi: transparent; --lb-s1: transparent; --lb-drop: 0%;
+      --lb-name: #ECECEC; --lb-name-locked: #8B8F96; --lb-ring: 0px; --lb-lift-y: 0px; --lb-lift-b: 24px; --lb-lift-pct: 35%; --lb-hover-pct: 100%; --lb-hover-mix: #000;
       color-scheme: dark;
     }
   }
@@ -94,6 +102,10 @@
     --shadow-ctrl: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.35);
     --tint: 0%;
     --soft: 18%;
+    /* Level buttons (owner's styles 17 for light and 15 for dark, 2026-12-10; css/layout.css .level-btn): a card with the level color glowing in from the left */
+    --lb-base: #1A1B1E; --lb-glow: 38%; --lb-edge: rgba(255, 255, 255, 0.09); --lb-edge-top: rgba(255, 255, 255, 0.22);
+    --lb-code-pct: 100%; --lb-code-mix: #000; --lb-code-glow: 16px; --lb-hi: transparent; --lb-s1: transparent; --lb-drop: 0%;
+    --lb-name: #ECECEC; --lb-name-locked: #8B8F96; --lb-ring: 0px; --lb-lift-y: 0px; --lb-lift-b: 24px; --lb-lift-pct: 35%; --lb-hover-pct: 100%; --lb-hover-mix: #000;
     color-scheme: dark;
   }
 

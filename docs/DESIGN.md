@@ -14,9 +14,9 @@ The shared look is "Warm paper" (owner):
 
 - Warm cream cards (`.card`, menu buttons) on a neutral cream page, soft shadows.
 - Hairline borders (1.5px on buttons and answer options). Rounded corners: 16px on cards, 12px on controls.
-- A level card has a 5px stripe on its left edge in its level color (owner), the code in 600 and the name small and muted.
+- A level button is one wide row (owner's styles 17 for light and 15 for dark, 2026-12-10): the level color glows in from the left edge of a white (light) or charcoal (dark) card, the code is large and bold in the level color, the name is smaller, and an arrow sits at the right. Details: DESIGN_COMPONENTS, Level button.
 - A small teal dot sits before "Verba" on the level screen.
-- A marker only ever means the level: the stripe on level cards and History rows.
+- A marker only ever means the level: the glow on level buttons and the stripe on History rows.
 - The round top bar buttons have the soft shadow.
 
 ### Menu and results cards
@@ -106,7 +106,7 @@ Each level's color is the accent (`--accent`) on **every screen inside that leve
 | C1 gold | `#946006` | `#E7B54F` |
 
 - **Level selection screen** (no level chosen yet): a neutral warm ink accent (`--neutral-accent`: `#3A332A` / `#D8CFBF`, owner). Its contrast is 12.2 on the cream card and 10.7 on the graphite card.
-- Each level button is tinted in its own level color as a preview (`.level-btn`, `--chip`).
+- Each level button glows in its own level color as a preview (`.level-btn`, `--chip`).
 - **Backgrounds:** the page is a neutral cream (`--tint: 0%`, so `--page-bg` equals `--bg`). The level color shows on the bar and code of its card, on buttons, timer and focus, not on the page.
 - `--accent-soft` (hover, selection; ~12% light, ~18% dark) is a `color-mix()` tint.
 - Text on accent-colored buttons (`--on-accent`): white in light mode, near-black in dark mode, because the dark-mode level colors are light.

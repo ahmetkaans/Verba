@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-10
 
+### New level buttons and release version 1.2
+The level buttons on the home screen are now wide rows with the level colour glowing in from the left: white in light mode and charcoal in dark mode, with a springy hover. Version 1.2, Make your own playlist, is added to the What's new list with six lines in English and Turkish.
+
 ### Home top bar, History filter, loading state and a new share note
 The home screen shows Verba next to the Main menu button, and Word list, Dictionary and My playlist are one rounded bar of three cells. The History has an All plays or Teacher switch when a teacher play exists. Looking up a teacher code shows a spinner, and the Create code note has new English and Turkish wording.
 
