@@ -259,6 +259,7 @@
   .modal .welcome-note p { margin: 0; }
   .welcome-note-icon { flex: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--accent); background: color-mix(in srgb, var(--fg) 7%, var(--surface)); }
   .welcome-note-icon svg { width: 19px; height: 19px; }
+  .mode-card .welcome-note p { font-size: 0.92rem; }   /* welcome page 6: the card under the Student / Teacher switch */
   .welcome-levels { display: flex; gap: 6px; margin: 10px 0 0 48px; }
   /* The buttons: a round Back arrow and a wide Next / "Let's go" */
   .actions.welcome-actions { flex-wrap: nowrap; gap: 12px; margin-top: 14px; }

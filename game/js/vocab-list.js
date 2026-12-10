@@ -83,7 +83,7 @@ function vocabSub(result) {
 function vocabRow(w) {
   return el('li', {}, [
     el('div', { class: 'word-line' }, [el('span', { class: 'word', text: w.word }), wordAudioButton(w.word)]),
-    ...w.senses.map((s) => el('p', { class: 'vocab-sense' }, [el('i', { class: 'vocab-type', text: s.type }), ` · ${s.meaning}`])),
+    ...w.senses.map((s) => el('p', { class: 'vocab-sense' }, [el('i', { class: 'vocab-type', text: s.type }), ` · ${s.meaning}`, ...(s.audio ? [wordAudioButton(w.word, s.audio)] : [])])),
   ]);
 }
 

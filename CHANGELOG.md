@@ -2,9 +2,34 @@
 
 What changed in Verba, in plain language. The newest change is at the top. Every commit adds one entry here: its date, a short title and two or three sentences about what was added or changed. The code in brackets is the commit's ID on GitHub, so you can open that exact version.
 
+## 2026-12-10
+
+### New level buttons and release version 1.2
+The level buttons on the home screen are now wide rows with the level colour glowing in from the left: white in light mode and charcoal in dark mode, with a springy hover. Version 1.2, Make your own playlist, is added to the What's new list with six lines in English and Turkish.
+
+### Home top bar, History filter, loading state and a new share note
+The home screen shows Verba next to the Main menu button, and Word list, Dictionary and My playlist are one rounded bar of three cells. The History has an All plays or Teacher switch when a teacher play exists. Looking up a teacher code shows a spinner, and the Create code note has new English and Turkish wording.
+
+## 2026-12-09
+
+### Turkish wording for the playlist texts
+The playlist name is now lowercase (Alıştırma listem), the teacher tab is Öğretmen listesi, the matching hint is Şimdi eşleştir. and the replace text is shorter. The English replace text is shorter too.
+
+### Share service address set and codes opened by POST
+The Google Apps Script share service is deployed and its address is in CONFIG.GAMES_SERVICE_URL. Opening a code is now a POST like creating one, because Google refused the GET with a longer code.
+
+### Teacher mode: My playlist, teacher codes and Teacher's games
+Adds the Student/Teacher mode switch, the My playlist pop-up (add, remove, reorder, play in order, ticks, Up next), teacher codes and links, the Teacher's games tab, and a Teacher tag in the History. Matching now accepts a tap on either side first with a solid selected look and a hint line. The share service is not set up yet, so codes need CONFIG.GAMES_SERVICE_URL.
+
+### Leftover clean-up of the private folder (documentation only)
+The retired old Piper folder and two old tools backups were deleted, and a fresh tools backup was made. The file map, the audio guide and the language doc no longer name the deleted files.
+
+### Dictionary examples, a recording per meaning, mock-up rules and teacher-mode plan (`ef41b8c`)
+The Dictionary and Word list now show an example sentence for a meaning, and a meaning that is said another way can have its own sound button. New rules for making mock-ups (a starter frame, the real game styles and a checklist) are added to the docs, and the whole teacher-mode design, its mock-ups and its Turkish texts are written into the roadmap. B2 theme names are added to the topic list; B2 stays locked. The teacher-mode design moves into its own doc (`docs/ROADMAP_TEACHER_MODE.md`) to keep the roadmap small. Five golden outputs of the option check (A1 themes 3, 8, 9 and 12) are rebaselined with the owner's yes, because the wider B2 word groups changed the average closeness of those themes by 0.1 to 0.3.
+
 ## 2026-11-30
 
-### Add a dictionary and release version 1.1
+### Add a dictionary and release version 1.1 (`5cbb48b`)
 A new Dictionary button opens a search panel that shows every glossary word with all its meanings, levels and sound while you type. The developer password pop-up now stays above a phone keyboard. Version 1.1 is added to What's new.
 
 ### Open A2 Vocabulary and write fresh Hard Matching clues (`389fffa`)

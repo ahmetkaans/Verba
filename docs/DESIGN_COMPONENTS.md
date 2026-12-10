@@ -7,17 +7,38 @@ How each button, switch, pop-up, toggle and card looks and behaves. Colors, moti
 ### Menu and level buttons
 
 - **Menu button** (`.menu-btn`): a card button in a grid, with an optional `<small>` sub-label (seconds on difficulty buttons).
-- **Level button** (`.level-btn`): bigger and tinted in its own level color. The level code is in large type, with its name below in a small, softer line.
+- **Level button** (`.level-btn`; owner's styles 17 for light and 15 for dark, 2026-12-10): one wide row per level on every width, in a grid of code, name and arrow.
+  - The card is white (light) or charcoal (dark). The level color glows in from the left edge: a radial gradient drawn once from the border box, or it shows again as a thin color on the right edge.
+  - The code is 1.45rem bold in the level color (in dark it also glows). The name is smaller and an arrow (›) sits at the right. 16px radius, 1px edge, a soft colored shadow (light only).
+  - Hover (mouse only, not with "reduce motion"): the button tilts 1° and grows 2% with a springy overshoot, plus a colored ring (light) or glow (dark).
+  - The values are the `--lb-*` variables in `css/colors.css`. In Halloween the dashed locked cards of the theme stay.
   - The buttons sit in three groups (`.level-group`), 28px apart, each with a small muted uppercase heading (`.level-group-title`).
 - **Next-quiz mark** (`.menu-btn.is-next`, `.next-tag`): after Next exercise, the suggested difficulty on the Difficulty screen gets an accent outline and a small accent pill "Next" in its top right corner. It disappears when the student leaves the screen.
+
+### The "+" / "-" of a difficulty card and the notification bar
+
+`js/games-list-ui.js`, `css/games-list.css` (owner's mock-ups 1 and 6, 2026-12-09).
+
+- Every Difficulty card sits in a `.menu-btn-wrap` (the wrapper is the grid cell; the card and its button are siblings, because a button cannot hold a button). The dot rows count the wrappers (`#difficulty-buttons > :nth-child(n) > .menu-btn`).
+- The round icon button `.add-game`, drawn **36 px** with a 44 px touch area (its `::after`), sits in the top right (8 px from the edges); the card gets 56 px of right padding. "+" at rest; "-" on the accent color once the game is on the list (`.is-added`). A game that cannot be played has no button. At 20 games the other buttons are dimmed (`.is-full`, `aria-disabled`, still pressable: they only say "Your list is full"). The "Next" tag moves left of the button.
+- **Notification bar** (`.note-bar`, `role="status"`): dark (`--fg` on `--bg`), centered at the top (12 px), only as wide as its text, 52 px high, above the pop-up backdrop (layer 1000, the backdrop is 900). Slides in from the top; with "reduce motion" it fades. A 3 px line drains over 4 seconds. An Undo button is bold text, no underline, and is only used after a row is removed in the list pop-up (a later step). It is hidden at every screen change.
+
+### The "My playlist" pop-up
+
+`js/games-list-popup.js`, `css/games-list.css` (owner's mock-ups 2 and 9, 2026-12-09).
+
+- Top-bar pill `#games-btn` (list icon, same pill as Word list and Dictionary). The pop-up has the title, an X at the top right (44 px touch area) and the count line in muted text.
+- Row: a 4 px left border in the level color, bold title, a muted 0.76 rem line with the level in its color, a 36 px round "-" and a small six-dot handle (touch area 44 px). A dragged row gets a shadow and an accent outline; the others fade a little.
+- Top button: a wide primary pill with a play triangle (52 px high). Row: a 36 px play button (outlined; filled in the accent color on the "Up next" row, which also has a soft tint, a 4 px level bar and a small accent tag), the "-", the handle. A finished row: a 24 px green tick in place of the play button, no handle, dimmed text.
+- Teacher side: a wide primary pill "Create code"; then the code box (`--ctrl-fill`, the digits at 2 rem, a small underlined link, two 48 px pills side by side). A stale code is shown at 45 % opacity.
 
 ### Unfinished buttons
 
 `.menu-btn.is-unfinished`, `.level-btn.is-unfinished`, `.unfinished-tag` (owner): a menu or level button whose part has no real questions yet.
 
 - Softer, **not disabled**: muted text, a flat surface a little closer to the page color, no shadow, a thin neutral border.
-- A level button keeps its **own level color**, only paler: the code is 70% level color mixed with the muted gray, and the stripe is at half strength.
-- **No opacity**, so the text keeps its contrast. The button stays a normal, focusable, clickable button. Hover makes it a little less pale.
+- A level button keeps the same card and its own level color, only fainter (**opacity 0.62**, an exception to the rule below, chosen by the owner with the mock-up) with a muted name; the lock tag says it in words.
+- **No opacity** on the menu buttons, so the text keeps its contrast (level buttons: see above). The button stays a normal, focusable, clickable button. Hover makes it a little less pale.
 - A small neutral pill tag in words ("Not finished" / "Henüz bitmedi", 0.75rem, muted, 1px border) sits in the button's own column under the label. So a long name never runs under it, and color is never the only signal.
 - A click opens the "Not finished yet" pop-up (a normal modal; Go back is the primary button).
 
@@ -62,6 +83,8 @@ How each button, switch, pop-up, toggle and card looks and behaves. Colors, moti
   - It turns green or red after Check. No new animation.
 
 ### Matching columns
+
+The selected item (`.is-selected`, either side) is solid accent with light bold text, also under the mouse (the hover and press rules are beaten on purpose); the hint line `.match-hint` above the columns keeps its height so nothing jumps (owner's mock-up, 2026-12-09).
 
 **Matching** (`.match-columns`, `.match-item`) has two columns.
 
@@ -270,7 +293,7 @@ The **"Words in this game" pop-up** (`.word-list`) is a modal before every quiz 
 - A panel that slides down from the top (0.28s), 720px wide at most, 86% of the screen height, bottom corners 20px, over the dim backdrop. No motion with "reduce motion".
 - It belongs to no level: the **neutral accent**. Only the level tags and the word types in the meanings use level colors.
 - Search row: a rounded field with a clear button and a round 48px search button.
-- Results: one rounded list for each group under a small muted heading. A row is 52px or taller; the open row is lightly tinted and its meanings follow.
+- Results: one rounded list for each group under a small muted heading. A row is 52px or taller; the open row is lightly tinted and its meanings follow. An example sentence is one line under its meaning: a small level-colored label (e.g. / örn.), then muted text (`.dict-ex`).
 - The typed letters have a soft highlight. A level tag is small, outlined and tinted in its level color.
 - In the Halloween theme the panel has the 2px orange outline.
 
@@ -329,6 +352,7 @@ The "Words in this game" pop-up keeps its own row look (see "Words pop-up rows")
 - The list area scrolls inside the pop-up (max height 90% of the screen minus 190px), so the main **Close** button (a 52px pill) stays in view.
 - Texts: `whatsNew`, `whatsNewLatest` in `I18N`; the versions are in `VERSIONS`.
 - v1.1 tagline: "A2 is here" / "A2 geldi" (approved by the owner, 2026-11-30).
+- v1.2 tagline: "Make your own playlist" / "Kendi alıştırma listeni yap" (my proposal, 2026-12-10: the owner has not named it yet; the Turkish lines are not reviewed yet). Its 6 lines are in `js/versions.js`.
 - v1.0 tagline: "The first version of Verba" / "Verba'nın ilk sürümü". Its 15 lines are in `js/versions.js`.
 - Turkish reviewed by the owner: lowercase feature names inside a sentence, "Telaffuz düğmesi" for the pronunciation button.
 
@@ -353,9 +377,9 @@ On a phone the pop-up stays above the keyboard. The keyboard focus starts in the
 
 ### Welcome pop-up frame and buttons
 
-`js/welcome.js`, the "Welcome pop-up" rules in `css/dialogs.css` (owner): the normal pop-up (`openModal()`, 20px corners) used for five pages.
+`js/welcome.js`, the "Welcome pop-up" rules in `css/dialogs.css` (owner): the normal pop-up (`openModal()`, 20px corners) used for six pages.
 
-- Top: the small muted line "Step 2 of 5" and a progress bar of five 4px parts (the reached ones in the accent color).
+- Top: the small muted line "Step 2 of 6" and a progress bar of six 4px parts (the reached ones in the accent color).
 - Each page has a 1.4rem / 600 title and fades in by 6px when the page changes (not after a tap on a control; off under "reduce motion").
 - **Buttons are firm controls** (the owner found a pale fill and a faint border invisible at rest): a tinted fill (`--ctrl-fill`), a firmer 1.5px line (`--ctrl-line`) and a soft shadow (`--shadow-ctrl`) on the round Back arrow (52px), the theme tiles and the Language pill.
 - The word chips have the same firm line and shadow, on the surface color.

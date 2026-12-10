@@ -2,52 +2,58 @@
    Provides: renderMatch, RENDERERS
    Needs: CONFIG, el, state, t, submitAnswer, renderMC, renderTF, renderFill */
 'use strict';
+// Either side can be tapped first (owner, 2026-12-09, mock-up "matching_tap"): the word, then its meaning, or the meaning, then its word.
+// ui.selected = { side: 'left' | 'right', i } (i = the pair's index): the solid item. A tap on the other side makes the pair; a tap on the same
+// side moves the selection (the same item again clears it); a tap on a paired item undoes that pair. The hint line says what to tap next.
 function renderMatch(q, area) {
-  const ui = { selectedLeft: null, pairs: new Map(), leftBtns: [], rightBtns: [] };
+  const ui = { selected: null, pairs: new Map(), leftBtns: [], rightBtns: [], hint: el('p', { class: 'match-hint', 'aria-live': 'polite' }) };
   const leftCol = el('div', { class: 'match-col' });
   const rightCol = el('div', { class: 'match-col' });
 
+  const isSelected = (side, i) => ui.selected !== null && ui.selected.side === side && ui.selected.i === i;
+  const hintKey = () => (q.grammar ? 'matchHintPair' : ui.selected.side === 'left' ? 'matchHintMeaning' : 'matchHintWord');
+
   const refresh = () => {
     ui.leftBtns.forEach((btn, i) => {
-      btn.classList.toggle('is-selected', ui.selectedLeft === i);
+      btn.classList.toggle('is-selected', isSelected('left', i));
       if (ui.pairs.has(i)) btn.dataset.pair = i + 1; else delete btn.dataset.pair;
     });
     ui.rightBtns.forEach((btn, ri) => {
+      btn.classList.toggle('is-selected', isSelected('right', ri));
       const left = [...ui.pairs].find(([, r]) => r === ri);
       if (left) btn.dataset.pair = left[0] + 1; else delete btn.dataset.pair;
     });
+    ui.hint.textContent = ui.selected ? t(hintKey()) : '';
+    ui.hint.classList.toggle('is-on', ui.selected !== null);
     ui.check.disabled = ui.pairs.size !== q.pairs.length;
+  };
+
+  // side: 'left' | 'right'; i: the pair index of the tapped item
+  const tap = (side, i) => {
+    if (state.quiz.answered) return;
+    const left = side === 'left' ? i : [...ui.pairs].find(([, r]) => r === i)?.[0];
+    if (side === 'left' ? ui.pairs.has(i) : left !== undefined) {
+      ui.pairs.delete(left);                      // a paired item: the tap undoes the pair
+      ui.selected = null;
+    } else if (ui.selected === null || ui.selected.side === side) {
+      ui.selected = isSelected(side, i) ? null : { side, i };
+    } else {
+      ui.pairs.set(side === 'right' ? ui.selected.i : i, side === 'right' ? i : ui.selected.i);   // the other side: make the pair
+      ui.selected = null;
+    }
+    refresh();
   };
 
   q.pairs.forEach((pair, i) => {
     const btn = el('button', { class: 'match-item', text: pair.left });
-    btn.addEventListener('click', () => {
-      if (state.quiz.answered) return;
-      if (ui.pairs.has(i)) {
-        ui.pairs.delete(i);                       // clicking a paired item undoes the pair
-        ui.selectedLeft = null;
-      } else {
-        ui.selectedLeft = ui.selectedLeft === i ? null : i;
-      }
-      refresh();
-    });
+    btn.addEventListener('click', () => tap('left', i));
     ui.leftBtns[i] = btn;
     leftCol.append(btn);
   });
 
   q.rightOrder.forEach((ri) => {
     const btn = el('button', { class: 'match-item', text: q.pairs[ri].right });
-    btn.addEventListener('click', () => {
-      if (state.quiz.answered) return;
-      const existing = [...ui.pairs].find(([, r]) => r === ri);
-      if (existing) {
-        ui.pairs.delete(existing[0]);
-      } else if (ui.selectedLeft !== null) {
-        ui.pairs.set(ui.selectedLeft, ri);
-        ui.selectedLeft = null;
-      }
-      refresh();
-    });
+    btn.addEventListener('click', () => tap('right', ri));
     ui.rightBtns[ri] = btn;
     rightCol.append(btn);
   });
@@ -73,6 +79,7 @@ function renderMatch(q, area) {
 
   area.append(
     el('p', { class: 'prompt', text: q.prompt }),
+    ui.hint,
     el('div', { class: q.grammar ? 'match-columns halves' : 'match-columns' }, [leftCol, rightCol]),
     ui.check,
   );

@@ -1,6 +1,7 @@
   /* History: the top bar button, the list of plays, one play in detail, the link on the results screen */
   #history-btn { color: var(--accent); }
 
+  .history-filter { margin: 14px 0 12px; }
   .history-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap); }
   .history-row {
     position: relative;
@@ -26,6 +27,9 @@
   .history-row[data-level="B2"] { --row-level: var(--lvl-B2); }
   .history-row[data-level="C1"] { --row-level: var(--lvl-C1); }
   .history-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .history-dline { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; }
+  .history-dline .history-date { display: block; }
+  .history-tag.is-teacher { color: var(--accent); font-size: 0.72rem; padding: 0 8px; }
   .history-date, .history-meta { display: block; color: var(--muted); font-size: 0.85rem; }
   .history-path { display: block; margin: 2px 0; font-weight: 500; }
   .history-score { flex: none; color: var(--accent); font-size: 1.8rem; font-weight: 600; line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; }

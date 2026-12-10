@@ -133,6 +133,7 @@ Owner. `setHalloween` in `js/theme.js`, the walker in `js/halloween-walker.js`, 
 - `initSettings()` builds the page once, at start-up, and keeps references to its controls in `settingsUi`. `openSettings()` only shows the page.
 - Every text is made with `settingText()`, which remembers `[node, key, params]` in `settingsUi.texts`. So `translateSettings()` sets them all again in place, and the Language toggle keeps its focus and its slide plays.
 - Every setter (`setTheme`, `setHalloween`, `setMuted`, `setSameDuration`, `setSmartBoard`) ends with `refreshSettings()`, which sets the controls from the real values. So a change made anywhere shows everywhere.
+- Mode (Student / Teacher): `setMode()` saves `lg-mode` (through `saveGameMode()` in `js/game-lists.js`) and keeps `state.mode`; a browser that cannot save stays in Student mode (the Teacher button is grayed out). The Settings row sits at the top of the Play card; the teacher note shows only in Teacher mode. Nothing else reacts to the mode yet (teacher mode, build plan step 2).
 - SmartBoard: `setSmartBoard()` saves `lg-smartboard`. While `state.screen === 'quiz'` its switch is disabled and the note "You can change this between quizzes." shows (a safety guard: the top bar is hidden there anyway).
 
 **To add a setting:**
@@ -172,6 +173,9 @@ One `.mp3` per word in `game/audio/` (owner). The pronunciation buttons are buil
 #### File names and the audio folder
 - **File names** (every tool and the game must use the same rule): the word in lower case, apostrophes removed (*o'clock* → `oclock.mp3`), every other character that is not a letter or digit becomes `-` (*t-shirt* → `t-shirt.mp3`). Only `a-z`, `0-9`, `-`.
 - In the game the name comes from ONE function, `wordAudioFile(word)`.
+- **A word with two pronunciations** (owner, 2026-12-05: *close*, *use*, *live*): the word's own file keeps the first (`close.mp3`); a meaning said another way has a second file (`close-2.mp3`) and the optional glossary field `"audio": "close-2"` on that meaning.
+  - The word's button plays its own file; that meaning gets its own small button after its line in the Dictionary, the Word list and the pop-up (`wordAudioButton(word, file)`).
+  - `sync_check.py` fails when an `audio` name has no file. `index.json` lists only the word's own file.
 - `game/audio/index.json` maps each glossary word that has a recording to its file. The game does not read it.
 - **The folder is set in ONE place,** `CONFIG.AUDIO_FOLDER` (relative to `index.html`, or a full web address). `CONFIG.AUDIO_EXTENSION` is the file ending.
 - **To move the recordings** (the owner will announce it): move the folder with its licence and model card files, change `AUDIO_FOLDER`, and update the table in README "Configuration". Nothing else in the game knows the folder. For a web address, test from the website and from a double-clicked `index.html` before relying on it.
@@ -179,7 +183,7 @@ One `.mp3` per word in `game/audio/` (owner). The pronunciation buttons are buil
 #### Voice
 - "Amy" (Piper, `en_US-amy-medium`). The licence of Amy's own recordings is not documented (see "Licence and credit").
 - Settings chosen by the owner after listening: 48 kbit/s mono 22050 Hz MP3 (about 7 KB per word), speed 1.08 (8 % slower), only the extra silence cut (120 ms before, 300 ms after, fades inside the silence), loudness levelled, no lift.
-- The recordings come from two versions of Piper: most A1 files from the older one (retired, in `.gitignore/archive/old_piper/`), the rest from the new one (`.gitignore/audio/piper15/`; the voice's model card says "Requires Piper 1.5 or higher").
+- The recordings come from two versions of Piper: most A1 files from the older one (retired and deleted), the rest from the new one (`.gitignore/audio/piper15/`; the voice's model card says "Requires Piper 1.5 or higher").
 
 #### Licence and credit
 No statement may overclaim (owner).

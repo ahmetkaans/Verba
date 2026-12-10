@@ -1,7 +1,7 @@
 /* js/menu-buttons.js - the topic, level, category and type buttons (with the gray "not finished" ones); menu start-up
    Provides: renderTopicButtons, renderCategoryButtons, renderTypeButtons, renderLevelGroups, renderMenus, initMenus
    Needs: typeName, CONFIG, el, loadPref, state, $, t, getTopics, ICONS, hasRealQuizzes, showScreen, renderButtons,
-          setSameDuration, goHome, openNextExercise, openCredits, setSmartBoard, openSettings, startQuiz, goNext,
+          setSameDuration, goHome, openNextExercise, openCredits, setSmartBoard, openSettings, setMode, loadGameMode, loadGameLists, startQuiz, goNext,
           requestQuit, isLevelLocked, isPartLocked */
 'use strict';
 /* =========================================================================
@@ -76,6 +76,8 @@ function initMenus() {
   setSameDuration(loadPref('lg-same-duration', '0') === '1', false);
   sw.addEventListener('change', () => setSameDuration(sw.checked));
   setSmartBoard(loadPref('lg-smartboard', '0') === '1', false);
+  setMode(loadGameMode(), false);
+  state.lists = loadGameLists();
 
   const settingsBtn = $('#settings-btn');
   settingsBtn.innerHTML = ICONS.settings;

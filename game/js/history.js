@@ -62,6 +62,7 @@ function buildPlayRecord(quiz, nav) {
     total: quiz.questions.length,
     extensions: quiz.records.filter((r) => r.extensionUsed).length,
     over: quiz.over,
+    ...(state.fromList && state.fromList.source === 'teacher' ? { teacher: true } : {}),   // started from the teacher's list: the History shows a "Teacher" tag
     missed,
     correct,
   };

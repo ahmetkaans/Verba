@@ -35,7 +35,7 @@
   }
   /* The Word list button in the top bar (owner's design from a mock-up, 2026-11-19): like the round buttons but long, with the book
      icon and the words inside. Computers: first in the row, left of the round buttons. Phones: alone on a second row under them
-     (the empty .topbar-break starts that row). */
+     (.topbar-tools holds the three tools; see below). */
   .pill-btn {
     height: 44px;
     min-height: 44px;
@@ -51,15 +51,34 @@
   }
   .pill-btn-icon { display: inline-flex; flex: none; width: 20px; height: 20px; color: var(--accent); }
   .pill-btn-icon svg { width: 100%; height: 100%; }
-  .topbar-break { display: none; }
-  @media (max-width: 599px) {
-    .topbar { flex-wrap: wrap; }
-    .topbar-break { display: block; flex-basis: 100%; height: 0; order: 9; }
-    .topbar-break.is-second { order: 11; margin-top: -8px; }   /* one gap, not two, between the rows */
-    .pill-btn { order: 10; min-width: 170px; }                 /* Word list and Dictionary, one under the other, equally wide */
-    #dict-btn { order: 12; }
-    #vocab-btn[hidden] ~ .topbar-break { display: none; }
+  /* The three tools (Word list, Dictionary, My playlist) are ONE rounded bar of three cells with thin dividers (owner's design F, 2026-12-10).
+     Computers: in the row, left of the round buttons. Phones: alone on a second row, the full width. On the home screen "Verba" sits next to the Main menu
+     button (.topbar-brand, shown while the top bar has .is-home; set by showScreen), instead of the big title and its line. */
+  .topbar-tools {
+    display: flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    overflow: hidden;   /* the cells are clipped to the rounded bar, so their focus ring sits inside (outline-offset below) */
   }
+  .topbar-tools .pill-btn { height: 46px; min-height: 46px; border: 0; border-radius: 0; background: none; box-shadow: none; padding: 0 16px 0 14px; }
+  .topbar-tools .pill-btn + .pill-btn { border-left: 1px solid var(--border); }
+  .topbar-tools .pill-btn:focus-visible { outline-offset: -4px; }
+  .topbar-tools .pill-btn:hover:not(:disabled) { background: var(--accent-soft); transform: none; box-shadow: none; }
+  .topbar-tools .pill-btn.is-current:disabled { background: var(--accent-soft); box-shadow: none; }
+  .topbar-brand { display: none; align-items: center; gap: 9px; margin: 0 auto 0 10px; font-size: 1.5rem; font-weight: 600; line-height: 44px; letter-spacing: -0.01em; }
+  .topbar-brand::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--lvl-A1); }
+  .topbar.is-home .topbar-brand { display: inline-flex; }
+  html:not([data-halloween="on"]) .topbar.is-home #home-btn, .topbar.is-home .topbar-ghost { margin-right: 0; }
+  @media (max-width: 599px) {
+    .topbar { flex-wrap: wrap; align-items: center; }
+    .topbar-tools { order: 10; flex: 1 0 100%; }
+    .topbar-tools .pill-btn { flex: 1 1 auto; min-width: 0; justify-content: center; padding: 0 8px 0 7px; gap: 5px; font-size: 0.82rem; }
+    .topbar-tools .pill-btn-icon { width: 17px; height: 17px; }
+  }
+  /* The home screen's title and line stay for screen readers only (the visible title is the brand in the top bar) */
+  #screen-level h1, #screen-level > .subtitle { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   main {
     flex: 1;
@@ -157,10 +176,11 @@
   }
   #difficulty-buttons .menu-btn::before { --dot: color-mix(in srgb, var(--muted) 35%, var(--surface)); width: 44px; margin-bottom: 8px; }
   #difficulty-buttons .menu-btn::after { --dot: var(--accent); position: absolute; left: 16px; top: 16px; }
-  #difficulty-buttons .menu-btn:nth-child(1)::after { width: 11px; }
-  #difficulty-buttons .menu-btn:nth-child(2)::after { width: 22px; }
-  #difficulty-buttons .menu-btn:nth-child(3)::after { width: 33px; }
-  #difficulty-buttons .menu-btn:nth-child(4)::after { width: 44px; }
+  /* each card sits in a .menu-btn-wrap (js/navigation.js renderButtons, css/games-list.css), so the count is made on the wrapper */
+  #difficulty-buttons > :nth-child(1) > .menu-btn::after { width: 11px; }
+  #difficulty-buttons > :nth-child(2) > .menu-btn::after { width: 22px; }
+  #difficulty-buttons > :nth-child(3) > .menu-btn::after { width: 33px; }
+  #difficulty-buttons > :nth-child(4) > .menu-btn::after { width: 44px; }
   /* The quiz suggested by "Next exercise" on the Difficulty screen */
   .menu-btn.is-next { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
   .next-tag {
@@ -176,27 +196,40 @@
     line-height: 1.5;
   }
 
+  /* The level buttons (owner's styles 17 and 15, 2026-12-10): one wide row per level, a card with the level color glowing in from the left.
+     A grid of code | name | arrow (or the lock tag); the code is the button's own text. Light and dark come from the --lb-* variables (css/colors.css).
+     The gradient is drawn once from the border box (no repeat), or it shows again as a thin color on the right edge. */
   .level-btn {
     --chip: var(--accent);
-    min-height: 96px;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 4px;
-    padding: 16px 16px 14px 22px;
+    --lb-shadow: inset 0 1px 0 var(--lb-hi), 0 1px 2px var(--lb-s1), 0 8px 20px color-mix(in srgb, var(--chip) var(--lb-drop), transparent);
+    --lb-hover-shadow: inset 0 1px 0 var(--lb-hi), 0 0 0 var(--lb-ring) color-mix(in srgb, var(--chip) 18%, transparent), 0 var(--lb-lift-y) var(--lb-lift-b) color-mix(in srgb, var(--chip) var(--lb-lift-pct), transparent);
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    align-items: center;
+    justify-content: stretch;
+    gap: 0 6px;
+    min-height: 68px;
+    padding: 10px 16px;
     overflow: hidden;
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-size: 1.45rem;
+    font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.01em;
-    color: var(--chip);
-    background: var(--surface);
-    border-color: var(--border);
+    color: color-mix(in srgb, var(--chip) var(--lb-code-pct), var(--lb-code-mix));
+    text-shadow: 0 0 var(--lb-code-glow) var(--chip);
+    background: radial-gradient(circle at 0% 50%, color-mix(in srgb, var(--chip) var(--lb-glow), transparent), transparent 62%), var(--lb-base);
+    background-repeat: no-repeat;
+    background-origin: border-box;
+    border: 1px solid var(--lb-edge);
+    border-top-color: var(--lb-edge-top);
+    border-radius: 16px;
+    box-shadow: var(--lb-shadow);
+    transition: box-shadow 0.2s, border-color 0.2s;
   }
-  /* The level's color as a stripe on the card's left edge (the same stripe marks the level on History rows) */
-  .level-btn::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--chip); }
-  .level-btn small { color: var(--muted); font-size: 0.82rem; font-weight: 400; line-height: 1.3; letter-spacing: 0; }
-  #screen-level h1 { display: flex; align-items: center; gap: 10px; }
-  #screen-level h1::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--lvl-A1); }
+  .level-btn small { color: var(--lb-name); font-size: 0.95rem; font-weight: 500; line-height: 1.3; letter-spacing: 0; text-shadow: none; }
+  .level-btn:not(.is-unfinished)::after { content: "›"; font-size: 1.6rem; font-weight: 400; line-height: 1; color: var(--muted); text-shadow: none; }
+  .level-btn .unfinished-tag { margin: 0; align-self: center; text-shadow: none; }
+  .level-group .grid { grid-template-columns: 1fr; }   /* one level per row, on every width */
   .level-group + .level-group { margin-top: 28px; }
   .level-group-title {
     margin: 0 0 10px;
@@ -206,9 +239,12 @@
     text-transform: uppercase;
     color: var(--muted);
   }
-  .level-btn:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--chip) 8%, var(--surface));
-    border-color: color-mix(in srgb, var(--chip) 55%, var(--border));
+  .level-btn:hover:not(:disabled), .level-btn.is-unfinished:hover:not(:disabled) {
+    background: radial-gradient(circle at 0% 50%, color-mix(in srgb, var(--chip) var(--lb-glow), transparent), transparent 62%), var(--lb-base);
+    background-repeat: no-repeat;
+    background-origin: border-box;
+    border-color: color-mix(in srgb, var(--chip) var(--lb-hover-pct), var(--lb-hover-mix));
+    box-shadow: var(--lb-hover-shadow);
   }
 
   /* Unfinished buttons: the part behind them has no real questions yet. Grayed (softer, no shadow, muted text) but still
@@ -221,17 +257,18 @@
     box-shadow: none;
   }
   .menu-btn.is-unfinished:hover:not(:disabled) { background: color-mix(in srgb, var(--surface) 75%, var(--bg)); border-color: var(--muted); }
+  /* A locked or unfinished level keeps the same card, only fainter, with a muted name; the tag says it in words */
   .level-btn.is-unfinished {
-    color: color-mix(in srgb, var(--chip) 70%, var(--muted));
-    background: color-mix(in srgb, var(--surface) 60%, var(--bg));
-    border-color: var(--border);
+    color: color-mix(in srgb, var(--chip) var(--lb-code-pct), var(--lb-code-mix));
+    background: radial-gradient(circle at 0% 50%, color-mix(in srgb, var(--chip) var(--lb-glow), transparent), transparent 62%), var(--lb-base);
+    background-repeat: no-repeat;
+    background-origin: border-box;
+    border-color: var(--lb-edge);
+    border-top-color: var(--lb-edge-top);
+    box-shadow: var(--lb-shadow);
+    opacity: 0.62;
   }
-  .level-btn.is-unfinished::before { opacity: 0.5; }
-  .level-btn.is-unfinished small { color: var(--muted); }
-  .level-btn.is-unfinished:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--chip) 6%, var(--surface));
-    border-color: color-mix(in srgb, var(--chip) 45%, var(--border));
-  }
+  .level-btn.is-unfinished small { color: var(--lb-name-locked); }
   /* a locked level (js/dev-lock.js): the same pill as "Not finished", with a small lock in front of the word */
   .lock-tag { display: inline-flex; align-items: center; gap: 4px; }
   .lock-tag svg { width: 12px; height: 12px; flex: none; }
@@ -381,6 +418,7 @@
   button.audio-btn.is-missing, button.audio-btn.is-missing:hover:not(:disabled), button.audio-btn.is-missing:active:not(:disabled) {
     color: var(--muted); background: transparent; border-color: var(--border); cursor: default; transform: none;
   }
+  .word-sense .audio-wrap, .vocab-sense .audio-wrap, .dict-senses .audio-wrap { margin-left: 8px; vertical-align: middle; }   /* a meaning with its own recording */
   .audio-note { color: var(--muted); font-size: 0.8rem; font-style: normal; font-weight: 400; }
   @media (max-width: 359px) {
     .vocab-page { padding: 34px 14px 16px; }
@@ -411,8 +449,9 @@
       box-shadow: var(--shadow);
       transition-duration: 0.08s;
     }
-    .level-btn::before { transition: width 0.22s; }
-    .level-btn:hover:not(:disabled)::before { width: 9px; }
+    .level-btn { transition: transform 0.18s cubic-bezier(0.34, 1.6, 0.64, 1), box-shadow 0.2s, border-color 0.2s; }   /* springy, like the colour-block style */
+    .level-btn:hover:not(:disabled) { transform: rotate(-1deg) scale(1.02); box-shadow: var(--lb-hover-shadow); }
+    .level-btn:active:not(:disabled) { transform: scale(0.98); }
   }
   /* The ripple: a clipped layer inside the button (so a badge that sticks out of the button is not cut off) with one growing circle */
   .ripple-box { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }

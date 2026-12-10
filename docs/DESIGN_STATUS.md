@@ -160,7 +160,9 @@ No title, one button; Escape and clicking outside close it (owner).
 
 ### Welcome pop-up texts
 
-Five pages (owner; the Turkish is for the owner's review). No Skip button and no contact line.
+Six pages (owner; the Turkish is for the owner's review). Page 6, "Who is playing?" (Student / Teacher, owner 2026-12-09), uses the `welcomeMode*` texts; the Settings Mode row uses `modeName`, `modeStudent`, `modeTeacher`, `modeTeacherNote`. No Skip button and no contact line.
+
+Names fixed by the owner for the games lists (2026-12-09): **My playlist** (the button and pop-up), **Teacher's games** (the Student tab, next to **My games**), the History tag **Teacher** / **Öğretmen**; the texts are the `games*`, `code*`, `entry*`, `found*`, `replace*` keys in `js/texts.js` (Turkish still to be reviewed by the owner).
 
 - Step line: "Step {n} of {total}" / "Adım {n} / {total}".
 - Buttons: "Next" / "Sonraki", and on the last page "Let's go" / "Hadi başlayalım". The Back button is an arrow with the screen-reader label "Back" / "Geri".
@@ -359,6 +361,13 @@ and Transport; Places and Directions; Weather, Nature and Environment; Free Time
 Personality and Feelings; Relationships and Life Events; Home and Cooking; Shopping and Money; Clothes and Appearance; Health and Body; School and Learning; Work and Business; Travel and Places;
 Nature and Environment; Sport and Free Time; Arts and Entertainment; Media and Technology; Crime, Safety and Conflict; Society, Politics and Beliefs; Opinions and Communication; Describing Things;
 Ideas, Facts and Change.
+
+### B2 Vocabulary themes
+
+24, in this order; stored in `TOPICS_BY_SECTION['B2|vocabulary']`; the owner approved 18 names (2026-12-05) and asked to split the six biggest (same day):
+
+Travel, Tourism and Places; Personality and Character; Feelings and Reactions; Relationships and Family Life; Home, Food and Daily Life; Shopping, Money and Finance; Clothes, Appearance and Fashion; Health, Medicine and the Body; Education and Learning; Work and Careers; Business and Organizations; Environment and Nature; Sport, Leisure and Hobbies;
+Arts, Media and Entertainment; Science and Research; Technology and Computers; Crime, Law and Conflict; Politics, Government and Society; Communication and Opinion; Describing Things; Quality, Degree and Importance; Change and Development; Cause, Effect and Problems; Ideas, Facts and Evidence.
 
 ### A1 Grammar topics
 

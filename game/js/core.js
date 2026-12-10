@@ -9,6 +9,11 @@
 const state = {
   nav: { level: null, category: null, topic: null, type: null, difficulty: null, sameDuration: false },
   quiz: null, // created by startQuiz()
+  lists: { mine: { keys: [], finished: [] }, teacher: null }, // the games lists (js/game-lists.js): My playlist and the teacher's list; loaded by initMenus(), saved at every change ('lg-games')
+  pendingLinkCode: null, // a six-digit code from the page address that waits for the welcome pop-up to end (js/games-teacher.js)
+  pendingList: null, // set by startFromList() just before startQuiz(): { key, all, replay } for a game that starts in the "My playlist" pop-up
+  fromList: null, // the same, on the running quiz: when it finishes, the pop-up opens on the results page (afterListGame); null for every other quiz
+  mode: 'student', // who is playing (Settings, welcome page 6): 'student' or 'teacher'; remembered ('lg-mode'); set by setMode() in js/settings.js
   smartBoard: false, // SmartBoard mode (Settings): Fill in the Blanks uses taps instead of typing; remembered ('lg-smartboard')
   lang: 'en', // language of menus, buttons and pop-ups (Settings): 'en' or 'tr'; remembered ('lg-lang'); set by initLanguage()
   screen: 'level', // the screen being shown (set by showScreen)
