@@ -4,24 +4,27 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-10
 
-### New level buttons and release version 1.2
+### Commit IDs added to the changelog (documentation only)
+The entries since version 1.1 now name their commit IDs, so each one opens its exact version on GitHub.
+
+### New level buttons and release version 1.2 (`f6efec8`)
 The level buttons on the home screen are now wide rows with the level colour glowing in from the left: white in light mode and charcoal in dark mode, with a springy hover. Version 1.2, Make your own playlist, is added to the What's new list with six lines in English and Turkish.
 
-### Home top bar, History filter, loading state and a new share note
+### Home top bar, History filter, loading state and a new share note (`53138ed`)
 The home screen shows Verba next to the Main menu button, and Word list, Dictionary and My playlist are one rounded bar of three cells. The History has an All plays or Teacher switch when a teacher play exists. Looking up a teacher code shows a spinner, and the Create code note has new English and Turkish wording.
 
 ## 2026-12-09
 
-### Turkish wording for the playlist texts
+### Turkish wording for the playlist texts (`7893106`)
 The playlist name is now lowercase (Alıştırma listem), the teacher tab is Öğretmen listesi, the matching hint is Şimdi eşleştir. and the replace text is shorter. The English replace text is shorter too.
 
-### Share service address set and codes opened by POST
+### Share service address set and codes opened by POST (`2891df5`)
 The Google Apps Script share service is deployed and its address is in CONFIG.GAMES_SERVICE_URL. Opening a code is now a POST like creating one, because Google refused the GET with a longer code.
 
-### Teacher mode: My playlist, teacher codes and Teacher's games
+### Teacher mode: My playlist, teacher codes and Teacher's games (`b642fe4`)
 Adds the Student/Teacher mode switch, the My playlist pop-up (add, remove, reorder, play in order, ticks, Up next), teacher codes and links, the Teacher's games tab, and a Teacher tag in the History. Matching now accepts a tap on either side first with a solid selected look and a hint line. The share service is not set up yet, so codes need CONFIG.GAMES_SERVICE_URL.
 
-### Leftover clean-up of the private folder (documentation only)
+### Leftover clean-up of the private folder (documentation only) (`5901f34`)
 The retired old Piper folder and two old tools backups were deleted, and a fresh tools backup was made. The file map, the audio guide and the language doc no longer name the deleted files.
 
 ### Dictionary examples, a recording per meaning, mock-up rules and teacher-mode plan (`ef41b8c`)
