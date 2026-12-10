@@ -350,7 +350,7 @@ Tests: play-through sections "Tips: the rules", "Tips: the texts" and "Tips: the
 - **In:** the target word(s) of a question answered wrong, skipped, or the one the time ran out on; in Matching only the words of the wrong pairs. Each row says why: "You answered it wrong", "You skipped it", "Time ran out".
 - **Out:** the student removes it (the round "-" on its row), or answers it right in Multiple Choice, Fill in the Blanks or Matching (a right pair in Matching). A right True or False answer does not clear a word (a guess is 50%); a Fill answer with a spelling slip changes nothing.
 - **Where:** the first row of the Word list's topic step ("Words to Focus", with the count) opens a page of its own (`state.vocab.step = 'focus'`): the Word list's rows with the level and the reason, "Clear the list" (asks first). The button's final place is still open ("we will see").
-- **Later:** a practice quiz from the list, using another question of the word where the bank has one (about half of the words have only one).
+- **No practice quiz:** the owner dropped the idea (2026-12-10). The list only shows and removes words.
 
 ### A teacher-made test (roadmap item 10, owner's decisions 2026-12-10)
 - It runs as a game of its own kind: `state.nav` = level of the test, category `test` ("Teacher-made"), topic 0 (the test's name), type `mixed` ("Mixed"), difficulty = the teacher's label; `state.testNow` holds the test. `startTest(test)` starts it; there is no menu path to it yet (the paste box and the form come later).

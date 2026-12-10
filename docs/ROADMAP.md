@@ -31,7 +31,7 @@ Planned work. Items 10, 16, 19, 22, 23 to 26 and 31 are ideas. Nothing marked as
 | 19 | A "not reviewed yet" switch for the History list | idea |
 | 20 | Quit plays also when a tab or the browser is closed | built |
 | 21 | The check script understands a whole theme number | built |
-| 22 | "Words to Focus": missed words kept by the game | list built; practice quiz open |
+| 22 | "Words to Focus": missed words kept by the game | built; no practice quiz |
 | 23 | Share a game or a list of games with a link or a code | idea, needs asking |
 | 24 | Results go to the teacher automatically | idea, needs asking |
 | 25 | The History kept on a server | idea, needs asking |
@@ -188,7 +188,7 @@ Decisions so far (owner):
 - The menu starts as a **link on the History screen**.
 - Plays that already exist earn achievements **silently** the first time (no wall of pop-ups).
 - They come after the tips (done). Publishing does not wait for them.
-- No image or audio files: inline icons, at most the game's own synthesized sound.
+- No image files: inline icons. One sound file, the owner's copyright-free `achievement.mp3` (rule 2).
 
 Still to do, in this order:
 1. The list, with a name and a "how to earn it" line each, in English and Turkish, drafted in `.gitignore/drafts/` for the owner's review (about 15 to 20 to start; the rules decided with it).
@@ -215,7 +215,7 @@ Ask before building:
 
 ### Item 22: "Words to Focus" (owner's idea, 2026-12-10; the list is built, `GAME_RESULTS.md`)
 The game fills the list itself (wrong, skipped or timed-out vocabulary words); a word leaves when removed or answered right (not in True or False). One list for all levels, a reason on each row, the first row of the Word list's topic step opens it.
-- Open: where the button finally goes ("we will see"); the practice quiz (later: another question of the word where there is one; half of the words have only one); Turkish texts (owner first).
+- Open: where the button finally goes ("we will see"); Turkish texts (owner first). A practice quiz from the list was dropped (owner, 2026-12-10: "I don't want such a thing").
 
 ### Item 23: the idea
 **An idea only: nothing is decided or built, ask before building** (owner's idea).

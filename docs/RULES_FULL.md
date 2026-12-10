@@ -11,7 +11,7 @@ What to read for each kind of task: AGENTS.md, "What to read (and what not)".
    - Made without asking first: the small fixes of rule 17 (made and reported), and the memory notes and plan files that rule 19 lets you write.
 2. **Plain files, no build step.** The game is plain files in `game/`: `index.html`, `css/`, `js/`, `data/` and `audio/`.
    - No build step, no tools that must run before the game opens.
-   - No image files, and no audio files except the word recordings in `game/audio/` (owner): one .mp3 per tested word, named after the word, made once by the private audio tools (rule 14) and shipped with a `LICENSE` file. The game only plays them.
+   - No image files, and no audio files except the word recordings in `game/audio/` (owner): one .mp3 per tested word, named after the word, made once by the private audio tools (rule 14) and shipped with a `LICENSE` file. The game only plays them. One more file is allowed (owner, 2026-12-10): the achievement sound, copyright free, in its own folder game/sounds with a short licence note.
    - It must open by double-click from the folder, offline. The only external resource is the Inter font from Google Fonts.
    - File names are lowercase. Private material lives only in `.gitignore/`.
 3. **Placeholder content.** Any text the owner has not explicitly named stays lorem ipsum. The list of names fixed by the owner is in `docs/DESIGN_STATUS.md`.

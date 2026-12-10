@@ -44,7 +44,7 @@ Rules a script checks fully (12, 13, 16 c, 16 d) are in Appendix A; their number
    - No asking needed: the small fixes of rule 17, and the memory notes and plan files of rule 19.
 2. **Plain files, no build step.** `game/` = `index.html`, `css/`, `js/`, `data/`, `audio/`.
    - It opens by double-click, offline. Only the Inter font is external. Lowercase file names.
-   - No image files. No audio except the word recordings: one .mp3 per word, with a licence file, made by the private audio tools (rule 14) (owner).
+   - No image files. No audio except the word recordings (one .mp3 per word, with a licence file, made by the private audio tools, rule 14) and one achievement sound (copyright free, in its own folder game/sounds, owner 2026-12-10).
    - Private material only in `.gitignore/`.
 3. **Placeholder content.** Text the owner has not named stays lorem ipsum (names fixed by the owner: `docs/DESIGN_STATUS.md`).
 4. **Don't decide open questions.** Follow `docs/QUESTION_WORKFLOW.md`, "Open questions", and the ones in `docs/ROADMAP.md`, and ask.
