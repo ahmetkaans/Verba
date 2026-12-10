@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-10
 
+### Teacher check pop-ups and the test player (first stage)
+A teacher who opens a game list link now sees the list to check it, and a first-time player sees a two-language note before the welcome page. A teacher-made test can be parsed from a plain text format and played as a game: start pop-up, points of 100 divided by the questions, History and overall result. There is no menu path to it yet.
+
 ### Commit IDs added to the changelog (documentation only)
 The entries since version 1.1 now name their commit IDs, so each one opens its exact version on GitHub.
 

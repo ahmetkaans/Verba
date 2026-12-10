@@ -2,7 +2,7 @@
    Provides: renderTopicButtons, renderCategoryButtons, renderTypeButtons, renderLevelGroups, renderMenus, initMenus
    Needs: typeName, CONFIG, el, loadPref, state, $, t, getTopics, ICONS, hasRealQuizzes, showScreen, renderButtons,
           setSameDuration, goHome, openNextExercise, openCredits, setSmartBoard, openSettings, setMode, loadGameMode, loadGameLists, startQuiz, goNext,
-          requestQuit, isLevelLocked, isPartLocked */
+          requestQuit, isLevelLocked, isPartLocked, isTestGame */
 'use strict';
 /* =========================================================================
  * MENU BUTTONS (topic, level, category and question type buttons; the menus' start-up)
@@ -84,7 +84,7 @@ function initMenus() {
   settingsBtn.addEventListener('click', openSettings);
 
   document.querySelectorAll('[data-back]').forEach((btn) => {
-    btn.addEventListener('click', () => showScreen(btn.dataset.back));
+    btn.addEventListener('click', () => showScreen(btn.dataset.back === 'difficulty' && isTestGame(state.nav) ? 'level' : btn.dataset.back));   // a test has no Difficulty screen
   });
 
   $('#credits-btn').addEventListener('click', openCredits);

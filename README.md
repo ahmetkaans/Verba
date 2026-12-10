@@ -115,6 +115,7 @@ All tunable numbers are in the `CONFIG` object in `js/config.js`:
 | `DEV_PASSWORD_HASH` | a short scrambled text | the developer password, scrambled by `devHash()` in `js/dev-lock.js`; the password is written nowhere in the game or the docs. To change it: run `devHash('new password')` in the browser's console and paste the result here. A curtain, not security |
 | `DICTIONARY_PAGE_SIZE` | 40 | Dictionary: results shown at first, and added by each press of "More" |
 | `DICTIONARY_CLOSE_MS` | 280 | how long the Dictionary's close animation runs before the panel is hidden (matches the CSS, 0.28 s) |
+| `TEST_LIMITS` | see `js/config.js` | the limits of a teacher-made test: 3 to 20 questions, name 40 characters, question 300, explanation 200, option 60, 3 or 4 options, 4 pairs, 5 to 300 seconds, 20 000 characters in all |
 | `GAMES_LIST_MAX` | 20 | the most games in My playlist or in the teacher's list (the share service allows the same) |
 | `GAMES_LIST_CATEGORY_CODES` | `v`, `g` | the letter of each category in a game key such as `A2.v3.mc.2`; never change a letter once codes exist |
 | `GAMES_SERVICE_URL` / `GAMES_SERVICE_TIMEOUT_MS` | the owner's Google Apps Script address / 10000 | the address of the share service (Google Sheet + Apps Script, code in the private `.gitignore/drafts/sheet_service/`; empty means codes answer "no service") and how long to wait for it |

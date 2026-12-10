@@ -191,7 +191,10 @@ Owner; `wasReloaded()` and `openReloadNotice()` in `dialogs.js`, called from `in
 - A typed code is looked up first and shown on "Open this list?" (games found, how many cannot be played yet).
 - With an old teacher list the screen is "Open the new list?": it says the old list and its ticks are replaced, the own list stays, buttons "Replace it" / "Keep the old one". The same code again changes nothing; a failed lookup shows its reason under the field.
 - While a code is looked up (typed or from a link) the pop-up shows a spinner and "Looking for the list…"; a link opens the pop-up at once. With "reduce motion" the ring does not turn.
-- **A link** (page address + `#482913`, `js/games-teacher.js`) is read once at start-up, the address is cleaned, and the pop-up opens on the Teacher's games tab at "Open this list?" (after the welcome pop-up on a first visit). Teacher mode ignores links.
+- **A link** (page address + `#482913`, `js/games-teacher.js`) is read once at start-up, the address is cleaned, and the pop-up opens on the Teacher's games tab at "Open this list?".
+  - On a first visit the link waits for the welcome pop-up, and a two-language note comes first (`openWelcomeNotice()`, owner's request 2026-12-10): "You opened a game list link. Please see the welcome page first. The list will open right after it." with the Turkish line under it and one "OK · Tamam" button, because the language is not chosen yet.
+  - In Teacher mode (owner's request, 2026-12-10) the link opens a read-only **check view** instead (`gamesCheckView()`): the title "Check this list", the sentence "You are in Teacher mode and you opened a game list link. Here are the games in this list, so you can check them.", the code, the games as rows without play buttons or ticks, and Close.
+  - Nothing is opened, saved or replaced. A wrong code shows the error and Close.
 
 **The "+" on a Difficulty card** (teacher mode, step 3):
 - Every card that can be played has a round "+" in its top right. It puts exactly that game on **My playlist** (at most `CONFIG.GAMES_LIST_MAX`, 20) and then shows "-" to take it off. The card itself still starts the quiz.
@@ -356,6 +359,7 @@ record = { status: 'correct'|'partial'|'incorrect'|'skipped'|'unanswered', userA
   - A Matching question is worth **100 ÷ the number of questions** in that Matching quiz, so the maximum is still 100. Matching quizzes have a variable length (`docs/QUESTION_METHOD.md`, "Question content method").
   - **Partial points:** each correct pair earns a quarter of the question's points. Example: 2 questions → 50 points each → 12.5 per pair; 2 of 4 pairs right = 25 points (status `partial`).
   - **No penalty:** wrong pairs take no points away (not −6). One mistake usually breaks two pairs at once, and with only 2–4 questions a penalty would swing the score too much.
+- **A teacher-made test:** every question is worth 100 ÷ its number of questions (`docs/GAME_RESULTS.md`, "A teacher-made test"). Normal quizzes are unchanged.
 - **Time extension:** `−10` in every question type.
 - Renderers compute the points and call `submitAnswer(outcome, userAnswer, points, note)`. `choicePoints()` gives +12.5 / −6.
 - The score is kept exact (3 × 33.33… = 100). `fmt()` removes float noise and shows at most 2 decimals (6.25, 33.33; in Turkish with a comma, 6,25 and 33,33, display only).

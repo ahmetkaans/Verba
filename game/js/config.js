@@ -65,6 +65,10 @@ const CONFIG = {
   TREE_CLOSE_MS: 280,            // menu tree: how long the close animation runs before the panel is hidden (matches the CSS)
   DICTIONARY_PAGE_SIZE: 40,      // Dictionary: results shown at first, and added by each press of "More"
   DICTIONARY_CLOSE_MS: 280,      // Dictionary: how long the close animation runs before the panel is hidden (matches the CSS)
+  TEST_LIMITS: {                 // a teacher-made test (js/test-format.js; owner's limits, 2026-12-10)
+    minQuestions: 3, maxQuestions: 20, maxName: 40, maxPrompt: 300, maxExplain: 200, maxOption: 60, maxBankWord: 30, maxPair: 50,
+    mcMin: 3, mcMax: 4, bankMin: 3, bankMax: 4, pairs: 4, minSeconds: 5, maxSeconds: 300, maxChars: 20000,
+  },
   GAMES_LIST_MAX: 20,            // My playlist and the teacher's list: the most games in one list (owner, 2026-12-09; the share service allows the same)
   GAMES_LIST_CATEGORY_CODES: { vocabulary: 'v', grammar: 'g' }, // the letter of each category in a game key such as "A2.v3.mc.2" (js/game-lists.js); never change a letter once codes exist
   GAMES_SERVICE_URL: 'https://script.google.com/macros/s/AKfycby9oFus-kIVP3_Gj355hxGsIn8GVQsuyu-az06nZNSOekF6vZ3hPAw3lJD4dBsoa-0PRw/exec',         // the web address of the share service (Google Apps Script); empty = not set up yet, so codes give "no_service". The owner gives the address after deploying (.gitignore/drafts/sheet_service/README.md)

@@ -1,7 +1,7 @@
 /* js/history.js - the history of plays: one record per finished real quiz, and one per real quiz cut short (a reload, a closed tab or browser); saved in the browser
    Provides: HISTORY_KEY, HISTORY_BACKUP_KEY, HISTORY_VERSION, QUIZ_RUN_KEY, ownQuizRunKey, newPlayId, buildPlayRecord, loadHistory, saveHistory,
              clearHistory, recordPlay, saveQuizRun, clearQuizRun, buildQuitRecord, quizRunKeys, addQuitPlay, recordInterruptedQuiz
-   Needs: CONFIG, state, quizIsReal, questionText, correctAnswerText, getTopics, getQuestionSeconds, clampScore, recordStats */
+   Needs: CONFIG, state, quizIsReal, questionText, correctAnswerText, getTopics, getQuestionSeconds, clampScore, recordStats, isTestGame */
 'use strict';
 /* =========================================================================
  * HISTORY  (recording only for now; docs/GAME_RESULTS.md, "History")
@@ -62,6 +62,7 @@ function buildPlayRecord(quiz, nav) {
     total: quiz.questions.length,
     extensions: quiz.records.filter((r) => r.extensionUsed).length,
     over: quiz.over,
+    ...(isTestGame(nav) ? { testData: state.testNow } : {}),   // a teacher-made test: the whole test is saved, so "Play again" needs no code
     ...(state.fromList && state.fromList.source === 'teacher' ? { teacher: true } : {}),   // started from the teacher's list: the History shows a "Teacher" tag
     missed,
     correct,

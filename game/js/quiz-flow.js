@@ -4,7 +4,7 @@
    Needs: CONFIG, wordAudioButton, el, fmt, englishText, noteText, hashString, mulberry32, makeLorem, state, $, playSound, t, GLOSSARY,
           quizKey, getQuestions, prepareQuiz, correctAnswerText, showScreen, getQuestionSeconds, openModal,
           closeModal, startTimer, resumeTimer, pauseTimer, stopTimer, renderFillTap, RENDERERS, showResults, sinkWalker, saveQuizRun, newPlayId,
-          openGrammarPopup */
+          openGrammarPopup, isTestGame, openTestStart */
 'use strict';
 /* =========================================================================
  * QUIZ FLOW
@@ -16,7 +16,7 @@ function startQuiz() {
   state.fromList = state.pendingList;   // a game started in the "My playlist" pop-up (js/games-list-popup.js); null for a Retry or a menu start
   state.pendingList = null;
   const seed = Math.floor(Math.random() * 4294967296);   // a new random question order for every play (owner, 2026-11-12)
-  const questions = prepareQuiz(getQuestions(state.nav), quizKey(state.nav), seed);
+  const questions = prepareQuiz(isTestGame(state.nav) ? state.testNow.questions : getQuestions(state.nav), quizKey(state.nav), seed);
   state.quiz = {
     seed,
     playId: newPlayId(),                        // the game's identity: on its note, its quit row and its finished record (js/history.js)
@@ -122,7 +122,11 @@ function wordRow(word, senses, used, key) {
 function openWordPreview(start) {
   // The arrow leaves before the quiz begins: same place as Quit, the Difficulty screen (nothing was answered yet).
   // The browser's Back button does the same.
-  const leave = () => { closeModal(); state.quiz = null; showScreen('difficulty'); };
+  const leave = () => { closeModal(); state.quiz = null; showScreen(isTestGame(state.nav) ? 'level' : 'difficulty'); };
+  if (isTestGame(state.nav)) {   // a teacher-made test: its own start pop-up (js/test-play.js)
+    openTestStart(start, leave);
+    return;
+  }
   if (state.nav.category === 'grammar') {   // grammar topics have no word list
     openGrammarPopup(start, leave);
     return;
@@ -254,7 +258,7 @@ function requestQuit() {
     body: t('quitBody'),
     buttons: [
       { label: t('cancel'), primary: true, onClick: () => { closeModal(); if (wasRunning) resumeTimer(); } },
-      { label: t('quit'), onClick: () => { closeModal(); stopTimer(); state.quiz = null; showScreen('difficulty'); } },
+      { label: t('quit'), onClick: () => { closeModal(); stopTimer(); state.quiz = null; showScreen(isTestGame(state.nav) ? 'level' : 'difficulty'); } },
     ],
     // The browser's Back button does the same as Cancel (the timer goes on)
     onDismiss: () => { closeModal(); if (wasRunning) resumeTimer(); },

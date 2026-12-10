@@ -344,3 +344,11 @@ Tests: play-through sections "Tips: the rules", "Tips: the texts" and "Tips: the
 - no sentence is left with a hole;
 - every `{d}`, `{from}` and `{to}` in Turkish is followed by " seviye" or " tür";
 - exact finished sentences in both languages.
+
+### A teacher-made test (roadmap item 10, owner's decisions 2026-12-10)
+- It runs as a game of its own kind: `state.nav` = level of the test, category `test` ("Teacher-made"), topic 0 (the test's name), type `mixed` ("Mixed"), difficulty = the teacher's label; `state.testNow` holds the test. `startTest(test)` starts it; there is no menu path to it yet (the paste box and the form come later).
+- **Start pop-up instead of "Words in this game":** the test's name as its title, "Teacher-made", "Made by {teacher}", "{n} questions", "{n} seconds for each question", and Start. The arrow and Back leave to the main menu.
+- **Time per question:** the test's `TIME:`, or the seconds of its difficulty when it has none.
+- **Points:** every question is worth 100 ÷ its number of questions (3 to 20) and a wrong answer costs the same share of the −6 (`pointsRight()`, `pointsWrong()` in `js/choice.js`), so a perfect test is always 100. Matching keeps its own rule.
+- **Results:** no "Next exercise" and no "+ Add to My playlist"; the path line reads Level › Teacher-made › name › Mixed › difficulty. Quit goes to the main menu.
+- **History and overall result:** the play is saved as any play, with the whole test in `p.testData`; the History line shows the teacher's name after the difficulty. The play counts in the overall result by its difficulty label. A quit test has no "Play again" (no test saved with a quit note).

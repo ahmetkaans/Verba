@@ -1,6 +1,6 @@
 /* js/topics.js - topic names, credits, the two lists the data files fill, lorem words, icons
    Provides: getTopics, DEFAULT_TOPICS, TOPICS_BY_SECTION, CREDITS, VOICE_LINKS, QUESTION_BANK, GLOSSARY, LOREM_WORDS, ICONS, GRAMMAR
-   Needs: GAME_DATA, CONFIG */
+   Needs: GAME_DATA, CONFIG, state */
 'use strict';
 /* =========================================================================
  * TOPICS AND DATA (topic names, credits, the JSON blocks, lorem words, icons)
@@ -121,6 +121,7 @@ const TOPICS_BY_SECTION = {
 };
 
 function getTopics(nav) {
+  if (nav.category === 'test') return [state.testNow ? state.testNow.name : ''];   // a teacher-made test (js/test-play.js): its own name is the only topic
   return TOPICS_BY_SECTION[`${nav.level}|${nav.category}`] || DEFAULT_TOPICS;
 }
 

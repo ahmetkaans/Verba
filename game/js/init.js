@@ -1,6 +1,6 @@
 /* js/init.js - start-up: the order in which the parts are started
    Provides: (none)
-   Needs: initLanguage, recordInterruptedQuiz, wasReloaded, openReloadNotice, welcomeNeeded, openWelcome, refreshWelcome, initWhatsNew, applyStaticTexts, initSound, initTheme, showScreen, initMenus, initTree,
+   Needs: initLanguage, recordInterruptedQuiz, wasReloaded, openReloadNotice, welcomeNeeded, openWelcome, openWelcomeNotice, refreshWelcome, initWhatsNew, applyStaticTexts, initSound, initTheme, showScreen, initMenus, initTree,
           initHistory, initVocab, initDictionary, initGamesList, takeLinkCode, openPendingLinkCode, WELCOME, state, initSettings, initViewPills, initModal, initBrowserHistory, initButtonRipple */
 'use strict';
 /* =========================================================================
@@ -11,7 +11,7 @@ state.pendingLinkCode = takeLinkCode(); // a teacher's link (page address + #482
 recordInterruptedQuiz(); // every leftover "quiz in progress" note (a reload, a closed tab or browser) becomes a quit play in the history
 // The welcome pop-up (first visit, or not finished yet) comes before the reload notice and instead of it. Both open before initTheme:
 // the Halloween walker sees the open pop-up and waits for it.
-if (welcomeNeeded()) openWelcome();
+if (welcomeNeeded()) { if (state.pendingLinkCode) openWelcomeNotice(); else openWelcome(); } // a link on the first visit: a two-language note comes first
 else if (wasReloaded()) openReloadNotice();
 initTheme();
 initSound();
@@ -30,4 +30,4 @@ applyStaticTexts();
 showScreen('level');
 initButtonRipple(); // the ripple on buttons for mouse users (js/ui-effects.js)
 initBrowserHistory(); // the browser's Back and Forward buttons (js/browser-history.js); after the first screen is shown
-if (!WELCOME.open) openPendingLinkCode(); // with the welcome pop-up open, the link waits for its end (finishWelcome)
+if (!WELCOME.open && !WELCOME.notice) openPendingLinkCode(); // with the welcome pop-up open, the link waits for its end (finishWelcome)

@@ -137,6 +137,7 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 | `.gitignore/tools/test_export_for_teacher.py` | self-test of `export_for_teacher.py` (26 checks) |
 | `.gitignore/tools/share_fake_service.py` | local fake of the share-code service (mirror of the private Apps Script draft); `python -I share_fake_service.py [port]` serves it for testing |
 | `.gitignore/tools/test_share_service.py` | self-test of the fake service rules (13 checks: unique codes, same ordered list = same code, leading zeros, refusals, rate limit, row cap); run by `run_all_tests.py` |
+| `.gitignore/tools/test_test_format.html` | browser self-test of `game/js/test-format.js` (about 65 checks: the good test, every error code, limits, plain text only); no Node is installed, so it runs in the preview server at `http://localhost:8765/.gitignore/tools/test_test_format.html` |
 | `.gitignore/tools/test_game_lists.html` | browser self-test of `game/js/game-lists.js` (about 160 checks: keys, lists, ticks, saving, the share calls with a fake fetch; `?live=8787` also tests the real fetch against `share_fake_service.py`); no Node is installed, so it runs in the preview server and is not part of `run_all_tests.py` |
 
 **`show_section.py`**

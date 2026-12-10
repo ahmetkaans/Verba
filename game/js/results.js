@@ -2,7 +2,7 @@
    Provides: statusLabel, renderResultsContent, renderResultsList, renderResultsTip, SHOW_ALL_KEY, showAllQuestions, updateViewPill, allCorrectCard,
              toggleViewPill, initViewPills, showResults
    Needs: launchConfetti, CONFIG, el, fmt, englishText, questionSpan, noteText, clampScore, state, $, t, questionText, loadPref, savePref, ICONS, renderHistoryDetail,
-          correctAnswerText, showScreen, getNextExercise, stopTimer, recordPlay, resultsTips, tipElement, afterListGame, refreshResultsAdd */
+          correctAnswerText, showScreen, getNextExercise, stopTimer, recordPlay, resultsTips, tipElement, afterListGame, refreshResultsAdd, isTestGame */
 'use strict';
 /* =========================================================================
  * RESULTS
@@ -38,7 +38,7 @@ function renderResultsContent() {
 
   renderResultsList();
 
-  $('#results-next').hidden = !getNextExercise(state.nav);   // hidden after the very last quiz
+  $('#results-next').hidden = isTestGame(state.nav) || !getNextExercise(state.nav);   // hidden after the very last quiz
   refreshResultsAdd();   // Teacher mode: "+ Add to My playlist" for this game
   renderResultsTip();
 }

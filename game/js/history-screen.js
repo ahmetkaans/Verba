@@ -7,7 +7,7 @@
    Needs: typeName, CONFIG, el, fmt, englishText, questionSpan, noteText, state, $, t, ICONS, loadHistory, clearHistory, loadStats, resetStats, overallResult, overallBand,
           loadPref, savePref, currentTips, tipElement, showAllQuestions, updateViewPill, allCorrectCard, openModal, closeModal,
           showScreen, renderResultsContent, getTopics,
-          quizIsReal, startQuiz */
+          quizIsReal, startQuiz, isTestData, startTest */
 'use strict';
 /* =========================================================================
  * HISTORY SCREEN  (list newest first, "More" shows CONFIG.HISTORY_PAGE_SIZE rows each press; a row opens that play;
@@ -52,7 +52,7 @@ function historyPath(p) {
 }
 
 function historyMeta(p) {
-  return `${typeName(p.type, p.category)} · ${t(`difficulty.${p.difficulty}`)}`;
+  return `${typeName(p.type, p.category)} · ${t(`difficulty.${p.difficulty}`)}${p.testData && p.testData.teacher ? ` · ${p.testData.teacher}` : ''}`;
 }
 
 // The counts of the results screen: Correct, Misspelled / Partly correct (only when above 0), Incorrect, Skipped, Not answered.
@@ -107,6 +107,7 @@ function historyQuitRow(p) {
 
 // Play again: the same quiz (level, category, topic, type, difficulty), with the same-duration setting as it is now.
 function historyPlayAgain(p) {
+  if (p.testData) { if (isTestData(p.testData)) startTest(p.testData); return; }   // a teacher-made test carries its own questions (js/test-play.js)
   Object.assign(state.nav, { level: p.level, category: p.category, topic: p.topic, type: p.type, difficulty: p.difficulty });
   startQuiz();
 }

@@ -1,6 +1,6 @@
 /* js/games-teacher.js - the student's side of "My playlist": the code field, the "Open this list?" screens, clearing the teacher's list, a #code link at start-up (teacher mode, build plan step 7)
-   Provides: fmtCode, gamesTeacherNodes, gamesFoundView, gamesEntryError, openEntryCode, acceptFound, declineFound, clearTeacherList, takeLinkCode, openLinkCode, openPendingLinkCode
-   Needs: el, t, state, openCode, parseCode, codeFromHash, makeTeacherList, saveGameLists, showNote, listPop, renderGamesList, openGamesList, modalState */
+   Provides: fmtCode, gamesTeacherNodes, gamesFoundView, gamesCheckView, gamesEntryError, openEntryCode, acceptFound, declineFound, clearTeacherList, takeLinkCode, openLinkCode, openPendingLinkCode
+   Needs: el, t, state, openCode, parseCode, codeFromHash, makeTeacherList, saveGameLists, showNote, listPop, renderGamesList, openGamesList, closeGamesList, gameRow, modalState */
 'use strict';
 /* =========================================================================
  * TEACHER LISTS  (owner's mock-up 9, 2026-12-09: docs/ROADMAP_TEACHER_MODE.md)
@@ -94,6 +94,22 @@ function gamesFoundView() {
   ];
 }
 
+// The Teacher-mode check view: the sentence, the code and the games as read-only rows, or the error, and Close. Gives an array of nodes.
+function gamesCheckView() {
+  const f = listPop.found;
+  const close = el('button', { type: 'button', class: 'primary', text: t('close') });
+  close.addEventListener('click', closeGamesList);
+  if (!f) return [el('p', { class: 'games-note games-note-big', text: t(listPop.entryError) }), el('div', { class: 'games-found-btns' }, [close])];
+  const skipped = f.total - f.keys.length;
+  const sub = `${t('foundCode', { code: fmtCode(f.code) })}${skipped ? ` · ${t('foundSkipped', { n: skipped })}` : ''}`;
+  return [
+    el('p', { class: 'games-note games-note-big', text: t('checkText') }),
+    el('p', { class: 'games-count', text: `${t('foundGames', { n: f.keys.length })} · ${sub}` }),
+    el('div', { class: 'games-rows' }, f.keys.map((k) => gameRow(k, false, 'check'))),
+    el('div', { class: 'games-found-btns' }, [close]),
+  ];
+}
+
 function acceptFound() {
   const f = listPop.found;
   state.lists.teacher = makeTeacherList(f.code, f.keys);
@@ -137,12 +153,21 @@ function takeLinkCode() {
 }
 
 // Looks the code up and opens the pop-up on the Teacher's games tab: at "Open this list?", or with the error and the code typed in the field.
-// Student mode only; a teacher's browser ignores a link.
+// In Teacher mode the link only lets the teacher look at the games (a read-only check view); nothing is opened or kept.
 function openLinkCode(code) {
-  if (!code || state.mode !== 'student') return;
+  if (!code) return;
+  const looking = state.mode !== 'student';
   openGamesList({ tab: 'teacher', loading: true });   // the pop-up opens at once with a spinner while the service answers
   openCode(code).then((r) => {
     if (modalState.kind !== 'playlist' || !listPop.loading) return;   // closed while waiting
+    if (looking) {
+      listPop.loading = false;
+      listPop.view = 'check';
+      listPop.found = r.ok && r.keys.length ? r : null;
+      listPop.entryError = listPop.found ? null : (r.ok ? 'entryErrNone' : gamesEntryError(r.error));
+      renderGamesList();
+      return;
+    }
     const again = r.ok && state.lists.teacher && state.lists.teacher.code === r.code;
     listPop.loading = false;
     if (r.ok && r.keys.length && !again) { listPop.found = r; listPop.view = 'found'; }

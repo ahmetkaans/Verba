@@ -404,3 +404,9 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
+  /* The two-language note shown before the welcome pop-up when a game list link came with the first visit (js/welcome.js, openWelcomeNotice) */
+  .welcome-notice p { margin: 0; font-size: 1rem; line-height: 1.5; }
+  .welcome-notice p + p { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--muted); }
+  /* The start pop-up of a teacher-made test (js/test-play.js, openTestStart) */
+  .test-start-tag { margin: 0 0 10px; color: var(--accent); font-size: 0.85rem; font-weight: 600; }
+  .test-start-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }

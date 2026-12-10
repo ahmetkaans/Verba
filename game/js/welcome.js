@@ -1,7 +1,7 @@
 /* js/welcome.js - the welcome pop-up: six pages shown once, on the first visit (and to a player of an earlier version who has not seen it)
    Provides: WELCOME, WELCOME_PAGES, WELCOME_SEEN_KEY, WELCOME_PAGE_KEY, WELCOME_BUILDERS, welcomeStorageWorks, welcomeNeeded, wel, welcomeIcon,
              welcomeLanguagePage, welcomeThemePage, welcomeSmartBoardPage, welcomeLevelChips, welcomeTourPage, welcomeGoodPage, welcomeModePage, welcomeGoToPage,
-             renderWelcome, openWelcome, refreshWelcome, finishWelcome
+             renderWelcome, openWelcome, openWelcomeNotice, endWelcomeNotice, refreshWelcome, finishWelcome
    Needs: openPendingLinkCode, CONFIG, ICONS, THEMES, $, el, t, state, loadPref, savePref, openModal, closeModal, setLanguage, setTheme, setSmartBoard,
           currentTheme, halloweenOn, LANGS, LANG_NAMES, MODES, setMode */
 'use strict';
@@ -14,7 +14,7 @@
  * page reached (a player who left halfway continues there). A player of an earlier version has neither, so sees it once.
  * Built on the pop-up engine (openModal) but with its own title row, step counter, progress bar and buttons.
  * ========================================================================= */
-const WELCOME = { open: false, page: 0, demoWord: null, root: null };
+const WELCOME = { open: false, notice: false, page: 0, demoWord: null, root: null };   // notice: the two-language link note is open (before the welcome pop-up)
 const WELCOME_PAGES = 6;
 const WELCOME_SEEN_KEY = 'lg-welcome-seen';
 const WELCOME_PAGE_KEY = 'lg-welcome-page';
@@ -264,6 +264,24 @@ function openWelcome() {
   WELCOME.open = true;
   $('#modal-actions').classList.add('welcome-actions');
   renderWelcome();
+}
+
+// A game list link came with the first visit (js/games-teacher.js): a note before the welcome pop-up. It has BOTH languages in one pop-up, because
+// a player who sees it has not chosen a language yet. "OK" opens the welcome pop-up; the link opens after it (finishWelcome).
+function openWelcomeNotice() {
+  WELCOME.notice = true;
+  const body = el('div', { class: 'welcome-notice' }, [
+    el('p', { lang: 'en', text: 'You opened a game list link. Please see the welcome page first. The list will open right after it.' }),
+    el('p', { lang: 'tr', text: 'Bir alıştırma listesi bağlantısı açtın. Önce hoş geldin sayfasını görmen gerekiyor. Liste hemen ardından açılacak.' }),
+  ]);
+  openModal({ body, buttons: [{ label: 'OK · Tamam', primary: true, class: 'pill', onClick: endWelcomeNotice }], dismissible: false });
+}
+
+function endWelcomeNotice() {
+  WELCOME.notice = false;
+  closeModal();
+  openWelcome();
+  refreshWelcome();
 }
 
 // Called once the saved settings are loaded (the pop-up opens first, so the Halloween walker waits for it): shows the real theme and SmartBoard state.

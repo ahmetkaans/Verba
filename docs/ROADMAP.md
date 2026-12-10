@@ -77,6 +77,13 @@ Planned in steps in `.gitignore/plans/PLAN_teacher_mode.md`; ask before every ch
 - **Saving:** in the browser ("My tests"), turned into a **long code with the whole test inside**.
 - The long code is compressed text, very roughly 1.5 to 3 thousand characters for 10 questions with four options (an estimate). It is too long to write on a board: it works as a link or pasted text, and a small file can back up a big test.
 - Two kinds of codes: the **short code** names a built-in game (item 23); the **long code** is a teacher's own test.
+- **Decisions (owner, 2026-12-10):**
+  - **Storage:** a teacher test is saved on our share service (the Google Sheet of My playlist) and gets the same **six-digit code**, so the long code is not needed (the lines about a long code above are the old plan). It needs the internet to open the first time.
+  - **First stage:** the text format and the player that plays it, tested with hand-written tests. The form and the paste box come after and only have to produce the same format.
+  - **History, Play again:** the History row keeps the whole test, so Play again works even when the code is gone.
+  - **Text format, limits and difficulty label (owner said "okay" to my proposal, 2026-12-10):** the plain-text format of the plan file (`TEST:`, `TEACHER:`, `LEVEL:`, `DIFFICULTY:`, `TIME:`, then `MC:`, `TF:`, `FILL:`, `MATCH:` blocks with `EXPLAIN:`; in MC the right option starts with `*`, the wrong ones with `-`); the limits of the plan file (3 to 20 questions, 3 or 4 options, Match exactly 4 pairs, plain text only); the **teacher chooses the difficulty label** freely.
+  - **Built (2026-12-10), stage 1:** `js/test-format.js` (parser, header `TEACHER:` added at the owner's request), `js/test-play.js` (start pop-up with name, "Teacher-made", teacher, number of questions and time; counts in the overall result: owner said yes). Tested with hand-written tests; no menu path yet.
+  - Plan and the draft of the text format: `.gitignore/plans/PLAN_test_maker.md`.
 - The code starts with a version number so old tests keep opening. It is read strictly and every text in it is shown as plain text (never HTML), so a code can run nothing.
 
 ### Item 10: teacher tests in the game
@@ -385,7 +392,7 @@ The pronunciation buttons, the A1 recordings and the audio workflow are built: `
   - It needs a file naming rule, a link from each glossary meaning to its file, tool support and a game change.
   - To decide: one button per pronunciation in the Word list? Ask the owner when the first such word appears; no A1 word needs it.
 - **The audio folder will move** (the owner will say when and where): change `CONFIG.AUDIO_FOLDER` only ("Word audio" has the steps).
-- **Still to test:** a double-clicked `index.html` (offline, the "is there a file?" check loads the start of each file), Firefox, Safari and a phone (some phones only find out at the first tap).
+- **Tested by the owner (2026-12-10):** a double-clicked `index.html` works offline, and the game works on a real phone. **Still to test:** Firefox and Safari.
 - The browser console shows a 404 for each word with no recording; that is expected. If it ever matters, a generated list of existing files could avoid the 404s.
 
 ### Welcome pop-up (item 28)

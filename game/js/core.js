@@ -9,6 +9,7 @@
 const state = {
   nav: { level: null, category: null, topic: null, type: null, difficulty: null, sameDuration: false },
   quiz: null, // created by startQuiz()
+  testNow: null, // the teacher-made test that is playing or just finished (js/test-play.js); the game's nav has category 'test' then
   lists: { mine: { keys: [], finished: [] }, teacher: null }, // the games lists (js/game-lists.js): My playlist and the teacher's list; loaded by initMenus(), saved at every change ('lg-games')
   pendingLinkCode: null, // a six-digit code from the page address that waits for the welcome pop-up to end (js/games-teacher.js)
   pendingList: null, // set by startFromList() just before startQuiz(): { key, all, replay } for a game that starts in the "My playlist" pop-up

@@ -116,6 +116,7 @@ function renderButtons(container, items, onClick) {
 }
 
 function getQuestionSeconds() {
+  if (state.nav.category === 'test' && state.testNow) return state.testNow.seconds || findById(CONFIG.DIFFICULTIES, state.nav.difficulty).seconds;   // a teacher-made test: its own time
   if (state.nav.sameDuration) return CONFIG.SAME_DURATION_SECONDS;
   return findById(CONFIG.DIFFICULTIES, state.nav.difficulty).seconds;
 }

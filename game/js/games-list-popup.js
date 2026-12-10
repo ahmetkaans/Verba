@@ -1,6 +1,6 @@
 /* js/games-list-popup.js - the "My playlist" menu button and its pop-up: the games in clear rows, remove with Undo, drag to reorder, the teacher's code (teacher mode, build plan step 4)
    Provides: listPop, listSource, renderAfterMove, gamesTabs, GAMES_LIST_COPIED_MS, GAMES_LIST_DONE_MS, GAMES_LIST_GLIDE_MS, gameIsDone, listNextKey, startFromList, afterListGame, finishAnimation, gameRowInfo, shareLinkFor, copyText, openGamesList, closeGamesList, renderGamesList, gameRow, gamesCodeBox, removeListGame, startRowDrag, moveRowWithKey, saveListChange, makeCode, initGamesList
-   Needs: gamesTeacherNodes, gamesFoundView, refreshResultsAdd, initResultsAdd, finishGame, startQuiz, ICONS, el, $, t, state, typeName, getTopics, parseGameKey, gameStatus, removeGame, restoreGame, moveGame, saveGameLists, createCode, CONFIG, showNote, hideNote, refreshGameAddButton, openModal, closeModal, modalState */
+   Needs: gamesTeacherNodes, gamesFoundView, gamesCheckView, refreshResultsAdd, initResultsAdd, finishGame, startQuiz, ICONS, el, $, t, state, typeName, getTopics, parseGameKey, gameStatus, removeGame, restoreGame, moveGame, saveGameLists, createCode, CONFIG, showNote, hideNote, refreshGameAddButton, openModal, closeModal, modalState */
 'use strict';
 /* =========================================================================
  * PLAYLIST POPUP  (owner's mock-ups 2 and 9, 2026-12-09: docs/ROADMAP_TEACHER_MODE.md)
@@ -160,9 +160,13 @@ function renderGamesList() {
   if (modalState.kind !== 'playlist' || !body) return;
   const closeBtn = el('button', { type: 'button', class: 'icon-btn games-x', 'aria-label': t('close'), title: t('close'), text: '✕' });   // the only way out besides Back
   closeBtn.addEventListener('click', closeGamesList);
-  $('#modal-title').textContent = t(listPop.view === 'found' ? (state.lists.teacher ? 'replaceTitle' : 'foundTitle') : 'gamesTitle');
+  $('#modal-title').textContent = t(listPop.view === 'check' ? 'checkTitle' : listPop.view === 'found' ? (state.lists.teacher ? 'replaceTitle' : 'foundTitle') : 'gamesTitle');
   if (listPop.loading) {   // a code is being looked up: a spinner and one line, nothing to press but the X
     body.replaceChildren(el('div', { class: 'games-pop' }, [closeBtn, el('div', { class: 'games-loading', role: 'status' }, [el('span', { class: 'games-spinner', 'aria-hidden': 'true' }), el('p', { text: t('gamesLoading') })])]));
+    return;
+  }
+  if (listPop.view === 'check') {   // a teacher who opened a code link: the games in it to look at, nothing to play or keep (js/games-teacher.js)
+    body.replaceChildren(el('div', { class: 'games-pop' }, [closeBtn, ...gamesCheckView()]));
     return;
   }
   if (listPop.view === 'found') {   // "Open this list?" / "Open the new list from your teacher?" (js/games-teacher.js)
@@ -208,7 +212,8 @@ function gamesTabs() {
 
 function gameRow(key, isNext, source = 'mine') {
   const info = gameRowInfo(key);
-  const done = gameIsDone(key, source);
+  const looking = source === 'check';   // a teacher only looks at the list: no tick, no play button
+  const done = !looking && gameIsDone(key, source);
   const own = source === 'mine';   // the teacher's list is read-only: no "-" and no handle
   const playable = gameStatus(key) === 'ok';
   const row = el('div', { class: `games-row${playable ? '' : ' is-away'}${done ? ' is-done' : ''}${isNext ? ' is-next' : ''}`, 'data-game-key': key, style: `--c: var(--lvl-${info.level})` }, [
@@ -225,7 +230,7 @@ function gameRow(key, isNext, source = 'mine') {
   grip.addEventListener('pointerdown', (e) => startRowDrag(e, row));
   grip.addEventListener('keydown', (e) => moveRowWithKey(e, row, grip));
   if (done) row.append(el('span', { class: 'games-tick', 'aria-label': t('gameRowDone'), text: '✓' }));
-  else if (playable) {
+  else if (playable && !looking) {
     const play = el('button', { type: 'button', class: `icon-btn games-ib games-play${isNext ? ' is-filled' : ''}`, 'aria-label': t('gameRowPlay'), title: t('gameRowPlay') });
     play.innerHTML = ICONS.play;
     play.addEventListener('click', () => startFromList(key, false, false, source));
