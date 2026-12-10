@@ -1,5 +1,5 @@
 /* js/test-play.js - playing a teacher-made test (roadmap item 10): the start pop-up and the start of the game
-   Provides: isTestGame, startTest, openTestStart, isTestData
+   Provides: isTestGame, testTypeName, startTest, openTestStart, isTestData
    Needs: CONFIG, el, t, state, openModal, startQuiz */
 'use strict';
 /* =========================================================================
@@ -12,6 +12,12 @@
 // True for the game that is running (or just finished) as a test. `nav` must be state.nav itself: a History row or a tip is never "the running test".
 function isTestGame(nav) {
   return nav === state.nav && nav.category === 'test' && Boolean(state.testNow);
+}
+
+// The type shown for a test: the one type all its questions have (a game from the test maker has one), else "Mixed". The game itself still runs as type mixed.
+function testTypeName(test) {
+  const types = [...new Set(test.questions.map((q) => q.type))];
+  return t(types.length === 1 ? `type.${types[0]}` : 'type.mixed');
 }
 
 // A saved test (read back from the History) is only used when it has the expected shape: somebody may have edited the saved data.

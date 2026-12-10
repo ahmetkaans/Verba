@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-10
 
+### Teacher games show their real type (documentation and a tool fix)
+A game made with the test maker now shows its own type, for example True or False, instead of Mixed. The roadmap table is up to date, and the question check script now treats level, category and theme number as one whole theme.
+
 ### Commit IDs for the test maker entries (documentation only)
 The changelog entries for the teacher check pop-ups, the test codes and the test maker now name their commit IDs.
 

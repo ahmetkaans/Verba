@@ -40,7 +40,7 @@ Example: `python -I .gitignore/tools/check_questions.py --only 'A1|vocabulary|2|
 **`--only`**
 
 - Use a **whole theme** (the first three parts of a key) when you need checks 12, 22 and 25, because they compare the quizzes of one theme.
-- **End a theme number with `|`** (owner): `'A1|vocabulary|1'` is also the start of theme 10, so the report would say 32 quizzes and not 16.
+- **Three parts mean one whole theme** (owner, built 2026-12-10): `'A1|vocabulary|1'` and `'A1|vocabulary|1|'` both check the 16 quizzes of theme 1, never theme 10. With more or fewer parts the text is a plain start of a key (`'A1|vocabulary|1|mc'`, `'A1|vocabulary'`).
 
 **`--draft`**
 

@@ -7,7 +7,7 @@
    Needs: typeName, CONFIG, el, fmt, englishText, questionSpan, noteText, state, $, t, ICONS, loadHistory, clearHistory, loadStats, resetStats, overallResult, overallBand,
           loadPref, savePref, currentTips, tipElement, showAllQuestions, updateViewPill, allCorrectCard, openModal, closeModal,
           showScreen, renderResultsContent, getTopics,
-          quizIsReal, startQuiz, isTestData, startTest */
+          quizIsReal, startQuiz, isTestData, testTypeName, startTest */
 'use strict';
 /* =========================================================================
  * HISTORY SCREEN  (list newest first, "More" shows CONFIG.HISTORY_PAGE_SIZE rows each press; a row opens that play;
@@ -52,7 +52,7 @@ function historyPath(p) {
 }
 
 function historyMeta(p) {
-  return `${typeName(p.type, p.category)} · ${t(`difficulty.${p.difficulty}`)}${p.testData && p.testData.teacher ? ` · ${p.testData.teacher}` : ''}`;
+  return `${p.testData && isTestData(p.testData) ? testTypeName(p.testData) : typeName(p.type, p.category)} · ${t(`difficulty.${p.difficulty}`)}${p.testData && p.testData.teacher ? ` · ${p.testData.teacher}` : ''}`;
 }
 
 // The counts of the results screen: Correct, Misspelled / Partly correct (only when above 0), Incorrect, Skipped, Not answered.

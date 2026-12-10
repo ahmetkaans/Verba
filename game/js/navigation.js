@@ -2,7 +2,7 @@
    Provides: breadcrumbParts, refreshBreadcrumb, markTopbarButton, showScreen, showScreenRaw, renderButtons, getQuestionSeconds, setSameDuration,
              renderDifficultyButtons, SCREEN_DEPTH
    Needs: gameAddButton, hideNote, typeName, bhNavigate, walkerModalClosed, stopConfetti, stopWordAudio, clearQuizRun, HISTORY_SCREENS, vocabAccent, CONFIG, el, findById, savePref, state, $, t, getTopics, renderCategoryButtons,
-          renderTopicButtons, renderTypeButtons, openUnfinishedConfirm, refreshSettings, startQuiz, ICONS, openLockedLevel */
+          renderTopicButtons, renderTypeButtons, openUnfinishedConfirm, refreshSettings, startQuiz, ICONS, openLockedLevel, isTestGame, testTypeName */
 'use strict';
 /* =========================================================================
  * NAVIGATION / MENUS
@@ -15,7 +15,7 @@ function breadcrumbParts() {
     nav.level,
     nav.category ? t(`category.${nav.category}`) : null,
     nav.topic !== null ? getTopics(nav)[nav.topic] : null,
-    nav.type ? typeName(nav.type, nav.category) : null,
+    nav.type ? (isTestGame(nav) ? testTypeName(state.testNow) : typeName(nav.type, nav.category)) : null,
     nav.difficulty ? `${t(`difficulty.${nav.difficulty}`)} (${t('secondsShort', { n: getQuestionSeconds() })})` : null,
   ];
 }

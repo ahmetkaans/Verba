@@ -19,7 +19,7 @@ Planned work. Items 10, 16, 19, 22, 23 to 26 and 31 are ideas. Nothing marked as
 | 7 | "Next exercise" button | built |
 | 8 | Credits | built |
 | 9 | Settings button | built |
-| 10 | Teacher mode and test maker | mode switch, My playlist, teacher codes and Teacher's games built (2026-12-09; the Sheet is not deployed yet); test maker is an idea |
+| 10 | Teacher mode and test maker | mode switch, My playlist, codes, Teacher's games and the test maker form built and live (2026-12-10); the paste box is open |
 | 11 | Website | published; some points open |
 | 12 | Menu tree | built |
 | 13 | Turkish language switch | built |
@@ -30,7 +30,7 @@ Planned work. Items 10, 16, 19, 22, 23 to 26 and 31 are ideas. Nothing marked as
 | 18 | Random question order, alphabetical pop-up, played order in History, the view pill | built |
 | 19 | A "not reviewed yet" switch for the History list | idea |
 | 20 | Quit plays also when a tab or the browser is closed | built |
-| 21 | The check script understands a whole theme number | not built |
+| 21 | The check script understands a whole theme number | built |
 | 22 | A "words I don't know" list in the Word list | idea |
 | 23 | Share a game or a list of games with a link or a code | idea, needs asking |
 | 24 | Results go to the teacher automatically | idea, needs asking |
@@ -211,25 +211,14 @@ Ask before building:
 - whether the review tip uses the same mark (its count and which play it points to).
 
 ### Item 21: the check script and whole theme numbers
-**Not built: do not build without asking** (owner: a probable future update).
-- Why: `--only 'A1|vocabulary|1'` matches the start of theme 1's keys and also theme 10's. The report mixes both, and checks 12, 22 and 25 mix two themes without any error. The same happens to themes 2 and 20 when a level has 20 themes.
-- Today: end a theme number in `--only` with `|` (`'A1|vocabulary|1|'`). `docs/CHECK_SCRIPT.md`, "Check script", the script header, `make_readable.py` and the self-test say so.
-- Later option: the script treats an `--only` text of three parts (level, category, theme) as a whole theme, so the old form keeps working, and warns when a text matches keys of more than one theme.
-- Then (AGENTS.md rule 13): a self-test, a before and after comparison of the whole report, and updates of the script header, that guide and this item.
+**Built (owner said do it, 2026-12-10).** An `--only` text of three parts (level|category|number) is one whole theme: `'A1|vocabulary|1'` never takes theme 10. Other texts stay a plain start of a key. Self-tests added (139 pass); the whole-bank report is byte-identical before and after. `docs/CHECK_SCRIPT.md`, "Check script", says so.
 
-### Item 22: "words I don't know" list
-**An idea only: nothing is built, ask before building** (owner's idea). A button next to every word of the Word list sends it to a personal list of unknown words, with a page to see the list.
-- Why: it turns the Word list from a page to read into a study tool.
-- Possible with no new data file: the marked words (level and word) are saved in the browser like the History, and the page uses the Word list's notebook look.
-
-Ask before building:
-- where the button goes on a row (a small icon at the right, at least 44px to tap, without crowding the page);
-- where the list opens (a button on the Word list's first step, or on the main menu);
-- what the student can do with it (at least: see the words with meanings and remove a word; a practice or quiz from the list is a separate, bigger step);
-- one mark for the whole word or one per word type (the whole word is simpler);
-- whether the list is kept per level;
-- the limits: lost when browser data is cleared, a size limit, a "clear the list" button that asks first, like the History;
-- the names in English and Turkish (Turkish shown to the owner first).
+### Item 22: "Words to Focus" (owner's idea, 2026-12-10; nothing built)
+The game fills the list by itself: a vocabulary word question answered wrong, skipped or timed out puts the target word in "Words to Focus" (Turkish: "Odaklanılacak kelimeler"). No button on the Word list rows.
+- Owner decided: one list for all levels (the level shown on each row); each word shows its reason (wrong, skipped, timed out); a word leaves when the student removes it or answers it right once; a practice quiz from the list is later; where the button goes: "we will see".
+- Owner decided: a right True or False answer does not clear a word (a guess is 50%); only Multiple Choice, Fill and Matching do.
+- Open: how the saved list looks (level, word, reason, count); the limits and a "clear the list" button that asks first; Turkish texts (owner first).
+- Data: 635 A1 and 682 A2 words are tested; 239 and 341 of them in only one quiz, so one right answer in a replay clears them.
 
 ### Item 23: the idea
 **An idea only: nothing is decided or built, ask before building** (owner's idea).
