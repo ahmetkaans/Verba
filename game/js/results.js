@@ -2,7 +2,7 @@
    Provides: statusLabel, renderResultsContent, renderResultsList, renderResultsTip, SHOW_ALL_KEY, showAllQuestions, updateViewPill, allCorrectCard,
              toggleViewPill, initViewPills, showResults
    Needs: launchConfetti, CONFIG, el, fmt, englishText, questionSpan, noteText, clampScore, state, $, t, questionText, loadPref, savePref, ICONS, renderHistoryDetail,
-          correctAnswerText, showScreen, getNextExercise, stopTimer, recordPlay, resultsTips, tipElement, afterListGame, refreshResultsAdd, isTestGame */
+          correctAnswerText, showScreen, getNextExercise, stopTimer, recordPlay, resultsTips, tipElement, afterListGame, refreshResultsAdd, isTestGame, makerShowReady */
 'use strict';
 /* =========================================================================
  * RESULTS
@@ -130,6 +130,7 @@ function showResults() {
   const finalScore = clampScore(quiz.score);
   const minScore = state.nav.type === 'match' ? CONFIG.CONFETTI_MIN_MATCH_SCORE : CONFIG.CONFETTI_MIN_SCORE;
   if (quiz.graded && finalScore >= minScore) launchConfetti();
+  if (state.testTry) makerShowReady();   // a try-out: the test maker's ready pop-up opens over the results (js/test-maker.js)
   afterListGame();   // a game from "My playlist": the list opens over the results (owner's mock-up 3)
 }
 

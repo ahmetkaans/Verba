@@ -1,5 +1,5 @@
 /* js/test-maker.js - the test maker: the pop-ups a teacher fills in to make a game of her own (Teacher mode; roadmap item 10, stage 3)
-   Provides: MK, mkSave, mkLabel, mkField, mkHint, mkShow, mkGo, mkRender, makerEntryButton, openMaker, openMakerResume, mkStepA, mkStepB, mkStepC, mkStepQ, mkSummary, mkTest, mkStepReady, mkMakeCode, mkStepCode, makerAfterTry
+   Provides: MK, mkSave, mkLabel, mkField, mkHint, mkShow, mkGo, mkRender, makerEntryButton, openMaker, openMakerResume, mkStepA, mkStepB, mkStepC, mkStepQ, mkSummary, mkTest, mkStepReady, mkMakeCode, mkStepCode, makerAfterTry, makerShowReady
    Needs: CONFIG, MAKER_TYPES, makerNew, makerLoad, makerSave, makerClear, makerHasDraft, makerBlankQuestion, makerFull, makerProblem, makerToText, makerOneLine, parseTestText, createTestCode, startTest, shareLinkFor, copyText, typeName, el, $, t, state, openModal, closeModal, modalState, GAMES_LIST_COPIED_MS */
 'use strict';
 /* =========================================================================
@@ -318,6 +318,14 @@ function mkStepCode() {
 
 // ---- coming back from "Try it myself first" ----------------------------------------------------
 // Called when a try-out is left (a quit, the arrow, the results button): the draft opens on "ready" again.
+// The try-out's results page is on screen: the ready pop-up opens over it at once (owner, 2026-12-10). The try-out is not left yet.
+function makerShowReady() {
+  const d = makerLoad();
+  if (!d) return;
+  MK.d = d;
+  mkGo(d.step === 'code' ? 'code' : 'ready');
+}
+
 function makerAfterTry() {
   state.testTry = false;
   const d = makerLoad();

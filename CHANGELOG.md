@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-10
 
+### Test maker: the ready pop-up opens over the try-out results
+After a teacher plays her own game with Try it myself first, the Your game is ready pop-up now opens right over the results page. Closing it leaves the results page with Back to my game.
+
 ### The test maker form (third stage)
 In Teacher mode, My playlist has a new button, Create your own game. A teacher fills in pop-ups for the name, type, difficulty, time and questions, then makes a code or tries the game herself first (a try-out is not saved in the History). An unfinished game is remembered and offered again with Continue or Remove. A question with no explanation shows no Explanation line to students.
 
