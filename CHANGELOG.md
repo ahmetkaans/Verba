@@ -4,19 +4,22 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-10
 
-### Test maker: the ready pop-up opens over the try-out results
+### Commit IDs for the test maker entries (documentation only)
+The changelog entries for the teacher check pop-ups, the test codes and the test maker now name their commit IDs.
+
+### Test maker: the ready pop-up opens over the try-out results (`7c09b46`)
 After a teacher plays her own game with Try it myself first, the Your game is ready pop-up now opens right over the results page. Closing it leaves the results page with Back to my game.
 
-### The test maker form (third stage)
+### The test maker form (third stage) (`c4b2d2c`)
 In Teacher mode, My playlist has a new button, Create your own game. A teacher fills in pop-ups for the name, type, difficulty, time and questions, then makes a code or tries the game herself first (a try-out is not saved in the History). An unfinished game is remembered and offered again with Continue or Remove. A question with no explanation shows no Explanation line to students.
 
-### Codes for teacher-made tests (second stage)
+### Codes for teacher-made tests (second stage) (`b1d7e7d`)
 A teacher-made test can get a six-digit code on the share service, and typing that code or opening its link starts the test. The service saves the test as plain text and the game checks it with the same strict reader. The Google script must be deployed again for it to work on the real service.
 
-### Teacher check pop-ups and the test player (first stage)
+### Teacher check pop-ups and the test player (first stage) (`bb92079`)
 A teacher who opens a game list link now sees the list to check it, and a first-time player sees a two-language note before the welcome page. A teacher-made test can be parsed from a plain text format and played as a game: start pop-up, points of 100 divided by the questions, History and overall result. There is no menu path to it yet.
 
-### Commit IDs added to the changelog (documentation only)
+### Commit IDs added to the changelog (documentation only) (`f715946`)
 The entries since version 1.1 now name their commit IDs, so each one opens its exact version on GitHub.
 
 ### New level buttons and release version 1.2 (`f6efec8`)
