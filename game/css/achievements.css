@@ -31,6 +31,19 @@
   .ach-toast-more { justify-self: end; pointer-events: auto; cursor: pointer; min-height: 0; padding: 6px 14px; border-radius: 99px; font: inherit; font-size: 0.82rem; font-weight: 400; color: #F4F1EA; background: #17191c; border: 1px solid #2c2f33; animation: ach-in 0.55s 0.1s cubic-bezier(0.2, 0.9, 0.3, 1.15) both; }
   .ach-toast-more:hover:not(:disabled) { background: #17191c; border-color: var(--accent); }
   .ach-toast-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* a hidden achievement (design A of the owner's mock-up): gold frame; "?????" and a "?" first, then the real icon and words */
+  .ach-toast.is-secret { border-color: #E3B341; box-shadow: 0 0 0 1px rgba(227, 179, 65, 0.25), 0 10px 28px rgba(0, 0, 0, 0.4), 0 0 26px rgba(227, 179, 65, 0.28); }
+  .is-secret .ach-toast-icon { background: linear-gradient(135deg, #F6DC8C, #D9A21B); color: #3A2A00; }
+  .is-secret .ach-toast-icon > span { grid-area: 1 / 1; display: grid; place-items: center; }
+  .is-secret .ach-toast-icon::after { animation-delay: calc(var(--d, 0s) + 1.3s); }
+  .is-secret .ach-toast-kicker { color: #F6DC8C; }
+  .ach-words { display: grid; }
+  .ach-words > * { grid-area: 1 / 1; }
+  .ach-real { opacity: 0; animation: ach-fade-in 0.5s calc(var(--d, 0s) + 0.9s) ease both; }
+  .ach-mask { animation: ach-fade-out 0.4s calc(var(--d, 0s) + 0.8s) ease both; }
+  .ach-q { animation: ach-fade-out 0.3s calc(var(--d, 0s) + 0.8s) ease both; }
+  .ach-tr { opacity: 0; animation: ach-spin-in 0.5s calc(var(--d, 0s) + 0.8s) ease both; }
+  @keyframes ach-spin-in { from { opacity: 0; transform: scale(0.4) rotate(-90deg); } to { opacity: 1; transform: none; } }
   @keyframes ach-in { from { transform: translateX(120%); opacity: 0; } to { transform: none; opacity: 1; } }
   @keyframes ach-out { to { transform: translateY(20px); opacity: 0; } }
   @keyframes ach-shine { to { left: 130%; } }
@@ -40,4 +53,6 @@
     .ach-toast, .ach-toast-more { animation: ach-fade-in 0.3s ease both; }
     .ach-toast.is-out, .ach-toast-more.is-out { animation: ach-fade-out 0.3s ease both; }
     .ach-toast-icon::after { display: none; }
+    .is-secret .ach-mask, .is-secret .ach-q { display: none; }   /* the real words at once */
+    .is-secret .ach-real, .is-secret .ach-tr { opacity: 1; animation: none; }
   }

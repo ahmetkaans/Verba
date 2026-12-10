@@ -1,5 +1,5 @@
 /* js/achievements.js - achievements: the pop-up (Steam style), the page (a link on the History screen) and the hooks the rest of the game calls
-   Provides: ACH_PENDING, achAudio, achTimer, achEarnedAt, achSoundPlay, achToastCard, achGain, achDate, achRow, achEvent, achQuizFinished, achFocusSize, achToast, achFlush, achVisible, achCountText, refreshAchLink, renderAchievements, openAchievements, initAchievements
+   Provides: ACH_PENDING, achAudio, achTimer, achEarnedAt, achSoundPlay, achSecretCard, achToastCard, achGain, achDate, achRow, achEvent, achQuizFinished, achFocusSize, achToast, achFlush, achVisible, achCountText, refreshAchLink, renderAchievements, openAchievements, initAchievements
    Needs: CONFIG, state, sound, $, el, t, ICONS, showScreen, quizIsReal, ACH_LIST, ACH_GROUPS, achLoad, achSave, achPlayFromQuiz, achApplyPlay, achEarnOne */
 'use strict';
 /* =========================================================================
@@ -37,7 +37,27 @@ function achSoundPlay() {
   } catch (e) { /* no sound */ }
 }
 
+// A hidden achievement (owner's design A, 2026-12-10): it slides in as "?????" with a "?" icon, then the icon turns into a trophy and the real
+// name and tagline fade in. Gold frame and icon, whatever the level. The "?????" copy is hidden from screen readers; they read the real words.
+function achSecretCard(id, delay) {
+  const words = (name, tag, cls) => el('div', { class: cls }, [
+    el('div', { class: 'ach-toast-kicker', text: t('achUnlockedSecret') }),
+    el('div', { class: 'ach-toast-name', text: name }),
+    el('div', { class: 'ach-toast-tag', text: tag }),
+  ]);
+  const icon = el('span', { class: 'ach-toast-icon' }, [el('span', { class: 'ach-q' }), el('span', { class: 'ach-tr' })]);
+  icon.firstChild.innerHTML = ICONS.questionMark;
+  icon.lastChild.innerHTML = ICONS.trophy;
+  const mask = words(t('achHidden'), t('achHidden'), 'ach-mask');
+  mask.setAttribute('aria-hidden', 'true');
+  return el('div', { class: 'ach-toast is-secret', style: `animation-delay:${delay}s;--d:${delay}s` }, [
+    icon,
+    el('div', { class: 'ach-words' }, [mask, words(t(`ach.${id}.name`), t(`ach.${id}.tag`), 'ach-real')]),
+  ]);
+}
+
 function achToastCard(id, delay, store) {
+  if (ACH_LIST.find((a) => a.id === id).hidden) return achSecretCard(id, delay);
   const lv = store.lv[id];   // the level it was earned in colors the frame and the icon (none: the screen's own color)
   const card = el('div', { class: 'ach-toast', style: `animation-delay:${delay}s${lv ? `;--accent:var(--lvl-${lv})` : ''}` }, [
     el('span', { class: 'ach-toast-icon' }),

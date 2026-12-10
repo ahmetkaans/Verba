@@ -179,7 +179,7 @@ Other savings (no rule change needed): start a fresh session at natural breaks; 
 
 Decisions so far (owner):
 - The pop-up sits in the bottom right corner and shows on the **results screen**, never during a quiz.
-- **Mock-up approved (owner, 2026-12-10, "It looks niceee")**: `.gitignore/drafts/mockups/achievements/ach_demo.html`. Dark card slides in from the right, a shine crosses the icon, then it fades. At most 2 show; "and n more" is a button that adds the next ones under them. The owner's copyright-free sound plays with it. List: 26 achievements (6 hidden "?????", teacher ones included), plan in `.gitignore/plans/PLAN_achievements.md`.
+- **Mock-up approved (owner, 2026-12-10, "It looks niceee")**: `.gitignore/drafts/mockups/achievements/ach_demo.html`. Dark card slides in from the right, a shine crosses the icon, then it fades. At most 2 show; "and n more" is a button that adds the next ones under them. The owner's copyright-free sound plays with it. Hidden ones: design A "Reveal" (gold card, ????? turns into the name). List: 26 achievements (6 hidden, teacher ones included), plan in `.gitignore/plans/PLAN_achievements.md`.
 - It does not block taps, fades after a few seconds, shows at most 2 at a time (then "and n more").
 - It is announced politely without taking the keyboard focus, and follows "reduce motion" and the Halloween theme.
 - Achievements are **one-time events**. Confirmed examples: the first finished quiz; the 10th, 25th, 50th and 100th play; a perfect score; a perfect score on Very Hard; all four question types tried; all difficulties tried; three days in a row; finishing a whole topic.

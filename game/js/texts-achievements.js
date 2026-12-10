@@ -9,7 +9,7 @@
  * ========================================================================= */
 const ACH_TEXTS = {
   en: {
-    achTitle: 'Achievements', achLink: 'Achievements', achEarned: 'earned', achHidden: '?????', achUnlocked: 'Achievement unlocked', achMore: 'and {n} more',
+    achTitle: 'Achievements', achLink: 'Achievements', achEarned: 'earned', achHidden: '?????', achUnlocked: 'Achievement unlocked', achUnlockedSecret: 'Secret achievement unlocked', achMore: 'and {n} more',
     achLinkCount: '{a} / {n}',
     'achGroup.g1': 'Getting started', 'achGroup.g2': 'Playing', 'achGroup.g3': 'Scores', 'achGroup.g4': 'Variety', 'achGroup.g5': 'Habits', 'achGroup.g6': 'Words',
     'achGroup.g7': 'Teacher mode', 'achGroup.g8': 'Hidden',
@@ -41,7 +41,7 @@ const ACH_TEXTS = {
     'ach.behindTheScenes.name': 'Behind the Scenes', 'ach.behindTheScenes.tag': 'Open the credits.',
   },
   tr: {
-    achTitle: 'Başarımlar', achLink: 'Başarımlar', achEarned: 'kazanıldı', achHidden: '?????', achUnlocked: 'Başarım kazanıldı', achMore: 've {n} tane daha',
+    achTitle: 'Başarımlar', achLink: 'Başarımlar', achEarned: 'kazanıldı', achHidden: '?????', achUnlocked: 'Başarım kazanıldı', achUnlockedSecret: 'Gizli başarım kazanıldı', achMore: 've {n} tane daha',
     achLinkCount: '{a} / {n}',
     'achGroup.g1': 'Başlangıç', 'achGroup.g2': 'Oynama', 'achGroup.g3': 'Puanlar', 'achGroup.g4': 'Çeşitlilik', 'achGroup.g5': 'Alışkanlıklar', 'achGroup.g6': 'Kelimeler',
     'achGroup.g7': 'Öğretmen modu', 'achGroup.g8': 'Gizli',
