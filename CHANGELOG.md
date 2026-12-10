@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-10
 
+### Codes for teacher-made tests (second stage)
+A teacher-made test can get a six-digit code on the share service, and typing that code or opening its link starts the test. The service saves the test as plain text and the game checks it with the same strict reader. The Google script must be deployed again for it to work on the real service.
+
 ### Teacher check pop-ups and the test player (first stage)
 A teacher who opens a game list link now sees the list to check it, and a first-time player sees a two-language note before the welcome page. A teacher-made test can be parsed from a plain text format and played as a game: start pop-up, points of 100 divided by the questions, History and overall result. There is no menu path to it yet.
 

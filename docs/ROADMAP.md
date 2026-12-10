@@ -83,6 +83,7 @@ Planned in steps in `.gitignore/plans/PLAN_teacher_mode.md`; ask before every ch
   - **History, Play again:** the History row keeps the whole test, so Play again works even when the code is gone.
   - **Text format, limits and difficulty label (owner said "okay" to my proposal, 2026-12-10):** the plain-text format of the plan file (`TEST:`, `TEACHER:`, `LEVEL:`, `DIFFICULTY:`, `TIME:`, then `MC:`, `TF:`, `FILL:`, `MATCH:` blocks with `EXPLAIN:`; in MC the right option starts with `*`, the wrong ones with `-`); the limits of the plan file (3 to 20 questions, 3 or 4 options, Match exactly 4 pairs, plain text only); the **teacher chooses the difficulty label** freely.
   - **Built (2026-12-10), stage 1:** `js/test-format.js` (parser, header `TEACHER:` added at the owner's request), `js/test-play.js` (start pop-up with name, "Teacher-made", teacher, number of questions and time; counts in the overall result: owner said yes). Tested with hand-written tests; no menu path yet.
+  - **Stage 2 built (2026-12-10):** the share service kind `test` (plain text as data), `createTestCode()`, a test code or link starts the test. Needs the Google script deployed again by the owner; tested with the fake service.
   - Plan and the draft of the text format: `.gitignore/plans/PLAN_test_maker.md`.
 - The code starts with a version number so old tests keep opening. It is read strictly and every text in it is shown as plain text (never HTML), so a code can run nothing.
 

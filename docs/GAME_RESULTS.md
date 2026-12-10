@@ -350,5 +350,8 @@ Tests: play-through sections "Tips: the rules", "Tips: the texts" and "Tips: the
 - **Start pop-up instead of "Words in this game":** the test's name as its title, "Teacher-made", "Made by {teacher}", "{n} questions", "{n} seconds for each question", and Start. The arrow and Back leave to the main menu.
 - **Time per question:** the test's `TIME:`, or the seconds of its difficulty when it has none.
 - **Points:** every question is worth 100 ÷ its number of questions (3 to 20) and a wrong answer costs the same share of the −6 (`pointsRight()`, `pointsWrong()` in `js/choice.js`), so a perfect test is always 100. Matching keeps its own rule.
+- **Code (stage 2):** a test gets a six-digit code like a games list: the share service has a second kind, `test`, whose data is the test's plain text (max 20 000 characters, must start with `TEST:`), so every reader checks it with the same strict parser (`createTestCode()`, `openCode()` in `js/game-lists.js`). The same text gives the same code.
+  - A code or a link of a test starts the test (the start pop-up) in either mode.
+  - **The Google script must be updated and deployed again** (`.gitignore/drafts/sheet_service/Code.gs`) before a test code works on the real service.
 - **Results:** no "Next exercise" and no "+ Add to My playlist"; the path line reads Level › Teacher-made › name › Mixed › difficulty. Quit goes to the main menu.
 - **History and overall result:** the play is saved as any play, with the whole test in `p.testData`; the History line shows the teacher's name after the difficulty. The play counts in the overall result by its difficulty label. A quit test has no "Play again" (no test saved with a quit note).

@@ -1,8 +1,8 @@
 /* js/game-lists.js - the games lists (My playlist, the teacher's list) and the share codes: data only, no screen
    Provides: GAME_LISTS_KEY, GAME_MODE_KEY, GAME_KEY_RE, SIX_DIGITS_RE, HASH_CODE_RE, gameKey, parseGameKey, gameStatus, emptyGameList, addGame, removeGame, restoreGame, moveGame,
              finishGame, clearFinished, nextGame, gameCounts, cleanGameList, encodeGames, decodeGames, parseCode, codeFromHash, makeTeacherList,
-             loadGameLists, saveGameLists, loadGameMode, saveGameMode, serviceCall, serviceError, createCode, openCode
-   Needs: CONFIG, getTopics, quizIsReal, isLevelLocked, isPartLocked, loadPref, savePref */
+             loadGameLists, saveGameLists, loadGameMode, saveGameMode, serviceCall, serviceError, createCode, createTestCode, openCode
+   Needs: parseTestText, CONFIG, getTopics, quizIsReal, isLevelLocked, isPartLocked, loadPref, savePref */
 'use strict';
 /* =========================================================================
  * GAME LISTS  (owner's design, 2026-12-09: docs/ROADMAP_TEACHER_MODE.md; build plan step 1)
@@ -220,13 +220,32 @@ function createCode(keys, fetchFn = (typeof fetch === 'function' ? fetch : null)
   ));
 }
 
-// -> a promise of { ok: true, code, keys, skipped, total } (keys = the games that can be played here) or { ok: false, error }.
+// A teacher-made test gets a six-digit code too (roadmap item 10). What is saved is the test's plain text (the format of js/test-format.js), so every
+// reader checks it with the same strict parser. -> a promise of { ok: true, code } or { ok: false, error } ('bad_test' = the text has errors, answer.errors says which).
+function createTestCode(text, fetchFn = (typeof fetch === 'function' ? fetch : null)) {
+  const parsed = parseTestText(text);
+  if (!parsed.ok) return Promise.resolve({ ok: false, error: 'bad_test', errors: parsed.errors });
+  if (!fetchFn) return Promise.resolve({ ok: false, error: 'network' });
+  const data = String(text).replace(/\r\n?/g, '\n').trim();
+  const body = JSON.stringify({ a: 'create', kind: 'test', v: 1, data });
+  return serviceCall(CONFIG.GAMES_SERVICE_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body }, fetchFn).then((answer) => (
+    answer && answer.ok === true && SIX_DIGITS_RE.test(String(answer.code)) ? { ok: true, code: String(answer.code) } : { ok: false, error: serviceError(answer) }
+  ));
+}
+
+// -> a promise of { ok: true, code, keys, skipped, total } (keys = the games that can be played here), or for a teacher-made test
+// { ok: true, kind: 'test', code, test }, or { ok: false, error }.
+
 function openCode(input, fetchFn = (typeof fetch === 'function' ? fetch : null)) {
   const code = parseCode(input);
   if (!code) return Promise.resolve({ ok: false, error: 'bad_code' });
   if (!fetchFn) return Promise.resolve({ ok: false, error: 'network' });
   return serviceCall(CONFIG.GAMES_SERVICE_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ a: 'open', code }) }, fetchFn).then((answer) => {
     if (answer && answer.ok === true) {
+      if (answer.v === 1 && answer.kind === 'test' && typeof answer.data === 'string') {
+        const parsed = parseTestText(answer.data);
+        return parsed.ok ? { ok: true, kind: 'test', code, test: parsed.test } : { ok: false, error: 'unsupported' };
+      }
       if (answer.kind !== 'games' || answer.v !== 1 || typeof answer.data !== 'string') return { ok: false, error: 'unsupported' };
       const decoded = decodeGames(answer.data);
       return { ok: true, code, keys: decoded.keys, skipped: decoded.skipped, total: decoded.total };
