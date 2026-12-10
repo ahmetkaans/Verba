@@ -46,7 +46,7 @@ function bhView(overlay = null) {
 function bhSame(a, b) {
   if (!a || !b || a.screen !== b.screen || a.overlay !== b.overlay || a.openId !== b.openId) return false;
   if (!a.vocab || !b.vocab) return !a.vocab && !b.vocab;
-  return a.vocab.step === b.vocab.step && (a.vocab.step === 'theme' || (a.vocab.level === b.vocab.level && a.vocab.theme === b.vocab.theme));
+  return a.vocab.step === b.vocab.step && (a.vocab.step === 'theme' || a.vocab.step === 'focus' || (a.vocab.level === b.vocab.level && a.vocab.theme === b.vocab.theme));
 }
 
 function bhFail() {

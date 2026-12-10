@@ -4,7 +4,7 @@
    Needs: CONFIG, wordAudioButton, el, fmt, englishText, noteText, hashString, mulberry32, makeLorem, state, $, playSound, t, GLOSSARY,
           quizKey, getQuestions, prepareQuiz, correctAnswerText, showScreen, getQuestionSeconds, openModal,
           closeModal, startTimer, resumeTimer, pauseTimer, stopTimer, renderFillTap, RENDERERS, showResults, sinkWalker, saveQuizRun, newPlayId,
-          openGrammarPopup, isTestGame, openTestStart, makerAfterTry */
+          openGrammarPopup, isTestGame, openTestStart, makerAfterTry, focusAnswered, focusMissed */
 'use strict';
 /* =========================================================================
  * QUIZ FLOW
@@ -199,6 +199,7 @@ function submitAnswer(outcome, userAnswer, points, note = null) {
     rec.points = points;
     quiz.score += rec.points;
   }
+  focusAnswered(q, outcome, quiz.ui);   // Words to Focus (js/focus-words.js)
   updateScoreDisplay();
   playSound({ correct: 'correct', partial: 'partial', incorrect: 'wrong' }[outcome]);
 
@@ -246,6 +247,7 @@ function skipQuestion() {
   const quiz = state.quiz;
   quiz.answered = true;
   currentRecord().status = 'skipped';
+  focusMissed(currentQuestion(), 'skipped');   // Words to Focus (js/focus-words.js)
   goNext();
 }
 

@@ -1,6 +1,6 @@
 /* js/timer.js - the timer, the time-out pop-up, extra time, game over
    Provides: startTimer, resumeTimer, pauseTimer, stopTimer, tick, renderTimer, onTimeUp, useExtension, gameOver
-   Needs: CONFIG, state, $, playSound, t, openModal, closeModal, startQuiz, currentRecord, updateScoreDisplay,
+   Needs: CONFIG, state, $, playSound, t, openModal, closeModal, startQuiz, currentRecord, currentQuestion, focusMissed, updateScoreDisplay,
           skipQuestion, showResults */
 'use strict';
 /* =========================================================================
@@ -112,6 +112,7 @@ function gameOver() {
   quiz.answered = true;
   quiz.over = true;
   currentRecord().timedOut = true;
+  focusMissed(currentQuestion(), 'timeout');   // Words to Focus (js/focus-words.js)
   $('#quiz-question').querySelectorAll('button, input').forEach((b) => { b.disabled = true; });
   openModal({
     title: t('gameOverTitle'),

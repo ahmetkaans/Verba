@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-10
 
+### Words to Focus: the game keeps the words a student missed
+In vocabulary quizzes the game now lists each word answered wrong, skipped or timed out, with the reason. A word leaves the list when the student removes it or answers it right in Multiple Choice, Fill or Matching. The list opens from the first row of the Word list, and teachers and students see different explanations.
+
 ### Teacher games show their real type (documentation and a tool fix)
 A game made with the test maker now shows its own type, for example True or False, instead of Mixed. The roadmap table is up to date, and the question check script now treats level, category and theme number as one whole theme.
 

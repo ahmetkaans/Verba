@@ -20,7 +20,7 @@ const state = {
   lang: 'en', // language of menus, buttons and pop-ups (Settings): 'en' or 'tr'; remembered ('lg-lang'); set by initLanguage()
   screen: 'level', // the screen being shown (set by showScreen)
   nextHint: null, // { difficulty }: the quiz "Next exercise" suggests; marked on the Difficulty screen, cleared on any other screen
-  vocab: { step: 'theme', level: null, theme: null, tab: null }, // the Word list screen (js/vocab-list.js): its own path, never state.nav; step = theme (with the level tabs) or list; level = the chosen level tab (the Word list button sets the first level); tab = the open difficulty tab of the list
+  vocab: { step: 'theme', level: null, theme: null, tab: null }, // (step 'focus' = Words to Focus, js/focus-words.js) the Word list screen (js/vocab-list.js): its own path, never state.nav; step = theme (with the level tabs) or list; level = the chosen level tab (the Word list button sets the first level); tab = the open difficulty tab of the list
 };
 
 /* =========================================================================

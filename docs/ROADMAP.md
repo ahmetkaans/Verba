@@ -31,7 +31,7 @@ Planned work. Items 10, 16, 19, 22, 23 to 26 and 31 are ideas. Nothing marked as
 | 19 | A "not reviewed yet" switch for the History list | idea |
 | 20 | Quit plays also when a tab or the browser is closed | built |
 | 21 | The check script understands a whole theme number | built |
-| 22 | A "words I don't know" list in the Word list | idea |
+| 22 | "Words to Focus": missed words kept by the game | list built; practice quiz open |
 | 23 | Share a game or a list of games with a link or a code | idea, needs asking |
 | 24 | Results go to the teacher automatically | idea, needs asking |
 | 25 | The History kept on a server | idea, needs asking |
@@ -213,12 +213,9 @@ Ask before building:
 ### Item 21: the check script and whole theme numbers
 **Built (owner said do it, 2026-12-10).** An `--only` text of three parts (level|category|number) is one whole theme: `'A1|vocabulary|1'` never takes theme 10. Other texts stay a plain start of a key. Self-tests added (139 pass); the whole-bank report is byte-identical before and after. `docs/CHECK_SCRIPT.md`, "Check script", says so.
 
-### Item 22: "Words to Focus" (owner's idea, 2026-12-10; nothing built)
-The game fills the list by itself: a vocabulary word question answered wrong, skipped or timed out puts the target word in "Words to Focus" (Turkish: "Odaklanılacak kelimeler"). No button on the Word list rows.
-- Owner decided: one list for all levels (the level shown on each row); each word shows its reason (wrong, skipped, timed out); a word leaves when the student removes it or answers it right once; a practice quiz from the list is later; where the button goes: "we will see".
-- Owner decided: a right True or False answer does not clear a word (a guess is 50%); only Multiple Choice, Fill and Matching do.
-- Open: how the saved list looks (level, word, reason, count); the limits and a "clear the list" button that asks first; Turkish texts (owner first).
-- Data: 635 A1 and 682 A2 words are tested; 239 and 341 of them in only one quiz, so one right answer in a replay clears them.
+### Item 22: "Words to Focus" (owner's idea, 2026-12-10; the list is built, `GAME_RESULTS.md`)
+The game fills the list itself (wrong, skipped or timed-out vocabulary words); a word leaves when removed or answered right (not in True or False). One list for all levels, a reason on each row, the first row of the Word list's topic step opens it.
+- Open: where the button finally goes ("we will see"); the practice quiz (later: another question of the word where there is one; half of the words have only one); Turkish texts (owner first).
 
 ### Item 23: the idea
 **An idea only: nothing is decided or built, ask before building** (owner's idea).
