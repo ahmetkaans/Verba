@@ -18,12 +18,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/colors.css?v=ab5397b8">
-<link rel="stylesheet" href="css/layout.css?v=326111a1">
+<link rel="stylesheet" href="css/layout.css?v=075f5e45">
 <link rel="stylesheet" href="css/quiz.css?v=0a094a78">
 <link rel="stylesheet" href="css/results.css?v=7af3835d">
-<link rel="stylesheet" href="css/history.css?v=4d42258e">
+<link rel="stylesheet" href="css/history.css?v=6372ab7e">
 <link rel="stylesheet" href="css/dialogs.css?v=ab11d0f1">
-<link rel="stylesheet" href="css/games-list.css?v=49802d29">
+<link rel="stylesheet" href="css/games-list.css?v=0df341bd">
 <link rel="stylesheet" href="css/dictionary.css?v=53d3d9a9">
 <link rel="stylesheet" href="css/halloween.css?v=b52a93e9">
 </head>
@@ -32,15 +32,15 @@
 <header class="topbar" id="topbar">
   <button class="icon-btn" id="home-btn" type="button" title="Main menu" aria-label="Main menu" data-i18n-label="mainMenu"></button>
   <span class="topbar-ghost" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 27 V14 C7 8.5 11 5 16 5 C21 5 25 8.5 25 14 V27 L21.5 24 L18.5 27 L16 24.5 L13.5 27 L10.5 24 Z"/><circle cx="12.5" cy="14" r="1.6" fill="currentColor"/><circle cx="19.5" cy="14" r="1.6" fill="currentColor"/><path d="M13.5 19 Q16 21 18.5 19"/></svg></span>
-  <button class="pill-btn" id="vocab-btn" type="button"><span class="pill-btn-icon" id="vocab-btn-icon" aria-hidden="true"></span><span data-i18n="vocabButton">Word list</span></button>
-  <button class="pill-btn" id="dict-btn" type="button"><span class="pill-btn-icon" id="dict-btn-icon" aria-hidden="true"></span><span data-i18n="dictButton">Dictionary</span></button>
-  <button class="pill-btn" id="games-btn" type="button"><span class="pill-btn-icon" id="games-btn-icon" aria-hidden="true"></span><span data-i18n="gamesTitle">My playlist</span></button>
+  <span class="topbar-brand" aria-hidden="true">Verba</span>
+  <div class="topbar-tools" id="topbar-tools">
+    <button class="pill-btn" id="vocab-btn" type="button"><span class="pill-btn-icon" id="vocab-btn-icon" aria-hidden="true"></span><span data-i18n="vocabButton">Word list</span></button>
+    <button class="pill-btn" id="dict-btn" type="button"><span class="pill-btn-icon" id="dict-btn-icon" aria-hidden="true"></span><span data-i18n="dictButton">Dictionary</span></button>
+    <button class="pill-btn" id="games-btn" type="button"><span class="pill-btn-icon" id="games-btn-icon" aria-hidden="true"></span><span data-i18n="gamesTitle">My playlist</span></button>
+  </div>
   <button class="icon-btn" id="history-btn" type="button" title="History" aria-label="History" data-i18n-label="historyTitle"></button>
   <button class="icon-btn" id="tree-btn" type="button" title="Menu tree" aria-label="Menu tree" data-i18n-label="menuTree"></button>
   <button class="icon-btn" id="settings-btn" type="button" title="Settings" aria-label="Settings" data-i18n-label="settings"></button>
-  <span class="topbar-break" aria-hidden="true"></span>
-  <span class="topbar-break is-second" aria-hidden="true"></span>
-  <span class="topbar-break is-third" aria-hidden="true"></span>
 </header>
 
 <main id="app">
@@ -159,6 +159,10 @@
       <ul class="tips-list" id="tips-list" aria-labelledby="tips-title"></ul>
     </div>
     <p class="history-message" id="history-message" hidden></p>
+    <div class="segmented history-filter" id="history-filter" role="group" data-i18n-label="historyFilterLabel" hidden>
+      <button type="button" id="history-filter-all" aria-pressed="true" data-i18n="overallAll">All plays</button>
+      <button type="button" id="history-filter-teacher" aria-pressed="false" data-i18n="historyTeacherTag">Teacher</button>
+    </div>
     <ol class="history-list" id="history-list"></ol>
     <p class="history-count" id="history-count" tabindex="-1" aria-live="polite"></p>
     <button class="history-more" id="history-more" type="button" data-i18n="historyMore">More</button>
@@ -299,7 +303,7 @@
 <script src="data/grammar/a1.js?v=f3579ebe"></script>
 
 <script src="js/config.js?v=e1050cf1"></script>
-<script src="js/texts.js?v=3d85d92f"></script>
+<script src="js/texts.js?v=82a0aca2"></script>
 <script src="js/topics.js?v=ae099ce9"></script>
 <script src="js/core.js?v=ba4d4b35"></script>
 <script src="js/language.js?v=3e84ae3b"></script>
@@ -309,7 +313,7 @@
 <script src="js/confetti.js?v=3a827c02"></script>
 <script src="js/halloween-walker.js?v=dba00c86"></script>
 <script src="js/questions.js?v=281ce9b2"></script>
-<script src="js/navigation.js?v=e2414666"></script>
+<script src="js/navigation.js?v=8f7f4a05"></script>
 <script src="js/next-exercise.js?v=cfa63053"></script>
 <script src="js/menu-buttons.js?v=3d520c2a"></script>
 <script src="js/dialogs.js?v=97c01bf3"></script>
@@ -318,8 +322,8 @@
 <script src="js/dev-lock.js?v=5700c1a0"></script>
 <script src="js/game-lists.js?v=e882bdc5"></script>
 <script src="js/games-list-ui.js?v=c4fe3426"></script>
-<script src="js/games-list-popup.js?v=fa2527be"></script>
-<script src="js/games-teacher.js?v=3d5ad210"></script>
+<script src="js/games-list-popup.js?v=9e868c27"></script>
+<script src="js/games-teacher.js?v=979145f5"></script>
 <script src="js/welcome.js?v=04b49f5f"></script>
 <script src="js/menu-tree.js?v=1ed56db4"></script>
 <script src="js/grammar-popup.js?v=d8ef84e9"></script>
@@ -332,7 +336,7 @@
 <script src="js/overall.js?v=141df766"></script>
 <script src="js/tips.js?v=c54a7e5a"></script>
 <script src="js/results.js?v=cc74f087"></script>
-<script src="js/history-screen.js?v=4e3846db"></script>
+<script src="js/history-screen.js?v=9459a5c3"></script>
 <script src="js/vocab-list.js?v=0ad991d0"></script>
 <script src="js/dictionary.js?v=b80b4ff3"></script>
 <script src="js/ui-effects.js?v=76800e65"></script>

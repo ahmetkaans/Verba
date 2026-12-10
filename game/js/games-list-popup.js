@@ -15,7 +15,7 @@ const GAMES_LIST_DONE_MS = 500;    // after the pop-up opens on the results page
 const GAMES_LIST_GLIDE_MS = 650;   // how long a finished row glides to the end of the list
 // What the pop-up remembers while the page is open: the last code made (and the exact list it opens), a waiting call, an error text key.
 const listPop = { code: null, keys: [], timer: null, busy: false, error: null, copyFallback: false, dragging: false, upNext: false, after: null, replay: false,
-  tab: 'mine', view: 'list', found: null, entry: '', entryError: null, entryBusy: false };   // tab: 'mine' | 'teacher' (Student mode only); view: 'list' | 'found' (js/games-teacher.js)
+  tab: 'mine', view: 'list', found: null, entry: '', entryError: null, entryBusy: false, loading: false };   // tab: 'mine' | 'teacher' (Student mode only); view: 'list' | 'found' (js/games-teacher.js)
 
 // A key -> the three parts of its row.
 function gameRowInfo(key) {
@@ -56,7 +56,7 @@ function listSource() {
 // opts.finishing: the key of the game just played (the pop-up opens on the results page and shows its tick); opts.upNext: highlight the next row;
 // opts.replay: "Play all again" is running (no ticks change; the next row is the one after the game just played).
 function openGamesList(opts) {
-  const o = opts && (opts.finishing || opts.tab || opts.found) ? opts : {};   // (a click passes its event: not an option set)
+  const o = opts && (opts.finishing || opts.tab || opts.found || opts.loading) ? opts : {};   // (a click passes its event: not an option set)
   listPop.error = null;
   listPop.tab = state.mode === 'student' && o.tab === 'teacher' ? 'teacher' : 'mine';
   listPop.found = o.found || null;
@@ -64,6 +64,7 @@ function openGamesList(opts) {
   listPop.entry = o.entry || '';
   listPop.entryError = o.entryError || null;
   listPop.entryBusy = false;
+  listPop.loading = !!o.loading;
   listPop.upNext = !!o.upNext;
   listPop.replay = !!o.replay;
   listPop.after = o.replay ? o.finishing : null;
@@ -160,6 +161,10 @@ function renderGamesList() {
   const closeBtn = el('button', { type: 'button', class: 'icon-btn games-x', 'aria-label': t('close'), title: t('close'), text: '✕' });   // the only way out besides Back
   closeBtn.addEventListener('click', closeGamesList);
   $('#modal-title').textContent = t(listPop.view === 'found' ? (state.lists.teacher ? 'replaceTitle' : 'foundTitle') : 'gamesTitle');
+  if (listPop.loading) {   // a code is being looked up: a spinner and one line, nothing to press but the X
+    body.replaceChildren(el('div', { class: 'games-pop' }, [closeBtn, el('div', { class: 'games-loading', role: 'status' }, [el('span', { class: 'games-spinner', 'aria-hidden': 'true' }), el('p', { text: t('gamesLoading') })])]));
+    return;
+  }
   if (listPop.view === 'found') {   // "Open this list?" / "Open the new list from your teacher?" (js/games-teacher.js)
     body.replaceChildren(el('div', { class: 'games-pop' }, [closeBtn, ...gamesFoundView()]));
     return;

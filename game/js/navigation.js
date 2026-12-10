@@ -60,6 +60,7 @@ function showScreenRaw(name) {
   // Credits and the theme/mute bar are shown on every page except the game (quiz) page.
   $('#credits-footer').hidden = name === 'quiz';
   $('#topbar').hidden = name === 'quiz';
+  $('#topbar').classList.toggle('is-home', name === 'level');   // the brand "Verba" shows next to the Main menu button on the home screen only
   hideNote();   // a notification never stays over another screen
   // The top bar looks the same on every screen that has it (owner, 2026-11-21): Main menu, Word list, History, the menu tree and Settings, always all five.
   // The button of the page you are on looks "current" (pressed) and does nothing. The menu tree always opens: on the quiz screens it shows the quiz

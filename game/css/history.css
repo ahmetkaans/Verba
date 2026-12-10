@@ -1,6 +1,7 @@
   /* History: the top bar button, the list of plays, one play in detail, the link on the results screen */
   #history-btn { color: var(--accent); }
 
+  .history-filter { margin: 14px 0 12px; }
   .history-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap); }
   .history-row {
     position: relative;

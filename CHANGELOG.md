@@ -2,6 +2,11 @@
 
 What changed in Verba, in plain language. The newest change is at the top. Every commit adds one entry here: its date, a short title and two or three sentences about what was added or changed. The code in brackets is the commit's ID on GitHub, so you can open that exact version.
 
+## 2026-12-10
+
+### Home top bar, History filter, loading state and a new share note
+The home screen shows Verba next to the Main menu button, and Word list, Dictionary and My playlist are one rounded bar of three cells. The History has an All plays or Teacher switch when a teacher play exists. Looking up a teacher code shows a spinner, and the Create code note has new English and Turkish wording.
+
 ## 2026-12-09
 
 ### Turkish wording for the playlist texts

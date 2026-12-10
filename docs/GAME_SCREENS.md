@@ -58,6 +58,7 @@ Level (A1 A2 B1 B2 C1)
 - See `docs/GAME_LANGUAGE_AND_LOOK.md`, "Theme, sound and confetti".
 
 ### Level screen
+- **The title (owner's design F, 2026-12-10):** "Verba" with its dot is `.topbar-brand` in the top bar, right of the Main menu button (shown while `#topbar` has `.is-home`, set by `showScreen()`). The old big title and "Choose your level." line stay in the page for screen readers only. Word list, Dictionary and My playlist are one rounded bar of three cells (`#topbar-tools`): one row on computers, a second row on phones.
 - `#level-buttons` is built by `renderMenus()`, which `initMenus()` calls and which runs again when the language changes.
 - The five levels are shown in three headed groups from `CONFIG.LEVEL_GROUPS` (A: A1, A2; B: B1, B2; C: C1).
 - The group headings (`levelGroup.A` …: A - Basic user, B - Independent user, C - Proficient user) and the level names under the codes (`levelName.A1` …: Beginner, Elementary, Intermediate, Upper Intermediate, Advanced) are `I18N` texts, in both languages.
@@ -68,7 +69,7 @@ Level (A1 A2 B1 B2 C1)
 The **Word list** (owner; `docs/ROADMAP.md` item 17; `js/vocab-list.js`, `#screen-vocab`). It shows the words that the game tests, without starting a quiz.
 
 **The button:**
-- `#vocab-btn` is in the top bar: a long pill with a book icon, first of the right-hand buttons (left of History) on computers, alone on a second row under them on phones.
+- `#vocab-btn` is in the top bar: a long pill with a book icon, the first cell of the tools bar `#topbar-tools` (with Dictionary and My playlist), left of History on computers, alone on a second row on phones.
 - It is shown on every screen with the top bar. On the Word list itself it looks pressed and does nothing.
 - Its text is **"Word list" / "Kelime Listesi"** (owner). "Vocabulary" is already the category name, and "Glossary / Sözlük" would be a hard word for beginners and sounds like a dictionary. "Dictionary" is now a feature of its own (see "Dictionary").
 
@@ -189,6 +190,7 @@ Owner; `wasReloaded()` and `openReloadNotice()` in `dialogs.js`, called from `in
 - **Student mode** adds two tabs at the top, "My games | Teacher's games" (`listSource()` says which list shows). The teacher tab has the same rows (read-only: play and ticks, no "-" or handle), "Play all in order", a code field with "Open", and "Clear the teacher's list" (gone at once, Undo in the note bar).
 - A typed code is looked up first and shown on "Open this list?" (games found, how many cannot be played yet).
 - With an old teacher list the screen is "Open the new list?": it says the old list and its ticks are replaced, the own list stays, buttons "Replace it" / "Keep the old one". The same code again changes nothing; a failed lookup shows its reason under the field.
+- While a code is looked up (typed or from a link) the pop-up shows a spinner and "Looking for the list…"; a link opens the pop-up at once. With "reduce motion" the ring does not turn.
 - **A link** (page address + `#482913`, `js/games-teacher.js`) is read once at start-up, the address is cleaned, and the pop-up opens on the Teacher's games tab at "Open this list?" (after the welcome pop-up on a first visit). Teacher mode ignores links.
 
 **The "+" on a Difficulty card** (teacher mode, step 3):

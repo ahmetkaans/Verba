@@ -68,6 +68,8 @@ Built by `buildPlayRecord()`.
 
 **The "Teacher" tag:** a play started from the student's Teacher's games tab has the optional record field `teacher: true`; its row shows a small accent tag "Teacher" (Turkish "Öğretmen") right after the date. Older records have no field and no tag.
 
+**The filter:** when at least one play has the Teacher tag, a two-button switch "All plays | Teacher" sits above the list (`#history-filter`). "Teacher" shows only those plays and the count follows ("Showing 2 of 2"); the overall result is not affected. The History starts on "All plays" each time it opens.
+
 **The list** (`openHistory()`, `#screen-history`):
 - It reads the saved plays (`readHistoryPlays()`; records of the wrong shape are skipped).
 - A blocked storage or a list of a newer version shows "The history can't be shown in this browser."

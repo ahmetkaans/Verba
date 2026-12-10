@@ -35,7 +35,7 @@
   }
   /* The Word list button in the top bar (owner's design from a mock-up, 2026-11-19): like the round buttons but long, with the book
      icon and the words inside. Computers: first in the row, left of the round buttons. Phones: alone on a second row under them
-     (the empty .topbar-break starts that row). */
+     (.topbar-tools holds the three tools; see below). */
   .pill-btn {
     height: 44px;
     min-height: 44px;
@@ -51,15 +51,34 @@
   }
   .pill-btn-icon { display: inline-flex; flex: none; width: 20px; height: 20px; color: var(--accent); }
   .pill-btn-icon svg { width: 100%; height: 100%; }
-  .topbar-break { display: none; }
-  @media (max-width: 599px) {
-    .topbar { flex-wrap: wrap; }
-    .topbar-break { display: block; flex-basis: 100%; height: 0; order: 9; }
-    .topbar-break.is-second { order: 11; margin-top: -8px; }   /* one gap, not two, between the rows */
-    .pill-btn { order: 10; min-width: 170px; }                 /* Word list and Dictionary, one under the other, equally wide */
-    #dict-btn { order: 12; }
-    #vocab-btn[hidden] ~ .topbar-break { display: none; }
+  /* The three tools (Word list, Dictionary, My playlist) are ONE rounded bar of three cells with thin dividers (owner's design F, 2026-12-10).
+     Computers: in the row, left of the round buttons. Phones: alone on a second row, the full width. On the home screen "Verba" sits next to the Main menu
+     button (.topbar-brand, shown while the top bar has .is-home; set by showScreen), instead of the big title and its line. */
+  .topbar-tools {
+    display: flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    overflow: hidden;   /* the cells are clipped to the rounded bar, so their focus ring sits inside (outline-offset below) */
   }
+  .topbar-tools .pill-btn { height: 46px; min-height: 46px; border: 0; border-radius: 0; background: none; box-shadow: none; padding: 0 16px 0 14px; }
+  .topbar-tools .pill-btn + .pill-btn { border-left: 1px solid var(--border); }
+  .topbar-tools .pill-btn:focus-visible { outline-offset: -4px; }
+  .topbar-tools .pill-btn:hover:not(:disabled) { background: var(--accent-soft); transform: none; box-shadow: none; }
+  .topbar-tools .pill-btn.is-current:disabled { background: var(--accent-soft); box-shadow: none; }
+  .topbar-brand { display: none; align-items: center; gap: 9px; margin: 0 auto 0 10px; font-size: 1.5rem; font-weight: 600; line-height: 44px; letter-spacing: -0.01em; }
+  .topbar-brand::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--lvl-A1); }
+  .topbar.is-home .topbar-brand { display: inline-flex; }
+  html:not([data-halloween="on"]) .topbar.is-home #home-btn, .topbar.is-home .topbar-ghost { margin-right: 0; }
+  @media (max-width: 599px) {
+    .topbar { flex-wrap: wrap; align-items: center; }
+    .topbar-tools { order: 10; flex: 1 0 100%; }
+    .topbar-tools .pill-btn { flex: 1 1 auto; min-width: 0; justify-content: center; padding: 0 8px 0 7px; gap: 5px; font-size: 0.82rem; }
+    .topbar-tools .pill-btn-icon { width: 17px; height: 17px; }
+  }
+  /* The home screen's title and line stay for screen readers only (the visible title is the brand in the top bar) */
+  #screen-level h1, #screen-level > .subtitle { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   main {
     flex: 1;
@@ -196,8 +215,6 @@
   /* The level's color as a stripe on the card's left edge (the same stripe marks the level on History rows) */
   .level-btn::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--chip); }
   .level-btn small { color: var(--muted); font-size: 0.82rem; font-weight: 400; line-height: 1.3; letter-spacing: 0; }
-  #screen-level h1 { display: flex; align-items: center; gap: 10px; }
-  #screen-level h1::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--lvl-A1); }
   .level-group + .level-group { margin-top: 28px; }
   .level-group-title {
     margin: 0 0 10px;

@@ -33,12 +33,6 @@
     @keyframes note-fade { from { opacity: 0; } }
   }
 
-  /* The "My playlist" button in the top bar: a third pill. Phones: under Dictionary, equally wide. */
-  @media (max-width: 599px) {
-    #games-btn { order: 14; }
-    .topbar-break.is-third { order: 13; margin-top: -8px; }
-  }
-
   /* The "My playlist" pop-up (js/games-list-popup.js; owner's mock-ups 2 and 9) */
   .modal:has(.games-pop) { position: relative; }
   .games-x { position: absolute; right: 12px; top: 14px; width: 44px; height: 44px; border: 0; background: none; box-shadow: none; color: var(--muted); font-size: 1.2rem; }
@@ -103,3 +97,9 @@
   .games-found small { color: var(--muted); font-size: 0.85rem; }
   .games-found-btns { display: grid; gap: 8px; }
   .games-note-big { font-size: 0.9rem; color: var(--fg); }
+  /* A code is being looked up (js/games-teacher.js): a spinner and one line; "reduce motion" keeps the ring still */
+  .games-loading { display: grid; justify-items: center; gap: 14px; padding: 36px 0 28px; color: var(--muted); }
+  .games-loading p { margin: 0; font-size: 0.95rem; }
+  .games-spinner { width: 34px; height: 34px; border: 3px solid var(--accent-soft); border-top-color: var(--accent); border-radius: 50%; animation: games-spin 0.8s linear infinite; }
+  @keyframes games-spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .games-spinner { animation: none; } }

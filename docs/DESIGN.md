@@ -267,7 +267,7 @@ The **Word list button** (`#vocab-btn`, `.pill-btn`; owner; "Word list" / "Kelim
 - Style of the round buttons: 44px high, fully rounded, the same cream surface, border and soft shadow.
 - Inside: the book icon (inline SVG, 20px, accent color) and the words "Word list" in 0.9rem medium weight.
 - **Computers (600px and wider):** the first button of the right-hand group. From the left: Main menu alone at the edge; then on the right Word list, Dictionary, History, Menu tree, Settings.
-- **Phones:** always alone on a second row under the round buttons, at the right (`.topbar-break` starts the row). The owner chose the second row for all phones.
+- **Phones (design F, 2026-12-10):** the three tools are ONE rounded bar of three cells with thin dividers (`#topbar-tools`), alone on a second row at the full width. On the home screen "Verba" sits right of the Main menu button in the first row (`.topbar-brand`).
 - Shown on every screen that has the top bar, the Word list itself included (there it looks pressed and does nothing).
 - It is not a level color, because it does not belong to one level.
 

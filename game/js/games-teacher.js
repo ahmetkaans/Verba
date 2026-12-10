@@ -58,9 +58,11 @@ function openEntryCode() {
   if (!code || listPop.entryBusy) return;
   listPop.entryError = null;
   listPop.entryBusy = true;
+  listPop.loading = true;
   renderGamesList();
   openCode(code).then((r) => {
     listPop.entryBusy = false;
+    listPop.loading = false;
     if (modalState.kind !== 'playlist') return;   // the pop-up was closed while waiting
     if (!r.ok) listPop.entryError = gamesEntryError(r.error);
     else if (!r.keys.length) listPop.entryError = 'entryErrNone';
@@ -138,10 +140,14 @@ function takeLinkCode() {
 // Student mode only; a teacher's browser ignores a link.
 function openLinkCode(code) {
   if (!code || state.mode !== 'student') return;
+  openGamesList({ tab: 'teacher', loading: true });   // the pop-up opens at once with a spinner while the service answers
   openCode(code).then((r) => {
+    if (modalState.kind !== 'playlist' || !listPop.loading) return;   // closed while waiting
     const again = r.ok && state.lists.teacher && state.lists.teacher.code === r.code;
-    if (r.ok && r.keys.length && !again) openGamesList({ tab: 'teacher', found: r });
-    else openGamesList({ tab: 'teacher', entry: fmtCode(code), entryError: r.ok ? (again ? null : 'entryErrNone') : gamesEntryError(r.error) });
+    listPop.loading = false;
+    if (r.ok && r.keys.length && !again) { listPop.found = r; listPop.view = 'found'; }
+    else { listPop.entry = fmtCode(code); listPop.entryError = r.ok ? (again ? null : 'entryErrNone') : gamesEntryError(r.error); }
+    renderGamesList();
   });
 }
 

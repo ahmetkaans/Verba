@@ -1,5 +1,5 @@
 /* js/history-screen.js - the History screens: the overall result block, the list of finished plays, one play in detail, and the buttons that open them
-   Provides: HISTORY_SCREENS, OVERALL_VIEW_KEY, historyView, overallView, renderOverall, setOverallView,
+   Provides: historyShown, updateHistoryFilter, setHistoryFilter, HISTORY_SCREENS, OVERALL_VIEW_KEY, historyView, overallView, renderOverall, setOverallView,
              tipWithAction, renderTips, updateHistoryResets, askHistoryReset, showHistoryAfterReset, askClearHistory, askResetCalculation, isPlayRecord, readHistoryPlays, historyDate, historyPath, historyMeta, historyCounts,
              historyScore, historyTag, historyRow, appendHistoryRows, updateHistoryFooter, renderHistoryList, renderHistoryDetail,
              historyQuitRow, historyPlayAgain, updateHistoryQuitCount, refreshHistoryScreen, openHistory, closeHistory, openHistoryPlay,
@@ -17,7 +17,7 @@ const HISTORY_SCREENS = ['history', 'history-detail'];
 const OVERALL_VIEW_KEY = 'lg-overall-view'; // 'all' or 'recent': the last choice of the switch in the overall result block
 // plays: the saved plays read when the screen was opened; shown: rows on the list; scrollY: where the list was left when a play was opened;
 // openId: the play shown in detail; from: the screen the History was opened from (Back goes there)
-const historyView = { plays: [], ok: true, shown: 0, scrollY: 0, openId: null, from: 'level' };
+const historyView = { plays: [], ok: true, shown: 0, scrollY: 0, openId: null, from: 'level', only: 'all' };   // only: 'all' | 'teacher' (the filter above the list, js/games-teacher.js plays)
 
 // Saved data can be damaged or edited by hand: only records of the expected shape are used.
 function isPlayRecord(p) {
@@ -138,7 +138,7 @@ function historyRow(p) {
 }
 
 function appendHistoryRows(from, to) {
-  $('#history-list').append(...historyView.plays.slice(from, to).map(historyRow));
+  $('#history-list').append(...historyShown().slice(from, to).map(historyRow));
 }
 
 // ---- The overall result block (the maths is in js/overall.js) ----
@@ -248,6 +248,28 @@ function askResetCalculation() {
   askHistoryReset({ title: 'overallResetTitle', body: 'overallResetBody', button: 'overallResetButton' }, resetStats);
 }
 
+// The plays the list shows: all of them, or only the ones played from a teacher's list (only while at least one exists).
+function historyShown() {
+  const view = historyView;
+  return view.only === 'teacher' ? view.plays.filter((p) => p.teacher) : view.plays;
+}
+
+// The "All plays | Teacher" switch above the list: only when a teacher play exists; the overall result is not affected.
+function updateHistoryFilter() {
+  const view = historyView;
+  const has = view.ok && view.plays.some((p) => p.teacher);
+  if (!has) view.only = 'all';
+  $('#history-filter').hidden = !has;
+  $('#history-filter-all').setAttribute('aria-pressed', String(view.only === 'all'));
+  $('#history-filter-teacher').setAttribute('aria-pressed', String(view.only === 'teacher'));
+}
+
+function setHistoryFilter(only) {
+  historyView.only = only;
+  historyView.shown = CONFIG.HISTORY_PAGE_SIZE;
+  renderHistoryList();
+}
+
 // "Quit: n" under the subtitle, only when there is a quit play in the list.
 function updateHistoryQuitCount() {
   const quits = historyView.plays.filter((p) => p.end === 'quit').length;
@@ -256,7 +278,7 @@ function updateHistoryQuitCount() {
 }
 
 function updateHistoryFooter() {
-  const total = historyView.plays.length;
+  const total = historyShown().length;
   const shown = Math.min(historyView.shown, total);
   $('#history-count').textContent = t('historyShowing', { shown, total });
   $('#history-more').hidden = shown >= total;
@@ -265,8 +287,10 @@ function updateHistoryFooter() {
 // Builds the list again: the first `shown` rows, the count, the note, or a message when there is nothing to show.
 function renderHistoryList() {
   const view = historyView;
-  const hasList = view.ok && view.plays.length > 0;
+  const list = historyShown();
+  const hasList = view.ok && list.length > 0;
   $('#history-list').replaceChildren();
+  updateHistoryFilter();
   $('#history-message').textContent = view.ok ? t('historyEmpty') : t('historyUnavailable');
   $('#history-message').hidden = hasList;
   $('#history-count').hidden = !hasList;
@@ -277,7 +301,7 @@ function renderHistoryList() {
   renderTips();
   updateHistoryResets();
   if (!hasList) { $('#history-more').hidden = true; return; }
-  appendHistoryRows(0, Math.min(view.shown, view.plays.length));
+  appendHistoryRows(0, Math.min(view.shown, list.length));
   updateHistoryFooter();
 }
 
@@ -329,7 +353,7 @@ function refreshHistoryScreen() {
 
 function openHistory() {
   if (!HISTORY_SCREENS.includes(state.screen)) historyView.from = state.screen;
-  Object.assign(historyView, readHistoryPlays(), { shown: CONFIG.HISTORY_PAGE_SIZE, scrollY: 0, openId: null });
+  Object.assign(historyView, readHistoryPlays(), { shown: CONFIG.HISTORY_PAGE_SIZE, scrollY: 0, openId: null, only: 'all' });
   renderHistoryList();
   showScreen('history');
 }
@@ -360,8 +384,8 @@ function backToHistoryList() {
 // "More": the next rows are added below the ones shown; nothing is redrawn and the page does not move.
 function showMoreHistory() {
   const view = historyView;
-  const from = Math.min(view.shown, view.plays.length);
-  view.shown = Math.min(from + CONFIG.HISTORY_PAGE_SIZE, view.plays.length);
+  const from = Math.min(view.shown, historyShown().length);
+  view.shown = Math.min(from + CONFIG.HISTORY_PAGE_SIZE, historyShown().length);
   appendHistoryRows(from, view.shown);
   updateHistoryFooter();
   if ($('#history-more').hidden) $('#history-count').focus(); // the button is gone: keep the keyboard focus on the page
@@ -375,6 +399,8 @@ function initHistory() {
   $('#history-back').addEventListener('click', closeHistory);
   $('#history-detail-back').addEventListener('click', backToHistoryList);
   $('#history-more').addEventListener('click', showMoreHistory);
+  $('#history-filter-all').addEventListener('click', () => setHistoryFilter('all'));
+  $('#history-filter-teacher').addEventListener('click', () => setHistoryFilter('teacher'));
   $('#overall-all').addEventListener('click', () => setOverallView('all'));
   $('#overall-recent').addEventListener('click', () => setOverallView('recent'));
   $('#history-clear').addEventListener('click', askClearHistory);
