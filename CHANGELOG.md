@@ -4,7 +4,7 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-15
 
-### Shared helpers for the question tools (documentation only)
+### Shared helpers for the question tools (documentation only) (`32a9166`)
 Two small helpers that were copied into several private question tools now live once in the shared tool file. The file map lists them, and it also names the new options of the bulk drafting tool. No game file changed.
 
 ## 2026-12-10
