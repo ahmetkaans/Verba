@@ -2,6 +2,11 @@
 
 What changed in Verba, in plain language. The newest change is at the top. Every commit adds one entry here: its date, a short title and two or three sentences about what was added or changed. The code in brackets is the commit's ID on GitHub, so you can open that exact version.
 
+## 2026-12-15
+
+### Shared helpers for the question tools (documentation only)
+Two small helpers that were copied into several private question tools now live once in the shared tool file. The file map lists them, and it also names the new options of the bulk drafting tool. No game file changed.
+
 ## 2026-12-10
 
 ### Hidden achievements get their own pop-up (`4fa38a6`)
