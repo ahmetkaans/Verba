@@ -4,7 +4,7 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-16
 
-### Grammar balance for B1 to C1 sentences (documentation only)
+### Grammar balance for B1 to C1 sentences (documentation only) (`a1c7119`)
 The question method now says that sentences at B1 to C1 should use grammar naturally and without piling up one structure in a quiz. A short table of past A1 mistakes moved to the workflow guide to make room.
 
 ### C1 words sorted into themes, and C1 question settings (documentation only) (`f4986fe`)
