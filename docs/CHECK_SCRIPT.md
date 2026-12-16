@@ -124,7 +124,7 @@ They **point a reader at lines**. They never prove a mistake and never change th
 | No. | What it flags | What it can wrongly flag |
 |---|---|---|
 | 28 | `a` / `an` right before the blank (Multiple Choice prompt, or end of Fill `before`) and the options do not all start with the same kind of sound (*hour*, *honest* count as vowel sounds; *university*, *one*, *use* as consonant sounds) | a collocation that is the point of the question |
-| 29 | grammar above the level in sentences, explanations and Matching meanings (A1, A2 and B1) | a normal sentence with a participle used as an adjective |
+| 29 | grammar above the level in sentences, explanations and Matching meanings (A1 to B2; past perfect is allowed at B2) | a normal sentence with a participle used as an adjective |
 | 30 | *all / always / never* in a **true** True or False statement or a Matching meaning; a negative word in a false statement | a statement true for every case although it has *all* or *only* |
 | 31 | a short list of phrases and words that can be read rudely or unkindly (`$RUDE_RE`): the reader quotes what was checked | an innocent sentence (*go out with friends*) |
 | 32 | capital letters on options: all capitalized when the blank starts a sentence or a quote, none otherwise | an unusual proper word |
