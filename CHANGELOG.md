@@ -4,7 +4,7 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-16
 
-### C1 words sorted into themes, and C1 question settings (documentation only)
+### C1 words sorted into themes, and C1 question settings (documentation only) (`f4986fe`)
 The C1 words are now sorted into 24 themes, kept in the private word files. The question method and the check guide record the C1 settings, including sentences of about 22 words.
 
 ### A1 missing-word recordings and four better A2 wrong options (`cdf8ae3`)
