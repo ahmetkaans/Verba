@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-16
 
+### Small code leftovers removed
+Stray and duplicate icon entries are removed from the topics file and an outdated comment about locked levels is corrected. Nothing changes on screen.
+
 ### C1 theme names, command and grammar notes, outdated lines (`f75c8d7`)
 The 24 C1 vocabulary theme names are now in the game's topic list; C1 stays locked. The guides use py for the tool commands, note that B2 has no grammar limit list, and no longer state counts and statuses that had gone out of date. A private backup script is listed in the file map.
 

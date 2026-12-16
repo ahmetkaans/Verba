@@ -144,7 +144,7 @@ const I18N = {
     // "What's new?" (js/versions.js; the version texts themselves are in VERSIONS, in both languages)
     whatsNew: 'What\'s new?', whatsNewLatest: 'Latest',
 
-    // Locked levels (js/dev-lock.js; owner's mock-up, 2026-11-24): A2 to C1 ask for the developer password.
+    // Locked levels (js/dev-lock.js; owner's mock-up, 2026-11-24): CONFIG.LOCKED_LEVELS ask for the developer password.
     lockedTag: 'Locked', lockedTitle: 'Not ready yet',
     lockedBody: 'This part is not ready yet. If you are a developer, enter the password to continue. Everyone else can go back and play the other levels.',
     lockedLabel: 'Developer password', lockedWrong: 'That password is not right. Try again.',
