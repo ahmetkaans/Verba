@@ -4,7 +4,7 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-16
 
-### Small code leftovers removed
+### Small code leftovers removed (`705ccbb`)
 Stray and duplicate icon entries are removed from the topics file and an outdated comment about locked levels is corrected. Nothing changes on screen.
 
 ### C1 theme names, command and grammar notes, outdated lines (`f75c8d7`)
