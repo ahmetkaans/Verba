@@ -59,7 +59,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "fill", "before": "The bank", "after": "counted my money and gave me a paper to sign.", "answer": "clerk", "bank": ["clerk", "chef", "dentist"], "explanation": "A clerk works in an office or a bank and does jobs such as counting and writing papers."},
     {"type": "fill", "before": "The", "after": "drew a new picture and chose bright colors for our company's bags.", "answer": "designer", "bank": ["designer", "clerk", "chef"], "explanation": "A designer plans how things will look. Drawing a picture and choosing colors is design work."},
     {"type": "fill", "before": "The film", "after": "told the actors where to stand and then said, \"Action!\"", "answer": "director", "bank": ["director", "secretary", "officer"], "explanation": "A film director tells the actors what to do. The director says, \"Action!\" when the film starts."},
-    {"type": "fill", "before": "The boss and every other", "after": "in the factory must wear a yellow coat.", "answer": "employee", "bank": ["employee", "department", "task"], "explanation": "An employee works for a company. Here the boss and all the other workers must wear a yellow coat."},
+    {"type": "fill", "before": "Every", "after": "in the factory, and the boss too, must wear a yellow coat.", "answer": "employee", "bank": ["employee", "department", "task"], "explanation": "An employee works for a company. Here the boss and all the other workers must wear a yellow coat."},
     {"type": "fill", "before": "The", "after": "painted our kitchen walls yellow in two days.", "answer": "painter", "bank": ["painter", "engineer", "expert"], "explanation": "A painter paints walls and houses as a job. This painter finished the kitchen in two days."},
     {"type": "fill", "before": "The police", "after": "stopped our car and asked where we were going.", "answer": "officer", "bank": ["officer", "assistant", "engineer"], "explanation": "A police officer works for the police. Officers stop cars and ask questions."},
     {"type": "fill", "before": "The", "after": "answers the phone, writes the letters and keeps the boss's papers in order.", "answer": "secretary", "bank": ["secretary", "journalist", "leader"], "explanation": "A secretary helps a boss with phone calls, letters and papers."},
@@ -78,7 +78,7 @@ Object.assign(GAME_DATA.questions, {
   "A2|vocabulary|8|fill|veryhard": [
     {"type": "fill", "before": "Nina plays for fun. Her brother is a", "after": "player and gets money for it.", "answer": "professional", "bank": ["professional", "working", "busy", "small"], "targetType": "adjective", "explanation": "Professional means doing something for money, not just for fun. Her brother gets money for playing."},
     {"type": "fill", "before": "What is the", "after": "of this meeting? I do not see why we are here.", "answer": "purpose", "bank": ["purpose", "organization", "factor", "role"], "explanation": "The purpose of something is the reason for it. The speaker does not know why they are at the meeting."},
-    {"type": "fill", "before": "Our new office has a big", "after": "with comfortable chairs where visitors wait for the boss.", "answer": "reception", "bank": ["reception", "industry", "experience", "salary"], "explanation": "A reception is the place in an office or hotel where visitors say who they are and wait."},
+    {"type": "fill", "before": "Visitors wait in comfortable chairs at the", "after": "of our new office.", "answer": "reception", "bank": ["reception", "industry", "experience", "salary"], "explanation": "A reception is the place in an office or hotel where visitors say who they are and wait."},
     {"type": "fill", "before": "My", "after": "in the team is to check every report before it goes to the boss.", "answer": "role", "bank": ["role", "factory", "factor", "process"], "explanation": "A role is the job that a person has in a team. Checking reports is this person's role."},
     {"type": "fill", "before": "Our new sales", "after": "is to sell fewer things but make them better.", "answer": "strategy", "bank": ["strategy", "opportunity", "department", "feature"], "explanation": "A strategy is a plan to get something that you want. Here the plan is to sell fewer, better things."},
     {"type": "fill", "before": "If you work hard and never stop, you will", "after": "in your new job.", "answer": "succeed", "bank": ["succeed", "fire", "earn", "organize"], "targetType": "verb", "explanation": "To succeed is to do what you tried to do. Hard work helps you succeed in a new job."},
@@ -131,19 +131,19 @@ Object.assign(GAME_DATA.questions, {
       {"left": "dentist", "right": "a doctor for your teeth"},
       {"left": "tool", "right": "something you hold in your hand to do a job, such as a knife or a brush"},
       {"left": "fire", "right": "to tell a worker that he or she must leave the job", "type": "verb"}
-    ], "explanation": "Manager means a person who looks after a shop, a hotel or a team; dentist means a doctor for your teeth. Tool means something you hold in your hand to do a job, such as a knife or a brush; fire means to tell a worker that he or she must leave the job." },
+    ], "explanation": "The manager of our hotel had a bad tooth, so he went to the dentist. A good tool can fix a chair, and a boss will not fire a worker who does that well." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "leader", "right": "a person who is in front of a group and shows the others what to do"},
       {"left": "pilot", "right": "a person who flies a plane"},
       {"left": "task", "right": "a piece of work that you have to do"},
       {"left": "salary", "right": "the money that you get from your job every month"}
-    ], "explanation": "Leader means a person who is in front of a group and shows the others what to do; pilot means a person who flies a plane. Task means a piece of work that you have to do; salary means the money that you get from your job every month." },
+    ], "explanation": "The pilot is the leader of the team on a plane. Her first task today is to check the weather, and the company pays her a salary for this work." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "coach", "right": "a person who trains a sports player or a team", "type": "noun"},
       {"left": "lawyer", "right": "a person whose job is to give advice about the law"},
       {"left": "working", "right": "to do with your job, for example the days or the hours when you work", "type": "adjective"},
       {"left": "earn", "right": "to get money for the work that you do", "type": "verb"}
-    ], "explanation": "Coach means a person who trains a sports player or a team; lawyer means a person whose job is to give advice about the law. Working means to do with your job, for example the days or the hours when you work; earn means to get money for the work that you do." }
+    ], "explanation": "Our coach was a lawyer before. His working week is shorter now, but he does not earn so much." }
   ],
   "A2|vocabulary|8|match|medium": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
@@ -151,19 +151,19 @@ Object.assign(GAME_DATA.questions, {
       {"left": "department", "right": "one part of a big company where people do one kind of work"},
       {"left": "painter", "right": "a person whose job is to paint walls, houses or pictures"},
       {"left": "apply", "right": "to ask for a job in a letter or on a form", "type": "verb"}
-    ], "explanation": "Assistant means a person whose job is to help another person at work; department means one part of a big company where people do one kind of work. Painter means a person whose job is to paint walls, houses or pictures; apply means to ask for a job in a letter or on a form." },
+    ], "explanation": "If you want to be an assistant in the art department, you can apply online. A painter on our team did that." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "clerk", "right": "a person who works in an office or a bank and does jobs such as writing papers"},
       {"left": "designer", "right": "a person whose job is to plan how things will look, such as clothes or chairs"},
       {"left": "manage", "right": "to look after a shop, a team or a company", "type": "verb"},
       {"left": "successful", "right": "getting the good result that you wanted, or making a lot of money", "type": "adjective"}
-    ], "explanation": "Clerk means a person who works in an office or a bank and does jobs such as writing papers; designer means a person whose job is to plan how things will look, such as clothes or chairs. Manage means to look after a shop, a team or a company; successful means getting the good result that you wanted, or making a lot of money." },
+    ], "explanation": "The clerk at the bank wants to be a designer. One day she hopes to manage a successful clothes store." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "secretary", "right": "a person who writes letters, answers the phone and keeps the papers for a boss"},
       {"left": "director", "right": "a person who tells the actors what to do in a film, or who leads a big company"},
       {"left": "employee", "right": "a person who has a job and is paid to work for someone"},
       {"left": "officer", "right": "a person who has an important job in the police or the army"}
-    ], "explanation": "Secretary means a person who writes letters, answers the phone and keeps the papers for a boss; director means a person who tells the actors what to do in a film, or who leads a big company. Employee means a person who has a job and is paid to work for someone; officer means a person who has an important job in the police or the army." }
+    ], "explanation": "The director asked the secretary to call a police officer, because an employee lost the office keys." }
   ],
   "A2|vocabulary|8|match|hard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
@@ -171,19 +171,19 @@ Object.assign(GAME_DATA.questions, {
       {"left": "conference", "right": "hundreds of doctors meet there for three days and listen to talks"},
       {"left": "employer", "right": "the company that gives you a job and money"},
       {"left": "training", "right": "a new worker gets this in the first week"}
-    ], "explanation": "Businessman means a man whose work is business, for example buying and selling things; conference means a big meeting where many people talk about one subject. Employer means a person or a company that pays people to work for them; training means lessons that teach you how to do a job well." },
+    ], "explanation": "My uncle is a businessman. His employer sent him to a conference, and he also got two days of training there." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "equipment", "right": "computers in an office or balls and shoes for a team"},
       {"left": "expert", "right": "someone you ask because they know almost everything about it", "type": "noun"},
       {"left": "industry", "right": "the companies that make cars, for example"},
       {"left": "opportunity", "right": "you get this when a company asks you to try a better job"}
-    ], "explanation": "Equipment means the machines and tools that you need for a job or a sport; expert means a person who knows a lot about one subject. Industry means the companies that make or sell one kind of thing, such as cars; opportunity means a chance to do something good, such as a new job." },
+    ], "explanation": "She knows the sports industry well and is an expert on equipment. This job is a great opportunity for her." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "experience", "right": "a nurse with twenty years in a hospital has a lot of this"},
       {"left": "journalist", "right": "this person asks questions and then writes the news"},
       {"left": "material", "right": "wood for a chair or glass for a window"},
       {"left": "organization", "right": "a large club with many members and a leader, for example"}
-    ], "explanation": "Experience means what you learn from doing a job for some time; journalist means a person who writes news stories for a newspaper or a website. Material means what you use to make something, such as wood, stone or paper; organization means a big group of people who work together, such as a company or a school." }
+    ], "explanation": "A journalist with a lot of experience wrote about an organization that makes bags from old material." }
   ],
   "A2|vocabulary|8|match|veryhard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
@@ -191,18 +191,18 @@ Object.assign(GAME_DATA.questions, {
       {"left": "factor", "right": "price is one when you choose a new phone"},
       {"left": "reception", "right": "you go there first at a hotel to get your key"},
       {"left": "role", "right": "in our team, mine is to answer the phone"}
-    ], "explanation": "Achieve means to do or get something good after trying hard; factor means one of the things that help you to decide something. Reception means the place in a hotel or an office where visitors say who they are and ask for help; role means the job or the part that a person has in a team or a company." },
+    ], "explanation": "To achieve her goal, Anna took a new role at the hotel reception. Good pay was an important factor." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "employ", "right": "what a company does when it gives people jobs", "type": "verb"},
       {"left": "power", "right": "without it, lights and machines do not work"},
       {"left": "strategy", "right": "a team thinks about this before a big game, to win"},
       {"left": "target", "right": "\"We want to sell 500 cars this year,\" for example"}
-    ], "explanation": "Employ means to pay a person to work for you; power means the energy, such as electricity, that makes machines work. Strategy means a plan to get something that you want; target means a number or an amount that you want to reach." },
+    ], "explanation": "The company wants to employ more people. Its strategy is to use less power, and the target is ten percent." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "process", "right": "washing, cutting and then cooking, one after the other"},
       {"left": "purpose", "right": "the answer to \"Why do we do this?\""},
       {"left": "succeed", "right": "to pass an exam that you studied hard for", "type": "verb"},
       {"left": "professional", "right": "like a player who gets money to play soccer", "type": "adjective"}
-    ], "explanation": "Process means a number of steps that you follow to make or do something; purpose means the reason why you do something. Succeed means to do what you tried to do; professional means doing a job for money, and not just for fun." }
+    ], "explanation": "If you want to succeed as a professional cook, learn each step of the process and understand its purpose." }
   ]
 });

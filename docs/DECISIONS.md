@@ -95,6 +95,7 @@ Why: with one meaning per word per level, a word that two themes test in differe
   - `target` for answers not in dictionary form;
   - every question is drafted, reviewed with `docs/QUESTION_WORKFLOW.md`, "Review checklist", and written only on the owner's go-ahead (AGENTS.md rule 9).
 - Quizzes of a level may use the words of all lower levels (A2 quizzes may use A1 words).
+- A1 theme 13 tests **mail** (American English), not the list word *post*, although the lists put "mail" in A2 (owner, 2026-12-16). The word lists are not edited, so the check shows "mail" as not found (warning 7).
 - No question, option, explanation or meaning may contain a phrase that can be read rudely or sexually, in any second reading (owner; "Review checklist", section 4).
 - Lessons from the first A2 themes, 0 and 1 (owner; `docs/QUESTION_LESSONS.md`, "Lessons from the first A2 themes"):
   - do the word-type pool math before a plan is approved;

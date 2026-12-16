@@ -208,6 +208,10 @@ ERROR (owner); vocabulary Matching quizzes only, every level. The explanation us
 - It cannot see the sense: a reader checks that the word is used in its tested meaning.
 - If a real form is not recognized, use the base form in the sentence. Do not weaken the check.
 
+#### Check 45: a Matching meaning that holds a question word
+
+Warning (owner); vocabulary Matching only, every level. A meaning holds one of the four words or a relative (*exist* / *existence*, *unexpected* / *expecting*): a shared start of 5 letters covering three quarters of the shorter word, after *un-, in-, im-, dis-*. It misses short roots (*nurse* / *nursing*) and can flag unrelated look-alikes: a reader decides.
+
 #### Check 44: a Matching meaning copied from the pop-up
 
 Warning (owner, 2026-11-30); vocabulary Matching quizzes at Hard and Very Hard, every level. A pair's meaning is compared with every pop-up meaning of its word at that level.

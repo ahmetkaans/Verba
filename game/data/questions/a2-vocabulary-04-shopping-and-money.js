@@ -72,7 +72,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "fill", "before": "Is the blue jacket still", "after": "in a small size, or did you sell them all?", "answer": "available", "bank": ["available", "ready", "double", "married"], "explanation": "Available means that you can buy it. You ask if the store still has the jacket in small."},
     {"type": "fill", "before": "This website lets you listen to music", "after": ", so nobody has to pay.", "answer": "free", "bank": ["free", "late", "carefully", "exactly"], "targetType": "adverb", "explanation": "Here free means without paying anything. The music costs nothing."},
     {"type": "fill", "before": "The price is", "after": "now: it was 20 dollars and now it is 40.", "answer": "double", "bank": ["double", "available", "cheap", "silver"], "targetType": "adjective", "explanation": "Double means twice as much. Forty is twice twenty."},
-    {"type": "fill", "before": "Water becomes ice when the temperature is", "after": "degrees.", "answer": "zero", "bank": ["zero", "billion", "thirteen", "thousand"], "explanation": "Zero is the number 0. Water becomes ice at zero degrees."},
+    {"type": "fill", "before": "Our team did not get one point, so our score was", "after": ".", "answer": "zero", "bank": ["zero", "billion", "thirteen", "thousand"], "explanation": "Zero is the number 0. A team with no points has a score of zero."},
     {"type": "fill", "before": "Ana does not know how to", "after": "with the problem at her job.", "answer": "deal", "bank": ["deal", "advertise", "complain", "play"], "targetType": "verb", "explanation": "To deal with a problem is to take care of it. Ana does not know what to do."}
   ],
   "A2|vocabulary|4|fill|veryhard": [
@@ -158,7 +158,7 @@ Object.assign(GAME_DATA.questions, {
       {"left": "charity", "right": "a group that uses people's money to help others"},
       {"left": "rate", "right": "a hotel says that it is $90 a night"},
       {"left": "free", "right": "like a concert that costs zero dollars", "type": "adverb"},
-      {"left": "deal", "right": "what a good clerk can do when a customer is angry", "type": "verb"}
+      {"left": "deal", "right": "to do something about a problem or an angry customer", "type": "verb"}
     ], "explanation": "A charity helps others with money. A rate is a price for a night, free means without paying, and to deal is to take care." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "item", "right": "one thing in a group or on a list"},

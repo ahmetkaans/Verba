@@ -62,7 +62,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "fill", "before": "Many people have", "after": "hair or black hair.", "answer": "brown", "bank": ["brown", "tired", "hungry"], "targetType": "adjective", "explanation": "Brown is a common color for hair." },
     { "type": "fill", "before": "Many flowers in the garden are red, yellow or", "after": ".", "answer": "purple", "bank": ["purple", "sad", "hungry"], "targetType": "adjective", "explanation": "Purple is a color between red and blue. Some flowers are purple." },
     { "type": "fill", "before": "A mouse is", "after": ".", "answer": "gray", "bank": ["gray", "green", "rich"], "targetType": "adjective", "explanation": "Gray is the color of many mice and of an elephant." },
-    { "type": "fill", "before": "A baby cannot", "after": ", so Mom puts clothes on him.", "answer": "dress", "bank": ["dress", "drive", "cook"], "targetType": "verb", "explanation": "To dress is to put clothes on yourself or on another person. Mom puts clothes on the baby." },
+    { "type": "fill", "before": "A baby cannot", "after": "without help, so Mom puts clothes on him.", "answer": "dress", "bank": ["dress", "drive", "cook"], "targetType": "verb", "explanation": "To dress is to put clothes on yourself or on another person. Mom puts clothes on the baby." },
     { "type": "fill", "before": "My old", "after": "are too small. I need new ones for school.", "answer": "shoes", "bank": ["shoes", "desks", "doors"], "target": "shoe", "explanation": "A shoe is something you wear on your foot. The speaker needs new ones for school." }
   ],
   "A1|vocabulary|7|fill|hard": [

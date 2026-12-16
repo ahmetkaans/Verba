@@ -185,7 +185,7 @@ Object.assign(GAME_DATA.questions, {
       {"left": "effect", "right": "you feel tired: this can come from too little sleep"}
     ], "explanation": "Loud music can have a bad effect on your sense of hearing. As a general rule, don't raise the sound too high." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "sort", "right": "\"What ___ of music do you like?\""},
+      {"left": "sort", "right": "another word for \"kind\": pop and rock are two of these in music"},
       {"left": "major", "right": "like a big problem that changes the whole plan", "type": "adjective"},
       {"left": "consider", "right": "to think carefully before you say yes or no"},
       {"left": "ability", "right": "a person who can swim well has this"}

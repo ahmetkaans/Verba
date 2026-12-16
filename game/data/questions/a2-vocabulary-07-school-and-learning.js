@@ -28,7 +28,7 @@ Object.assign(GAME_DATA.questions, {
   "A2|vocabulary|7|mc|hard": [
     {"type": "mc", "prompt": "In the first ___ of the school year, we learn about plants.", "options": ["term", "structure", "symbol", "instruction"], "targetType": "noun", "explanation": "A term is one part of the school year. A school year often has three terms."},
     {"type": "mc", "prompt": "The class did the ___ with water and salt in the lab to see what happens.", "options": ["experiment", "survey", "speech", "essay"], "targetType": "noun", "explanation": "An experiment is a test that you do to learn something new. Water and salt can show you what happens."},
-    {"type": "mc", "prompt": "Do you ___ a school near your house, or do you take the bus?", "options": ["attend", "present", "number", "pass"], "targetType": "verb", "explanation": "To attend a school is to go there as a student."},
+    {"type": "mc", "prompt": "Do you ___ a school near your house, or do you take the bus?", "options": ["attend", "present", "number", "solve"], "targetType": "verb", "explanation": "To attend a school is to go there as a student."},
     {"type": "mc", "prompt": "She has a ___ in chemistry from a big university.", "options": ["degree", "mark", "column", "term"], "targetType": "noun", "explanation": "A degree is a paper from a university that shows you finished your studies."},
     {"type": "mc", "prompt": "Can you ___ the man in this photo? He is my uncle.", "options": ["identify", "predict", "analyze", "achieve"], "targetType": "verb", "explanation": "To identify someone is to say who they are. You look at a photo and say the name."},
     {"type": "mc", "prompt": "On cards, the heart is the ___ for love.", "options": ["symbol", "level", "explanation", "progress"], "explanation": "A symbol is a picture or a sign that stands for an idea. A heart stands for love on cards."},
@@ -206,7 +206,7 @@ Object.assign(GAME_DATA.questions, {
   "A2|vocabulary|7|match|veryhard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "chemistry", "right": "the class where students put things together and watch the changes"},
-      {"left": "refer", "right": "to say \"my boss\" when you are talking about one woman at work"},
+      {"left": "refer", "right": "to name a book or a person when you talk or write"},
       {"left": "predict", "right": "to say today that it will rain on Saturday"},
       {"left": "instructor", "right": "you learn to ski with this person's help"}
     ], "explanation": "Chemistry is about how things change when put together. To refer is to talk about something, to predict is to say what will happen, and an instructor teaches a skill." },

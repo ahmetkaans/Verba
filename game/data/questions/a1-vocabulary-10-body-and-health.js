@@ -76,7 +76,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "fill", "before": "Anna takes a hot", "after": "every morning.", "answer": "shower", "bank": ["shower", "face", "foot", "desk"], "explanation": "A shower is a way to wash with water that falls on you." }
   ],
   "A1|vocabulary|10|fill|veryhard": [
-    { "type": "fill", "before": "Thank you for asking about my", "after": ". I am fine now.", "answer": "health", "bank": ["health", "shower", "advice", "hospital"], "explanation": "Your health is how well your body is. The person says she is well now." },
+    { "type": "fill", "before": "Thank you for asking about my", "after": ". I am fine now.", "answer": "health", "bank": ["health", "shower", "advice", "hospital"], "explanation": "Your health is how well your body is. The person is well now." },
     { "type": "fill", "before": "Ben eats well and sleeps well, so he is", "after": ".", "answer": "healthy", "bank": ["healthy", "sick", "tired", "busy"], "explanation": "Healthy means good for your body, or not sick. Good food and good sleep help you to be healthy." },
     { "type": "fill", "before": "Do you", "after": "the music from the next room?", "answer": "hear", "bank": ["hear", "wash", "cook", "build"], "explanation": "To hear is to know about a sound with your ears." },
     { "type": "fill", "before": "Amy asks her teacher for", "after": "about her homework.", "answer": "advice", "bank": ["advice", "health", "diet", "nurse"], "explanation": "Advice is a good idea that a person tells you. Amy wants her teacher's help with homework." },

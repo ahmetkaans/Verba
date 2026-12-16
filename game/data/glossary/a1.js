@@ -213,7 +213,7 @@ Object.assign(GAME_DATA.glossary, {
     ],
     "letter": [
       { "type": "noun", "meaning": "a small part of a word that you write, like the first part of \"cat\"", "for": ["3"] },
-      { "type": "noun", "meaning": "a paper message that you send in the post", "for": ["13"] }
+      { "type": "noun", "meaning": "a paper message that you send to a person", "for": ["13"] }
     ],
     "note": { "type": "noun", "meaning": "a short text that you write to tell someone something" },
     "reading": { "type": "noun", "meaning": "looking at words and understanding them" },
@@ -857,7 +857,7 @@ Object.assign(GAME_DATA.glossary, {
       { "type": "adjective", "meaning": "on the internet" },
       { "type": "adverb", "meaning": "on the internet, with a computer or a phone" }
     ],
-    "post": [
+    "mail": [
       { "type": "noun", "meaning": "the letters and small boxes that come to your house" },
       { "type": "verb", "meaning": "to send a letter by putting it in a box" }
     ],

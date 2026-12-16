@@ -2,6 +2,11 @@
 
 What changed in Verba, in plain language. The newest change is at the top. Every commit adds one entry here: its date, a short title and two or three sentences about what was added or changed. The code in brackets is the commit's ID on GitHub, so you can open that exact version.
 
+## 2026-12-16
+
+### Reread fixes for A1 and A2, and a new question check
+A reread of all A1 and A2 vocabulary themes fixed second right answers, unclear sentences, the copied matching explanations of A2 Work and Careers, and words above the level. A1 Jobs and Technology now teaches "mail" instead of "post". The question check gained check 45, and golden outputs were rebaselined for it and for the new wording (review sheet A1 theme 6, the frozen A1 theme 13 draft check and the A1 multi-meaning report).
+
 ## 2026-12-15
 
 ### Shared helpers for the question tools (documentation only) (`32a9166`)

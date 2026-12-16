@@ -158,7 +158,7 @@ Object.assign(GAME_DATA.questions, {
       { "left": "poor", "right": "when you have little money and cannot buy many things" },
       { "left": "smart", "right": "a person who learns fast" },
       { "left": "boyfriend", "right": "the boy or man that Anna goes out with because she loves him" },
-      { "left": "cousin", "right": "the child of your mom's sister or your dad's brother" }
+      { "left": "cousin", "right": "your uncle's son or your aunt's daughter, for example" }
     ], "explanation": "Poor means having very little money, and a smart student learns fast. Anna's boyfriend is the boy or man she loves and goes out with. Your cousin is the child of an aunt or an uncle." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "rich", "right": "a person who can buy a lot of things" },

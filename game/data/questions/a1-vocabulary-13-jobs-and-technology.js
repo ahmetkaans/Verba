@@ -61,14 +61,14 @@ Object.assign(GAME_DATA.questions, {
     { "type": "fill", "before": "We listen to music on the", "after": "in the car.", "answer": "radio", "bank": ["radio", "table", "key"], "explanation": "A radio is a thing that you listen to music and the news on." },
     { "type": "fill", "before": "Dad watches football on the", "after": ".", "answer": "TV", "bank": ["TV", "desk", "bag"], "explanation": "A TV shows movies, football and the news." },
     { "type": "fill", "before": "Maria looks for a hotel on the", "after": ".", "answer": "internet", "bank": ["internet", "kitchen", "cup"], "explanation": "The internet is all the computers in the world that work together. You can look for things on it." },
-    { "type": "fill", "before": "Tom's grandmother writes a", "after": "on paper and sends it to Tom by post.", "answer": "letter", "bank": ["letter", "shoe", "bus"], "targetType": "noun", "explanation": "A letter is a paper message that you send in the post." },
+    { "type": "fill", "before": "Tom's grandmother writes a", "after": "on paper and sends it to Tom.", "answer": "letter", "bank": ["letter", "shoe", "bus"], "targetType": "noun", "explanation": "A letter is a paper message that you send to a person." },
     { "type": "fill", "before": "Ben uses a", "after": "to open the program on his computer.", "answer": "mouse", "bank": ["mouse", "bed", "chair"], "explanation": "A computer mouse is a small thing that you move with your hand." },
     { "type": "fill", "before": "Elif takes a", "after": "of her family with her phone.", "answer": "photo", "bank": ["photo", "soup", "door"], "explanation": "A photo is a picture that you take with a camera or a phone." }
   ],
   "A1|vocabulary|13|fill|hard": [
     { "type": "fill", "before": "A map is very", "after": "when you are in a new city.", "answer": "useful", "bank": ["useful", "sunny", "natural", "warm"], "explanation": "Useful means good to use. A map helps you find places." },
     { "type": "fill", "before": "I want to", "after": "a letter to my grandmother.", "answer": "send", "bank": ["send", "cook", "eat", "drink"], "explanation": "To send a letter means to make it go to a person." },
-    { "type": "fill", "before": "The", "after": "brings letters to our house every morning.", "answer": "post", "bank": ["post", "radio", "television", "computer"], "targetType": "noun", "explanation": "The post is the letters and small boxes that come to your house." },
+    { "type": "fill", "before": "The", "after": "comes to our house every morning with letters.", "answer": "mail", "bank": ["mail", "radio", "television", "computer"], "targetType": "noun", "explanation": "The mail is the letters and small boxes that come to your house." },
     { "type": "fill", "before": "The", "after": "has two hundred workers and makes cars.", "answer": "company", "bank": ["company", "internet", "program", "machine"], "explanation": "A company is a group of people who work together to make or sell things." },
     { "type": "fill", "before": "Tom works at a desk in the", "after": "with five other people.", "answer": "office", "bank": ["office", "garden", "beach", "farm"], "explanation": "An office is a place where people work at desks." },
     { "type": "fill", "before": "Kate sends a", "after": "to her friend on her phone: \"I am late.\"", "answer": "text", "bank": ["text", "bag", "hat", "cup"], "targetType": "noun", "explanation": "A text is a short message that you send from a phone." },
@@ -109,7 +109,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "tf", "prompt": "You can use a program on a computer to write letters.", "answer": true, "target": "program", "explanation": "Yes. A program is a thing that you use on a computer." },
     { "type": "tf", "prompt": "A useful thing is a thing that is bad to use.", "answer": false, "target": "useful", "explanation": "No. A useful thing is good to use. It helps you." },
     { "type": "tf", "prompt": "If you work online, you work on a computer with the internet.", "answer": true, "target": "online", "targetType": "adverb", "explanation": "Yes. Online means on the internet." },
-    { "type": "tf", "prompt": "When you post a letter, you keep it at home.", "answer": false, "target": "post", "targetType": "verb", "explanation": "No. When you post a letter, you send it to a person." },
+    { "type": "tf", "prompt": "When you mail a letter, you keep it at home.", "answer": false, "target": "mail", "targetType": "verb", "explanation": "No. When you mail a letter, you send it to a person." },
     { "type": "tf", "prompt": "Many people work at a desk in an office.", "answer": true, "target": "office", "explanation": "Yes. An office is a place where people work at desks." },
     { "type": "tf", "prompt": "A business is a person who buys things in a store.", "answer": false, "target": "business", "explanation": "No. A person who buys things in a store is a customer. A business is the work of buying and selling things." },
     { "type": "tf", "prompt": "A baby can become a child, and a child can become an adult.", "answer": true, "target": "become", "explanation": "Yes. To become means to start to be something new." },
@@ -161,9 +161,9 @@ Object.assign(GAME_DATA.questions, {
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "TV", "right": "a big thing with pictures and sound that many families watch together in the evening" },
       { "left": "computer", "right": "you use it to write, play games and look for things" },
-      { "left": "letter", "right": "a paper message that you send in the post", "type": "noun" },
+      { "left": "letter", "right": "a paper message that you send to a person", "type": "noun" },
       { "left": "magazine", "right": "a small book with pictures and stories that comes out every month" }
-    ], "explanation": "Many families watch a TV in the evening, and you write on a computer. A letter goes in the post. A magazine comes out every month." }
+    ], "explanation": "Many families watch a TV in the evening, and you write on a computer. You send a letter to a person. A magazine comes out every month." }
   ],
   "A1|vocabulary|13|match|hard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
@@ -174,10 +174,10 @@ Object.assign(GAME_DATA.questions, {
     ], "explanation": "You use a program on a computer. A useful thing helps you. You send a message to a person, and a company is a group of workers." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "online", "right": "like a lesson that you have on a computer at home", "type": "adjective" },
-      { "left": "post", "right": "to put a letter in a box so that it goes to a person", "type": "verb" },
+      { "left": "mail", "right": "to put a letter in a box so that it goes to a person", "type": "verb" },
       { "left": "office", "right": "a room or a building where people work at desks" },
       { "left": "become", "right": "to change and start to be something new" }
-    ], "explanation": "Online means on the internet, and you post a letter to send it. People work at desks in an office, and to become is to start to be something new." },
+    ], "explanation": "Online means on the internet, and you mail a letter to send it. People work at desks in an office, and to become is to start to be something new." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "business", "right": "a store or a restaurant that a person has to make money" },
       { "left": "machine", "right": "a thing that does work for you, like one that washes clothes" },

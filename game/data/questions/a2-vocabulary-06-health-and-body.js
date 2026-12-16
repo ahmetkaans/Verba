@@ -9,7 +9,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "mc", "prompt": "After the race, my ___ was going very fast.", "options": ["heart", "finger", "knee", "stomach"], "explanation": "The heart is the part inside your body that pushes blood around it. It goes faster after a race."},
     {"type": "mc", "prompt": "Anna wears a gold ring on her ___.", "options": ["finger", "cell", "bone", "brain"], "explanation": "A finger is one of the five parts at the end of your hand. A ring goes on it."},
     {"type": "mc", "prompt": "For work, Dad wears a blue tie around his ___.", "options": ["neck", "ankle", "heart", "skin"], "explanation": "The neck is the part of the body between the head and the shoulders. A tie goes around it."},
-    {"type": "mc", "prompt": "Tom has very white ___, so he puts on sun cream every day at the beach.", "options": ["skin", "neck", "foot", "blood"], "explanation": "Skin is the outside of your body. White skin can burn easily in the sun."},
+    {"type": "mc", "prompt": "Tom has very white ___, so the sun can burn it very quickly.", "options": ["skin", "neck", "foot", "blood"], "explanation": "Skin is the outside of your body. White skin can burn easily in the sun."},
     {"type": "mc", "prompt": "Tom stayed at home yesterday because he was ___ and had a high fever.", "options": ["ill", "physical", "old", "good"], "explanation": "Ill means not well. A person with a fever is ill."},
     {"type": "mc", "prompt": "Be careful with that hot water! It can ___ you badly.", "options": ["hurt", "care", "rest", "shake"], "targetType": "verb", "explanation": "To hurt someone is to give them pain. Hot water can hurt your hand."},
     {"type": "mc", "prompt": "The leaves on the ground are ___, so they are brown and dry.", "options": ["dead", "weak", "local", "light"], "targetType": "adjective", "explanation": "Dead means not alive. Brown, dry leaves are dead."},
@@ -48,7 +48,7 @@ Object.assign(GAME_DATA.questions, {
   "A2|vocabulary|6|fill|easy": [
     {"type": "fill", "before": "The nurse took a little", "after": "from my arm for the test.", "answer": "blood", "bank": ["blood", "finger", "bone"], "explanation": "Blood is the red thing inside your body. A nurse can take a little for a test."},
     {"type": "fill", "before": "Sam shut his", "after": "in the car door, so he cannot hold his pen.", "answer": "finger", "bank": ["finger", "knee", "brain"], "explanation": "A finger is one of the long parts at the end of your hand. You need it to hold a pen."},
-    {"type": "fill", "before": "You use your", "after": "in the middle of your leg when you go up the stairs.", "answer": "knee", "bank": ["knee", "blood", "shoulder"], "explanation": "The knee is the part in the middle of your leg. You use it on the stairs."},
+    {"type": "fill", "before": "I hurt my", "after": ", so it is hard to go up the stairs.", "answer": "knee", "bank": ["knee", "blood", "neck"], "explanation": "The knee is the part in the middle of your leg. You use it on the stairs."},
     {"type": "fill", "before": "I have a", "after": "because the music in the club is so loud.", "answer": "headache", "bank": ["headache", "drug", "smell"], "explanation": "A headache is a pain in your head. Loud music can give you one."},
     {"type": "fill", "before": "Please stay away from Anna. She is", "after": "and she may give you her cold.", "answer": "ill", "bank": ["ill", "physical", "hurt"], "targetType": "adjective", "explanation": "Ill means not well. A person with a cold is ill."},
     {"type": "fill", "before": "Be careful on the ice, or you will fall and", "after": "your leg.", "answer": "hurt", "bank": ["hurt", "sleep", "wash"], "targetType": "verb", "explanation": "To hurt a part of your body is to give it pain. A fall on the ice can do that."},
@@ -60,7 +60,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "fill", "before": "The road was closed for two hours because of the", "after": "near the bridge.", "answer": "accident", "bank": ["accident", "medicine", "virus"], "explanation": "An accident is something bad that happens by chance. Roads often close after one."},
     {"type": "fill", "before": "In this building, people who want to", "after": "must go outside.", "answer": "smoke", "bank": ["smoke", "smell", "hit"], "targetType": "verb", "explanation": "To smoke is to take the smoke of a cigarette into your mouth. Many buildings do not allow it."},
     {"type": "fill", "before": "A bird sat on the old man's", "after": ", right next to his ear.", "answer": "shoulder", "bank": ["shoulder", "knee", "ankle"], "explanation": "The shoulder is the part of the body where the arm joins the body. A small bird can sit on it."},
-    {"type": "fill", "before": "The doctor says my temperature is 39 degrees, so I have a high", "after": ".", "answer": "fever", "bank": ["fever", "headache", "flu"], "explanation": "A fever is a high temperature of the body when you are ill. A high number shows it."},
+    {"type": "fill", "before": "The doctor says my temperature is 103, so I have a high", "after": ".", "answer": "fever", "bank": ["fever", "headache", "flu"], "explanation": "A fever is a high temperature of the body when you are ill. A high number shows it."},
     {"type": "fill", "before": "After the long illness, he was too", "after": "to carry his bag.", "answer": "weak", "bank": ["weak", "physical", "alive"], "explanation": "Weak means not strong. After a long illness, a person can be too weak to carry a bag."},
     {"type": "fill", "before": "Ben wants to be a doctor, so he is studying at", "after": "school.", "answer": "medical", "bank": ["medical", "active", "alive"], "explanation": "Medical means about doctors and ill people. A doctor learns at medical school."},
     {"type": "fill", "before": "Take this", "after": "twice a day, after breakfast.", "answer": "medicine", "bank": ["medicine", "fever", "disease"], "targetType": "noun", "explanation": "Medicine is something you take to feel better when you are ill."}
@@ -151,7 +151,7 @@ Object.assign(GAME_DATA.questions, {
       {"left": "brain", "right": "the part in your head that you use to think"},
       {"left": "smoke", "right": "to use cigarettes", "type": "verb"},
       {"left": "fever", "right": "a high temperature of the body when you are ill"}
-    ], "explanation": "A rest is a time with no work. The brain is for thinking, to smoke is to take the air of a cigarette in, and a fever is a body that is too hot." }
+    ], "explanation": "A rest is a time with no work. The brain is for thinking, to smoke is what a person does with a cigarette, and a fever is a body that is too hot." }
   ],
   "A2|vocabulary|6|match|hard": [
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
@@ -173,7 +173,7 @@ Object.assign(GAME_DATA.questions, {
       {"left": "disease", "right": "a serious illness that lasts a long time"},
       {"left": "smoking", "right": "this is not allowed in a hospital, and it is bad for your heart"},
       {"left": "ankle", "right": "your foot turns here, under your leg"}
-    ], "explanation": "Physical is about the body. A disease is a long, serious illness, smoking is taking the air of a cigarette in, and the ankle is above the foot." },
+    ], "explanation": "Physical is about the body. A disease is a long, serious illness, smoking is what people do with cigarettes, and the ankle is above the foot." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       {"left": "injury", "right": "a broken leg or a bad cut, for example"},
       {"left": "cigarette", "right": "a person lights it, and doctors say it is bad"},

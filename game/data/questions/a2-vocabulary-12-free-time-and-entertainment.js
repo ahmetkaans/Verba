@@ -46,7 +46,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "mc", "prompt": "The soccer players run onto the green ___, and the game begins.", "options": ["field", "ending", "finish", "stage"], "explanation": "A field is the piece of ground where teams play."}
   ],
   "A2|vocabulary|12|fill|easy": [
-    {"type": "fill", "before": "The game was very", "after": ", so we played it again.", "answer": "fun", "bank": ["fun", "classical", "empty"], "targetType": "adjective", "explanation": "A game that you enjoy is fun."},
+    {"type": "fill", "before": "The game was really", "after": ", so we played it again.", "answer": "fun", "bank": ["fun", "classical", "empty"], "targetType": "adjective", "explanation": "A game that you enjoy is fun."},
     {"type": "fill", "before": "We watched a long", "after": "on TV about a lost dog.", "answer": "film", "bank": ["film", "wedding", "drawing"], "targetType": "noun", "explanation": "A film is a story that you watch on a screen."},
     {"type": "fill", "before": "The first runner is almost at the", "after": ".", "answer": "finish", "bank": ["finish", "voice", "toy"], "targetType": "noun", "explanation": "A race ends at the finish."},
     {"type": "fill", "before": "My uncle likes to", "after": "from his small boat all morning.", "answer": "fish", "bank": ["fish", "celebrate", "score"], "targetType": "verb", "explanation": "To fish is to try to catch fish."},

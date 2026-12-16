@@ -18,8 +18,8 @@ Object.assign(GAME_DATA.questions, {
   "A2|vocabulary|1|mc|medium": [
     {"type": "mc", "prompt": "The ___ newspaper comes out every day, but the weekly magazine comes once a week.", "options": ["daily", "busy", "ordinary", "tired"], "explanation": "Daily means every day. A daily newspaper comes out every day."},
     {"type": "mc", "prompt": "As ___, Dad drank his coffee at seven and then left for work.", "options": ["usual", "new", "regular", "everyday"], "explanation": "As usual means as always. Dad has his coffee at seven every day."},
-    {"type": "mc", "prompt": "Mia is one of the baker's ___ customers. She buys bread there every Saturday.", "options": ["regular", "old", "sure", "later"], "explanation": "A regular customer comes often to the same shop. Mia buys bread there every Saturday."},
-    {"type": "mc", "prompt": "Tom is not rich or famous. He is a very ___ guy, like most people.", "options": ["ordinary", "recent", "tall", "sure"], "explanation": "Ordinary means not special. Tom is like most people, not rich or famous."},
+    {"type": "mc", "prompt": "Mia is one of the baker's ___ customers. She buys bread there every Saturday.", "options": ["regular", "tall", "sure", "angry"], "explanation": "A regular customer comes often to the same shop. Mia buys bread there every Saturday."},
+    {"type": "mc", "prompt": "Tom is not rich or famous. He is a very ___ guy, like most people.", "options": ["ordinary", "recent", "tall", "angry"], "explanation": "Ordinary means not special. Tom is like most people, not rich or famous."},
     {"type": "mc", "prompt": "Biting your nails is a bad ___. Try to stop.", "options": ["habit", "arrangement", "lifestyle", "birth"], "explanation": "A habit is something you do again and again, often without thinking. Biting nails is a bad habit."},
     {"type": "mc", "prompt": "A ___ is a time of one hundred years.", "options": ["century", "schedule", "habit", "day"], "explanation": "A century is one hundred years. The years 1901 to 2000 are the twentieth century."},
     {"type": "mc", "prompt": "In our small ___, all the neighbors help each other.", "options": ["community", "arrangement", "century", "birth"], "explanation": "A community is a group of people who live in the same area. The neighbors in a small community help each other."},
@@ -101,13 +101,13 @@ Object.assign(GAME_DATA.questions, {
     {"type": "tf", "prompt": "A regular customer comes to the same shop again and again.", "answer": true, "target": "regular", "explanation": "True. Regular means happening again and again, so a regular customer comes often."},
     {"type": "tf", "prompt": "A rich film star with a big house is a very ordinary person.", "answer": false, "target": "ordinary", "explanation": "False. Ordinary means not special. A rich star with a big house is special."},
     {"type": "tf", "prompt": "Brushing your teeth every night is a good habit.", "answer": true, "target": "habit", "explanation": "True. A habit is something you do again and again. Brushing your teeth every night is a good one."},
-    {"type": "tf", "prompt": "A century is a time of ten years.", "answer": false, "target": "century", "explanation": "False. A century is a time of one hundred years. Ten years is a decade."},
+    {"type": "tf", "prompt": "A century is a time of ten years.", "answer": false, "target": "century", "explanation": "False. A century is a time of one hundred years, not ten."},
     {"type": "tf", "prompt": "People who live in the same area and help each other are a community.", "answer": true, "target": "community", "explanation": "True. A community is a group of people who live in the same area."},
     {"type": "tf", "prompt": "You put washing in the oven to cook it.", "answer": false, "target": "washing", "explanation": "False. Washing is clothes that you wash. You cook food in the oven, not clothes."}
   ],
   "A2|vocabulary|1|tf|hard": [
     {"type": "tf", "prompt": "You arrange a meeting when you choose the time and the place.", "answer": true, "target": "arrange", "explanation": "True. To arrange is to plan something before it happens. You choose the time and place of the meeting."},
-    {"type": "tf", "prompt": "To organize your room is to put everything on the floor in a mess.", "answer": false, "target": "organize", "explanation": "False. To organize is to put things in good order. A mess on the floor is the opposite."},
+    {"type": "tf", "prompt": "To organize your room is to throw all your things on the floor.", "answer": false, "target": "organize", "explanation": "False. To organize is to put things in good order. Throwing things on the floor is the opposite."},
     {"type": "tf", "prompt": "A school schedule shows which lessons you have at which times.", "answer": true, "target": "schedule", "targetType": "noun", "explanation": "True. A schedule is a list of times when things happen, such as lessons."},
     {"type": "tf", "prompt": "Your lifestyle is the color of your eyes and hair.", "answer": false, "target": "lifestyle", "explanation": "False. Lifestyle is the way a person lives, not how a person looks."},
     {"type": "tf", "prompt": "You make an arrangement with a friend when you plan to meet at six.", "answer": true, "target": "arrangement", "explanation": "True. An arrangement is a plan that you make with someone before something happens."},

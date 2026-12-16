@@ -121,7 +121,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "tf", "prompt": "If a movie interests you, you want to leave.", "answer": false, "target": "interest", "targetType": "verb", "explanation": "No. If a movie interests you, you want to learn more about it or keep watching." },
     { "type": "tf", "prompt": "A match is a game that you play alone.", "answer": false, "target": "match", "targetType": "noun", "explanation": "No. A match is a game between two teams or two players." },
     { "type": "tf", "prompt": "If a movie is amazing, you like it a lot.", "answer": true, "target": "amazing", "explanation": "Yes. Amazing means very, very good." },
-    { "type": "tf", "prompt": "People say \"cool\" about something that is only OK.", "answer": false, "target": "cool", "explanation": "No. Cool means nice, and many people like it." },
+    { "type": "tf", "prompt": "People say \"cool\" about something that is very bad.", "answer": false, "target": "cool", "explanation": "No. Cool means nice, and many people like it." },
     { "type": "tf", "prompt": "Many exciting things happen in an action movie.", "answer": true, "target": "action", "explanation": "Yes. Action is the exciting things that happen quickly in a movie." },
     { "type": "tf", "prompt": "An awesome party is only a little good.", "answer": false, "target": "awesome", "explanation": "No. Awesome means very, very good." }
   ],

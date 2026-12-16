@@ -160,7 +160,7 @@ Object.assign(GAME_DATA.questions, {
     ], "explanation": "A fish swims in water. Fruit grows on trees and plants. Many children like chocolate, and meat comes from animals." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
       { "left": "orange", "right": "a fruit, and its color has the same name", "type": "noun" },
-      { "left": "sandwich", "right": "a food for lunch: bread with meat or egg between two pieces" },
+      { "left": "sandwich", "right": "a lunch food with meat or egg between the bread" },
       { "left": "cheese", "right": "a yellow or white food that people put on pizza" },
       { "left": "salad", "right": "a cold food with tomatoes and other vegetables" }
     ], "explanation": "An orange is a fruit, and its color has the same name. A sandwich has meat or egg between two pieces of bread, and people put cheese on pizza. A salad is cold, with vegetables." }

@@ -139,7 +139,7 @@ Object.assign(GAME_DATA.questions, {
       { "left": "problem", "right": "something difficult that you do not want, like no money for the bus" }
     ], "explanation": "An answer is what you say to a teacher. To forget is to lose something from your head. False is not true, and a problem is something difficult." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      { "left": "mean", "right": "to say the same as another word, like \"hi\" and \"hello\"" },
+      { "left": "mean", "right": "to tell you something, the way a word or a picture does" },
       { "left": "example", "right": "one thing that shows what you talk about, like a banana for fruit" },
       { "left": "wrong", "right": "not good because there is a mistake in it, like an answer" },
       { "left": "remember", "right": "to have something from before in your head, like a friend's phone number" }

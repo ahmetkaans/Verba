@@ -1,17 +1,17 @@
 # Question method for every level (A1 to C1)
 
-This is the method for **new** question work at any level: A2 vocabulary, later B1 to C1, and new A1 work such as the A1 grammar topics.
-A1 vocabulary is finished and keeps its recipe in `docs/ADDING_QUESTIONS.md`.
+The method for **new** question work at any level (A2 to C1, and new A1 work such as grammar).
+Finished A1 vocabulary keeps its recipe: `docs/ADDING_QUESTIONS.md`.
 
-These still apply; this file does not copy them, it gives the order and what changes:
+These still apply (this file gives only the order and what changes):
 - the rules of AGENTS.md (ask first, draft, check, review, go-ahead, then write);
 - in this file: "Never ambiguous", "Target words and difficulty", "How similar the wrong options are", "Writing the questions";
 - `docs/QUESTION_WORKFLOW.md`, "Review checklist", and `docs/QUESTION_BANK.md`, "Question repetition".
 
-Where this file and those sections disagree, stop and ask (rule 10).
+If this file and those sections disagree, ask (rule 10).
 
-Grammar topics have their own doc, `docs/QUESTION_GRAMMAR.md`. The lessons learned while writing are in `docs/QUESTION_LESSONS.md`.
-The tools are in "The tools" below.
+Grammar: `docs/QUESTION_GRAMMAR.md`. Lessons learned: `docs/QUESTION_LESSONS.md`.
+Tools: "The tools" below.
 
 ## Question content method
 
@@ -138,7 +138,7 @@ Frequency source: <name and link of the trusted list, or "Claude's judgment">
    - each quiz has the right number of target words, with no word twice in the same quiz;
    - every word is tested at least once at its difficulty; the "Times tested" line matches the lists.
 7. **Ask the owner to review.** Change what the owner asks, check again, then set the status to "approved by the owner" with the date. Only then write that theme's questions.
-8. **Don't change an approved plan** once its questions are written, unless the owner asks; if it changes, the affected questions must be rewritten.
+8. **Don't change an approved plan** once its questions are written, unless the owner asks; then rewrite the affected ones.
 
 ### Writing the questions
 
@@ -223,16 +223,20 @@ Owner decisions. A word already has 2 or 3 tests in its difficulty, in different
 
 #### Checking a quiz
 
-- **Correct answer positions are balanced** (Multiple Choice): in each quiz, the correct answer is in each of the 4 positions **exactly twice**, and never in the same position more than **twice in a row**. The game does this when it shuffles the options, in the order the questions are asked; a new play has a new order and new positions.
+- **Correct answer positions are balanced** (Multiple Choice): in each quiz, the correct answer is in each of the 4 positions **exactly twice**, and never in the same position more than **twice in a row**. The game does this when it shuffles, so every play has new positions.
 - **Script check of every quiz** when questions are added (not by eye):
   - the target words match the approved target-word plan;
   - no answer word appears twice in the same quiz, and no two questions are copies of each other;
   - True or False has 4 true and 4 false;
   - every word is allowed by the word-list rules.
 
+#### Reading new and rewritten questions (owner)
+
+First read the writer card and lessons. Read the whole question, all options: AGENTS.md "Reader-only checklist", step 6; is the word or its family in the clue? Work one theme at a time; show before and after.
+
 ### Theme notes
 
-Extra guidance for themes that need it. Everything else in this doc applies to all themes.
+Extra guidance for some themes.
 
 **Numbers and Amounts** (and any other theme whose target words are numbers):
 - The tested part is always a number word written in letters (*ninety*); digits are only context. Compound numbers such as *twenty-one* are allowed.
@@ -353,7 +357,7 @@ Three working rules (owner):
 6. **Self-audit**, one full pass: for every wrong option the best argument that it could also be right (a quoted option, not "looks fine"); every sentence read twice, once for a bad reading.
    - Then a second pass **only** over the questions that changed or that a script flagged.
    - The audit is a table the owner can read. Then `make_readable.py`.
-   - **Natural collocations (owner):** also check that the answer sits in a natural English pairing (*measure height*, *lose weight*, *take care of*), never an awkward one like *a big height*; read the finished sentence aloud as a native speaker would.
+   - **Natural collocations (owner):** also check that the answer sits in a natural English pairing (*measure height*, *lose weight*, *take care of*), never an awkward one like *a big height*; read the sentence aloud.
 7. **Helper review**, once per theme (`docs/ADDING_QUESTIONS.md`, "Helper review"); verify every finding; report kept and rejected.
 8. **Owner's review.** Write into `game/` only after the owner's go-ahead; then the whole-bank check, `set_versions.py --check`, the browser load.
 
@@ -372,6 +376,15 @@ Tool: `python -I .gitignore/tools/questions/bulk.py <command> --level <LEVEL> <N
 6. Never wait for the owner: after 3 failed fix rounds on one question, log it for the owner and go on (rule 18).
 7. After `pick` or any edit the JSON files are the source. Review fixes go through `fix --edits`; no new one-off scripts.
 8. End: give the owner every packet together, plus the borrowed words and open questions. Then stop.
+
+Keeping a long run fast and safe (owner, 2026-12-15):
+9. **Writer card:** read `.gitignore/drafts/gen/WRITER_CARD.md` before writing a source (part 1: owner rules; part 2: assistant's lessons, not agreed).
+10. **Save in parts** of about 25 questions; run `bulk.py check` after each, so words outside the lists show at once.
+11. **Pool first.** Own words as the pool, `must:` sets before the sentences. If a word type is too small (`pool_check.py` TIGHT or SHORT, or `bulk.py feasible` after build says SHORT), add near words of other themes (same group or family) before any far or lower-level word, and list every borrowed word. Never add a far word only to make `pick` succeed: a missed closeness number is reported, not forced.
+12. **State file** `.gitignore/drafts/<LEVEL>_RUN_STATE.md`: overwrite after every part and theme (done, next, open), then go on to the next theme; when a run gets long, leave it complete so a fresh session can continue.
+13. **Small context:** short views only; never print a whole report or packet.
+14. **Times:** `bulk.py` logs every command in `.gitignore/drafts/<LEVEL>_RUN_LOG.txt`; for the other steps run `Get-Date` at start and end and write it in the state file.
+15. **End of every theme:** `test_check_questions.py` and the recheck of the waiting drafts of the earlier levels (B1 for B2), then the packet.
 
 ## Dual working principle (owner; AGENTS.md rules 15 and 16)
 

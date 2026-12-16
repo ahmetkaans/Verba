@@ -83,7 +83,7 @@ Object.assign(GAME_DATA.questions, {
     { "type": "fill", "before": "Emma says, \"Bye, Tom! See you", "after": "!\"", "answer": "later", "bank": ["later", "very", "really", "even"], "explanation": "We say \"See you later\" when we will meet again after some time." },
     { "type": "fill", "before": "There are 60", "after": "in one minute.", "answer": "seconds", "bank": ["seconds", "minutes", "hours", "days"], "target": "second", "targetType": "noun", "explanation": "A second is a very short time. Sixty seconds make one minute." },
     { "type": "fill", "before": "The class starts at nine", "after": ".", "answer": "o'clock", "bank": ["o'clock", "hour", "minute", "second"], "explanation": "We say \"nine o'clock\" for 9:00, with no extra minutes." },
-    { "type": "fill", "before": "In the", "after": ", Leo lives in a small house. In the future, he wants a big house.", "answer": "present", "bank": ["present", "future", "period", "moment"], "targetType": "noun", "explanation": "The present is the time that is now. Leo lives in a small house now." }
+    { "type": "fill", "before": "Today is not the past or the future. It is the", "after": ".", "answer": "present", "bank": ["present", "future", "period", "moment"], "targetType": "noun", "explanation": "The present is the time that is now." }
   ],
   "A1|vocabulary|4|tf|easy": [
     { "type": "tf", "prompt": "It is dark at night.", "answer": true, "target": "night", "explanation": "Yes. Night is the dark time of the day, and many people sleep then." },

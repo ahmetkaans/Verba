@@ -43,7 +43,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "mc", "prompt": "Careful! The ___ is hot because the soup is on it.", "options": ["stove", "fork", "refrigerator", "lamp"], "explanation": "A stove is the top of a cooker. It gets hot when you cook."},
     {"type": "mc", "prompt": "Dad built this ___ table from a tree.", "options": ["wooden", "silver", "electrical", "soft"], "explanation": "Wooden means from wood. Dad used a tree to build this table."},
     {"type": "mc", "prompt": "Why is the small child sitting on the second ___? He is waiting for his mom.", "options": ["stair", "bathroom", "roof", "hall"], "explanation": "A stair is one step of the stairs in a house."},
-    {"type": "mc", "prompt": "Never touch ___ machines with wet hands, because water and power are dangerous together.", "options": ["electrical", "dry", "old", "wooden"], "explanation": "Electrical means using electricity. Water and electricity together are dangerous."}
+    {"type": "mc", "prompt": "Never touch ___ machines with wet hands, because water and power are dangerous together.", "options": ["electrical", "dry", "wooden", "soft"], "explanation": "Electrical means using electricity. Water and electricity together are dangerous."}
   ],
   "A2|vocabulary|2|fill|easy": [
     {"type": "fill", "before": "Leo takes a clean", "after": "from the bathroom after his shower.", "answer": "towel", "bank": ["towel", "washing", "trash"], "explanation": "A towel is for drying your body or hair. Leo takes a clean one after his shower."},
@@ -72,7 +72,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "fill", "before": "Please take off your wet shoes before you walk on the new", "after": ".", "answer": "carpet", "bank": ["carpet", "poster", "soap", "sheet"], "explanation": "A carpet covers a floor. Wet shoes can make a new carpet dirty."},
     {"type": "fill", "before": "Dad is painting the walls, so the furniture is under an old, thin", "after": ".", "answer": "sheet", "bank": ["sheet", "towel", "garbage", "mirror"], "explanation": "A sheet is a big, thin cover. Dad uses it to keep paint off the furniture."},
     {"type": "fill", "before": "Many companies use", "after": "for bottles because it is cheap, light and does not break.", "answer": "plastic", "bank": ["plastic", "paper", "wood", "metal"], "targetType": "noun", "explanation": "Plastic is a cheap, light material. It does not break when it falls."},
-    {"type": "fill", "before": "Put the", "after": "on the left of the plate and the knife and spoon on the right.", "answer": "fork", "bank": ["fork", "plate", "knife", "spoon"], "explanation": "A fork goes on the left of the plate, and the knife and the spoon go on the right."},
+    {"type": "fill", "before": "At dinner, put the", "after": "on the left of each plate.", "answer": "fork", "bank": ["fork", "plate", "knife", "spoon"], "explanation": "A fork goes on the left of the plate, and the knife and the spoon go on the right."},
     {"type": "fill", "before": "Every Monday, a big truck takes our", "after": "away from the street.", "answer": "garbage", "bank": ["garbage", "box", "mirror", "washing"], "explanation": "Garbage is what you throw away, like old food and paper. A truck takes it away."}
   ],
   "A2|vocabulary|2|fill|veryhard": [

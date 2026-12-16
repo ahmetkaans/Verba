@@ -90,7 +90,7 @@ Object.assign(GAME_DATA.questions, {
     {"type": "tf", "prompt": "People usually drink tea from a plate.", "answer": false, "target": "plate", "explanation": "False. A plate is a dish for food. You drink tea from a cup."},
     {"type": "tf", "prompt": "Candy is usually sweet.", "answer": true, "target": "sweet", "targetType": "adjective", "explanation": "True. Candy is made with a lot of sugar, so it tastes sweet."},
     {"type": "tf", "prompt": "Milk that is two months old is fresh.", "answer": false, "target": "fresh", "targetType": "adjective", "explanation": "False. Fresh milk is new. Milk that is two months old is not good."},
-    {"type": "tf", "prompt": "A lemon and a piece of candy have a different taste.", "answer": true, "target": "taste", "targetType": "noun", "explanation": "True. They taste very different. A lemon is not sweet."},
+    {"type": "tf", "prompt": "A lemon and a piece of candy do not have the same taste.", "answer": true, "target": "taste", "targetType": "noun", "explanation": "True. They taste very different. A lemon is not sweet."},
     {"type": "tf", "prompt": "A cook is a person who sells shoes.", "answer": false, "target": "cook", "explanation": "False. A cook makes food. A person who sells shoes works in a shoe store."},
     {"type": "tf", "prompt": "Many people use oil when they cook potatoes.", "answer": true, "target": "oil", "explanation": "True. Oil is common in cooking, for example with potatoes."},
     {"type": "tf", "prompt": "Candy is made with a lot of salt.", "answer": false, "target": "candy", "explanation": "False. Candy is made with a lot of sugar, and sugar is not salt."}
@@ -161,7 +161,7 @@ Object.assign(GAME_DATA.questions, {
       {"left": "serve", "right": "what a waiter does with your plate of food", "type": "verb"}
     ], "explanation": "Jam comes from fruit. A nut is hard, a recipe tells you how to cook, and to serve is to bring food to the table." },
     { "type": "match", "prompt": "Match each word with its meaning.", "pairs": [
-      {"left": "bean", "right": "coffee comes from one kind, and you eat other kinds in soup"},
+      {"left": "bean", "right": "a small food that grows in a long green part of a plant"},
       {"left": "dessert", "right": "ice cream after dinner, for example"},
       {"left": "stove", "right": "the hot part of a kitchen machine where you cook"},
       {"left": "tip", "right": "extra money that you give to a waiter"}
