@@ -4,7 +4,7 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-16
 
-### A1 missing-word recordings and four better A2 wrong options
+### A1 missing-word recordings and four better A2 wrong options (`cdf8ae3`)
 The recordings of 107 A1 words that were still missing are added to the game, including the second pronunciation of "use"; students hear them once the words get a pop-up meaning. Four A2 questions get wrong options that are harder to rule out, two of them with a clearer sentence.
 
 ### Reread fixes for A1 and A2, and a new question check (`c634f02`)
