@@ -316,7 +316,8 @@ The Python question tools are ports of PowerShell scripts. The originals are ret
 | `.gitignore/words/A2_WORDS.md` | the A2 list (871 entries: only words and word types new at A2) |
 | `.gitignore/words/B1_WORDS.md` | the B1 list (809 entries new at B1), the source of `ORG_B1_WORDS.md` |
 | `.gitignore/words/B2_WORDS.md` | the B2 list (1,430 entries new at B2); no organized B2 file yet |
-| `.gitignore/words/C1_WORDS.md` | the C1 list (1,310 entries new at C1); no organized C1 file yet |
+| `.gitignore/words/C1_WORDS.md` | the C1 list (1,310 entries new at C1) |
+| `.gitignore/words/ORG_C1_WORDS.md` | C1 words sorted into 24 vocabulary themes and the grammar topics (2026-12-16) |
 | `.gitignore/words/GRAMMAR_LIST.md` | CEFR grammar points per level and the Grammar topics (not described elsewhere) |
 | `.gitignore/plans/questions/PLAN_A1_VOCABULARY.md` | the A1 target-word plans, over 100,000 characters: read only the theme you need |
 | `.gitignore/plans/questions/PLAN_A2_VOCABULARY.md` | the A2 target-word plans, one section per theme, in writing order |

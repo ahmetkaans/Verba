@@ -309,12 +309,12 @@ Check 38 of `check_questions.py` and check B10 of `blueprint_check.py` report a 
 
 | Setting | A1 | A2 | B1 to C1 |
 |---|---|---|---|
-| Sentence length | about 12 words | about 15 words | B1: about 18 words (owner); B2: about 20 words (owner, 2026-12-05); C1: owner decides |
+| Sentence length | about 12 words | about 15 words | B1: about 18 words (owner); B2: about 20 words (owner, 2026-12-05); C1: about 22 (owner) |
 | Weak wrong options at Hard and Very Hard (vocabulary themes only; grammar topics never use an unlikely option, "Realistic mistakes only") | allowed when a closer word could also be right | not allowed | not allowed |
-| Grammar words in explanations | none (grammar topics: none heavy, concrete pattern words) | rare: *noun, verb, adjective*, only when needed | B1: more allowed, never forced (owner); B2, C1: owner decides |
-| Grammar in sentences | A1 limits (`docs/QUESTION_WORKFLOW.md`, "Review checklist", section 2) | see below | B1: see below; B2, C1: owner decides |
-| Option closeness numbers (min family / max group / min group) | A1: Easy 0/1/0, Medium 0/2/0, Hard 2/3/0, Very Hard 3/3/1 | A2 (owner): Easy 1/1/0, Medium 2/2/0, Hard 3/3/1, Very Hard 3/3/2 | B1 (owner): Easy 2/1/0, Medium 3/2/1, Hard 3/3/2, Very Hard 3/3/2. B2 (owner, 2026-12-05; Very Hard changed on 2026-12-09, see the note under the table): Easy 2/1/0, Medium 3/2/1, Hard 3/3/2, Very Hard 3/3/2. C1: owner decides |
-| Lower-level words (outside the answer and Matching words) | no preference | no preference | B1, C1: no preference. **B2 (owner, 2026-12-06): prefer B1 words over A2 and A1 words where they fit naturally** (rest of the sentence, explanations, pop-up meanings, and lower-level wrong options and bank words). Never forced and never at the cost of a clear sentence or a good wrong option; a guideline for writer and reviewer, no script checks it |
+| Grammar words in explanations | none (grammar topics: none heavy, concrete pattern words) | rare: *noun, verb, adjective*, only when needed | B1: more allowed, never forced (owner); B2: owner decides; C1: when helpful, plain (owner) |
+| Grammar in sentences | A1 limits (`docs/QUESTION_WORKFLOW.md`, "Review checklist", section 2) | see below | B1: see below; B2: owner decides; C1: any up to C1, never needed for the answer (owner) |
+| Option closeness numbers (min family / max group / min group) | A1: Easy 0/1/0, Medium 0/2/0, Hard 2/3/0, Very Hard 3/3/1 | A2 (owner): Easy 1/1/0, Medium 2/2/0, Hard 3/3/1, Very Hard 3/3/2 | B1 (owner): Easy 2/1/0, Medium 3/2/1, Hard 3/3/2, Very Hard 3/3/2. B2 (owner, 2026-12-05; Very Hard changed on 2026-12-09, see the note under the table): Easy 2/1/0, Medium 3/2/1, Hard 3/3/2, Very Hard 3/3/2. C1 (owner): as B2 |
+| Lower-level words (outside the answer and Matching words) | no preference | no preference | B1: no preference. C1 (owner): prefer B2 and B1, never forced. **B2 (owner, 2026-12-06): prefer B1 words over A2 and A1 words where they fit naturally** (sentences, explanations, pop-ups, lower-level wrong options and bank words). Never forced or at the cost of clarity or a good wrong option; no script checks it |
 
 Note on the B2 closeness numbers: Very Hard was changed to 3/3/2 on 2026-12-09 (owner), so that options are never so close that students are confused. A closeness number is never reached with an option that could also be right: the question is reported to the owner.
 
