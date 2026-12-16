@@ -141,7 +141,7 @@ If a script is the only way:
 | `Steps (one theme per fresh window; the owner opens it)` | `docs/QUESTION_METHOD.md` | the order of work on a theme |
 | `Unattended bulk runs (owner)` | `docs/QUESTION_METHOD.md` | drafting several themes in one run |
 | `Dual working principle (owner; AGENTS.md rules 15 and 16)` | `docs/QUESTION_METHOD.md` | a change that touches code and teaching |
-| `What each step prevents (A1 mistakes)` | `docs/QUESTION_METHOD.md` | why a step exists |
+| `What each step prevents (A1 mistakes)` | `docs/QUESTION_WORKFLOW.md` | why a step exists |
 | `Workflow: draft → review → write (AGENTS.md rule 9)` | `docs/QUESTION_WORKFLOW.md` | drafting, reviewing and writing |
 | `Review checklist` | `docs/QUESTION_WORKFLOW.md` | reviewing questions |
 | `Open questions (ask the owner; do not decide)` | `docs/QUESTION_WORKFLOW.md` | what the method leaves open |

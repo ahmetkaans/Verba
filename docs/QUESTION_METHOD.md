@@ -312,7 +312,7 @@ Check 38 of `check_questions.py` and check B10 of `blueprint_check.py` report a 
 | Sentence length | about 12 words | about 15 words | B1: about 18 words (owner); B2: about 20 words (owner, 2026-12-05); C1: about 22 (owner) |
 | Weak wrong options at Hard and Very Hard (vocabulary themes only; grammar topics never use an unlikely option, "Realistic mistakes only") | allowed when a closer word could also be right | not allowed | not allowed |
 | Grammar words in explanations | none (grammar topics: none heavy, concrete pattern words) | rare: *noun, verb, adjective*, only when needed | B1: more allowed, never forced (owner); B2: owner decides; C1: when helpful, plain (owner) |
-| Grammar in sentences | A1 limits (`docs/QUESTION_WORKFLOW.md`, "Review checklist", section 2) | see below | B1: see below; B2: owner decides; C1: any up to C1, never needed for the answer (owner) |
+| Grammar in sentences | A1 limits (`docs/QUESTION_WORKFLOW.md`, "Review checklist", section 2) | see below | B1: see below; B2: any up to B2; C1: any up to C1, never needed for the answer (owner) |
 | Option closeness numbers (min family / max group / min group) | A1: Easy 0/1/0, Medium 0/2/0, Hard 2/3/0, Very Hard 3/3/1 | A2 (owner): Easy 1/1/0, Medium 2/2/0, Hard 3/3/1, Very Hard 3/3/2 | B1 (owner): Easy 2/1/0, Medium 3/2/1, Hard 3/3/2, Very Hard 3/3/2. B2 (owner, 2026-12-05; Very Hard changed on 2026-12-09, see the note under the table): Easy 2/1/0, Medium 3/2/1, Hard 3/3/2, Very Hard 3/3/2. C1 (owner): as B2 |
 | Lower-level words (outside the answer and Matching words) | no preference | no preference | B1: no preference. C1 (owner): prefer B2 and B1, never forced. **B2 (owner, 2026-12-06): prefer B1 words over A2 and A1 words where they fit naturally** (sentences, explanations, pop-ups, lower-level wrong options and bank words). Never forced or at the cost of clarity or a good wrong option; no script checks it |
 
@@ -327,6 +327,12 @@ Note on the B2 closeness numbers: Very Hard was changed to 3/3/2 on 2026-12-09 (
 - *Normal use:* all A2 grammar, the light-use A2 forms included.
 - *Light use* (a few questions per quiz, never in the tested part of a vocabulary question): simple passive, second conditional, *used to*, reported speech.
 - *Not at B1:* past perfect, third conditional.
+
+**Grammar balance, B1 to C1** (owner, 2026-12-16). Sentences read like real English:
+- Natural first: never force a structure; keep the old sentence if the new one is worse.
+- No pile-ups: one structure in about 2 sentences of a quiz at most.
+- Any grammar of the level may be used; frequency counts are a hint, never a target.
+- The answer never depends on it; after a change, check again for a second answer.
 
 ## Steps (one theme per fresh window; the owner opens it)
 
@@ -394,15 +400,3 @@ Every change to Verba is made by two people at once.
 
 Teaching quality is never sacrificed for a quick code hack, and fragile or bloated code is never written for a narrow teaching edge case; when the two pull apart, the writer says so and the owner decides.
 The four habits that go with the two hats are in `docs/RULES_FULL.md`, rule 16.
-
-## What each step prevents (A1 mistakes)
-
-| Mistake | Step |
-|---|---|
-| Second possible answer, "0 warnings" | 3 (closeness), 6 (argument per wrong option) |
-| Repeated wrong options, names, scenes | 3, 4 (new scene), 5 |
-| Weak unrelated wrong options at A2+ | 3, level settings |
-| Words above the level, wrong word type | 1 (kit), check script |
-| Bad second reading | 6 |
-| Many-meaning words (chicken, light) | 2 (multi-meaning report) |
-| Token cost: whole reports, whole rewrites, three themes in one chat | one theme per window, `check_brief`, Edit calls, step 6 second pass only on changes |

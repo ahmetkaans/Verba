@@ -268,3 +268,15 @@ It also covers the mistakes language models typically make (section 10).
 1. **Grammar topics:** the method is decided (`docs/QUESTION_GRAMMAR.md`, "Grammar topics") and the game supports it.
    - No grammar questions or pop-up texts are in the game yet. The first trial is A1 "To be", still a draft.
    - Open: Turkish for the grammar pop-up and the True or False line.
+
+## What each step prevents (A1 mistakes)
+
+| Mistake | Step |
+|---|---|
+| Second possible answer, "0 warnings" | 3 (closeness), 6 (argument per wrong option) |
+| Repeated wrong options, names, scenes | 3, 4 (new scene), 5 |
+| Weak unrelated wrong options at A2+ | 3, level settings |
+| Words above the level, wrong word type | 1 (kit), check script |
+| Bad second reading | 6 |
+| Many-meaning words (chicken, light) | 2 (multi-meaning report) |
+| Token cost: whole reports, whole rewrites, three themes in one chat | one theme per window, `check_brief`, Edit calls, step 6 second pass only on changes |
