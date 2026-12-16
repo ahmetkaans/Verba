@@ -4,7 +4,7 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-16
 
-### Past perfect allowed at B2 (documentation only)
+### Past perfect allowed at B2 (documentation only) (`b96f466`)
 The check script guide now says that the grammar check runs for A1 to B2 and allows past perfect at B2, since it is a B2 grammar topic. The check itself is a private tool.
 
 ### Grammar balance for B1 to C1 sentences (documentation only) (`a1c7119`)
