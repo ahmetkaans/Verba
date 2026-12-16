@@ -137,7 +137,7 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 | `.gitignore/tools/test_changelog_add.py` | self-test of `changelog_add.py` (17 cases on scratch copies); run by `run_all_tests.py` |
 | `.gitignore/tools/export_for_teacher.py` | read-only export of themes for real English teachers; never changes `game/` |
 | `.gitignore/tools/test_export_for_teacher.py` | self-test of `export_for_teacher.py` (26 checks) |
-| `.gitignore/tools/share_fake_service.py` | local fake of the share-code service (mirror of the private Apps Script draft); `python -I share_fake_service.py [port]` serves it for testing |
+| `.gitignore/tools/share_fake_service.py` | local fake of the share-code service (mirror of the private Apps Script draft); `py -I share_fake_service.py [port]` serves it for testing |
 | `.gitignore/tools/test_share_service.py` | self-test of the fake service rules (14 checks, a test kind too: unique codes, same ordered list = same code, leading zeros, refusals, rate limit, row cap); run by `run_all_tests.py` |
 | `.gitignore/tools/test_test_format.html` | browser self-test of `game/js/test-format.js` (about 65 checks: the good test, every error code, limits, plain text only); no Node is installed, so it runs in the preview server at `http://localhost:8765/.gitignore/tools/test_test_format.html` |
 | `.gitignore/tools/test_game_lists.html` | browser self-test of `game/js/game-lists.js` (about 175 checks, a teacher-made test too: keys, lists, ticks, saving, the share calls with a fake fetch; `?live=8787` also tests the real fetch against `share_fake_service.py`); no Node is installed, so it runs in the preview server and is not part of `run_all_tests.py` |
@@ -169,6 +169,7 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 | File | What and when |
 |---|---|
 | `.gitignore/tools/serve.ps1` | private, read-only static server for the browser pane (`-Port`, default 8765); started by `.claude/launch.json`; `/` leads to `/game/index.html` |
+| `.gitignore/tools/backup.ps1` | copies the project (with `.git` and `.gitignore/`) and the memory notes into a new dated folder, by default on `D:`; never deletes or overwrites |
 | `.gitignore/tools/serve_test.ps1` | private test server for any folder (also a split one); `?playtest` adds the play-through test (README Testing) |
 | `.gitignore/tools/playthrough.js` | the play-through test: every question type, the timer, pop-ups, language and settings through the real screens (README Testing) |
 
@@ -184,7 +185,7 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 | `.gitignore/tools/questions/theme_gate.py` | the TWO-TIER GATE in one command (owner; AGENTS.md rule 7, `docs/RULES_FULL.md` Appendix A) |
 | `.gitignore/tools/questions/test_theme_gate.py` | self-test of `theme_gate.py` (29 cases with fake tool outputs); run by `run_all_tests.py` |
 
-- `check_questions.py` is Python with the standard library only, run as `python -I` (`docs/CHECK_SCRIPT.md`, "Check script" and "Changing the script").
+- `check_questions.py` is Python with the standard library only, run as `py -I` (`docs/CHECK_SCRIPT.md`, "Check script" and "Changing the script").
 - `check_brief.py` accepts the PowerShell flag spellings (`-Draft`, `-DraftGlossary`, `-Only`...).
 - `theme_gate.py --tier fast`: whole-bank question check, `sync_check`, `set_versions --check`, `check_filemap`, the repetition check (plus `draft_check` with `--prefix`).
 - `theme_gate.py --tier full`: `run_all_tests.py` without `--quick`, then the repetition check; it must say PASS before ANY merge to `main`.
@@ -220,7 +221,7 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 - Reads the plan, `ORG_<LEVEL>_WORDS.md`, `word_groups.txt`, `option_settings.txt` and `level_share_exceptions.txt`.
 - Proposes the wrong options of every `mc` and `fill` row under the same rules as `blueprint_check.py`; `tf` and `match` rows are copied from the plan.
 - A row it cannot solve is marked `POOL TIGHT` or `NO CANDIDATE`, never bent.
-- Usage: `python .gitignore/tools/questions/blueprint_solve.py --level A2 --theme "Food and Cooking"`.
+- Usage: `py .gitignore/tools/questions/blueprint_solve.py --level A2 --theme "Food and Cooking"`.
 - Search time is capped at 15 seconds. `--pin FILE` keeps hand-fixed rows; `--avoid a,b` bans unfit words.
 - Plan lines `Tested types:` and `Only as:` name a word's type; it must be a type that ORG_<LEVEL>_WORDS.md lists for the level (docs/QUESTION_METHOD.md level rule 5).
 - Then run `blueprint_check.py` on the result. It does not judge meaning: a reader checks every close option; rows with unrelated fillers carry a `## FILLER` note.
@@ -229,7 +230,7 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 **Draft kit and draft check**
 - The kit holds the level rule, the order of work, look-alike words in no list up to the level, limited word types, and every word of the level and lower levels.
 - `make_draft_kit.ps1` refuses A1 (its kit is older and kept).
-- `python -I .gitignore/tools/questions/draft_check.py --prefix A2_vocabulary_1` runs: readable file, blueprint check, question check, repetition report, option check and (with `--sheet-dir`) the review sheet.
+- `py -I .gitignore/tools/questions/draft_check.py --prefix A2_vocabulary_1` runs: readable file, blueprint check, question check, repetition report, option check and (with `--sheet-dir`) the review sheet.
 - A grammar draft skips the option check (closeness of meaning does not apply; a reader judges the wrong options).
 - `test_draft_check.py` also checks that the readable file is the one `make_readable.py` writes.
 
@@ -315,7 +316,8 @@ The Python question tools are ports of PowerShell scripts. The originals are ret
 | `.gitignore/words/A1_WORDS.md` | the original A1 list, never changed, almost never read |
 | `.gitignore/words/A2_WORDS.md` | the A2 list (871 entries: only words and word types new at A2) |
 | `.gitignore/words/B1_WORDS.md` | the B1 list (809 entries new at B1), the source of `ORG_B1_WORDS.md` |
-| `.gitignore/words/B2_WORDS.md` | the B2 list (1,430 entries new at B2); no organized B2 file yet |
+| `.gitignore/words/B2_WORDS.md` | the B2 list (entries new at B2) |
+| `.gitignore/words/ORG_B2_WORDS.md` | B2 words sorted into vocabulary themes and the grammar topics |
 | `.gitignore/words/C1_WORDS.md` | the C1 list (1,310 entries new at C1) |
 | `.gitignore/words/ORG_C1_WORDS.md` | C1 words sorted into 24 vocabulary themes and the grammar topics (2026-12-16) |
 | `.gitignore/words/GRAMMAR_LIST.md` | CEFR grammar points per level and the Grammar topics (not described elsewhere) |
@@ -329,7 +331,7 @@ The Python question tools are ports of PowerShell scripts. The originals are ret
 - `ORG_A2_WORDS.md`: 15 vocabulary themes (approved by the owner, now in `topics.js`), the 24 grammar topics of `GRAMMAR_LIST.md`, "Both" words.
 - It also has a "Watch out" list and the full A2 word-type list. `check_questions.py --show-level A2` says OK.
 - B1: from the 3000 word list, plus the one B1 word of the 5000 word list, *specialize*. B1 questions may also use all A1 and A2 words.
-- `ORG_B1_WORDS.md`: 18 vocabulary themes (owner, 2026-11-28; not in `topics.js` yet), built by `build_org_words.py`; its assignment, template and audit notes are in `.gitignore/drafts/words/`.
+- `ORG_B1_WORDS.md`: vocabulary themes (owner, 2026-11-28), built by `build_org_words.py`; its assignment, template and audit notes are in `.gitignore/drafts/words/`.
 - B2: from the B2 entries of the 3000 and 5000 word lists. C1: from the C1 entries of the 5000 word list; its column 3 is always "-".
 - Each level may also use all lower-level words.
 
@@ -372,7 +374,7 @@ The Python question tools are ports of PowerShell scripts. The originals are ret
 **`piper15/`** (piper-tts 1.8.0)
 - `make_audio.py` makes the recordings of a level's vocabulary themes in stages (first used for A2, into `recordings/A2_VOICES/`).
 - `wav_to_mp3.ps1` converts them. `make_fixes.py` (with `audiolib.py`) makes variants of reported words into `recordings/<LEVEL>_VOICES/_variants/<word>/`.
-- `make_variants.py`, `make_steady.py`, `to_mp3.ps1` and `play_pairs.ps1` were for the A1 round and the tests.
+- `make_variants.py` was for the A1 round; `AUDIO_GUIDE.md` still points to it for a word that sounds wrong.
 - None of them plays anything unless asked. The A1 round (`round1/`, the 54 remade words) and the blind tests (`tests/`) are in `.gitignore/archive/audio/piper15/`.
 
 **Other audio folders**
@@ -400,7 +402,6 @@ The Python question tools are ports of PowerShell scripts. The originals are ret
 - Each split script was used once, proves that nothing changed and is kept as the record. The private plan: `.gitignore/archive/FOLDER_SPLIT_PLAN.md`.
 
 **Git leftovers (local only, nothing to do with them).**
-- The branch `split` is the finished folder split; it is already joined into `main`.
 - The tag `before-split` marks the last version where the whole game was one `index.html`.
-- Both exist only on the owner's PC (never pushed), and neither may be deleted without asking the owner. A new session can ignore them.
+- It exists only on the owner's PC (never pushed) and may not be deleted without asking. A new session can ignore it.
 - To look at the old single-file game: `git checkout before-split` (look only, then `git checkout main`). The same file is kept in `.gitignore/archive/`.

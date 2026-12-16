@@ -247,23 +247,23 @@ Extra guidance for some themes.
 
 ## The tools (private, in `.gitignore/tools/`; run every command from the project folder)
 
-The tools run in Python (standard library only, always `python -I`). Never copy the list of checks into a doc: `check_questions.py --checks` prints the numbered checks and is always right.
+The tools run in Python (standard library only, always `py -I`). Never copy the list of checks into a doc: `check_questions.py --checks` prints the numbered checks and is always right.
 
 | Job | Command | Notes |
 |---|---|---|
-| Check a draft or the whole bank | `python -I .gitignore/tools/check_questions.py [--draft <file> --draft-glossary <file>] [--only 'A2|vocabulary|3|']` | no option = whole bank; `--show-level A2` shows how a word list is read; `--worksheet` for the review |
-| Self-tests of the check | `python -I .gitignore/tools/test_check_questions.py` | run after any change to the script |
-| Table of a theme, wrong options | `python -I .gitignore/tools/questions/blueprint_solve.py --level A2 --theme "<name>"` | vocabulary themes only |
-| Check that table | `python -I .gitignore/tools/questions/blueprint_check.py --file <blueprint file> --level A2` | vocabulary themes only |
-| Choose wrong options from vetted candidates | `python -I .gitignore/tools/questions/pick_options.py <N> --level A2 [--write]` (`--view` prints the questions) | repeat limits and closeness at once; lists what it cannot fill |
-| Closeness of wrong options | `python -I .gitignore/tools/questions/option_check.py --theme <N> --level A2 --detail` (or `--file <draft>`) | needs rows in `option_settings.txt` |
-| Repetition inside a theme | `python -I .gitignore/tools/questions/repetition_report.py --files a.json b.json` (`--draft <N>`, `--theme <N>`: A1 only) | no option = one line per written theme (A1 only); A2 and higher: `--files` or `draft_check.py` |
+| Check a draft or the whole bank | `py -I .gitignore/tools/check_questions.py [--draft <file> --draft-glossary <file>] [--only 'A2|vocabulary|3|']` | no option = whole bank; `--show-level A2` shows how a word list is read; `--worksheet` for the review |
+| Self-tests of the check | `py -I .gitignore/tools/test_check_questions.py` | run after any change to the script |
+| Table of a theme, wrong options | `py -I .gitignore/tools/questions/blueprint_solve.py --level A2 --theme "<name>"` | vocabulary themes only |
+| Check that table | `py -I .gitignore/tools/questions/blueprint_check.py --file <blueprint file> --level A2` | vocabulary themes only |
+| Choose wrong options from vetted candidates | `py -I .gitignore/tools/questions/pick_options.py <N> --level A2 [--write]` (`--view` prints the questions) | repeat limits and closeness at once; lists what it cannot fill |
+| Closeness of wrong options | `py -I .gitignore/tools/questions/option_check.py --theme <N> --level A2 --detail` (or `--file <draft>`) | needs rows in `option_settings.txt` |
+| Repetition inside a theme | `py -I .gitignore/tools/questions/repetition_report.py --files a.json b.json` (`--draft <N>`, `--theme <N>`: A1 only) | no option = one line per written theme (A1 only); A2 and higher: `--files` or `draft_check.py` |
 | Repetition of every theme / a fix proposal | `repetition_overview.py [--limit 4]`, `repetition_propose.py --theme <N> --limit 4` | the proposal and its applying script `repetition_fix.ps1` are A1 only; the proposal only writes a sheet |
-| Words with several meanings | `python -I .gitignore/tools/questions/multi_meaning_report.py --out <file> --level A2` | at plan time |
-| ONE command for the whole draft check | `python -I .gitignore/tools/questions/draft_check.py --prefix A2_vocabulary_1 [--sheet-dir <folder>]` | readable file, blueprint, question check, repetition, option check, review sheet; PASS / FAIL per stage |
-| Pool math BEFORE the plan is approved | `python -I .gitignore/tools/questions/pool_check.py --level A2 --theme "<name>"` | OK / TIGHT / SHORT per word type; slot arithmetic |
-| Where a second answer is likely (read-only) | `python -I .gitignore/tools/questions/risk_table.py --prefix A2_vocabulary_1` | writes `<Prefix>_RISK.md`: each close wrong option with the sentence completed with it |
-| The TWO-TIER GATE (owner) | `python -I .gitignore/tools/questions/theme_gate.py --tier fast [--prefix A2_vocabulary_1]`; `--tier full` before ANY merge to `main` | see below |
+| Words with several meanings | `py -I .gitignore/tools/questions/multi_meaning_report.py --out <file> --level A2` | at plan time |
+| ONE command for the whole draft check | `py -I .gitignore/tools/questions/draft_check.py --prefix A2_vocabulary_1 [--sheet-dir <folder>]` | readable file, blueprint, question check, repetition, option check, review sheet; PASS / FAIL per stage |
+| Pool math BEFORE the plan is approved | `py -I .gitignore/tools/questions/pool_check.py --level A2 --theme "<name>"` | OK / TIGHT / SHORT per word type; slot arithmetic |
+| Where a second answer is likely (read-only) | `py -I .gitignore/tools/questions/risk_table.py --prefix A2_vocabulary_1` | writes `<Prefix>_RISK.md`: each close wrong option with the sentence completed with it |
+| The TWO-TIER GATE (owner) | `py -I .gitignore/tools/questions/theme_gate.py --tier fast [--prefix A2_vocabulary_1]`; `--tier full` before ANY merge to `main` | see below |
 | Readable file, short check view, bank index, review sheet | `make_readable.py --prefix <P>`, `check_brief.py <check_questions options>`, `bank_index.py [--only K] [--word W]`, `review_sheet.py --draft <ALL.json> --out-dir <folder>` | |
 
 - **The gate:** fast = whole bank + sync + versions + file map + repetition (+ the draft check); full = the whole suite + repetition. It prints PASS, or only the failing lines and a counts line.
@@ -345,7 +345,7 @@ Three working rules (owner):
 2. **Plan** (owner approves): the theme's words split into four difficulties (at least 8 each), the multi-meaning report, Matching sizes, the closeness numbers for the level if the owner has not set them.
 3. **Blueprint.** Before any sentence, one table per difficulty: answer word, three wrong options, question type, the word's meaning.
    - Wrong options come first from a close group in the same theme and word type (`word_groups.txt`); the order after that is in "The two word rules".
-   - Make the first table with `python -I .gitignore/tools/questions/blueprint_solve.py --level A2 --theme "<theme name>"`. It proposes the wrong options of every Multiple Choice and Fill row from the approved plan under the same rules as the checker. The theme's words must be in `word_groups.txt` first.
+   - Make the first table with `py -I .gitignore/tools/questions/blueprint_solve.py --level A2 --theme "<theme name>"`. It proposes the wrong options of every Multiple Choice and Fill row from the approved plan under the same rules as the checker. The theme's words must be in `word_groups.txt` first.
    - A row marked `POOL TIGHT` or `NO CANDIDATE` means the theme runs short: stop and ask the owner. The script stops after 15 seconds at the most.
    - A row marked `## FILLER` has an unrelated option (allowed at Easy and Medium) and needs your eye first. Rows you fixed by hand can be kept with `--pin <file>` while the rest is solved again.
    - Run `blueprint_check.py` on the result (closeness, level share, repeated wrong options; command in "The tools").
@@ -370,7 +370,7 @@ Three working rules (owner):
 ## Unattended bulk runs (owner)
 
 Bulk drafting of several vocabulary themes runs without stops. The owner acts only at the end: gets ALL the packets together for another AI, and answers the collected questions.
-Tool: `python -I .gitignore/tools/questions/bulk.py <command> --level <LEVEL> <N> ...` (commands and source format: the top of the file).
+Tool: `py -I .gitignore/tools/questions/bulk.py <command> --level <LEVEL> <N> ...` (commands and source format: the top of the file).
 
 1. Plans approved (or approved in advance) before the run. `capacity` runs first: a short word type borrows words of other themes by itself.
    List the borrowed words for the owner, and read each one for a second right answer.

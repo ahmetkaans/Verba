@@ -5,7 +5,7 @@
 ```
 Level (A1 A2 B1 B2 C1)
  └─ Category (Vocabulary, Grammar)
-     └─ Topic (per section: 15 vocabulary themes for A1 Vocabulary, 15 themes for A2 Vocabulary, 21 grammar topics for A1 Grammar, 10 lorem ipsum topics elsewhere)
+     └─ Topic (per section: 15 vocabulary themes for A1 Vocabulary, 15 themes for A2 Vocabulary, 21 grammar topics for A1 Grammar, the theme names of `js/topics.js` for the other vocabulary levels, lorem ipsum topics elsewhere)
          └─ Question type (Multiple Choice, Fill in the Blanks, True or False, Matching)
              └─ Difficulty (Easy, Medium, Hard, Very Hard) + "same duration" switch
                  └─ "Words in this game" pop-up (Start, or the back arrow to this screen)
@@ -231,13 +231,14 @@ Owner; `wasReloaded()` and `openReloadNotice()` in `dialogs.js`, called from `in
 - See "Word audio" in `docs/GAME_LANGUAGE_AND_LOOK.md`, "Theme, sound and confetti".
 
 ### Top bar
-`#topbar`. Six buttons, hidden on the quiz screen:
+`#topbar`. Its buttons, hidden on the quiz screen:
 
 | Button | Where, and what it looks like |
 |---|---|
 | **Main menu** (house) | first, alone at the left (see "Main menu button") |
 | **Word list** (pill) | first of the buttons on the right (see "Vocabulary screen") |
 | **Dictionary** (pill) | right after Word list; on phones under it (see "Dictionary") |
+| **My playlist** (pill) | after Dictionary |
 | **History** | |
 | **Menu tree** (pine-tree icon) | see "Menu tree" |
 | **Settings** (gear) | |

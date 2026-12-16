@@ -10,10 +10,10 @@ The owner's rules apply (AGENTS.md rules 1, 3, 4, 9, 10, 17):
 
 ## Read only this
 Run every command from the project folder.
-`python -I .gitignore/tools/show_section.py "<heading>"` prints one section. It searches README and `docs/`.
+`py -I .gitignore/tools/show_section.py "<heading>"` prints one section. It searches README and `docs/`.
 Add `--file` for another file. `--list` lists the headings; `--find <word>` finds a word.
 
-1. `python -I .gitignore/tools/show_section.py "Confirmed decisions"`
+1. `py -I .gitignore/tools/show_section.py "Confirmed decisions"`
 2. Once, before drafting, these sections only (same command, the heading in quotes):
    - `"Never ambiguous"`, `"Target words and difficulty"`, `"How similar the wrong options are"`, `"Writing the questions"`;
    - `"Workflow: draft"` and `"Review checklist"`;
@@ -30,17 +30,17 @@ Add `--file` for another file. `--list` lists the headings; `--find <word>` find
    - First read `"Target-word plans"` (it has "How to make a plan") and write the plan.
    - Show it to the owner and save it with "Status: approved by the owner (date)". Do not draft questions before that.
    - A note for the theme in `docs/QUESTION_METHOD.md`, "Theme notes", goes into its plan as a `Notes:` line.
-4. What already exists in the theme: `python -I .gitignore/tools/bank_index.py --only '<LEVEL>|vocabulary|<N>|'`.
+4. What already exists in the theme: `py -I .gitignore/tools/bank_index.py --only '<LEVEL>|vocabulary|<N>|'`.
    Where one word is used (questions and glossary): `... bank_index.py --word banana`.
 5. **Once at the start:** the level's drafting kit, `.gitignore/tools/questions/draft_kit_<LEVEL>.md`.
    - It has the level's word list, the words of the lower levels, look-alike words that are NOT in them, and the order of work.
    - A script makes it from `ORG_<LEVEL>_WORDS.md`.
-6. **At plan time:** `python -I .gitignore/tools/questions/multi_meaning_report.py --out <file> --level <LEVEL>`.
+6. **At plan time:** `py -I .gitignore/tools/questions/multi_meaning_report.py --out <file> --level <LEVEL>`.
    - For every word in two or more themes, decide whether they test different meanings.
    - Such a word gets tagged meanings in the glossary draft (`docs/QUESTION_METHOD.md`, "Writing the questions"; `docs/DECISIONS.md`, "Confirmed decisions").
 7. **A new level** (for example when the owner gives a new `ORG_<LEVEL>_WORDS.md`):
    - First compare its layout with `ORG_A1_WORDS.md`: headings, the "Words" lines, the full word-type list.
-   - `python -I .gitignore/tools/check_questions.py --show-level <LEVEL>` shows how the script reads it.
+   - `py -I .gitignore/tools/check_questions.py --show-level <LEVEL>` shows how the script reads it.
    - Tell the owner every difference, and only then use the tools with `--level`. Do not guess its shape.
    - The number and names of the themes come from `js/topics.js`.
    - Every rule and tool here is for every level; a rule that is only for A1 says so.
@@ -55,7 +55,7 @@ Its section "The tools" lists `pool_check.py`, `draft_check.py`, `risk_table.py`
 - The whole README or DESIGN.
 - `.gitignore/drafts/**/*_ALL.json`, `.gitignore/archive/`, `.gitignore/tools/playthrough.js`.
 - The `.mp3` and `.wav` files of `.gitignore/audio/`, `.gitignore/audio/voices/`, `.gitignore/audio/piper15/venv/`.
-- `CHANGELOG.md`. At commit time add the entry with `python -I .gitignore/tools/changelog_add.py --title "..." --body "..."`.
+- `CHANGELOG.md`. At commit time add the entry with `py -I .gitignore/tools/changelog_add.py --title "..." --body "..."`.
 
 `.claude/settings.json` denies Read for some of these (very large, old or binary files; the list is in that file).
 The Edit tool cannot change a file it may not read. If `playthrough.js` must change, lift its line for a moment, then put it back.
@@ -93,14 +93,14 @@ A grammar topic differs (number of options, bank, Matching instruction): `docs/Q
 ## Steps
 1. **Draft** in `.gitignore/drafts/themes/<LEVEL>_vocabulary_<N>_<type>.json` (same shape as the bank: `{ "<key>": [ ...8 questions... ] }`).
    New glossary meanings go in `<LEVEL>_vocabulary_<N>_glossary.json` (`{ "<LEVEL>": { "word": ... } }`). Nothing goes into `game/` yet.
-2. **Check the draft:** `python -I .gitignore/tools/check_questions.py --draft <file> --draft-glossary <file>`. Fix every error, read every warning.
+2. **Check the draft:** `py -I .gitignore/tools/check_questions.py --draft <file> --draft-glossary <file>`. Fix every error, read every warning.
    - **Run it after EVERY draft file** (not only at the end), and make a check the last step of every working turn, never an edit.
    - Change files with small Edit calls only: never a text replace in PowerShell, never a whole-file rewrite for a few words.
-   - Do not print the whole report in the chat. Run `python -I .gitignore/tools/questions/check_brief.py <the same arguments>` instead (same exit code).
+   - Do not print the whole report in the chat. Run `py -I .gitignore/tools/questions/check_brief.py <the same arguments>` instead (same exit code).
    - It prints the summary, every error, the warnings counted per check (two examples each) and what is new. The full report is `%TEMP%\check_brief_full.txt`.
 
 2b. **Check repetition** (owner: "too many repetitive sentences in structure"). Run it when the four type files are drafted:
-   `python -I .gitignore/tools/questions/repetition_report.py --files <the four type files>`
+   `py -I .gitignore/tools/questions/repetition_report.py --files <the four type files>`
    - `--draft <N>`, `--theme <N>` and no option (one line per written theme) read **A1 files only**. For A2 and higher use `--files` or `draft_check.py`.
    - Limits inside the theme:
      - a wrong option or bank word used at most 4 times;
@@ -114,7 +114,7 @@ A grammar topic differs (number of options, bank, Matching instruction): `docs/Q
    - Give every word a different scene in each question type. The script cannot see the same scene twice (for example the same sentence in Multiple Choice and Fill): look for it in the by-word table of the readable file.
 
    **To fix a WRITTEN theme** (A1 only: `repetition_propose.py` and `repetition_fix.ps1` read A1 files):
-   1. `python -I .gitignore/tools/questions/repetition_propose.py --theme <N> --limit 4`. It changes nothing.
+   1. `py -I .gitignore/tools/questions/repetition_propose.py --theme <N> --limit 4`. It changes nothing.
       It writes a sheet `.gitignore/drafts/proposals/propose_theme_NN.md` (each sentence filled in with the new word) and a swaps file.
    2. READ every line (clearly wrong? could it also be right? reads well?) and delete the lines you do not accept.
    3. Apply with `repetition_fix.ps1 -Theme <N> -Swaps <file>`.
@@ -124,7 +124,7 @@ A grammar topic differs (number of options, bank, Matching instruction): `docs/Q
 
    **Closeness of wrong options** (owner):
    - Add the theme's words to `.gitignore/plans/questions/word_groups.txt` (group, family, `must:` sets; read its header).
-   - Run `python -I .gitignore/tools/questions/option_check.py --theme <N> --level <LEVEL> --detail`. Always give the level: the default is A1.
+   - Run `py -I .gitignore/tools/questions/option_check.py --theme <N> --level <LEVEL> --detail`. Always give the level: the default is A1.
    - It must have no VETO and no UNKNOWN. A reader judges every TOO EASY / TOO CLOSE line (`docs/QUESTION_BANK.md`, "Wrong options: closeness check").
    - A level without rows in `option_settings.txt` stops the tool: ask the owner for its numbers.
 3. **Self-audit twice** (the eight points in the Workflow section).
@@ -136,19 +136,19 @@ A grammar topic differs (number of options, bank, Matching instruction): `docs/Q
    - Do not reread the readable file to check your work (it repeats the JSON). When something must change, fix the `.json` files and run `make_readable.py` again.
 
 3b. **Helper review** (owner; **once per theme**, after all four types are drafted and `make_readable.py` has made `<Prefix>_ALL.json`; see "Helper review" below):
-   - `python -I .gitignore/tools/questions/review_sheet.py --draft .gitignore/drafts/themes/<Prefix>_ALL.json --draft-glossary .gitignore/drafts/themes/<Prefix>_glossary.json --out-dir <scratchpad folder>`
+   - `py -I .gitignore/tools/questions/review_sheet.py --draft .gitignore/drafts/themes/<Prefix>_ALL.json --draft-glossary .gitignore/drafts/themes/<Prefix>_glossary.json --out-dir <scratchpad folder>`
    - Start ONE helper agent (model Sonnet) with the text of `<folder>\prompt.txt` as its prompt, and save its reply.
    - `... review_sheet.py --score --out-dir <folder> --findings <reply file>`
-4. **Review** only when the owner asks: `python -I .gitignore/tools/check_questions.py --worksheet --draft <file>` and the Review checklist, with a quote as evidence for every hard item.
+4. **Review** only when the owner asks: `py -I .gitignore/tools/check_questions.py --worksheet --draft <file>` and the Review checklist, with a quote as evidence for every hard item.
    A "cold review" means the owner opens a new chat and pastes the readable file there. Never start a helper agent yourself (the one exception is step 3b).
 5. **Write** only after the owner's go-ahead.
    - First save the whole-bank `bank_index.py` output (no options) in the scratchpad, to compare in step 6.
    - Then small, exact Edit calls: one question per line, inside the array of its key. A glossary meaning goes next to its alphabetical neighbour in the level's file in `game/data/glossary/`.
-   - A whole new theme is written by a build script instead: copy the latest `.gitignore/drafts/gen/a2_<N>_build_game.py`.
+   - A whole new theme is written by `.gitignore/tools/questions/build_theme_file.ps1` instead (its glossary words: `merge_glossary.ps1`).
    - Use the Edit tool, never PowerShell strings.
-6. **Verify the theme:** `python -I .gitignore/tools/check_questions.py --only '<LEVEL>|vocabulary|<N>|'; $LASTEXITCODE` (the number must be 0; end the theme number with `|`).
+6. **Verify the theme:** `py -I .gitignore/tools/check_questions.py --only '<LEVEL>|vocabulary|<N>|'; $LASTEXITCODE` (the number must be 0; end the theme number with `|`).
    Then the whole bank once, with no options. Compare `bank_index.py` before and after: only the intended counts change.
-7. `python -I .gitignore/tools/set_versions.py`, then the same with `--check` (must say OK).
+7. `py -I .gitignore/tools/set_versions.py`, then the same with `--check` (must say OK).
    For a question-only change (AGENTS.md rule 6): the console shows no errors, the new quizzes play in a normal browser and fit at phone width.
    Skip the dark mode and "reduce motion" tests unless code changed.
 8. **A new theme data file only** also needs:

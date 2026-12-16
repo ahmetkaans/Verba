@@ -5,7 +5,7 @@
 **Read AGENTS.md first; it says what to read for your kind of task.**
 - A change to the game: read section A of this map, then the rows and sections it points to.
 - Questions: `docs/ADDING_QUESTIONS.md` is enough to start.
-- Print one section with `python -I .gitignore/tools/show_section.py "<heading>"`.
+- Print one section with `py -I .gitignore/tools/show_section.py "<heading>"`.
 
 This map says where things are and what to read for a task, so nobody has to read whole files. **No line numbers are stored here** (they change with every edit).
 
@@ -165,7 +165,7 @@ Sub-sections (`###`) you may need, inside the sections above. The map check does
 |---|---|
 | A visible text | `I18N` in both languages; `data-i18n` in the HTML; `docs/GAME_LANGUAGE_AND_LOOK.md` Language; DESIGN_STATUS Status when it is a fixed or approved text |
 | A number | CONFIG; the README Configuration table; any README text that quotes it |
-| Any file in `game/` that the page links (js, css, data) | run `python -I .gitignore/tools/set_versions.py` (new fingerprints in the links), then with `--check` it must say OK; open the page by double-click again |
+| Any file in `game/` that the page links (js, css, data) | run `py -I .gitignore/tools/set_versions.py` (new fingerprints in the links), then with `--check` it must say OK; open the page by double-click again |
 | A setting: the code | `openSettings` (a row made with `settingSwitch`, its input in `settingsUi`, its row in the list), a setter and its `lg-` storage key, `refreshSettings`, loading the saved value at start-up (step 5 of "To add a setting") |
 | A setting: texts and names | the `I18N` texts in both languages, the `SETTINGS` banner comment, and this map when a function is new |
 | A setting: game docs | `docs/GAME_LANGUAGE_AND_LOOK.md` Theme, sound and confetti (Settings internals and the storage line); README How to play and Testing; `docs/GAME_SCREENS.md` Screen flow (top bar); `docs/ROADMAP.md` item 9 and Open questions (Storage, Settings) |

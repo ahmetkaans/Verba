@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-16
 
+### C1 theme names, command and grammar notes, outdated lines
+The 24 C1 vocabulary theme names are now in the game's topic list; C1 stays locked. The guides use py for the tool commands, note that B2 has no grammar limit list, and no longer state counts and statuses that had gone out of date. A private backup script is listed in the file map.
+
 ### Past perfect allowed at B2 (documentation only) (`b96f466`)
 The check script guide now says that the grammar check runs for A1 to B2 and allows past perfect at B2, since it is a B2 grammar topic. The check itself is a private tool.
 

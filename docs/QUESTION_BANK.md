@@ -192,7 +192,7 @@ Use this when the owner gives an original word list for a level (e.g. `A2_WORDS.
     - the full word-type list has the same number of rows as the original.
 
     Run the same check again after every later change to the file.
-    The script can do the first, second and fourth checks for you and shows how it reads the file: `python -I .gitignore/tools/check_questions.py --show-level <LEVEL>`. It must end with `Result: OK.` Compare its counts with the original list (a word written twice, such as *like*, or with two notes, such as *second*, counts once).
+    The script can do the first, second and fourth checks for you and shows how it reads the file: `py -I .gitignore/tools/check_questions.py --show-level <LEVEL>`. It must end with `Result: OK.` Compare its counts with the original list (a word written twice, such as *like*, or with two notes, such as *second*, counts once).
 12. **Update the docs.** In this doc, describe the new files next to "A1 word lists". When the vocabulary themes or grammar topics go into the game, add their names to `TOPICS_BY_SECTION` and to the list of fixed names in `docs/DESIGN_STATUS.md`.
 
 #### What the check script needs from a new organized word file
@@ -236,7 +236,7 @@ The script reads the file by its headings, so keep them exactly as in `ORG_A1_WO
 **Owner's goal:** wrong options never cause a dilemma (never a second right answer) and make the user think a bit, more at Hard and Very Hard and more at higher levels, with a check that is fast but dependable.
 
 **Tool** (private, read-only, about 1 second):
-`python -I .gitignore/tools/questions/option_check.py --theme N [--detail] [--level A2] [--file <draft file>]`
+`py -I .gitignore/tools/questions/option_check.py --theme N [--detail] [--level A2] [--file <draft file>]`
 It prints one line per quiz; `--detail` lists the questions that break a rule. Its self-test, `option_check_selftest.py`, must say `RESULT: 0 failed`.
 
 It reads two private files in `.gitignore/plans/questions/`:

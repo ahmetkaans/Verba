@@ -21,7 +21,7 @@ The game is called **Verba** (owner). Texts the owner has not named are still lo
 Verba/
 ├── game/             the game itself: open game/index.html to play
 │   ├── index.html    the page: only the screens and the list of files to load
-│   ├── css/          how it looks (7 files)
+│   ├── css/          how it looks
 │   ├── js/           how it works (one job per file; each starts with a note saying what it gives and needs)
 │   └── data/         the questions and the word meanings (one file per theme, one per level)
 ├── README.md         this page
@@ -240,8 +240,8 @@ What it covers:
 | Word list | the lists of all 15 A1 themes compared with an independent union of the words of their quizzes (plus a made-up bank); the screen with real clicks: topic rows and counts, tabs (click and keys), Back, a gray topic, Turkish |
 
 ### Checks after a change
-- **Questions or the check script:** run `python -I .gitignore/tools/check_questions.py`. Expect 0 errors. Read the warnings that `.gitignore/tools/questions/check_brief.py` lists as new (`docs/CHECK_SCRIPT.md`, "Known warnings").
-- **The check script itself:** also run `python -I .gitignore/tools/test_check_questions.py`. Every test must say PASS and the last line `0 failed` (`docs/CHECK_SCRIPT.md`, "Changing the script").
+- **Questions or the check script:** run `py -I .gitignore/tools/check_questions.py`. Expect 0 errors. Read the warnings that `.gitignore/tools/questions/check_brief.py` lists as new (`docs/CHECK_SCRIPT.md`, "Known warnings").
+- **The check script itself:** also run `py -I .gitignore/tools/test_check_questions.py`. Every test must say PASS and the last line `0 failed` (`docs/CHECK_SCRIPT.md`, "Changing the script").
 - **Structural change** (a banner, function, id, doc heading or file added, removed, renamed or moved): run `check_filemap.ps1`. Expect 0 errors and 0 warnings (`docs/FILE_MAP.md`, "File map", F).
 - The file map check also reports function and constant names written in the docs that no longer exist in the code, so run it after editing docs that name code too. Its `-Lines` option prints the current line ranges.
 

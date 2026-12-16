@@ -6,7 +6,7 @@ What the owner has decided. Dates, old wording and the stories behind them: `doc
 
 ### The game and its quizzes
 - 5 levels, 2 categories, topics per section, 4 question types, 4 difficulties.
-  - Topics: A1 Vocabulary 15 vocabulary themes; A2 Vocabulary 15 themes; A1 Grammar 21 grammar topics; others 10 placeholders.
+  - Topics: the names are in `TOPICS_BY_SECTION` (`js/topics.js`; `docs/DESIGN_STATUS.md`); a section without names has placeholders.
   - 8 questions per quiz (Matching: 2 to 4).
 - Each difficulty has its own questions. Multiple Choice answer positions are balanced.
 - Timers: 60 / 45 / 30 / 20 seconds; with the same-duration switch ON, 60 seconds for all.

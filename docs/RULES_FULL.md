@@ -27,10 +27,10 @@ What to read for each kind of task: AGENTS.md, "What to read (and what not)".
    - exception (owner): when only question or glossary data changes, skip the dark mode and "reduce motion" tests; the phone width check stays;
    - test remembered settings (language, theme, sound, same duration, SmartBoard mode, which questions the cards show, Trick or Treat) in a normal browser, because previews served as `data:` URLs block `localStorage`;
    - works both as a website and by double-click from the folder, offline (README.md, "Testing", "Website check");
-   - the version numbers on the page's file links are current: after you change any file in `game/`, run `python -I .gitignore/tools/set_versions.py`, and `set_versions.py --check` must say OK before you commit (`docs/ROADMAP.md`, item 11, and README "Website check").
+   - the version numbers on the page's file links are current: after you change any file in `game/`, run `py -I .gitignore/tools/set_versions.py`, and `set_versions.py --check` must say OK before you commit (`docs/ROADMAP.md`, item 11, and README "Website check").
 7. **Git.** Commit only when asked, with a meaningful message. Do not push unless asked. **Every commit adds an entry to `CHANGELOG.md`** (README.md, "Changelog").
-   - **Gate before a commit and before a merge (owner).** Before a theme commit run `python -I .gitignore/tools/questions/theme_gate.py --tier fast` (add `--prefix <Prefix>` while the theme is still a draft).
-   - **Before ANY merge to `main` run `python -I .gitignore/tools/questions/theme_gate.py --tier full`; it must say PASS** (the whole `run_all_tests.py` suite with nothing skipped; a `--quick` run does not count).
+   - **Gate before a commit and before a merge (owner).** Before a theme commit run `py -I .gitignore/tools/questions/theme_gate.py --tier fast` (add `--prefix <Prefix>` while the theme is still a draft).
+   - **Before ANY merge to `main` run `py -I .gitignore/tools/questions/theme_gate.py --tier full`; it must say PASS** (the whole `run_all_tests.py` suite with nothing skipped; a `--quick` run does not count).
    - A merge with a failing full gate waits until the cause is fixed or the owner decides (rule 10).
    - Nothing in git enforces this (no hook is built): the writer keeps the rule, and the report says which tier was run.
 8. **Private `.gitignore/` folder.** Its files must never be uploaded to GitHub: never `git add`, commit or push them. The folder is excluded locally through `.git/info/exclude` (a folder named `.gitignore` cannot work as an ignore file).
@@ -153,11 +153,11 @@ These rules are checked by a script, so a session runs the command and reads onl
     - Never weaken a check to make a question pass.
 16. **Four habits**, parts (c) and (d) (parts (a) and (b) are in the rules above).
     - **(c) Keep data and asset wiring synchronized, checked by a script, not by memory.** These must agree whenever content changes: theme registration (`js/topics.js`), the question files and their `<script>` tags, the glossary meanings, the audio files in `game/audio/` and `index.json`, the bank index, the file map and the version numbers.
-      - `check_questions.py`, `check_filemap.ps1`, `set_versions.py --check` and `sync_check.py` do this. Run `python -I .gitignore/tools/run_all_tests.py` after every content change.
+      - `check_questions.py`, `check_filemap.ps1`, `set_versions.py --check` and `sync_check.py` do this. Run `py -I .gitignore/tools/run_all_tests.py` after every content change.
       - `sync_check.py` checks registration <-> data files <-> script tags <-> glossary <-> recordings <-> `index.json`, and every path and script name in AGENTS.md, README.md and docs/*.md. It fails only for ACTIVE themes (pending or unpublished content is info); a missing doc path always fails.
     - **(d) Optimize safely, with zero regressions.** Make small, focused, backward-compatible changes (old flags and output formats keep working); never rewrite a working module when a targeted fix works.
       - Never weaken a pedagogical check, a repetition cap or a CEFR vocabulary ceiling to make a question or a test pass.
-      - After ANY change to a script or to game code run the whole regression suite and report the result: **one command: `python -I .gitignore/tools/run_all_tests.py`** (the script lists its own steps; `--quick` skips the slow steps and is for working; a full run is needed before a report). For game code also the browser load test (README "Testing"). A change that breaks any of them is fixed or reverted before it is shown.
+      - After ANY change to a script or to game code run the whole regression suite and report the result: **one command: `py -I .gitignore/tools/run_all_tests.py`** (the script lists its own steps; `--quick` skips the slow steps and is for working; a full run is needed before a report). For game code also the browser load test (README "Testing"). A change that breaks any of them is fixed or reverted before it is shown.
 
 ### The two-tier gate (rule 7)
 Script: `.gitignore/tools/questions/theme_gate.py` (owner). Self-test: `questions/test_theme_gate.py` (a step of `run_all_tests.py`).

@@ -18,7 +18,7 @@ Don't change AGENTS.md or `docs/RULES_FULL.md` unless asked. When a rule changes
 - **Audio** (making, listening to, fixing, copying or deleting word recordings): read `.gitignore/plans/audio/AUDIO_GUIDE.md` completely, then `.gitignore/plans/audio/audio_pronunciation_log.md` (rule 14). Nothing else is needed.
 
 ### Reading one section
-- Print it: `python -I .gitignore/tools/show_section.py "<heading>"`. It searches README and `docs/`.
+- Print it: `py -I .gitignore/tools/show_section.py "<heading>"`. It searches README and `docs/`.
 - Options: `--file` names one file; `--list` lists headings with line number and size; `--find <word>` shows which headings and sections use a word.
 - To edit a section: take its line from `--list`, `Read` that range with `offset`/`limit`, then `Edit`. Never read a whole README or DESIGN.
 
@@ -52,9 +52,9 @@ Rules a script checks fully (12, 13, 16 c, 16 d) are in Appendix A; their number
 6. **Test before handing over:** no console errors; phone width; light and dark; "reduce motion"; website and double-click offline (README "Testing", "Website check").
    - Remembered settings: test in a normal browser, not a `data:` preview.
    - A change of question or glossary data only skips dark mode and "reduce motion"; phone width stays.
-   - After any change in `game/` run `python -I .gitignore/tools/set_versions.py`; with `--check` it must say OK before you commit.
+   - After any change in `game/` run `py -I .gitignore/tools/set_versions.py`; with `--check` it must say OK before you commit.
 7. **Git.** Commit only when asked, with a meaningful message. Don't push unless asked. **Every commit adds a `CHANGELOG.md` entry** (README "Changelog").
-   - **Gate (owner):** before any merge to `main`, `python -I .gitignore/tools/questions/theme_gate.py --tier full` must say PASS (every suite step, nothing skipped).
+   - **Gate (owner):** before any merge to `main`, `py -I .gitignore/tools/questions/theme_gate.py --tier full` must say PASS (every suite step, nothing skipped).
    - Before a theme commit run `--tier fast` (add `--prefix <Prefix>` while it is still a draft).
 8. **Private `.gitignore/` folder.** Never `git add`, commit or push it (it is excluded through `.git/info/exclude`).
    - Drawers: `tools/` (daily tools; `questions/`, `lib/`), `audio/`, `drafts/`, `words/`, `exports/`, `plans/` (`questions/`, `audio/`), `archive/` (never changed, never needed).
@@ -121,12 +121,12 @@ The script judges: don't re-check by hand; read only the failing lines.
 
 | Rule | What the script enforces | Command |
 |---|---|---|
-| 6 (mechanical part) | version numbers on the page's file links are current (the browser tests stay manual) | `python -I .gitignore/tools/set_versions.py` after a change in `game/`, then `--check` must say OK |
+| 6 (mechanical part) | version numbers on the page's file links are current (the browser tests stay manual) | `py -I .gitignore/tools/set_versions.py` after a change in `game/`, then `--check` must say OK |
 | 12 | the file map (`docs/FILE_MAP*.md`) matches the files, both ways | `powershell -ExecutionPolicy Bypass -File .gitignore/tools/check_filemap.ps1` must say OK |
-| 13 | the question check, its guide, `--checks` list and self-tests agree; the real bank's report is compared before and after | `python -I .gitignore/tools/test_check_questions.py`, inside `run_all_tests.py` |
-| 16 (c) | registration, data files, script tags, glossary, recordings, `index.json`, doc paths agree | `python -I .gitignore/tools/sync_check.py` |
-| 16 (d) | zero regressions after any script, data or game-code change | `python -I .gitignore/tools/run_all_tests.py` (`--quick` while working only) |
-| 7 gate | **fast** = whole bank + sync + versions + file map + repetition (+ draft check with `--prefix`); **full** = the whole suite + repetition; a stage that read nothing fails | `python -I .gitignore/tools/questions/theme_gate.py --tier fast\|full [--prefix <Prefix>]` |
+| 13 | the question check, its guide, `--checks` list and self-tests agree; the real bank's report is compared before and after | `py -I .gitignore/tools/test_check_questions.py`, inside `run_all_tests.py` |
+| 16 (c) | registration, data files, script tags, glossary, recordings, `index.json`, doc paths agree | `py -I .gitignore/tools/sync_check.py` |
+| 16 (d) | zero regressions after any script, data or game-code change | `py -I .gitignore/tools/run_all_tests.py` (`--quick` while working only) |
+| 7 gate | **fast** = whole bank + sync + versions + file map + repetition (+ draft check with `--prefix`); **full** = the whole suite + repetition; a stage that read nothing fails | `py -I .gitignore/tools/questions/theme_gate.py --tier fast\|full [--prefix <Prefix>]` |
 
 ## Reader-only checklist (no script checks these; read each, with a quote as evidence)
 1. **One right answer:** every wrong option argued against, a quote each, **again after every later change** (full: RULES_FULL, Appendix B).
@@ -141,12 +141,12 @@ The script judges: don't re-check by hand; read only the failing lines.
 ## Commands
 
 ### Question check
-- Short view for chat: `python -I .gitignore/tools/questions/check_brief.py --only 'A1|vocabulary|4|'`.
+- Short view for chat: `py -I .gitignore/tools/questions/check_brief.py --only 'A1|vocabulary|4|'`.
 - Same options as `check_questions.py`. Full report: `%TEMP%\check_brief_full.txt`.
-- Full report: `python -I .gitignore/tools/check_questions.py [--only ...]` (no option: the whole bank). Options: `docs/CHECK_SCRIPT.md`, "Check script".
+- Full report: `py -I .gitignore/tools/check_questions.py [--only ...]` (no option: the whole bank). Options: `docs/CHECK_SCRIPT.md`, "Check script".
 
 ### Other tools
-- Changelog entry (rule 7): `python -I .gitignore/tools/changelog_add.py --title "Short title (documentation only)" --body "Two or three plain sentences."`
+- Changelog entry (rule 7): `py -I .gitignore/tools/changelog_add.py --title "Short title (documentation only)" --body "Two or three plain sentences."`
   - Options `--date YYYY-MM-DD`, `--dry-run`. Add the commit ID by hand after the commit.
 - Bank index (counts, quiz lines, where a word is used): `.gitignore/tools/bank_index.py`.
 

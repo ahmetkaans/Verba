@@ -1,6 +1,6 @@
 # docs/CHECK_SCRIPT.md
 
-The guide of the question check script. A heading named here that is not in this file is in README.md or `docs/`: print it with `python -I .gitignore/tools/show_section.py "<heading>"`.
+The guide of the question check script. A heading named here that is not in this file is in README.md or `docs/`: print it with `py -I .gitignore/tools/show_section.py "<heading>"`.
 
 ## Check script
 
@@ -17,8 +17,8 @@ The old PowerShell scripts are frozen as the oracle in `.gitignore/archive/tools
 
 ### Commands
 
-Run them from the project folder. Every command starts with `python -I .gitignore/tools/check_questions.py`; only the options are shown here.
-Example: `python -I .gitignore/tools/check_questions.py --only 'A1|vocabulary|2|'`.
+Run them from the project folder. Every command starts with `py -I .gitignore/tools/check_questions.py`; only the options are shown here.
+Example: `py -I .gitignore/tools/check_questions.py --only 'A1|vocabulary|2|'`.
 `.gitignore/tools/questions/check_brief.py` (the short view) takes the same arguments and exit code.
 
 | Option | What it does |
@@ -124,7 +124,7 @@ They **point a reader at lines**. They never prove a mistake and never change th
 | No. | What it flags | What it can wrongly flag |
 |---|---|---|
 | 28 | `a` / `an` right before the blank (Multiple Choice prompt, or end of Fill `before`) and the options do not all start with the same kind of sound (*hour*, *honest* count as vowel sounds; *university*, *one*, *use* as consonant sounds) | a collocation that is the point of the question |
-| 29 | grammar above the level in sentences, explanations and Matching meanings (A1 to B2; past perfect is allowed at B2) | a normal sentence with a participle used as an adjective |
+| 29 | grammar above the level in sentences, explanations and Matching meanings (A1, A2 and B1; B2 has no list: past perfect and third conditional are B2 grammar) | a normal sentence with a participle used as an adjective |
 | 30 | *all / always / never* in a **true** True or False statement or a Matching meaning; a negative word in a false statement | a statement true for every case although it has *all* or *only* |
 | 31 | a short list of phrases and words that can be read rudely or unkindly (`$RUDE_RE`): the reader quotes what was checked | an innocent sentence (*go out with friends*) |
 | 32 | capital letters on options: all capitalized when the blank starts a sentence or a quote, none otherwise | an unusual proper word |
@@ -276,17 +276,17 @@ The rules behind them are in `docs/QUESTION_WORKFLOW.md`, "Workflow: draft → r
 
 ### Changing the script (AGENTS.md rule 13)
 
-1. **Save the current report first:** `python -I .gitignore/tools/check_questions.py --all > before.txt`, with the file in a scratch folder (not in the project).
+1. **Save the current report first:** `py -I .gitignore/tools/check_questions.py --all > before.txt`, with the file in a scratch folder (not in the project).
 2. **Make the change.**
    - A new check takes the next free number (never 16 or 19, which stay with the reader, and never 27, which was added and removed once).
    - Add it to the CHECK_NAMES list and to the right line of the REVIEW_MAP list in the script, so `--checks` stays true.
    - Decide error or warning: an error is a rule that has no exceptions.
 3. **Add a test** in `test_check_questions.py`: a copy of a real quiz, broken in one way, that must give the new check number. Change the Python script only: the PowerShell originals are frozen.
 4. **Compare the reports** with `--all > after.txt`. They must be the same except for what you meant to change. If the real bank's report changes, say exactly what and why.
-5. **Run the self-tests:** `python -I .gitignore/tools/test_check_questions.py`. Every test must say PASS and the last line `0 failed`.
+5. **Run the self-tests:** `py -I .gitignore/tools/test_check_questions.py`. Every test must say PASS and the last line `0 failed`.
 6. **Update this guide** (commands, the checks, the expected result), the script's header, README "Testing" and the file map (rule 12), and tell the owner.
 
-Keep the script pure ASCII (non-ASCII characters are written with chr(0x...) codes) and run it as `python -I`.
+Keep the script pure ASCII (non-ASCII characters are written with chr(0x...) codes) and run it as `py -I`.
 
 ### Troubleshooting
 

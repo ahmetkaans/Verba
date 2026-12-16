@@ -68,7 +68,7 @@ Draft files in `.gitignore/drafts/`:
 | `..._glossary.json` | the new glossary meanings |
 | `..._audit.md` | the self-audit report with the writer's doubts |
 
-- Run `python -I .gitignore/tools/questions/make_readable.py --prefix A1_vocabulary_3 --title "School and Classroom"`.
+- Run `py -I .gitignore/tools/questions/make_readable.py --prefix A1_vocabulary_3 --title "School and Classroom"`.
 - It writes `A1_vocabulary_3_READABLE.md`: every question with options, answer and explanation, a **by-word table** that puts all the tests of a word side by side, the glossary meanings and the audit report.
 - It also writes `A1_vocabulary_3_ALL.json`: the four question files joined, to give to the check script with `--draft`.
 - **The readable file is generated: never edit it by hand.** Fix the question files and run the tool again, so it can never disagree with the data.

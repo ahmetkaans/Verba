@@ -66,7 +66,7 @@ The maker is part of the game itself, not a separate file.
 - Teacher mode shows a clear label "Teacher mode" and one short line telling the teacher to keep the codes of important tests: the game has no server and the browser may lose its storage.
 
 ### Item 10 and 23: the games list and the mode switch (agreed)
-**The full design moved to `docs/ROADMAP_TEACHER_MODE.md` (2026-12-09)**, because this file passed its size limit. Status: the design, all seven mock-ups and all 33 English and Turkish texts are approved by the owner; the Google Sheets code is chosen as the first way to share; **built 2026-12-09 (steps 1 to 7): the switch, My playlist, teacher codes, the Teacher's games tab, play from the list, the History tag**; the Sheet service is written but not deployed, and the test maker is not built.
+**The full design moved to `docs/ROADMAP_TEACHER_MODE.md` (2026-12-09)**, because this file passed its size limit. Status: the design, all seven mock-ups and all 33 English and Turkish texts are approved by the owner; the Google Sheets code is chosen as the first way to share; **built 2026-12-09 (steps 1 to 7): the switch, My playlist, teacher codes, the Teacher's games tab, play from the list, the History tag**; the Sheet service is deployed (version 2), and the test maker is not built.
 Planned in steps in `.gitignore/plans/PLAN_teacher_mode.md`; ask before every change of what students see or what is saved (AGENTS.md rules 1 and 17).
 
 ### Item 10: the test maker

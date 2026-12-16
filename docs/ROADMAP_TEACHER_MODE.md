@@ -4,7 +4,7 @@
 
 The agreed design of **item 10 and item 23** (the games list, the Student / Teacher switch, shared codes). Moved here from `docs/ROADMAP.md` on 2026-12-09, because the roadmap file got too big. The list of all items stays in `docs/ROADMAP.md`.
 
-**Planned with the owner in chat on 2026-12-09. Nothing is built; no game file is touched. Start here for the planning window:** read this section, then "Item 10: the two modes" and "Item 23" above; make mock-ups first; ask before every change of what students see or what is saved (AGENTS.md rules 1 and 17).
+**Planned with the owner in chat on 2026-12-09 and built since (status of each part: `docs/ROADMAP.md`). The planning notes below are history:** for a new change, make mock-ups first and ask before every change of what students see or what is saved (AGENTS.md rules 1 and 17).
 
 **A "game"** is one quiz: a level, a topic, a question type and a difficulty (item 23).
 
@@ -73,7 +73,7 @@ The agreed design of **item 10 and item 23** (the games list, the Student / Teac
   one "Create link" button, not a write on every tap.
   **Order decided (owner, 2026-12-09): start with the sheet code** (the self-contained link may come later as a fallback). Decided: games in a code that cannot be played are skipped and the student is told how many; a code never expires (the owner deletes old rows by hand). Answered (mock-up 9): a student can open a link or type the code in a field on the "Teacher's games" tab. Still open: the Turkish texts for the code flow (34 to 46).
   See `.gitignore/plans/PLAN_teacher_mode.md`.
-- Mock-ups and texts: all done and approved (2026-12-09). Nothing is built. Before any code: the owner's go-ahead (AGENTS.md rules 1 and 17), then `docs/DECISIONS.md` and the file map rows for welcome, menu, results, History, Settings.
+- Mock-ups and texts: all done and approved (2026-12-09). Nothing was built then. Before any code: the owner's go-ahead (AGENTS.md rules 1 and 17), then `docs/DECISIONS.md` and the file map rows for welcome, menu, results, History, Settings.
 
 ### When it is built, and a reminder
 

@@ -4,7 +4,7 @@
 
 The page is `game/index.html`:
 - its `<head>` script applies the saved theme before the first paint;
-- it links the eight CSS files of `game/css/` (colors, layout, quiz, results, history, dialogs, dictionary, halloween);
+- it links the CSS files of `game/css/`;
 - its `<body>` holds the screens;
 - then come the script tags of the data files (`game/data/`, the Data file table) and of the code files (`game/js/`, in load order, the Banner tables).
 
@@ -181,7 +181,7 @@ They are in `game/data/`. The page loads them with script tags, in this order, b
 
 ### CSS anchors
 
-Each is the start of a `/* ... */` comment in one of the eight files of `game/css/`.
+Each is the start of a `/* ... */` comment in one of the files of `game/css/`.
 The look itself is described in docs/DESIGN.md and docs/DESIGN_COMPONENTS.md.
 
 | CSS anchor | File | Covers |

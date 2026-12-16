@@ -4,7 +4,7 @@
 
 What is decided about the design, the names fixed by the owner and the approved texts.
 
-- The visual design is **decided** and applied in [game/index.html](../game/index.html). All CSS lives in the eight files of [game/css/](../game/css/).
+- The visual design is **decided** and applied in [game/index.html](../game/index.html). All CSS lives in the files of [game/css/](../game/css/).
 - Text the owner has not named explicitly is still lorem ipsum.
 - Every text of the game has an English and a Turkish version in `I18N` in `game/js/texts.js` (see `docs/GAME_LANGUAGE_AND_LOOK.md`, "Language (English / Turkish)").
 - This page records the approved wording. A text marked "for the owner's review" has not been reviewed yet.
@@ -368,6 +368,13 @@ Ideas, Facts and Change.
 
 Travel, Tourism and Places; Personality and Character; Feelings and Reactions; Relationships and Family Life; Home, Food and Daily Life; Shopping, Money and Finance; Clothes, Appearance and Fashion; Health, Medicine and the Body; Education and Learning; Work and Careers; Business and Organizations; Environment and Nature; Sport, Leisure and Hobbies;
 Arts, Media and Entertainment; Science and Research; Technology and Computers; Crime, Law and Conflict; Politics, Government and Society; Communication and Opinion; Describing Things; Quality, Degree and Importance; Change and Development; Cause, Effect and Problems; Ideas, Facts and Evidence.
+
+### C1 Vocabulary themes
+
+24, in this order; stored in `TOPICS_BY_SECTION['C1|vocabulary']`; names approved by the owner (2026-12-16):
+
+Personality and Character; Feelings and Reactions; Relationships and Life Stages; Home, Food and Shopping; Health and Medicine; Education and Learning; Work and Careers; Business and Companies; Money and the Economy; Travel, Places and Transport; Nature and Environment;
+Science and Research; Technology and the Internet; Arts, Literature and Design; Media and Entertainment; Sport and Free Time; Government and Politics; Society, Identity and Beliefs; Law and Crime; War and Conflict; Communication and Argument; Change, Growth and Decline; Problems, Risks and Solutions; Describing Things and Degree.
 
 ### A1 Grammar topics
 
