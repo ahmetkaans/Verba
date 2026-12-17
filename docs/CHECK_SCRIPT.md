@@ -92,7 +92,7 @@ Checks 16 and 19 are done by a reader, and 27 was removed.
 | B. Word rules | 7 | every word in the lists, or a normal form, a known past form of a listed word, a name or a known place; unknown forms are listed for a hand check |
 | | 8 | tested words only from the quiz's category or Both (a grammar quiz of A2 and higher may also test Vocabulary words), never written in digits |
 | | 9 | exception words only in their own grammar topic |
-| | 10 | no British spellings (*flat* is allowed in a question that tests it as the adjective: `targetType`, or the pair's `type` in Matching) |
+| | 10 | no British spellings (*autumn* is allowed in a question that tests it), and not the phrases *at weekends* or *the staff are / have / treat* (*flat* is allowed in a question that tests it as the adjective: `targetType`, or the pair's `type` in Matching) |
 | | 24 | an ordinal in digits has the right ending: 1st, 2nd, 3rd, 4th, 11th–13th, 21st |
 | C. Plan match | 11 | targets = the approved plan |
 | | 12 | no target twice in a quiz, and every planned word tested |
@@ -126,7 +126,7 @@ They **point a reader at lines**. They never prove a mistake and never change th
 | 28 | `a` / `an` right before the blank (Multiple Choice prompt, or end of Fill `before`) and the options do not all start with the same kind of sound (*hour*, *honest* count as vowel sounds; *university*, *one*, *use* as consonant sounds) | a collocation that is the point of the question |
 | 29 | grammar above the level in sentences, explanations and Matching meanings (A1, A2 and B1; B2 has no list: past perfect and third conditional are B2 grammar) | a normal sentence with a participle used as an adjective |
 | 30 | *all / always / never* in a **true** True or False statement or a Matching meaning; a negative word in a false statement | a statement true for every case although it has *all* or *only* |
-| 31 | a short list of phrases and words that can be read rudely or unkindly (`$RUDE_RE`): the reader quotes what was checked. ERROR: *sex* or *sexual* as a wrong option or bank word (`NEVER_WRONG`, owner 2026-12-17) | an innocent sentence (*go out with friends*) |
+| 31 | a short list of phrases and words that can be read rudely or unkindly (`$RUDE_RE`): the reader quotes what was checked. ERROR: *sex* or *sexual* as a wrong option or bank word (a fixed list in the script, owner 2026-12-17) | an innocent sentence (*go out with friends*) |
 | 32 | capital letters on options: all capitalized when the blank starts a sentence or a quote, none otherwise | an unusual proper word |
 
 - **29, A1:** *so ... that*, past continuous (*was / were + -ing*; adjectives such as *boring* and nouns such as *morning* are skipped), present or past perfect, passive (*is made of / in / from*, *is known by*), *if ... would*.

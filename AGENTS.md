@@ -50,7 +50,7 @@ Rules a script checks fully (12, 13, 16 c, 16 d) are in Appendix A; their number
 4. **Don't decide open questions.** Follow `docs/QUESTION_WORKFLOW.md`, "Open questions", and the ones in `docs/ROADMAP.md`, and ask.
 5. **Numbers live in `CONFIG`.** Change them only there, and update the README Configuration table.
 6. **Test before handing over:** no console errors; phone width; light and dark; "reduce motion"; website and double-click offline (README "Testing", "Website check").
-   - Browser pane: localhost only (`verba-static`), never the file.
+   - Browser pane: localhost only, never the file.
    - Remembered settings: test in a normal browser, not a `data:` preview.
    - A change of question or glossary data only skips dark mode and "reduce motion"; phone width stays.
    - After any change in `game/` run `py -I .gitignore/tools/set_versions.py`; with `--check` it must say OK before you commit.
@@ -108,6 +108,7 @@ Rules a script checks fully (12, 13, 16 c, 16 d) are in Appendix A; their number
       - checks: changing what one accepts or rejects, or adding one. Never weaken one without a yes (rules 10 and 13).
     - **Ask in plain words:** what changes for the owner or students, your recommendation, what "no" means.
     - **Report** small fixes in a plain table (where, wrong, changed, why).
+    - A frozen theme overrides this (RULES_FULL).
 18. **Circuit breaker (owner).** Stop at once when an action drags (a command over about 2 minutes; the known long suites run in the background and do not count), loops (three fix rounds on one question type) or hits the same error twice on the same row or file.
     - If the cause is small, fix it and say so in the summary. If it needs an "Ask first" item of rule 17, stop and ask.
 19. **Clean-desk flush (owner).** Before the final reply of a finished task, save its lessons, open items and state in their permanent file.

@@ -129,6 +129,11 @@ What to read for each kind of task: AGENTS.md, "What to read (and what not)".
     - **How to report:** a short table at the end of the turn, in everyday language: where, what was wrong, what changed, why.
     - Commit, push, merge and publishing still follow rule 7 and need the owner's yes.
     - A small fix that turns out to need an "Ask first" item is no longer small: stop and ask.
+    - **Finished-theme freeze (owner, 2026-12-17).** A theme is frozen when its outside reply has been handled, the questions that reviewer didn't check have been read, there are no script errors (plan approval included) and the owner says so. It is recorded with the date in `docs/ADDING_QUESTIONS.md`, "Frozen themes".
+      - Reopen it only for: two right answers, or none; a wrong key, swapped pair or contradicting explanation; a wrong meaning, in a question or pop-up; ungrammatical or broken English (not just stiff phrasing); a word or grammar above the level that is needed to answer; an accidental grammar giveaway (a / an, wrong word type; not a taught collocation); a rude, harmful or unsuitable reading; a problem a teacher or student reports that fits one of these.
+      - Everything else gets one line in `.gitignore/plans/questions/FROZEN_BACKLOG.md`, and nobody acts on it unless the owner asks. This overrides the small fixes of this rule.
+      - After a fix, read the edited question with every option and run the scripts on the theme; new style or closeness warnings go to the backlog, not back into the theme.
+      - A later rule or check reports on a frozen theme only as a warning, unless it fits the reopen list (no script does this yet: raise it when such a check is added).
 18. **Circuit breaker (owner).** Stop at once, and do not try the same thing a third time, when:
     - an action drags (a command or tool that runs for more than about 2 minutes; the known long suites, `run_all_tests.py` and the full gate, run in the background and do not count);
     - an action loops (three fix-and-recheck rounds on one question type or one file);

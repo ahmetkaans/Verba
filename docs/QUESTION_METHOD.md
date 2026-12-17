@@ -187,6 +187,7 @@ Owner decisions. A word already has 2 or 3 tests in its difficulty, in different
    - It lists every word type the word has at that level, each with the meaning its questions use.
    - A meaning that no question uses is not in the pop-up, unless it is simply forgotten: a meaning left out on purpose is written in `glossary_exceptions.txt` (owner).
 3. **No question may depend on a second reading.** A True or False statement or a Matching meaning is either true for every meaning it can be read with, or its context shows which meaning it uses; if neither is possible, choose another statement.
+   At Hard and Very Hard a FALSE statement tests a likely confusion (a near meaning), never the plain opposite of the word (owner, 2026-12-17).
 4. **When a case is too hard, leave a meaning out** (owner).
    - Leave it out of the questions and of the pop-up when it is not the most important one in the theme (*hard* = "not soft", as in a hard chair, is not a school meaning), or there is no test slot for it.
    - Do not look for a clever way to fit it in: textbooks do not go that deep. This also holds for harder cases than these two.

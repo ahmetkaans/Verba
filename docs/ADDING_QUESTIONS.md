@@ -168,6 +168,7 @@ A written theme's packet: `review_sheet.py --theme <N> --level <LEVEL> --out-dir
 All packets go in `.gitignore/drafts/PACKETS/`; each reply is saved in `.gitignore/drafts/REPLIES/<LEVEL>_vocabulary_<N>_PACKET_reply.txt` (owner).
 A packet also asks about suitability, difficulty and copied pop-up meanings. A packet adds an explanation pass (**SENSE**: would a person say it?) with its own 40 lines, and a fourth planted question, a senseless
 explanation. `--score` says NOT TRUSTED FOR EXPLANATIONS when it is not reported as SENSE (owner, 2026-11-29). The internal sheet is unchanged.
+A vocabulary packet puts its four faults inside four of the theme's own questions, so they cannot be picked out (owner, 2026-12-17); `map.json` names them. The outside reader does not check those four: read them yourself.
 Never read the questions in this chat. `review_sheet.py` does the rest (its header is the full usage).
 
 1. **Make the sheet:** `--draft <Prefix>_ALL.json [--draft-glossary <Prefix>_glossary.json] --out-dir <scratchpad folder>` for a new theme, or `--theme <N>` for a written one. It writes:
@@ -191,6 +192,42 @@ Never read the questions in this chat. `review_sheet.py` does the rest (its head
    The reply is saved as `REPLIES/<Prefix>_BLIND_reply.txt`; score it with `blind_packet.py --score --out-dir <review folder> --findings <reply>`.
 9. **Findings log** (owner): every accepted finding gets a row in `.gitignore/plans/questions/review_findings_log.csv` (columns and rules: the `.md` file beside it).
 7. **Run the script checks first.** The reader is for what scripts cannot see: second answers, natural English, narrow meanings.
+
+## Frozen themes
+A frozen theme is not reviewed or polished again (rule and reopen list: `docs/RULES_FULL.md`, rule 17). Check this list before any question work.
+
+| Theme | Frozen on |
+|---|---|
+| A1 theme 0 (Greetings and Feelings) | 2026-12-17 |
+| A1 theme 1 (Numbers and Amounts) | 2026-12-17 |
+| A1 theme 2 (People and Family) | 2026-12-17 |
+| A1 theme 3 (School and Classroom) | 2026-12-17 |
+| A1 theme 4 (Time and Dates) | 2026-12-17 |
+| A1 theme 5 (Home and Daily Routine) | 2026-12-17 |
+| A1 theme 6 (Food and Drink) | 2026-12-17 |
+| A1 theme 7 (Clothes and Colors) | 2026-12-17 |
+| A1 theme 8 (Town and Shopping) | 2026-12-17 |
+| A1 theme 9 (Free Time and Sports) | 2026-12-17 |
+| A1 theme 10 (Body and Health) | 2026-12-17 |
+| A1 theme 11 (Nature and Animals) | 2026-12-17 |
+| A1 theme 12 (Travel and the World) | 2026-12-17 |
+| A1 theme 13 (Jobs and Technology) | 2026-12-17 |
+| A1 theme 14 (Learning and Ideas) | 2026-12-17 |
+| A2 theme 0 (Personality and Relationships) | 2026-12-17 |
+| A2 theme 1 (Daily Life and Habits) | 2026-12-17 |
+| A2 theme 2 (Home and Household) | 2026-12-17 |
+| A2 theme 3 (Food and Cooking) | 2026-12-17 |
+| A2 theme 4 (Shopping and Money) | 2026-12-17 |
+| A2 theme 5 (Clothes and Appearance) | 2026-12-17 |
+| A2 theme 6 (Health and Body) | 2026-12-17 |
+| A2 theme 7 (School and Learning) | 2026-12-17 |
+| A2 theme 8 (Work and Careers) | 2026-12-17 |
+| A2 theme 9 (Travel and Transport) | 2026-12-17 |
+| A2 theme 10 (Places and Directions) | 2026-12-17 |
+| A2 theme 11 (Weather, Nature and Environment) | 2026-12-17 |
+| A2 theme 12 (Free Time and Entertainment) | 2026-12-17 |
+| A2 theme 13 (Media, Technology and Communication) | 2026-12-17 |
+| A2 theme 14 (Opinions, Ideas and Experiences) | 2026-12-17 |
 
 ## Traps
 - **Do not split `glossary/a1.js` into several files.** The data files are joined with `Object.assign`, which is shallow: a second file with the key `"A1"` would replace the first.
