@@ -4,7 +4,7 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-17
 
-### Three fairer A2 questions and a localhost testing rule
+### Three fairer A2 questions and a localhost testing rule (`d82c1a8`)
 Three A2 Shopping and Money questions get wrong options that can no longer be ruled out just by "a" before the blank. The guides now say that the browser pane is tested on localhost only, and describe two additions to the private question checks.
 
 ### A wrong option may be used 6 times in a theme (documentation only) (`228a38f`)
