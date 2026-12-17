@@ -189,7 +189,7 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 - `check_brief.py` accepts the PowerShell flag spellings (`-Draft`, `-DraftGlossary`, `-Only`...).
 - `theme_gate.py --tier fast`: whole-bank question check, `sync_check`, `set_versions --check`, `check_filemap`, the repetition check (plus `draft_check` with `--prefix`).
 - `theme_gate.py --tier full`: `run_all_tests.py` without `--quick`, then the repetition check; it must say PASS before ANY merge to `main`.
-- The repetition check (`review_tool.py repeat`): in a changed game theme no wrong option over 4 uses may be used more than in the last commit.
+- The repetition check (`review_tool.py repeat`): in a changed game theme no wrong option over 6 uses may be used more than in the last commit.
 - Every gate stage reports an item count above zero (a check that read nothing never passes). It prints PASS, or only the failing lines and one counts line.
 - `test_theme_gate.py`: real samples pass; empty checks and missing verdicts fail; tiers and exit codes.
 
@@ -213,7 +213,7 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 | `.gitignore/tools/questions/merge_glossary.ps1` | puts the glossary drafts of new themes into the level's glossary file (dry run with `-OutDir`, `-Apply` writes) |
 
 **Pool check**
-- Per word type: how many level wrong options the planned questions need, and whether the theme can supply them with each word used at most 4 times.
+- Per word type: how many level wrong options the planned questions need, and whether the theme can supply them with each word used at most 6 times.
 - Also the slot arithmetic (8 different answers per quiz). Usage: `--level A2 --theme "Daily Life and Habits"`.
 - Its test: the four A2 themes (OK means the solver finds every row; SHORT means it fails) plus a made-up SHORT case.
 
@@ -255,7 +255,7 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 | `.gitignore/tools/questions/option_check_selftest.py` | proves `option_check.py` catches what it should (8 cases, about 1 second) |
 | `.gitignore/tools/questions/multi_meaning_report.py` | writes the table of words that may need more than one glossary meaning |
 | `.gitignore/tools/questions/repetition_report.py` | repetition inside one theme (`--draft N`, `--theme N`, `--files a.json b.json`) |
-| `.gitignore/tools/questions/repetition_overview.py` | one line per A1 theme with the repetition numbers (`--limit 4`) |
+| `.gitignore/tools/questions/repetition_overview.py` | one line per A1 theme with the repetition numbers (`--limit 6`) |
 | `.gitignore/tools/questions/repetition_propose.py` | proposes replacements for repeated wrong options of a written A1 theme; changes no game file |
 | `.gitignore/tools/questions/repetition_fix.ps1` | A1 only: lists the repeated wrong options of a written theme, or applies a swaps file (`-Swaps`) to the theme file |
 | `.gitignore/tools/questions/test_grammar_tools.py` | self-test of the grammar rules of the draft tools on made-up drafts; run by `run_all_tests.py` |
@@ -280,7 +280,7 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 - `repetition_report.py`, grammar files (every quiz key is a grammar key; owner): repeated wrong options and explanation openings are info only.
 - New per-quiz limits there, Matching not counted: a name in at most 2 questions, the same first two words in at most 2.
 - `repetition_overview.py` runs `repetition_report.py` in the same process.
-- `repetition_propose.py --theme N --limit 4` (optional `--out`, `--sheet`) writes the review sheet and the swaps file into `.gitignore/drafts/proposals/`.
+- `repetition_propose.py --theme N --limit 6` (optional `--out`, `--sheet`) writes the review sheet and the swaps file into `.gitignore/drafts/proposals/`.
 - `repetition_fix.ps1` takes `-Theme <N> [-Limit 6]`. A swap is applied only when safe; a backup goes to `%TEMP%`. Run the question check after it.
 - `test_grammar_tools.py` covers `repetition_report`, `draft_check`, `make_readable` and `review_sheet`: each rule works for grammar and leaves vocabulary alone.
 

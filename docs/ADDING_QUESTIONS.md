@@ -103,7 +103,7 @@ A grammar topic differs (number of options, bank, Matching instruction): `docs/Q
    `py -I .gitignore/tools/questions/repetition_report.py --files <the four type files>`
    - `--draft <N>`, `--theme <N>` and no option (one line per written theme) read **A1 files only**. For A2 and higher use `--files` or `draft_check.py`.
    - Limits inside the theme:
-     - a wrong option or bank word used at most 4 times;
+     - a wrong option or bank word used at most 6 times;
      - an explanation opening (first 3 words) at most 6 times;
      - "A/An/To X is ..." explanations at most 45 %;
      - a name in at most 6 questions;
@@ -114,7 +114,7 @@ A grammar topic differs (number of options, bank, Matching instruction): `docs/Q
    - Give every word a different scene in each question type. The script cannot see the same scene twice (for example the same sentence in Multiple Choice and Fill): look for it in the by-word table of the readable file.
 
    **To fix a WRITTEN theme** (A1 only: `repetition_propose.py` and `repetition_fix.ps1` read A1 files):
-   1. `py -I .gitignore/tools/questions/repetition_propose.py --theme <N> --limit 4`. It changes nothing.
+   1. `py -I .gitignore/tools/questions/repetition_propose.py --theme <N> --limit 6`. It changes nothing.
       It writes a sheet `.gitignore/drafts/proposals/propose_theme_NN.md` (each sentence filled in with the new word) and a swaps file.
    2. READ every line (clearly wrong? could it also be right? reads well?) and delete the lines you do not accept.
    3. Apply with `repetition_fix.ps1 -Theme <N> -Swaps <file>`.

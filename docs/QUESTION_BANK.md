@@ -216,11 +216,11 @@ The script reads the file by its headings, so keep them exactly as in `ORG_A1_WO
 | Tool | What it does |
 |---|---|
 | `repetition_report.py` (`--draft N` / `--theme N` / `--files a.json b.json`) | counts, inside one theme, wrong options and bank words, explanation openings, the "A/An/To X is ..." template, names and 5-word phrases; prints REPEAT when a limit is broken |
-| `repetition_overview.py --limit 4` | one line per A1 theme |
-| `repetition_propose.py --theme N --limit 4` | A1 only; proposes swaps and changes nothing in `game/` |
+| `repetition_overview.py --limit 6` | one line per A1 theme |
+| `repetition_propose.py --theme N --limit 6` | A1 only; proposes swaps and changes nothing in `game/` |
 | `repetition_fix.ps1` | A1 only; applies a swaps file (`-Swaps`) |
 
-- The limits are a first guess: 4 uses of a wrong option, 6 of an explanation opening, 45 % for the definition template, 6 questions for a name, 3 for a phrase.
+- The limits: 6 uses of a wrong option, 6 of an explanation opening, 45 % for the definition template, 6 questions for a name, 3 for a phrase.
 - "-ed / -ing" pair questions (*bored / boring*, *excited / exciting*, *interested / interesting*) need the paired word as a wrong option; the report does not count those.
 - `repetition_propose.py` chooses with running counts, from words of the same theme with the same main word type as the question (the vote of its 4 options). It avoids near words, a hint from *a / an* and a duplicate option set, and never touches a pair question.
 - It writes a sheet (`.gitignore/drafts/proposals/propose_theme_NN.md`, each sentence filled in with the new word) and a swaps file for `repetition_fix.ps1`, and ends with a pool block per word type.
