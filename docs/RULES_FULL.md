@@ -27,6 +27,7 @@ What to read for each kind of task: AGENTS.md, "What to read (and what not)".
    - exception (owner): when only question or glossary data changes, skip the dark mode and "reduce motion" tests; the phone width check stays;
    - test remembered settings (language, theme, sound, same duration, SmartBoard mode, which questions the cards show, Trick or Treat) in a normal browser, because previews served as `data:` URLs block `localStorage`;
    - works both as a website and by double-click from the folder, offline (README.md, "Testing", "Website check");
+   - in the browser pane it is tested on localhost only (`preview_start`, name `verba-static` in `.claude/launch.json`), never by opening `game/index.html` as a file; the double-click test is done in a normal browser (owner);
    - the version numbers on the page's file links are current: after you change any file in `game/`, run `py -I .gitignore/tools/set_versions.py`, and `set_versions.py --check` must say OK before you commit (`docs/ROADMAP.md`, item 11, and README "Website check").
 7. **Git.** Commit only when asked, with a meaningful message. Do not push unless asked. **Every commit adds an entry to `CHANGELOG.md`** (README.md, "Changelog").
    - **Gate before a commit and before a merge (owner).** Before a theme commit run `py -I .gitignore/tools/questions/theme_gate.py --tier fast` (add `--prefix <Prefix>` while the theme is still a draft).

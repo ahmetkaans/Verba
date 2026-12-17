@@ -50,6 +50,7 @@ Rules a script checks fully (12, 13, 16 c, 16 d) are in Appendix A; their number
 4. **Don't decide open questions.** Follow `docs/QUESTION_WORKFLOW.md`, "Open questions", and the ones in `docs/ROADMAP.md`, and ask.
 5. **Numbers live in `CONFIG`.** Change them only there, and update the README Configuration table.
 6. **Test before handing over:** no console errors; phone width; light and dark; "reduce motion"; website and double-click offline (README "Testing", "Website check").
+   - Browser pane: localhost only (`verba-static`), never the file.
    - Remembered settings: test in a normal browser, not a `data:` preview.
    - A change of question or glossary data only skips dark mode and "reduce motion"; phone width stays.
    - After any change in `game/` run `py -I .gitignore/tools/set_versions.py`; with `--check` it must say OK before you commit.
