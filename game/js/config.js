@@ -73,13 +73,13 @@ const CONFIG = {
   GAMES_LIST_CATEGORY_CODES: { vocabulary: 'v', grammar: 'g' }, // the letter of each category in a game key such as "A2.v3.mc.2" (js/game-lists.js); never change a letter once codes exist
   GAMES_SERVICE_URL: 'https://script.google.com/macros/s/AKfycby9oFus-kIVP3_Gj355hxGsIn8GVQsuyu-az06nZNSOekF6vZ3hPAw3lJD4dBsoa-0PRw/exec',         // the web address of the share service (Google Apps Script); empty = not set up yet, so codes give "no_service". The owner gives the address after deploying (.gitignore/drafts/sheet_service/README.md)
   GAMES_SERVICE_TIMEOUT_MS: 10000, // how long to wait for the share service before saying "no internet"
-  FOCUS_MAX: 200,                // Words to Focus: the most words kept (owner's idea, 2026-12-10); when it is full the oldest are dropped first
+  FOCUS_MAX: 200,                // Words you missed: the most words kept (owner's idea, 2026-12-10); when it is full the oldest are dropped first
   ACH_TOAST_MAX: 2,              // Achievements: the most pop-ups shown at once; the rest is behind "and n more" (owner's mock-up, 2026-12-10)
   ACH_TOAST_MS: 5200,            // Achievements: how long a pop-up stays (8 s when it has an "and n more" button)
   ACH_TOAST_MORE_MS: 8000,
   ACH_TOAST_OUT_MS: 500,         // the fade-out (matches the CSS)
   ACH_SOUND: 'sounds/achievement.mp3',   // the one sound file besides the word recordings (owner, 2026-12-10)
-  ACH_CLEAN_SLATE_WORDS: 10,     // Clean Slate: the Words to Focus list must have had this many words
+  ACH_CLEAN_SLATE_WORDS: 10,     // Clean Slate: the Words you missed list must have had this many words
   ACH_LAST_SECOND_MS: 3000,      // Last Second: a right answer with less than this left
   HISTORY_MAX: 500,              // finished plays kept in the history; when it is full the oldest are dropped first
   HISTORY_PAGE_SIZE: 10,         // History screen: rows shown at first, and added by each press of "More"
@@ -100,10 +100,10 @@ const CONFIG = {
   TIPS_TYPE_SHARE: 0.6,          // ... and this share of them in one question type
   AUDIO_FOLDER: 'audio/',        // the word recordings (pronunciation buttons, js/word-audio.js): the folder, relative to index.html or a full web address; the ONLY place that knows it (docs/GAME_LANGUAGE_AND_LOOK.md "Word audio")
   AUDIO_EXTENSION: '.mp3',       // the file ending of a recording; the file name is made from the word by wordAudioFile()
-  LOCKED_LEVELS: ['B1', 'B2', 'C1'], // levels a normal player can't enter: they ask for the developer password (js/dev-lock.js; owner, 2026-11-24). Empty the list to open them all.
-  LOCKED_PARTS: [{ level: 'A1', category: 'grammar' }, { level: 'A2', category: 'grammar' }], // single parts of an open level that are locked the same way (owner, 2026-11-25): the Grammar buttons of A1 and A2 and "Next exercise" into them. Empty the list to open them.
+  LOCKED_LEVELS: ['C1'], // levels a normal player can't enter: they ask for the developer password (js/dev-lock.js; owner, 2026-11-24). Empty the list to open them all.
+  LOCKED_PARTS: [{ level: 'A1', category: 'grammar' }, { level: 'A2', category: 'grammar' }, { level: 'B1', category: 'grammar' }, { level: 'B2', category: 'grammar' }], // single parts of an open level that are locked the same way (owner, 2026-11-25): the Grammar buttons of A1 to B2 and "Next exercise" into them. Empty the list to open them.
   DEV_PASSWORD_HASH: '289n62pun6a', // the scrambled developer password (not the password itself; made by devHash() in js/dev-lock.js). A curtain against casual players, not real security: the files are public.
-  WELCOME_FINISHED_LEVELS: ['A1', 'A2'], // the welcome pop-up's last page: these level codes are shown solid, the others pale ("A1 and A2 are finished"); the sentence itself is a text (welcomeNoteFinished). Change both when another level is finished.
+  WELCOME_FINISHED_LEVELS: ['A1', 'A2', 'B1', 'B2'], // the welcome pop-up's last page: these level codes are shown solid, the others pale ("A1 to B2 are finished"); the sentence itself is a text (welcomeNoteFinished). Change both when another level is finished.
   HALLOWEEN_WALKER_DELAY_SECONDS: 3,      // Trick or Treat: the walker starts this long after the page opens (or after the switch is turned on)
   HALLOWEEN_WALKER_STOP_SECONDS: 2.5,       // it stops this long, and looks back
   HALLOWEEN_WALKER_SPEED: 28,               // walking speed in px per second, the same on every screen width (a calm walk; its feet and rope are made for it)

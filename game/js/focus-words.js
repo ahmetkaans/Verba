@@ -1,4 +1,4 @@
-/* js/focus-words.js - "Words to Focus": the vocabulary words a student missed, kept by the game itself (roadmap item 22), and the page that shows them
+/* js/focus-words.js - "Words you missed": the vocabulary words a student missed, kept by the game itself (roadmap item 22), and the page that shows them
    Provides: FOCUS_KEY, focusSame, focusText, focusLoad, focusSave, focusAdd, focusRemove, focusCount, focusActive, focusAnswered, focusMissed, focusRow, renderFocusList, askClearFocus
    Needs: achEvent, achFocusSize, CONFIG, loadPref, savePref, questionTargets, glossarySenses, vocabRow, el, t, state, quizIsReal, openModal, closeModal, ICONS */
 'use strict';

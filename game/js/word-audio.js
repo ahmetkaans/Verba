@@ -1,4 +1,4 @@
-/* js/word-audio.js - the pronunciation button: plays the recording of a word, shows "No audio yet" when the word has no recording
+/* js/word-audio.js - the pronunciation button: plays the recording of a word, shows "Coming soon" when the word has no recording
    Provides: wordAudioFile, wordAudioUrl, probeWordAudio, stopWordAudio, wordAudioEnded, wordAudioButton, audioHas, audioMissing, audioProbes, audioNow
    Needs: CONFIG, ICONS, el, t, state */
 'use strict';
@@ -7,7 +7,7 @@
  * One small round speaker button after a word, in the Word list and in the "Words in this game" pop-up.
  * - Where the recordings are: CONFIG.AUDIO_FOLDER + wordAudioFile(word). Nothing else in the game knows the folder, so moving the
  *   recordings (another folder, a web address) means changing that one CONFIG line.
- * - The button always shows. A word with no recording gets a muted, inactive button and the note "No audio yet" next to it. The page
+ * - The button always shows. A word with no recording gets a muted, inactive button and the note "Coming soon" next to it. The page
  *   cannot read a folder (double-click offline, no server), so it asks the browser to load the start of the file: an error means no recording.
  *   Some phones do not load before a tap; then the first tap finds out (and shows the note).
  * - Only one word plays at a time. The button keeps its "playing" colour exactly as long as the sound lasts (the audio's own "ended"

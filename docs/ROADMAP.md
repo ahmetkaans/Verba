@@ -31,7 +31,7 @@ Planned work. Items 10, 16, 19, 22, 23 to 26 and 31 are ideas. Nothing marked as
 | 19 | A "not reviewed yet" switch for the History list | idea |
 | 20 | Quit plays also when a tab or the browser is closed | built |
 | 21 | The check script understands a whole theme number | built |
-| 22 | "Words to Focus": missed words kept by the game | built; no practice quiz |
+| 22 | "Words you missed": missed words kept by the game | built; no practice quiz |
 | 23 | Share a game or a list of games with a link or a code | idea, needs asking |
 | 24 | Results go to the teacher automatically | idea, needs asking |
 | 25 | The History kept on a server | idea, needs asking |
@@ -41,6 +41,9 @@ Planned work. Items 10, 16, 19, 22, 23 to 26 and 31 are ideas. Nothing marked as
 | 29 | "What's new?" and the version list | built |
 | 30 | Dictionary: search every word of the game while typing (`docs/GAME_SCREENS.md`, "Screen flow", Dictionary) | built |
 | 31 | Clean-up of leftover files: unused ones and ones that will not be used | idea |
+| 32 | A small surprise | idea, owner and assistant |
+| 33 | A dictation game: listen to a word and type it, using the word recordings | idea, for the future |
+| 34 | Try the Kokoro-82M voice for sentence recordings only; single words stay with the current voice (small private trial; check its licence first) | idea |
 
 The full first text of the built items 3 to 9, 12, 13, 15, 17, 18, 20, 28 and 29 is in `docs/archive/ROADMAP_DONE.md`, under the same item number.
 
@@ -213,7 +216,7 @@ Ask before building:
 ### Item 21: the check script and whole theme numbers
 **Built (owner said do it, 2026-12-10).** An `--only` text of three parts (level|category|number) is one whole theme: `'A1|vocabulary|1'` never takes theme 10. Other texts stay a plain start of a key. Self-tests added (139 pass); the whole-bank report is byte-identical before and after. `docs/CHECK_SCRIPT.md`, "Check script", says so.
 
-### Item 22: "Words to Focus" (owner's idea, 2026-12-10; the list is built, `GAME_RESULTS.md`)
+### Item 22: "Words you missed" (owner's idea, 2026-12-10; the list is built, `GAME_RESULTS.md`)
 The game fills the list itself (wrong, skipped or timed-out vocabulary words); a word leaves when removed or answered right (not in True or False). One list for all levels, a reason on each row, the first row of the Word list's topic step opens it.
 - Open: where the button finally goes ("we will see"); Turkish texts (owner first). A practice quiz from the list was dropped (owner, 2026-12-10: "I don't want such a thing").
 
@@ -374,7 +377,7 @@ A code made by the game cannot be trusted: everything in the game is readable. O
 
 ### Item 27: word audio, what is left
 The pronunciation buttons, the A1 recordings and the audio workflow are built: `docs/GAME_LANGUAGE_AND_LOOK.md`, "Word audio" and `.gitignore/plans/audio/AUDIO_GUIDE.md`.
-- **Recordings.** Current counts and missing words: "Word audio". The A2 grammar-only and "goes well with" words are not made. B1 to C1 have none. A word without a recording shows the muted button and "No audio yet".
+- **Recordings.** Current counts and missing words: "Word audio". The A2 grammar-only and "goes well with" words are not made. B1 to C1 have none. A word without a recording shows the muted button and "Coming soon".
 - New level words are made with the new Piper (`.gitignore/audio/piper15/make_audio.py`). The guide and `PLAN_audio_words.md` hold the workflow and open decisions.
 - The Amy licence question is not settled (`PLAN_audio_words.md`, decision 7).
 - **A word with more than one pronunciation is not supported:** the game plays one file per word (`wordAudioFile(word)`) and the Word list shows every meaning.

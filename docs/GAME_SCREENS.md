@@ -59,7 +59,7 @@ Level (A1 A2 B1 B2 C1)
 - See `docs/GAME_LANGUAGE_AND_LOOK.md`, "Theme, sound and confetti".
 
 ### Level screen
-- **The title (owner's design F, 2026-12-10):** "Verba" with its dot is `.topbar-brand` in the top bar, right of the Main menu button (shown while `#topbar` has `.is-home`, set by `showScreen()`). The old big title and "Choose your level." line stay in the page for screen readers only. Word list, Dictionary and My playlist are one rounded bar of three cells (`#topbar-tools`): one row on computers, a second row on phones.
+- **The title (owner's design F, 2026-12-10):** "Verba" with its dot is `.topbar-brand` in the top bar, right of the Main menu button (shown while `#topbar` has `.has-brand`, set by `showScreen()`: home, Word list, Settings, History; owner, 2026-12-22). The old big title and "Choose your level." line stay in the page for screen readers only. Word list, Dictionary and My playlist are one rounded bar of three cells (`#topbar-tools`): one row on computers, a second row on phones.
 - `#level-buttons` is built by `renderMenus()`, which `initMenus()` calls and which runs again when the language changes.
 - The five levels are shown in three headed groups from `CONFIG.LEVEL_GROUPS` (A: A1, A2; B: B1, B2; C: C1).
 - The group headings (`levelGroup.A` …: A - Basic user, B - Independent user, C - Proficient user) and the level names under the codes (`levelName.A1` …: Beginner, Elementary, Intermediate, Upper Intermediate, Advanced) are `I18N` texts, in both languages.
@@ -319,7 +319,7 @@ Six pages in one pop-up:
 
 ### Locked levels and parts
 `js/dev-lock.js`, `CONFIG.LOCKED_LEVELS`, `CONFIG.LOCKED_PARTS`, `CONFIG.DEV_PASSWORD_HASH`.
-- A locked level (B1 to C1) or part (A1 Grammar, A2 Grammar) opens the "Not ready yet" pop-up instead, with "Go back" (the main button) or the developer password.
+- A locked level (C1) or part (A1 to B2 Grammar) opens the "Not ready yet" pop-up instead, with "Go back" (the main button) or the developer password.
 - The full decision is in `docs/DECISIONS.md`, "Locked levels".
 
 ## State

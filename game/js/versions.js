@@ -11,6 +11,31 @@
  * ========================================================================= */
 const VERSIONS = [
   {
+    id: 'v1.3',
+    date: '2026-12-22',
+    tagline: { en: 'B1 and B2 are here', tr: 'B1 ve B2 geldi' },
+    features: {
+      en: [
+        'B1 and B2 Vocabulary are ready: learn words in 42 new themes.',
+        'Audio for most B2 words is coming soon.',
+        'Earn achievements as you play.',
+        'The game now remembers the words you miss and keeps them in your Word list.',
+        'Teachers can make their own tests and share them with a code.',
+        'Many A1 and A2 questions are now clearer and fairer.',
+        'You can now hear more A1 words.',
+      ],
+      tr: [
+        'B1 ve B2 Kelime Bilgisi hazır: 42 yeni temayla kelime öğren.',
+        'B2 kelimelerinin çoğunun sesi yakında geliyor.',
+        'Oynadıkça başarımlar kazan.',
+        'Oyun artık kaçırdığın kelimeleri aklında tutuyor. Onları kelime listesinde bulabilirsin.',
+        'Öğretmenler kendi testlerini hazırlayıp bir kodla paylaşabilir.',
+        'Birçok A1 ve A2 sorusu artık daha açık ve adil.',
+        'Artık daha fazla A1 kelimesinin nasıl okunduğunu dinleyebilirsin.',
+      ],
+    },
+  },
+  {
     id: 'v1.2',
     date: '2026-12-10',
     tagline: { en: 'Make your own playlist', tr: 'Kendi alıştırma listeni yap' },

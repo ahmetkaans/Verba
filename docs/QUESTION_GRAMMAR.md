@@ -93,9 +93,9 @@ Checks 36 and 37 are for vocabulary quizzes only.
 - **All four in every topic.**
 - **Multiple Choice:** 2 or 3 options only where no fair fourth exists.
 - **Fill:** no half points. Close forms may stand together in the bank (*walk / walks*).
-- **Blanks:** one per question until a topic needs two.
-  - Then two blanks are added to Multiple Choice first (a change to check 3, asked at that time). Fill gets them only if Multiple Choice is not enough.
-  - With two blanks, knowing one must not give away the answer. Three blanks are rare.
+- **Blanks:** one by default; two when the grammar links two places; three rarely (owner, 2026-12-17).
+  - Multiple Choice options are written `a / b`. Fill has one box per blank and single items in the bank.
+  - With two blanks, knowing one must not give away the answer.
 - **True or False** (named "Correct or Incorrect" on screen): "Is this sentence right?"
   Use real learner mistakes, no obviously false facts, and the explanation shows the correct sentence.
 - **Matching:**

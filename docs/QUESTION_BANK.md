@@ -42,8 +42,50 @@ Everything not listed here is still lorem ipsum. Every Multiple Choice, Fill in 
 | A2 | 12 | Free Time and Entertainment | 112 | 4-4-4-4 |
 | A2 | 13 | Media, Technology and Communication | 108 | 3-3-3-3 |
 | A2 | 14 | Opinions, Ideas and Experiences | 112 | 4-4-4-4 |
+| B1 | 0 | Personality and Feelings | 110 | 4-4-3-3 |
+| B1 | 1 | Relationships and Life Events | 104 | 2-2-2-2 |
+| B1 | 2 | Home and Cooking | 105 | 3-2-2-2 |
+| B1 | 3 | Shopping and Money | 104 | 2-2-2-2 |
+| B1 | 4 | Clothes and Appearance | 104 | 2-2-2-2 |
+| B1 | 5 | Health and Body | 104 | 2-2-2-2 |
+| B1 | 6 | School and Learning | 107 | 3-3-3-2 |
+| B1 | 7 | Work and Business | 109 | 4-3-3-3 |
+| B1 | 8 | Travel and Places | 108 | 3-3-3-3 |
+| B1 | 9 | Nature and Environment | 105 | 3-2-2-2 |
+| B1 | 10 | Sport and Free Time | 104 | 2-2-2-2 |
+| B1 | 11 | Arts and Entertainment | 110 | 4-4-3-3 |
+| B1 | 12 | Media and Technology | 106 | 3-3-2-2 |
+| B1 | 13 | Crime, Safety and Conflict | 105 | 3-2-2-2 |
+| B1 | 14 | Society, Politics and Beliefs | 108 | 3-3-3-3 |
+| B1 | 15 | Opinions and Communication | 104 | 2-2-2-2 |
+| B1 | 16 | Describing Things | 105 | 3-2-2-2 |
+| B1 | 17 | Ideas, Facts and Change | 112 | 4-4-4-4 |
+| B2 | 0 | Travel, Tourism and Places | 106 | 3-3-2-2 |
+| B2 | 1 | Personality and Character | 104 | 2-2-2-2 |
+| B2 | 2 | Feelings and Reactions | 111 | 4-4-4-3 |
+| B2 | 3 | Relationships and Family Life | 104 | 2-2-2-2 |
+| B2 | 4 | Home, Food and Daily Life | 112 | 4-4-4-4 |
+| B2 | 5 | Shopping, Money and Finance | 112 | 4-4-4-4 |
+| B2 | 6 | Clothes, Appearance and Fashion | 104 | 2-2-2-2 |
+| B2 | 7 | Health, Medicine and the Body | 104 | 2-2-2-2 |
+| B2 | 8 | Education and Learning | 112 | 4-4-4-4 |
+| B2 | 9 | Work and Careers | 104 | 2-2-2-2 |
+| B2 | 10 | Business and Organizations | 106 | 3-3-2-2 |
+| B2 | 11 | Environment and Nature | 104 | 2-2-2-2 |
+| B2 | 12 | Sport, Leisure and Hobbies | 104 | 2-2-2-2 |
+| B2 | 13 | Arts, Media and Entertainment | 108 | 3-3-3-3 |
+| B2 | 14 | Science and Research | 104 | 2-2-2-2 |
+| B2 | 15 | Technology and Computers | 104 | 2-2-2-2 |
+| B2 | 16 | Crime, Law and Conflict | 110 | 4-4-3-3 |
+| B2 | 17 | Politics, Government and Society | 112 | 4-4-4-4 |
+| B2 | 18 | Communication and Opinion | 104 | 2-2-2-2 |
+| B2 | 19 | Describing Things | 104 | 2-2-2-2 |
+| B2 | 20 | Quality, Degree and Importance | 112 | 4-4-4-4 |
+| B2 | 21 | Change and Development | 104 | 2-2-2-2 |
+| B2 | 22 | Cause, Effect and Problems | 104 | 2-2-2-2 |
+| B2 | 23 | Ideas, Facts and Evidence | 111 | 4-4-4-3 |
 
-- The 15 A2 theme names are in `TOPICS_BY_SECTION['A2|vocabulary']`, and the 18 B1 theme names in `TOPICS_BY_SECTION['B1|vocabulary']` (no B1 questions are in the game yet).
+- The 15 A2 theme names are in `TOPICS_BY_SECTION['A2|vocabulary']`, and the 18 B1 theme names in `TOPICS_BY_SECTION['B1|vocabulary']` (B1 has questions for all 18 themes and B2 for all 24; both levels are open).
 - A word shared by two themes of a level keeps one glossary entry. The five words A2 Shopping and Money shares with Food and Cooking keep their Food meanings.
 - A1 School and Classroom has glossary meanings for 45 of its plan's words: the hardest ones were left out on purpose (owner).
 
@@ -118,6 +160,8 @@ The pop-up of *order* covers stores as well as restaurants, and *club* covers a 
   - A question's `target` is the tested form (*am*, *is*, *are*).
   - A Multiple Choice question may have fewer than 4 options (at least `MC_MIN_OPTIONS`).
   - A True or False `answer` of `true` means the sentence is right, and its `explanation` shows the correct sentence.
+  - A Fill question may have two or three blanks: `answer` is then a list and `between` holds the texts between the blanks (`docs/QUESTION_TYPES.md`, "Typed Fill in the Blanks").
+  - A True or False `target` is the whole tested form in the right sentence (*would drive*), not a bare *would*: check 12 counts targets.
 - **Grammar pop-ups:** one file per level in `game/data/grammar/`, `Object.assign(GAME_DATA.grammar, { ... });` with the JSON inside, one entry per topic:
   `{"A1|grammar|0": {"use": "…", "pattern": {"type": "table", "head": ["…"], "rows": [["…"]]}, "examples": ["I *am* here.", "…"], "watchOut": {"wrong": "…", "right": "…"}}}`
   - Stars make words bold. The only pattern type so far is `table`. The texts are English only.

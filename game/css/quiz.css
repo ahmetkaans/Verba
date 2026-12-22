@@ -121,6 +121,7 @@
     cursor: pointer;
   }
   .blank-slot:disabled { opacity: 1; }
+  .blank-slot.is-next { background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent-line); }
   /* After Check, the blank also carries a mark at its right end (check = right, cross = wrong, dot = partly right), drawn with
      gradients only, so color is never the only cue. Colors come from the theme tokens. */
   .blank-input.is-correct, .blank-input.is-wrong, .blank-input.is-partial,

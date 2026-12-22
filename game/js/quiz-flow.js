@@ -203,7 +203,7 @@ function submitAnswer(outcome, userAnswer, points, note = null) {
     rec.points = points;
     quiz.score += rec.points;
   }
-  focusAnswered(q, outcome, quiz.ui);   // Words to Focus (js/focus-words.js)
+  focusAnswered(q, outcome, quiz.ui);   // Words you missed (js/focus-words.js)
   updateScoreDisplay();
   playSound({ correct: 'correct', partial: 'partial', incorrect: 'wrong' }[outcome]);
 
@@ -251,7 +251,7 @@ function skipQuestion() {
   const quiz = state.quiz;
   quiz.answered = true;
   currentRecord().status = 'skipped';
-  focusMissed(currentQuestion(), 'skipped');   // Words to Focus (js/focus-words.js)
+  focusMissed(currentQuestion(), 'skipped');   // Words you missed (js/focus-words.js)
   goNext();
 }
 

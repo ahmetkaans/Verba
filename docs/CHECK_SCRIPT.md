@@ -187,6 +187,8 @@ The blueprint tools prevent it earlier (`blueprint_solve.py` uses a theme word o
 
 #### Check 40: words of the level in a grammar sentence
 
+A grammar Matching question is read on both sides of its pairs. A Fill question with several blanks (grammar only) has its own shape check under 4 and 32: `between`, a rival for each blank, lower case bank, one `accept` list per blank.
+
 A2 and higher, grammar quizzes only; warning (owner; "Grammar topics" in `docs/QUESTION_GRAMMAR.md`).
 The sentence (`prompt`, `before`, `after`; not the options or the explanation) has at least `GRAMMAR_MIN_LEVEL_WORDS` (1) word(s) of the level's own list (any category), so a grammar quiz built on A1 verb forms still carries the level's vocabulary.
 A warning, because a question that needs a very plain sentence may still be right.

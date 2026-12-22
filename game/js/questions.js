@@ -1,7 +1,7 @@
 /* js/questions.js - the quiz key, which parts have real questions, getting and shuffling questions, lorem questions, checking a typed Fill answer
    Provides: quizKey, hasRealQuizzes, isInUnfinished, quizIsReal, getQuestions, generateLoremQuestions, prepareQuiz,
              orderQuestions, balancedPositions, runTooLong, mcPositions, editDistance, normalizeAnswer, fillAnswers, alsoCorrectForms, judgeFill,
-             tfLabels, questionText, correctAnswerText
+             tfLabels, isManyBlanks, manyBlankParts, judgeManyBlanks, questionText, correctAnswerText
    Needs: CONFIG, state, hashString, mulberry32, makeLorem, QUESTION_BANK, fillBefore, fillAfter */
 'use strict';
 /* =========================================================================
@@ -228,12 +228,33 @@ function judgeFill(input, q) {
   return misspelled ? 'misspelled' : 'incorrect';
 }
 
+// Two or three blanks (grammar only): q.answer is a list, one word or phrase per blank, q.between holds the text between
+// the blanks and q.accept, when present, is one list of other correct forms per blank. See docs/QUESTION_TYPES.md.
+function isManyBlanks(q) {
+  return Array.isArray(q.answer);
+}
+
+// The sentence as a flat list: text, blank(0), text, blank(1), ..., text. Spaces as around a single blank.
+function manyBlankParts(q, blank) {
+  const texts = [q.before, ...(q.between || []), q.after];
+  return texts.flatMap((text, i) => {
+    const spaced = i === 0 ? fillBefore(text) : i === texts.length - 1 ? fillAfter(text) : fillBefore(fillAfter(text));
+    return i < q.answer.length ? [spaced, blank(i)] : [spaced];
+  });
+}
+
+// One entry per blank: is what was put there right? No half points: the question scores only when every entry is true.
+function judgeManyBlanks(values, q) {
+  return q.answer.map((answer, i) => [answer, ...((q.accept || [])[i] || [])].map(normalizeAnswer).includes(normalizeAnswer(values[i])));
+}
+
 // The two True or False answers, the "yes" one first. A grammar quiz asks whether the sentence is right (A1 words).
 function tfLabels(q) {
   return q.grammar ? ['Yes', 'No'] : ['True', 'False'];
 }
 
 function questionText(q) {
+  if (q.type === 'fill' && isManyBlanks(q)) return manyBlankParts(q, () => '___').join('');
   if (q.type === 'fill') return `${fillBefore(q.before)}___${fillAfter(q.after)}`;
   return q.prompt;
 }
@@ -241,7 +262,7 @@ function questionText(q) {
 function correctAnswerText(q) {
   if (q.type === 'mc') return q.options[q.answer];
   if (q.type === 'tf') return tfLabels(q)[q.answer ? 0 : 1];
-  if (q.type === 'fill') return q.answer;
+  if (q.type === 'fill') return isManyBlanks(q) ? q.answer.join(' / ') : q.answer;
   if (q.type === 'match') return q.pairs.map((p) => `${p.left} → ${p.right}`).join('; ');
   return '';
 }

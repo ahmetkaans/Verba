@@ -24,9 +24,10 @@ What the owner has decided. Dates, old wording and the stories behind them: `doc
 - The grammar pop-up (one per topic) replaces "Words in this game".
 - True or False asks "Is this sentence right?" with the buttons Yes / No (A1 words that do not clash with the right / wrong marking).
 - Typed Fill gives no half points: only the answer or an `accept` form scores.
+- A grammar Fill question may have two or three blanks, one box each, filled with single words or phrases from the bank; all must be right (owner, 2026-12-17).
 - Multiple Choice may have fewer than 4 options.
 - Matching shows two equal columns.
-- All four question types stay in every topic.
+- All four question types stay in a topic, except that a topic where no Matching style really tests the grammar has no Matching (owner, 2026-12-17; hiding the button is not built).
 
 ### Say each fact once in the feedback box (owner)
 - When a note in the feedback box already names the correct answer, the box must not also show a line that only repeats it.
@@ -43,8 +44,8 @@ What the owner has decided. Dates, old wording and the stories behind them: `doc
 
 ### Locked levels
 Owner; `js/dev-lock.js`, `CONFIG.LOCKED_LEVELS`, `CONFIG.LOCKED_PARTS`, `CONFIG.DEV_PASSWORD_HASH`.
-- B1, B2 and C1 are not ready for players. A2 was opened by the owner (2026-11-30); its Grammar part stays locked.
-- A single part of an open level can be locked the same way: **A1 Grammar** and **A2 Grammar** are locked.
+- C1 is not ready for players. The owner opened A2 (2026-11-30) and B1 and B2 (2026-12-22); their Grammar parts stay locked.
+- A single part of an open level can be locked the same way: the Grammar parts of **A1, A2, B1 and B2** are locked.
 - A level button, a Word list level tab and a "Next exercise" that leads into one of them open the **"Not ready yet" pop-up**: "Go back" (the main button) or the developer password. Escape, a click outside and the browser's Back mean "Go back".
 - The level buttons and tabs show a lock tag ("Locked" / "Kilitli").
 - For these levels the pop-up **replaces the "Not finished yet / Go there" question**. A level that is unlocked and has no real questions yet, such as B1, still uses the old question afterwards.
@@ -120,7 +121,7 @@ Why: drafting cost far more than planned when words turned out to be above the l
 ### Word audio (owner)
 - A small round speaker button after every word in the Word list and the words pop-up, in the level colour, filled for exactly the length of the sound.
 - It plays even when the Settings sound is off.
-- Every word has the button; a word with no recording shows it muted with "No audio yet" / "Henüz ses yok" next to it.
+- Every word has the button; a word with no recording shows it muted with *Coming soon* / *Yakında* in italics next to it.
 - The audio folder is set only in `CONFIG.AUDIO_FOLDER` (it will move later).
 - Recordings: never regenerate an approved one; one file for a word, and published copies leave the theme folders for the archive; a word with several pronunciations uses the one of the theme's meaning (not built).
 - Details and the workflow: `docs/GAME_LANGUAGE_AND_LOOK.md`, "Word audio", and `.gitignore/plans/audio/AUDIO_GUIDE.md`.

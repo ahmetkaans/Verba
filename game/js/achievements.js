@@ -148,7 +148,7 @@ function achQuizFinished() {
   } catch (e) { /* ignore */ }
 }
 
-// Words to Focus calls this after every save of its list: its biggest size, and Clean Slate (emptied after 10 words).
+// Words you missed calls this after every save of its list: its biggest size, and Clean Slate (emptied after 10 words).
 function achFocusSize(n) {
   try {
     const store = achLoad();

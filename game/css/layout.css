@@ -52,8 +52,8 @@
   .pill-btn-icon { display: inline-flex; flex: none; width: 20px; height: 20px; color: var(--accent); }
   .pill-btn-icon svg { width: 100%; height: 100%; }
   /* The three tools (Word list, Dictionary, My playlist) are ONE rounded bar of three cells with thin dividers (owner's design F, 2026-12-10).
-     Computers: in the row, left of the round buttons. Phones: alone on a second row, the full width. On the home screen "Verba" sits next to the Main menu
-     button (.topbar-brand, shown while the top bar has .is-home; set by showScreen), instead of the big title and its line. */
+     Computers: in the row, left of the round buttons. Phones: alone on a second row, the full width. On the home screen, the Word list, Settings and History "Verba" sits next to the Main menu
+     button (.topbar-brand, shown while the top bar has .has-brand; set by showScreen), on the home screen instead of the big title and its line. */
   .topbar-tools {
     display: flex;
     background: var(--surface);
@@ -69,8 +69,8 @@
   .topbar-tools .pill-btn.is-current:disabled { background: var(--accent-soft); box-shadow: none; }
   .topbar-brand { display: none; align-items: center; gap: 9px; margin: 0 auto 0 10px; font-size: 1.5rem; font-weight: 600; line-height: 44px; letter-spacing: -0.01em; }
   .topbar-brand::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--lvl-A1); }
-  .topbar.is-home .topbar-brand { display: inline-flex; }
-  html:not([data-halloween="on"]) .topbar.is-home #home-btn, .topbar.is-home .topbar-ghost { margin-right: 0; }
+  .topbar.has-brand .topbar-brand { display: inline-flex; }
+  html:not([data-halloween="on"]) .topbar.has-brand #home-btn, .topbar.has-brand .topbar-ghost { margin-right: 0; }
   @media (max-width: 599px) {
     .topbar { flex-wrap: wrap; align-items: center; }
     .topbar-tools { order: 10; flex: 1 0 100%; }
@@ -384,6 +384,18 @@
     font-size: 0.82rem; font-weight: 400; white-space: nowrap;
   }
   .vocab-tab.is-on, .vocab-tab.is-on:hover:not(:disabled) { position: relative; top: 1px; z-index: 1; background: var(--surface); color: var(--fg); font-weight: 500; border-color: var(--border); }
+  /* "Words you missed" (the first row of the Word list): a yellow sticky note taped onto the notebook page (owner, 2026-12-22) */
+  .vocab-topics .vocab-focus-entry, .vocab-topics .vocab-focus-entry:hover:not(:disabled) {
+    position: relative; justify-content: flex-start; margin: 8px 4px 18px; width: calc(100% - 8px); padding: 0 16px;
+    border: 0; border-radius: 4px; background: var(--note-bg); color: var(--note-fg); transform: rotate(-1.2deg);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+  }
+  .vocab-focus-entry::before { content: ""; position: absolute; top: -7px; left: 50%; width: 64px; height: 15px; margin-left: -32px; background: rgba(255, 255, 255, 0.55); transform: rotate(2deg); }
+  .vocab-focus-icon { display: inline-flex; flex: none; width: 22px; height: 22px; }
+  .vocab-focus-icon svg { width: 100%; height: 100%; }
+  .vocab-focus-entry .vocab-topic-name { flex: 1; font-weight: 600; }
+  .vocab-focus-entry .vocab-topic-count { color: var(--note-muted); font-size: 1.15rem; font-weight: 600; }
+  .vocab-focus-entry + .vocab-topic { border-top-width: 0; }
   .vocab-words { list-style: none; margin: 0; padding: 0; }
   .vocab-words.has-tabs { padding: 6px 12px; border: 1px solid var(--border); border-radius: 0 12px 12px 12px; }
   .vocab-words li { padding: 14px 0; border-top: 1px solid var(--border); }
@@ -392,7 +404,7 @@
   .vocab-sense { margin: 3px 0 0; font-size: 0.95rem; }
   .vocab-sense + .vocab-sense { margin-top: 6px; }
   .vocab-type { font-style: italic; color: var(--accent); font-size: 0.9rem; }
-  /* Words to Focus (js/focus-words.js): the Word list's rows, plus why the word is here and a button to take it out */
+  /* Words you missed (js/focus-words.js): the Word list's rows, plus why the word is here and a button to take it out */
   .focus-note { margin: 0 0 6px; color: var(--muted); font-size: 0.85rem; line-height: 1.45; }
   .focus-words li.focus-item { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: start; }
   .focus-words li.focus-item > * { grid-column: 1; }
@@ -403,7 +415,7 @@
   .vocab-empty { margin: 0; color: var(--muted); }
   /* Word audio: the pronunciation button after a word, in the Word list and in the words pop-up (js/word-audio.js; owner's mock-up B, 2026-11-22).
      A 24px round button (a 44px touch area around it) in the level accent: a tint and a thin outline at rest, a solid fill while the sound plays.
-     No recording: a muted, inactive button with the note "No audio yet" next to it. */
+     No recording: a muted, inactive button with the italic note "Coming soon" next to it. */
   .word-line { display: flex; align-items: center; gap: 8px; min-height: 24px; }
   .audio-wrap { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
   button.audio-btn {
@@ -427,7 +439,7 @@
     color: var(--muted); background: transparent; border-color: var(--border); cursor: default; transform: none;
   }
   .word-sense .audio-wrap, .vocab-sense .audio-wrap, .dict-senses .audio-wrap { margin-left: 8px; vertical-align: middle; }   /* a meaning with its own recording */
-  .audio-note { color: var(--muted); font-size: 0.8rem; font-style: normal; font-weight: 400; }
+  .audio-note { color: var(--muted); font-size: 0.8rem; font-style: italic; font-weight: 400; }
   @media (max-width: 359px) {
     .vocab-page { padding: 34px 14px 16px; }
     .vocab-tab { font-size: 0.75rem; padding: 0 2px; }

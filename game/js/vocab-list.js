@@ -183,8 +183,9 @@ function selectVocabLevel(level) {
 function renderVocabTopics(box) {
   const v = state.vocab;
   const levelFinished = hasRealQuizzes(v.level, 'vocabulary');
-  // Words to Focus (js/focus-words.js): the first row of every level's topic step
-  const focusRowBtn = el('button', { type: 'button', class: 'vocab-topic vocab-focus-entry' }, [el('span', { class: 'vocab-topic-name', text: t('focusTitle') }), el('span', { class: 'vocab-topic-count', text: String(focusCount()) })]);
+  // Words you missed (js/focus-words.js): the first row of every level's topic step
+  const focusRowBtn = el('button', { type: 'button', class: 'vocab-topic vocab-focus-entry' }, [el('span', { class: 'vocab-focus-icon', 'aria-hidden': 'true' }), el('span', { class: 'vocab-topic-name', text: t('focusTitle') }), el('span', { class: 'vocab-topic-count', text: String(focusCount()) })]);
+  focusRowBtn.querySelector('.vocab-focus-icon').innerHTML = ICONS.target;
   focusRowBtn.addEventListener('click', () => { v.step = 'focus'; renderVocab(); bhNavigate(); });
   if (!levelFinished) {
     box.replaceChildren(
@@ -220,14 +221,14 @@ function renderVocab(focus = true) {
   vocabAccent();
   const topic = v.theme === null ? '' : getTopics({ level: v.level, category: 'vocabulary' })[v.theme];
   const onList = v.step === 'list';
-  const onFocus = v.step === 'focus';   // Words to Focus: a page of its own, for all levels (js/focus-words.js)
+  const onFocus = v.step === 'focus';   // Words you missed: a page of its own, for all levels (js/focus-words.js)
   const title = $('#vocab-title');
   title.textContent = onFocus ? t('focusTitle') : onList ? topic : t('vocabButton');
   title.lang = onList ? 'en' : state.lang;   // topic names are not translated
   const result = onList ? vocabularyWords(v.level, 'vocabulary', v.theme) : null;
   $('#vocab-sub').textContent = vocabSub(result);
   const ribbon = $('#vocab-ribbon');
-  ribbon.hidden = !onList;   // on the topic step the level tabs already show the level; Words to Focus has a level on each row
+  ribbon.hidden = !onList;   // on the topic step the level tabs already show the level; Words you missed has a level on each row
   ribbon.textContent = v.level || '';
   $('#screen-vocab').dataset.step = v.step;
   const box = $('#vocab-buttons');

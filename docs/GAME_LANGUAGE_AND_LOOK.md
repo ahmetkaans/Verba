@@ -165,7 +165,7 @@ One `.mp3` per word in `game/audio/` (owner). The pronunciation buttons are buil
 - Its color is the level accent: a tint and thin outline at rest, a solid fill while the sound plays. The fill lasts exactly as long as the sound (the audio's own `ended` event).
 - One word plays at a time. A second tap stops it; so does another word, a new screen (`showScreenRaw`), a closed pop-up (`closeModal`) or a rebuilt list (`renderVocabList`).
 - It plays even when the Settings sound switch is off (owner: "of course").
-- **Every word has the button.** A word with no recording gets a muted, inactive button and the note **No audio yet / Henüz ses yok** (`audioMissing`).
+- **Every word has the button.** A word with no recording gets a muted, inactive button and the note ***Coming soon / Yakında*** in italics (`audioMissing`).
 - The page cannot read a folder (double-click, offline), so it asks the browser to load the start of each file (`probeWordAudio`): an error means no recording yet. The console shows a 404 for each such word, which is normal. A phone that loads nothing before a tap finds out at the first tap.
 - A new recording works with no code change.
 - Label: `audioListen` (*Listen to {word}* / *{word} kelimesini dinle*).

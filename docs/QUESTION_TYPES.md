@@ -93,6 +93,11 @@ A question text where two or more people talk is a **dialogue**; each person's l
 - The input has a fixed width (it never hints at the word's length). Autocorrect, auto-capitalization and spell check are off, so phones don't fix the spelling for the student.
 - **Sentence** = `before` + blank + `after`. `fillBefore()` / `fillAfter()` add a space around the blank like normal print: none after an opening quote (`before` ending in `"`) and none before punctuation or a closing quote (`after` starting with `. , ! ? ; : " '`). So `before` can be just `"` when the blank starts a quote.
 
+**Two or three blanks** (grammar only; owner, 2026-12-17). Built, no quiz uses it yet.
+- Shape: `before`, `between` (the texts between the blanks, one fewer than the blanks), `after`, `answer` (a list, one word or phrase per blank), `bank` (single items, never pairs, with a rival for each blank; lower case), and optionally `accept` (one list per blank).
+- Typed: one box per blank; Enter goes to the next empty box. SmartBoard: a tapped word fills the marked blank, a tap on a filled blank empties it, and a bank word can fill two blanks.
+- All blanks right scores the question; there are no half points. Each box is marked right or wrong. Code: `renderFillMany()`, `renderFillTapMany()`, `judgeManyBlanks()`.
+
 **Comparing the answer** (`judgeFill(input, q)`, `fillAnswers()`, `editDistance()`, `normalizeAnswer()`)
 
 - Capital letters, extra spaces and curly apostrophes are ignored.

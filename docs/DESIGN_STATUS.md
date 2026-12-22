@@ -191,7 +191,7 @@ Names fixed by the owner for the games lists (2026-12-09): **My playlist** (the 
 **Page 5**
 
 - Title: "Before you start" / "Başlamadan önce".
-- "A1 and A2 Vocabulary are finished. All their words have audio. More is coming soon." / "Şimdilik yalnızca A1 ve A2 Kelime Bilgisi hazır. Tüm kelimelerin sesi var. Yenileri yakında geliyor." This changes as levels are finished.
+- "A1, A2, B1 and B2 Vocabulary are ready. Audio for most B2 words is coming soon." / "A1, A2, B1 ve B2 Kelime Bilgisi hazır. B2 kelimelerinin çoğunun sesi yakında geliyor." This changes as levels are finished.
 - "Your History is saved in this browser only. If you clear your browser data, it is gone." / "Geçmişin yalnızca bu tarayıcıda saklanır. Tarayıcı verilerini silersen geçmişin de silinir."
 
 ### Dictionary texts

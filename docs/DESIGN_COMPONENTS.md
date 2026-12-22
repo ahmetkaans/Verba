@@ -283,7 +283,7 @@ The **"Words in this game" pop-up** (`.word-list`) is a modal before every quiz 
 - At rest: a 22% accent tint and a thin accent outline (a plain tint is nearly invisible on the cream light surface).
 - While the sound plays, for exactly as long as it lasts: a solid accent fill with a soft halo and the two-wave speaker.
 - On the tinted word cards of the pop-up the resting fill is the surface color.
-- A word with no recording keeps the button, muted and inactive, with the small muted note "No audio yet" / "Henüz ses yok" next to it.
+- A word with no recording keeps the button, muted and inactive, with the small muted note "Coming soon" / "Yakında" in italics next to it.
 - It plays even when the sound switch is off.
 
 ### Dictionary panel
@@ -352,6 +352,7 @@ The "Words in this game" pop-up keeps its own row look (see "Words pop-up rows")
 - The list area scrolls inside the pop-up (max height 90% of the screen minus 190px), so the main **Close** button (a 52px pill) stays in view.
 - Texts: `whatsNew`, `whatsNewLatest` in `I18N`; the versions are in `VERSIONS`.
 - v1.1 tagline: "A2 is here" / "A2 geldi" (approved by the owner, 2026-11-30).
+- v1.3 tagline: "B1 and B2 are here" / "B1 ve B2 geldi" (my proposal, 2026-12-22; the Turkish lines are not reviewed yet). Its 7 lines are in `js/versions.js`.
 - v1.2 tagline: "Make your own playlist" / "Kendi alıştırma listeni yap" (my proposal, 2026-12-10: the owner has not named it yet; the Turkish lines are not reviewed yet). Its 6 lines are in `js/versions.js`.
 - v1.0 tagline: "The first version of Verba" / "Verba'nın ilk sürümü". Its 15 lines are in `js/versions.js`.
 - Turkish reviewed by the owner: lowercase feature names inside a sentence, "Telaffuz düğmesi" for the pronunciation button.
@@ -360,7 +361,7 @@ The "Words in this game" pop-up keeps its own row look (see "Words pop-up rows")
 
 `js/dev-lock.js`, the "Locked-level pop-up" rules in `css/dialogs.css`, `.lock-tag` in `css/layout.css` (owner).
 
-- A locked level button (B1 to C1) has the soft look of an unfinished button (`.is-unfinished`, its own level color, paler) and the pill tag "Locked" with a small lock icon in front (`.lock-tag`, 12px icon).
+- A locked level button (C1) has the soft look of an unfinished button (`.is-unfinished`, its own level color, paler) and the pill tag "Locked" with a small lock icon in front (`.lock-tag`, 12px icon).
 - A single part of an open level can be locked the same way (`CONFIG.LOCKED_PARTS`: A1 Grammar, A2 Grammar).
 - A locked Word list level tab is pale like a grayed one (`.is-locked`).
 - A tap opens the normal pop-up (`openModal()`, dismissible: Escape, a click outside and Back mean "Go back").

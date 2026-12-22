@@ -30,7 +30,7 @@ A banner is the first uppercase words of a `/* ===` comment. A function belongs 
 | `LANGUAGE` | saved language, static texts, switching language | initLanguage, applyStaticTexts, setLanguage | - | `js/language.js` |
 | `THEME` | Auto, Light, Dark; Trick or Treat (the Halloween theme) | setTheme, initTheme, setHalloween | THEMES, currentTheme, halloweenOn | `js/theme.js` |
 | `SOUND` | Web Audio sounds and mute | getAudio, playNote, playSound, setMuted, initSound | sound, SOUNDS | `js/sound.js` |
-| `WORD AUDIO` | the pronunciation button after a word (Word list and words pop-up): the file name and address of a word's recording, one sound at a time, the "No audio yet" note | wordAudioFile, wordAudioUrl, probeWordAudio, stopWordAudio, wordAudioEnded, wordAudioButton | audioHas, audioMissing, audioProbes, audioNow | `js/word-audio.js` |
+| `WORD AUDIO` | the pronunciation button after a word (Word list and words pop-up): the file name and address of a word's recording, one sound at a time, the "Coming soon" note | wordAudioFile, wordAudioUrl, probeWordAudio, stopWordAudio, wordAudioEnded, wordAudioButton | audioHas, audioMissing, audioProbes, audioNow | `js/word-audio.js` |
 | `CONFETTI` | results confetti | launchConfetti, stopConfetti | confetti | `js/confetti.js` |
 | `HALLOWEEN WALKER` | Trick or Treat: the hooded lantern figure; it walks the bottom once, drags a skeleton, sinks when a quiz starts | walkerSmooth, walkerKeys, walkerRotate, walkerEase, walkerOut, walkerMarkup, planWalker, walkerPosition, renderWalker, tickWalker, beginWalker, finishWalker, startWalker, walkerModalClosed, stopWalker, sinkWalker | WALKER_HEIGHT, WALKER_GROUND, WALKER_SCALE, WALKER_FIGURE_MIDDLE, WALKER_X0, WALKER_RAMP, WALKER_TAU, walker | `js/halloween-walker.js` |
 
@@ -38,7 +38,7 @@ A banner is the first uppercase words of a `/* ===` comment. A function belongs 
 
 | Banner | Holds | Functions | Constants | File |
 |---|---|---|---|---|
-| `QUESTIONS` | quiz key, which parts have real questions, getting and shuffling questions, lorem questions, Fill checking | quizKey, hasRealQuizzes, isInUnfinished, quizIsReal, getQuestions, generateLoremQuestions, prepareQuiz, orderQuestions, balancedPositions, runTooLong, mcPositions, editDistance, normalizeAnswer, fillAnswers, alsoCorrectForms, judgeFill, tfLabels, questionText, correctAnswerText | - | `js/questions.js` |
+| `QUESTIONS` | quiz key, which parts have real questions, getting and shuffling questions, lorem questions, Fill checking | quizKey, hasRealQuizzes, isInUnfinished, quizIsReal, getQuestions, generateLoremQuestions, prepareQuiz, orderQuestions, balancedPositions, runTooLong, mcPositions, editDistance, normalizeAnswer, fillAnswers, alsoCorrectForms, judgeFill, tfLabels, isManyBlanks, manyBlankParts, judgeManyBlanks, questionText, correctAnswerText | - | `js/questions.js` |
 | `NAVIGATION / MENUS` | screens, path line, button builder, difficulty, same duration | breadcrumbParts, refreshBreadcrumb, markTopbarButton, showScreen, showScreenRaw, renderButtons, getQuestionSeconds, setSameDuration, renderDifficultyButtons | SCREEN_DEPTH | `js/navigation.js` |
 | `NEXT EXERCISE` | order of the next quiz (asks first before an unfinished part), main menu pop-up, end-of-category pop-up | getNextExercise, levelCategoryLabel, openHomeConfirm, goHome, goToNextExercise, goToNextExerciseAsking, openNextExercise | - | `js/next-exercise.js` |
 | `MENU BUTTONS` | topic, level, category and type buttons (with the gray "not finished" ones; the level buttons in their groups are a function the Vocabulary screen uses too); menu start-up | renderTopicButtons, renderCategoryButtons, renderTypeButtons, renderLevelGroups, renderMenus, initMenus | - | `js/menu-buttons.js` |
@@ -60,7 +60,7 @@ A banner is the first uppercase words of a `/* ===` comment. A function belongs 
 
 More on single banners:
 - `VERSIONS` (owner): the list is newest first; each version has a number, a date, a tagline and a list, in English and Turkish.
-- `DEV LOCK` (owner): B1, B2, C1 and the A1 and A2 Grammar parts (`CONFIG.LOCKED_PARTS`) ask for a developer password until the tab is closed.
+- `DEV LOCK` (owner): C1 and the A1 to B2 Grammar parts (`CONFIG.LOCKED_PARTS`) ask for a developer password until the tab is closed.
 - `WELCOME` (owner): six pages in one pop-up: Welcome and Language; Theme as preview tiles; SmartBoard mode with a small demo; What you can do; Before you start; Who is playing? (Student / Teacher).
   It has a step counter, a progress bar, a round Back arrow and a wide Next / "Let's go" button. Only "Let's go" closes it, and it remembers the page reached.
 
@@ -70,7 +70,7 @@ More on single banners:
 |---|---|---|---|---|
 | `QUIZ FLOW` | start a quiz, word pre-view pop-up, one question, answer, quit | startQuiz, questionTargets, quizTargetWords, glossarySenses, testedSenseIndex, wordRow, openWordPreview, currentQuestion, currentRecord, renderQuestion, updateScoreDisplay, submitAnswer, goNext, skipQuestion, requestQuit | - | `js/quiz-flow.js` |
 | `TIMER` | timer, time-out pop-up, extra time, game over | startTimer, resumeTimer, pauseTimer, stopTimer, tick, renderTimer, onTimeUp, useExtension, gameOver | - | `js/timer.js` |
-| `RENDERERS` | one renderer per question type | renderChoiceButtons, pointsRight, pointsWrong, choicePoints, submitChoice, renderMC, renderTF, fillBefore, fillAfter, renderFill, keepBlankAboveKeyboard, renderFillTap, renderMatch | RENDERERS | `js/choice.js`, `js/fill.js`, `js/match.js` |
+| `RENDERERS` | one renderer per question type | renderChoiceButtons, pointsRight, pointsWrong, choicePoints, submitChoice, renderMC, renderTF, fillBefore, fillAfter, renderFill, keepBlankAboveKeyboard, renderFillTap, manyBlankSentence, submitManyBlanks, renderFillMany, renderFillTapMany, renderMatch | RENDERERS | `js/choice.js`, `js/fill.js`, `js/match.js` |
 | `HISTORY` | the history of finished plays: one record per finished real quiz, saved in the browser (recording; the History screens are in `HISTORY SCREEN`) | newPlayId, buildPlayRecord, loadHistory, saveHistory, clearHistory, recordPlay, saveQuizRun, clearQuizRun, buildQuitRecord, quizRunKeys, addQuitPlay, recordInterruptedQuiz | HISTORY_KEY, HISTORY_BACKUP_KEY, HISTORY_VERSION, QUIZ_RUN_KEY, ownQuizRunKey | `js/history.js` |
 | `OVERALL RESULT` | the overall result: running totals of the finished plays per difficulty, saved in the browser, and the weighted maths | emptyStats, cleanLast, cleanStats, addToStats, statsFromPlays, saveStats, loadStats, recordStats, resetStats, overallBand, overallResult | STATS_KEY, STATS_BACKUP_KEY, STATS_VERSION, isPercent | `js/overall.js` |
 | `TIPS` | the rules of the tips ("Tips for you"): which tips fit the totals, by priority (pure: numbers in, tips out), a tip's sentence, one tip on the screen | daysSince, countPlaysToReview, tipNewBest, tipWelcomeBack, tipRetry, tipReview, tipDifficulty, tipType, tipTrend, tipsFor, pickTips, currentTips, tipQuizExists, resultsTips, tipElement, tipKey, tipParams, tipText | TIP_KINDS, DAY_MS, TIP_RULES, TIP_VERSIONS, RESULTS_TIP_KINDS, TIP_LOOK | `js/tips.js` |
@@ -87,7 +87,7 @@ More on single banners:
 |---|---|---|---|---|
 | `VOCAB LIST` | the Vocabulary lists (Roadmap item 17): the words a topic or one quiz tests, with their meanings | vocabularyWords | - | `js/vocab-list.js` |
 | `VOCABULARY SCREEN` | the Word list screen on a notebook page | vocabAccent, vocabCount, vocabSub, vocabRow, vocabTabs, selectVocabTab, renderVocabList, vocabLevelTabs, selectVocabLevel, renderVocabTopics, renderVocab, openVocab, vocabBack, refreshVocab, initVocab | - | `js/vocab-list.js` |
-| `FOCUS WORDS` | Words to Focus: the missed vocabulary words the game keeps by itself, and their page in the Word list (roadmap item 22) | focusLoad, focusSave, focusAdd, focusRemove, focusCount, focusActive, focusAnswered, focusMissed, focusRow, renderFocusList, askClearFocus | FOCUS_KEY, focusSame, focusText | `js/focus-words.js` |
+| `FOCUS WORDS` | Words you missed: the missed vocabulary words the game keeps by itself, and their page in the Word list (roadmap item 22) | focusLoad, focusSave, focusAdd, focusRemove, focusCount, focusActive, focusAnswered, focusMissed, focusRow, renderFocusList, askClearFocus | FOCUS_KEY, focusSame, focusText | `js/focus-words.js` |
 | `ACHIEVEMENT RULES` | the 26 achievements, their saved store (`lg-achievements`) and the rules: which finished quiz or event earns which one | achBlank, achLoad, achSave, achDayKey, achStreak, achTopicNeeded, achPlayFromQuiz, achPlayFromRecord, achApplyPlay, achBackfill, achEarnOne | ACH_KEY, ACH_LIST, ACH_GROUPS, achGroupIds | `js/achievements-data.js` |
 | `ACHIEVEMENTS SCREEN` | the Steam-style pop-up (with "and n more"), the sound, the achievements page and the hooks the game calls | achSoundPlay, achSecretCard, achToastCard, achGain, achRow, achEvent, achQuizFinished, achFocusSize, achToast, achFlush, achVisible, achCountText, refreshAchLink, renderAchievements, openAchievements, initAchievements | ACH_PENDING, achAudio, achTimer, achEarnedAt, achDate | `js/achievements.js` |
 | `DICTIONARY` | the Dictionary panel: every glossary word with all its meanings, searched while typing | dictionaryCasing, dictionaryWords, dictionaryKey, dictionaryFind, dictionaryMark, dictionaryTag, dictionaryItem, dictionaryToggle, renderDictionary, searchDictionary, fitDictionary, openDictionary, closeDictionary, initDictionary | dictState | `js/dictionary.js` |
@@ -175,8 +175,67 @@ They are in `game/data/`. The page loads them with script tags, in this order, b
 | `data/questions/a2-vocabulary-12-free-time-and-entertainment.js` | A2 Vocabulary, theme 12 (Free Time and Entertainment): 16 quizzes (4 types x 4 difficulties), 112 questions; 61 new or changed glossary entries in `data/glossary/a2.js` (*field* and *rock* are counted with theme 11) |
 | `data/questions/a2-vocabulary-13-media-technology-and-communication.js` | A2 Vocabulary, theme 13 (Media, Technology and Communication): 16 quizzes (4 types x 4 difficulties), 108 questions; 54 new or changed glossary entries in `data/glossary/a2.js`, and *button*, *cell*, *chip*, *speaker*, *background* and *ring* have meanings tagged by theme |
 | `data/questions/a2-vocabulary-14-opinions-ideas-and-experiences.js` | A2 Vocabulary, theme 14 (Opinions, Ideas and Experiences): 16 quizzes (4 types x 4 difficulties), 112 questions; 114 new or changed glossary entries in `data/glossary/a2.js`, and *direct*, *experience* and *rest* have a second meaning tagged by theme |
+
+#### Data files: B1 questions
+
+| Data file | Holds |
+|---|---|
+| `data/questions/b1-vocabulary-00-personality-and-feelings.js` | B1 Vocabulary, theme 0 (Personality and Feelings): 16 quizzes (4 types x 4 difficulties), 110 questions; 62 glossary entries in `data/glossary/b1.js` |
+| `data/questions/b1-vocabulary-01-relationships-and-life-events.js` | B1 Vocabulary, theme 1 (Relationships and Life Events): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b1.js` |
+| `data/questions/b1-vocabulary-02-home-and-cooking.js` | B1 Vocabulary, theme 2 (Home and Cooking): 16 quizzes (4 types x 4 difficulties), 105 questions; meanings in `data/glossary/b1.js` |
+| `data/questions/b1-vocabulary-03-shopping-and-money.js` | B1 Vocabulary, theme 3 (Shopping and Money): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b1.js` |
+| `data/questions/b1-vocabulary-04-clothes-and-appearance.js` | B1 Vocabulary, theme 4 (Clothes and Appearance): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b1.js` |
+| `data/questions/b1-vocabulary-05-health-and-body.js` | B1 Vocabulary, theme 5 (Health and Body): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b1.js` |
+| `data/questions/b1-vocabulary-06-school-and-learning.js` | B1 Vocabulary, theme 6 (School and Learning): 16 quizzes (4 types x 4 difficulties), 107 questions; meanings in `data/glossary/b1.js` |
+| `data/questions/b1-vocabulary-07-work-and-business.js` | B1 Vocabulary, theme 7 (Work and Business): 16 quizzes (4 types x 4 difficulties), 109 questions; meanings in `data/glossary/b1.js` |
+| `data/questions/b1-vocabulary-08-travel-and-places.js` | B1 Vocabulary, theme 8 (Travel and Places): 16 quizzes (4 types x 4 difficulties), 108 questions; meanings in `data/glossary/b1.js` |
+| `data/questions/b1-vocabulary-09-nature-and-environment.js` | B1 Vocabulary, theme 9 (Nature and Environment): 16 quizzes (4 types x 4 difficulties), 105 questions; meanings in `data/glossary/b1.js` |
+| `data/questions/b1-vocabulary-10-sport-and-free-time.js` | B1 Vocabulary, theme 10 (Sport and Free Time): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b1.js` |
+| `data/questions/b1-vocabulary-11-arts-and-entertainment.js` | B1 Vocabulary, theme 11 (Arts and Entertainment): 16 quizzes (4 types x 4 difficulties), 110 questions; meanings in `data/glossary/b1.js` |
+| `data/questions/b1-vocabulary-12-media-and-technology.js` | B1 Vocabulary, theme 12 (Media and Technology): 16 quizzes (4 types x 4 difficulties), 106 questions; meanings in `data/glossary/b1.js` |
+| `data/questions/b1-vocabulary-13-crime-safety-and-conflict.js` | B1 Vocabulary, theme 13 (Crime, Safety and Conflict): 16 quizzes (4 types x 4 difficulties), 105 questions; meanings in `data/glossary/b1.js` |
+| `data/questions/b1-vocabulary-14-society-politics-and-beliefs.js` | B1 Vocabulary, theme 14 (Society, Politics and Beliefs): 16 quizzes (4 types x 4 difficulties), 108 questions; meanings in `data/glossary/b1.js` |
+| `data/questions/b1-vocabulary-15-opinions-and-communication.js` | B1 Vocabulary, theme 15 (Opinions and Communication): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b1.js` |
+| `data/questions/b1-vocabulary-16-describing-things.js` | B1 Vocabulary, theme 16 (Describing Things): 16 quizzes (4 types x 4 difficulties), 105 questions; meanings in `data/glossary/b1.js` |
+| `data/questions/b1-vocabulary-17-ideas-facts-and-change.js` | B1 Vocabulary, theme 17 (Ideas, Facts and Change): 16 quizzes (4 types x 4 difficulties), 112 questions; meanings in `data/glossary/b1.js` |
+
+#### Data files: B2 questions
+
+| Data file | Holds |
+|---|---|
+| `data/questions/b2-vocabulary-00-travel-tourism-and-places.js` | B2 Vocabulary, theme 0 (Travel, Tourism and Places): 16 quizzes (4 types x 4 difficulties), 106 questions; meanings in `data/glossary/b2.js` |
+| `data/questions/b2-vocabulary-01-personality-and-character.js` | B2 Vocabulary, theme 1 (Personality and Character): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b2.js` |
+| `data/questions/b2-vocabulary-02-feelings-and-reactions.js` | B2 Vocabulary, theme 2 (Feelings and Reactions): 16 quizzes (4 types x 4 difficulties), 111 questions; meanings in `data/glossary/b2.js` |
+| `data/questions/b2-vocabulary-03-relationships-and-family-life.js` | B2 Vocabulary, theme 3 (Relationships and Family Life): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b2.js` |
+| `data/questions/b2-vocabulary-04-home-food-and-daily-life.js` | B2 Vocabulary, theme 4 (Home, Food and Daily Life): 16 quizzes (4 types x 4 difficulties), 112 questions; meanings in `data/glossary/b2.js` |
+| `data/questions/b2-vocabulary-05-shopping-money-and-finance.js` | B2 Vocabulary, theme 5 (Shopping, Money and Finance): 16 quizzes (4 types x 4 difficulties), 112 questions; meanings in `data/glossary/b2.js` |
+| `data/questions/b2-vocabulary-06-clothes-appearance-and-fashion.js` | B2 Vocabulary, theme 6 (Clothes, Appearance and Fashion): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b2.js` |
+| `data/questions/b2-vocabulary-07-health-medicine-and-the-body.js` | B2 Vocabulary, theme 7 (Health, Medicine and the Body): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b2.js` |
+| `data/questions/b2-vocabulary-08-education-and-learning.js` | B2 Vocabulary, theme 8 (Education and Learning): 16 quizzes (4 types x 4 difficulties), 112 questions; meanings in `data/glossary/b2.js` |
+| `data/questions/b2-vocabulary-09-work-and-careers.js` | B2 Vocabulary, theme 9 (Work and Careers): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b2.js` |
+| `data/questions/b2-vocabulary-10-business-and-organizations.js` | B2 Vocabulary, theme 10 (Business and Organizations): 16 quizzes (4 types x 4 difficulties), 106 questions; meanings in `data/glossary/b2.js` |
+| `data/questions/b2-vocabulary-11-environment-and-nature.js` | B2 Vocabulary, theme 11 (Environment and Nature): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b2.js` |
+| `data/questions/b2-vocabulary-12-sport-leisure-and-hobbies.js` | B2 Vocabulary, theme 12 (Sport, Leisure and Hobbies): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b2.js` |
+| `data/questions/b2-vocabulary-13-arts-media-and-entertainment.js` | B2 Vocabulary, theme 13 (Arts, Media and Entertainment): 16 quizzes (4 types x 4 difficulties), 108 questions; meanings in `data/glossary/b2.js` |
+| `data/questions/b2-vocabulary-14-science-and-research.js` | B2 Vocabulary, theme 14 (Science and Research): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b2.js` |
+| `data/questions/b2-vocabulary-15-technology-and-computers.js` | B2 Vocabulary, theme 15 (Technology and Computers): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b2.js` |
+| `data/questions/b2-vocabulary-16-crime-law-and-conflict.js` | B2 Vocabulary, theme 16 (Crime, Law and Conflict): 16 quizzes (4 types x 4 difficulties), 110 questions; meanings in `data/glossary/b2.js` |
+| `data/questions/b2-vocabulary-17-politics-government-and-society.js` | B2 Vocabulary, theme 17 (Politics, Government and Society): 16 quizzes (4 types x 4 difficulties), 112 questions; meanings in `data/glossary/b2.js` |
+| `data/questions/b2-vocabulary-18-communication-and-opinion.js` | B2 Vocabulary, theme 18 (Communication and Opinion): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b2.js` |
+| `data/questions/b2-vocabulary-19-describing-things.js` | B2 Vocabulary, theme 19 (Describing Things): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b2.js` |
+| `data/questions/b2-vocabulary-20-quality-degree-and-importance.js` | B2 Vocabulary, theme 20 (Quality, Degree and Importance): 16 quizzes (4 types x 4 difficulties), 112 questions; meanings in `data/glossary/b2.js` |
+| `data/questions/b2-vocabulary-21-change-and-development.js` | B2 Vocabulary, theme 21 (Change and Development): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b2.js` |
+| `data/questions/b2-vocabulary-22-cause-effect-and-problems.js` | B2 Vocabulary, theme 22 (Cause, Effect and Problems): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b2.js` |
+| `data/questions/b2-vocabulary-23-ideas-facts-and-evidence.js` | B2 Vocabulary, theme 23 (Ideas, Facts and Evidence): 16 quizzes (4 types x 4 difficulties), 111 questions; meanings in `data/glossary/b2.js` |
+
+#### Data files: word meanings and grammar pop-ups
+
+| Data file | Holds |
+|---|---|
 | `data/glossary/a1.js` | the word meanings of level A1 (shown in the "Words in this game" pop-up); search a word |
 | `data/glossary/a2.js` | the word meanings of level A2 (*comfortable* has two meanings tagged by theme); same shape as `a1.js`, key `"A2"` |
+| `data/glossary/b1.js` | the word meanings of level B1; same shape as `a1.js`, key `"B1"` |
+| `data/glossary/b2.js` | the word meanings of level B2; same shape as `a1.js`, key `"B2"` |
 | `data/grammar/a1.js` | the grammar pop-ups of level A1, key `"A1\|grammar\|<topic index>"`; empty until a text is approved |
 
 ### CSS anchors

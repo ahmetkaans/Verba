@@ -1,6 +1,9 @@
 
   /* Design language: see DESIGN.md. Change token values here, not inline. */
   :root {
+    --note-bg: #F6DD85;   /* the sticky note "Words you missed" in the Word list: the same yellow in light and dark */
+    --note-fg: #2B2410;
+    --note-muted: #5C4D17;
     --lvl-A1: #0F7A6C;
     --lvl-A2: #2F6FB8;
     --lvl-B1: #6B4FC0;

@@ -385,6 +385,8 @@ Tool: `py -I .gitignore/tools/questions/bulk.py <command> --level <LEVEL> <N> ..
 8. End: give the owner every packet together, plus the borrowed words and open questions. Then stop.
 
 Keeping a long run fast and safe (owner, 2026-12-15):
+Sources (2026-12-17): `[near]` first, then `precheck`; see `bulk.py`.
+
 9. **Writer card:** read `.gitignore/drafts/gen/WRITER_CARD.md` before writing a source (part 1: owner rules; part 2: assistant's lessons, not agreed).
 10. **Save in parts** of about 25 questions; run `bulk.py check` after each, so words outside the lists show at once.
 11. **Pool first.** Own words as the pool, `must:` sets before the sentences. If a word type is too small (`pool_check.py` TIGHT or SHORT, or `bulk.py feasible` after build says SHORT), add near words of other themes (same group or family) before any far or lower-level word, and list every borrowed word. Never add a far word only to make `pick` succeed: a missed closeness number is reported, not forced.

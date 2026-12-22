@@ -112,7 +112,7 @@ function gameOver() {
   quiz.answered = true;
   quiz.over = true;
   currentRecord().timedOut = true;
-  focusMissed(currentQuestion(), 'timeout');   // Words to Focus (js/focus-words.js)
+  focusMissed(currentQuestion(), 'timeout');   // Words you missed (js/focus-words.js)
   $('#quiz-question').querySelectorAll('button, input').forEach((b) => { b.disabled = true; });
   openModal({
     title: t('gameOverTitle'),

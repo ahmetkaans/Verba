@@ -2,6 +2,11 @@
 
 What changed in Verba, in plain language. The newest change is at the top. Every commit adds one entry here: its date, a short title and two or three sentences about what was added or changed. The code in brackets is the commit's ID on GitHub, so you can open that exact version.
 
+## 2026-12-22
+
+### Publish B1 and B2, release v1.3
+B1 and B2 Vocabulary are added and unlocked (their Grammar stays locked), with most B1 recordings; most B2 recordings are still missing. Also v1.3 in What's new, the Words you missed sticky note, the Coming soon note, the title on more screens and two-blank grammar Fill.
+
 ## 2026-12-17
 
 ### A1 and A2 themes frozen, and clearer question rules (documentation only) (`a6294cf`)
