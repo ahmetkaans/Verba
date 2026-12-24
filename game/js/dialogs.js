@@ -109,10 +109,13 @@ function openCredits() {
   achEvent('behindTheScenes');   // Achievements (js/achievements.js)
   openModal({
     title: t('credits'),
-    body: el('ul', { class: 'credits' }, CREDITS.map(({ name, role }) => el('li', {}, [
+    body: el('ul', { class: 'credits' }, [...CREDITS.map(({ name, role }) => el('li', {}, [
       el('span', { class: 'credit-name', text: name }),
       el('span', { class: 'credit-role', text: t(role) }),
-    ]))),
+    ])), el('li', { class: 'credit-source', lang: 'en' }, [
+      el('span', { class: 'credit-name', text: 'Academic Word List' }),
+      el('span', { class: 'credit-role' }, ['Coxhead, A. (2000). A new academic word list. ', el('i', { text: 'TESOL Quarterly, 34' }), '(2), 213–238.']),
+    ])]),
     buttons: [{ label: t('aboutVoice'), onClick: openVoiceCredit }, { label: t('close'), primary: true, onClick: closeModal }],
     dismissible: true,
   });

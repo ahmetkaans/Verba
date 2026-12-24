@@ -66,7 +66,6 @@ Approved short real English (owner): "Words in this game" and "Start" (the words
 
 - Level screen subtitle: "Choose your level."
 - Screen titles: "What do you want to practice?" (category), "Choose a topic", "Choose a question type", "Choose a difficulty", "Your results".
-- Main menu pop-up: title "Go to the main menu?"; text "You will go back to the level selection screen."; buttons "No" and "Yes" (Yes is primary).
 
 Menu tree:
 

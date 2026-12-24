@@ -71,7 +71,7 @@ const I18N = {
     'voice.linkData': 'Dataset', 'voice.linkVoice': 'Voice', 'voice.linkCardOnline': 'Model card (on Hugging Face)', 'voice.linkCardCopy': 'Model card (our copy)',
 
     chooseLevel: 'Choose your level.',
-    'levelGroup.A': 'A – Basic user', 'levelGroup.B': 'B – Independent user', 'levelGroup.C': 'C – Proficient user',
+    'levelGroup.A': 'A – Basic user', 'levelGroup.B': 'B – Independent user', 'levelGroup.C': 'C – Proficient user', 'levelGroup.academic': 'Academic English', awlSoon: 'The Academic Word List is still being prepared.',
     'levelName.A1': 'Beginner', 'levelName.A2': 'Elementary', 'levelName.B1': 'Intermediate',
     'levelName.B2': 'Upper Intermediate', 'levelName.C1': 'Advanced',
     practiceTitle: 'What do you want to practice?', topicTitle: 'Choose a topic',
@@ -93,7 +93,7 @@ const I18N = {
     dictNone: 'No word found for "{q}".', dictExample: 'e.g.', dictMore: 'More', dictClear: 'Clear', dictSearch: 'Search',
     vocabWords: '{n} words', vocabWordsOne: '1 word', vocabEmpty: 'There are no words here yet.', audioListen: 'Listen to {word}', audioMissing: 'Coming soon',
 
-    homeTitle: 'Go to the main menu?', homeBody: 'You will go back to the level selection screen.', no: 'No', yes: 'Yes',
+    no: 'No', yes: 'Yes',
     unfinishedTag: 'Not finished', unfinishedTitle: 'Not finished yet',
     unfinishedBody: 'The part you want to go to is not finished yet. Do you still want to go there?',
     goBack: 'Go back', goThere: 'Go there',
@@ -246,7 +246,7 @@ const I18N = {
     'voice.linkData': 'Veri seti', 'voice.linkVoice': 'Ses', 'voice.linkCardOnline': "Model kartı (Hugging Face'teki)", 'voice.linkCardCopy': 'Model kartı (bizdeki kopya)',
 
     chooseLevel: 'Seviyeni seç.',
-    'levelGroup.A': 'A – Temel kullanıcı', 'levelGroup.B': 'B – Bağımsız kullanıcı', 'levelGroup.C': 'C – Yetkin kullanıcı',
+    'levelGroup.A': 'A – Temel kullanıcı', 'levelGroup.B': 'B – Bağımsız kullanıcı', 'levelGroup.C': 'C – Yetkin kullanıcı', 'levelGroup.academic': 'Akademik İngilizce', awlSoon: 'Academic Word List henüz hazırlanıyor.',
     'levelName.A1': 'Başlangıç', 'levelName.A2': 'Temel', 'levelName.B1': 'Orta',
     'levelName.B2': 'Orta Üstü', 'levelName.C1': 'İleri',
     practiceTitle: 'Neyi çalışmak istiyorsun?', topicTitle: 'Bir konu seç',
@@ -268,7 +268,7 @@ const I18N = {
     dictNone: '"{q}" için kelime bulunamadı.', dictExample: 'örn.', dictMore: 'Daha fazla', dictClear: 'Temizle', dictSearch: 'Ara',
     vocabWords: '{n} kelime', vocabWordsOne: '1 kelime', vocabEmpty: 'Burada henüz kelime yok.', audioListen: '{word} kelimesini dinle', audioMissing: 'Yakında',
 
-    homeTitle: 'Ana menüye gitmek istiyor musun?', homeBody: 'Seviye seçim ekranına geri döneceksin.', no: 'Hayır', yes: 'Evet',
+    no: 'Hayır', yes: 'Evet',
     unfinishedTag: 'Henüz bitmedi', unfinishedTitle: 'Henüz bitmedi',
     unfinishedBody: 'Gitmek istediğin bölüm henüz tamamlanmadı. Yine de oraya gitmek istiyor musun?',
     goBack: 'Geri dön', goThere: 'Oraya git',

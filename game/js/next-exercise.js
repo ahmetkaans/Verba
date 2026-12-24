@@ -1,5 +1,5 @@
-/* js/next-exercise.js - the order of the next quiz, the main menu pop-up, the end-of-category pop-up
-   Provides: getNextExercise, levelCategoryLabel, openHomeConfirm, goHome, goToNextExercise, goToNextExerciseAsking,
+/* js/next-exercise.js - the order of the next quiz, the way to the main menu, the end-of-category pop-up
+   Provides: getNextExercise, levelCategoryLabel, goHome, goToNextExercise, goToNextExerciseAsking,
              openNextExercise
    Needs: CONFIG, state, t, getTopics, isInUnfinished, showScreen, openModal, closeModal, openUnfinishedConfirm, isLevelLocked, isPartLocked, openLockedLevel */
 'use strict';
@@ -29,19 +29,6 @@ function getNextExercise(nav) {
 
 function levelCategoryLabel(nav) {
   return `${nav.level} ${t(`category.${nav.category}`)}`;
-}
-
-// Asks before leaving the current screen for the level screen (the top bar's Main menu button).
-function openHomeConfirm() {
-  openModal({
-    title: t('homeTitle'),
-    body: t('homeBody'),
-    dismissible: true,
-    buttons: [
-      { label: t('no'), onClick: closeModal },
-      { label: t('yes'), primary: true, onClick: () => { closeModal(); goHome(); } },
-    ],
-  });
 }
 
 function goHome() {

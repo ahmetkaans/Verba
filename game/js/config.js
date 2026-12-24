@@ -62,6 +62,7 @@ const CONFIG = {
   CONFETTI_MIN_MATCH_SCORE: 75,  // matching: final score >= this
   CONFETTI_COUNT: 90,
   CONFETTI_MS: 2800,
+  PAGE_SWAP: { OUT_MS: 100, IN_MS: 260, STEP_MS: 28, MAX_STEPS: 6 }, // page change (js/page-swap.js): old page out; each new part in; delay between parts; most delayed part
   TREE_CLOSE_MS: 280,            // menu tree: how long the close animation runs before the panel is hidden (matches the CSS)
   DICTIONARY_PAGE_SIZE: 40,      // Dictionary: results shown at first, and added by each press of "More"
   DICTIONARY_CLOSE_MS: 280,      // Dictionary: how long the close animation runs before the panel is hidden (matches the CSS)

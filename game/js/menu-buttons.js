@@ -1,8 +1,8 @@
 /* js/menu-buttons.js - the topic, level, category and type buttons (with the gray "not finished" ones); menu start-up
-   Provides: renderTopicButtons, renderCategoryButtons, renderTypeButtons, renderLevelGroups, renderMenus, initMenus
+   Provides: renderTopicButtons, renderCategoryButtons, renderTypeButtons, renderLevelGroups, appendAwlGroup, openAwlSoon, renderMenus, initMenus
    Needs: typeName, CONFIG, el, loadPref, state, $, t, getTopics, ICONS, hasRealQuizzes, showScreen, renderButtons,
           setSameDuration, goHome, openNextExercise, openCredits, setSmartBoard, openSettings, setMode, loadGameMode, loadGameLists, startQuiz, goNext,
-          requestQuit, isLevelLocked, isPartLocked, isTestGame, makerAfterTry */
+          requestQuit, isLevelLocked, isPartLocked, isTestGame, makerAfterTry, openModal, closeModal */
 'use strict';
 /* =========================================================================
  * MENU BUTTONS (topic, level, category and question type buttons; the menus' start-up)
@@ -59,12 +59,34 @@ function renderLevelGroups(container, onPick) {
   }));
 }
 
+// The Academic Word List button in its own group under the levels (main menu only). The section is not built yet: the button
+// looks locked and only says so (no developer password, there is nothing behind it).
+function appendAwlGroup(container) {
+  const grid = el('div', { class: 'grid' });
+  renderButtons(grid, [{ id: 'AWL', label: 'AWL', sub: 'Academic Word List', lang: 'en', locked: true, onLocked: openAwlSoon }], () => {});
+  const btn = grid.firstChild;
+  btn.classList.add('level-btn');
+  btn.style.setProperty('--chip', 'var(--lvl-AWL)');
+  btn.querySelector('small').append(el('em', { class: 'level-source', text: 'Coxhead (2000)' }));
+  container.append(el('div', { class: 'level-group' }, [el('h2', { class: 'level-group-title', text: t('levelGroup.academic') }), grid]));
+}
+
+function openAwlSoon() {
+  openModal({
+    title: t('lockedTitle'),
+    body: el('p', { text: t('awlSoon') }),
+    buttons: [{ label: t('goBack'), primary: true, onClick: closeModal }],
+    dismissible: true,
+  });
+}
+
 // The level and question type buttons (and the category buttons); built again when the language changes.
 function renderMenus() {
   renderLevelGroups($('#level-buttons'), (item) => {
     state.nav.level = item.id;
     showScreen('category');
   });
+  appendAwlGroup($('#level-buttons'));
   renderCategoryButtons();
   renderTypeButtons();
 }

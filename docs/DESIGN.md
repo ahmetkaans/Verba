@@ -104,6 +104,7 @@ Each level's color is the accent (`--accent`) on **every screen inside that leve
 | B1 violet | `#6B4FC0` | `#A894EE` |
 | B2 rose | `#A8436F` | `#E89BBB` |
 | C1 gold | `#946006` | `#E7B54F` |
+| Academic Word List coral | `#B4441C` | `#FF9A76` |
 
 - **Level selection screen** (no level chosen yet): a neutral warm ink accent (`--neutral-accent`: `#3A332A` / `#D8CFBF`, owner). Its contrast is 12.2 on the cream card and 10.7 on the graphite card.
 - Each level button glows in its own level color as a preview (`.level-btn`, `--chip`).
@@ -182,10 +183,22 @@ Transitions are short (≤ 350ms) and soft (ease-out, tiny distances). The longe
 
 Everyday motion:
 
-- Screens and the feedback box fade/rise in by 4–6px.
+- A page change uses "Page changes" below. The quiz screen and the feedback box fade/rise in by 4–6px.
 - **Correct answer:** the correct element(s) do a gentle "pop" (scale to 1.035 and back, 320ms).
 - Buttons press down slightly (`scale(.98)`).
 - The low-time timer bar pulses softly.
+
+### Page changes
+
+(owner, 2026-12-25; `js/page-swap.js`, `CONFIG.PAGE_SWAP`)
+
+- **The idea:** the old content leaves, then the new content arrives. One style everywhere, so the game moves consistently.
+- **Leaving:** all together and quickly (100ms), fading and shrinking a little (`scale(.97)`).
+- **Arriving:** the parts pop in one by one (260ms each, 28ms apart, at most 6 steps), from 8px lower and `scale(.94)`, with one soft bounce.
+- **Easy on the eyes:** small movement, about half a second in all, only opacity and size or place. "Reduce motion" turns it off.
+- **Never ignore a tap:** the screen switches at once; only a copy of the old page fades.
+- **Not in a quiz** (into it, inside it, or out to the results): movement would distract from reading and the timer.
+- **Reuse:** for another menu or list, build on `js/page-swap.js`; don't invent a new animation.
 
 ### Lift and ripple on computers
 
@@ -250,7 +263,7 @@ The four round buttons have inline SVG icons:
 
 | Button | Icon | Does |
 |---|---|---|
-| Main menu | a house, in the level accent | asks "Go to the main menu?" with No / Yes; on the level screen it is "current" and does nothing |
+| Main menu | a house, in the level accent | goes there at once (no question); on the level screen it is "current" and does nothing |
 | History | a clock with a back arrow, in the accent color (owner) | opens the History screen |
 | Menu tree | a minimal pine tree, in the level accent | opens the menu tree panel |
 | Settings | a gear | opens the **Settings page** |

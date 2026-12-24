@@ -139,6 +139,7 @@ All tunable numbers are in the `CONFIG` object in `js/config.js`:
 | `TIPS_RETRY_MIN_EARLIER`, `TIPS_RETRY_DROP` | 3, 25 | tips: retry needs this many earlier plays of that difficulty and the last play this many points below their average |
 | `TIPS_BALANCE_MIN_PLAYS`, `TIPS_BALANCE_SHARE`, `TIPS_BALANCE_MIN_AVERAGE` | 10, 0.7, 70 | tips: the difficulty hint needs this many plays, this share of them in one difficulty (not Very Hard) and an average of at least this much in it |
 | `TIPS_TYPE_MIN_PLAYS`, `TIPS_TYPE_SHARE` | 10, 0.6 | tips: the question type hint needs this many plays and this share of them in one question type |
+| `PAGE_SWAP` | 100, 260, 28, 6 | page change: out, in, step (ms), most steps |
 | `TREE_CLOSE_MS` | 280 | how long the menu tree's close animation runs before the panel is hidden (matches the CSS, 0.28 s) |
 | `LEVEL_GROUPS` | A: A1, A2; B: B1, B2; C: C1 | which levels sit in which group on the level screen (`id` + `levels`). Group headings, level names and the names of categories, types and difficulties are **texts**, so they live in `I18N` (English and Turkish), not here |
 

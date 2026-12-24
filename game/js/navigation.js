@@ -2,7 +2,7 @@
    Provides: breadcrumbParts, refreshBreadcrumb, markTopbarButton, showScreen, showScreenRaw, renderButtons, getQuestionSeconds, setSameDuration,
              renderDifficultyButtons, SCREEN_DEPTH
    Needs: gameAddButton, hideNote, typeName, bhNavigate, walkerModalClosed, stopConfetti, stopWordAudio, clearQuizRun, HISTORY_SCREENS, vocabAccent, CONFIG, el, findById, savePref, state, $, t, getTopics, renderCategoryButtons,
-          renderTopicButtons, renderTypeButtons, openUnfinishedConfirm, refreshSettings, startQuiz, ICONS, openLockedLevel, isTestGame, testTypeName */
+          renderTopicButtons, renderTypeButtons, openUnfinishedConfirm, refreshSettings, startQuiz, ICONS, openLockedLevel, isTestGame, testTypeName, pageSwapLeave, pageSwapArrive */
 'use strict';
 /* =========================================================================
  * NAVIGATION / MENUS
@@ -47,6 +47,7 @@ function showScreenRaw(name) {
   const onVocab = name === 'vocab';   // the Vocabulary screen (js/vocab-list.js): its own path and level accent
   const onSettings = name === 'settings'; // the Settings page (js/settings.js): no path, neutral accent
   const leftSettings = state.screen === 'settings' && !onSettings;
+  const swap = pageSwapLeave(name);   // the page change animation (js/page-swap.js)
   state.screen = name;
   stopConfetti();
   stopWordAudio();   // a pronunciation that is playing stops when the screen changes (js/word-audio.js)
@@ -78,6 +79,7 @@ function showScreenRaw(name) {
   if (name === 'type') renderTypeButtons();
   if (name === 'difficulty') renderDifficultyButtons();
   window.scrollTo(0, 0);
+  pageSwapArrive(swap);
 }
 
 // item.unfinished: the part behind the button has no real questions yet. The button is grayed, carries a small tag, and
@@ -104,7 +106,8 @@ function renderButtons(container, items, onClick) {
       btn.append(el('span', { class: 'unfinished-tag', lang: state.lang, text: t('unfinishedTag') }));
     }
     btn.addEventListener('click', () => {
-      if (item.locked) openLockedLevel(item.lockLevel || item.id, () => onClick(item));
+      if (item.onLocked) item.onLocked();
+      else if (item.locked) openLockedLevel(item.lockLevel || item.id, () => onClick(item));
       else if (item.unfinished) openUnfinishedConfirm(() => onClick(item));
       else onClick(item);
     });

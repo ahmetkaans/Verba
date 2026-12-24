@@ -65,6 +65,7 @@ Level (A1 A2 B1 B2 C1)
 - The group headings (`levelGroup.A` …: A - Basic user, B - Independent user, C - Proficient user) and the level names under the codes (`levelName.A1` …: Beginner, Elementary, Intermediate, Upper Intermediate, Advanced) are `I18N` texts, in both languages.
 - `CONFIG.LEVELS` stays the ordered list of codes used everywhere else (accent, Next exercise, tree).
 - To add a level (for example C2): add it to `LEVELS` and to a group in `LEVEL_GROUPS`, add `levelName.C2` to both languages of `I18N`, and give it a `--lvl-` color.
+- Under them, the main menu only: group **Academic English**, one locked **AWL** button (`appendAwlGroup()`; colour `--lvl-AWL`), not built yet: "Not ready yet", no password.
 
 ### Vocabulary screen
 The **Word list** (owner; `docs/ROADMAP.md` item 17; `js/vocab-list.js`, `#screen-vocab`). It shows the words that the game tests, without starting a quiz.
@@ -227,6 +228,8 @@ Owner; `wasReloaded()` and `openReloadNotice()` in `dialogs.js`, called from `in
 | Claude | "Coding and design" |
 | Enes Miraç Ateş | "A friend of mine who shared many ideas for the game" |
 
+Below, after a line: **Academic Word List** and its APA reference (`openCredits()`).
+
 - A second button, **About voice** (owner; `aboutVoice` in `I18N`), opens the voice credit pop-up (`openVoiceCredit()` in `js/dialogs.js`): title `voice.title`, paragraphs `voice.p1` to `voice.p3`, and the links of `VOICE_LINKS` in `js/topics.js`. Its left arrow goes back to Credits.
 - See "Word audio" in `docs/GAME_LANGUAGE_AND_LOOK.md`, "Theme, sound and confetti".
 
@@ -258,11 +261,10 @@ Owner; `wasReloaded()` and `openReloadNotice()` in `dialogs.js`, called from `in
 - Credits stays in the footer.
 
 ### Main menu button
-`#home-btn`, `openHomeConfirm()`.
+`#home-btn`, `goHome()`.
 - A house icon in the upper left corner of the top bar. In the Halloween theme the ghost sits right next to it.
 - Shown on the level screen too, as the "current" button that does nothing.
-- It opens the pop-up "Go to the main menu?" ("You will go back to the level selection screen.", buttons No and Yes).
-- Yes calls `goHome()` (clears `state.quiz`, shows the level screen). No, Escape or a click outside close it.
+- A tap goes there at once, with no pop-up (owner, 2026-12-25): `goHome()` clears `state.quiz` and shows the level screen.
 - `state.nav` is kept, as with the other ways home.
 
 ### Pop-ups and keyboard focus
