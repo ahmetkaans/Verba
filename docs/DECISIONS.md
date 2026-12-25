@@ -29,11 +29,20 @@ What the owner has decided. Dates, old wording and the stories behind them: `doc
 - Matching shows two equal columns.
 - All four question types stay in a topic, except that a topic where no Matching style really tests the grammar has no Matching (owner, 2026-12-17; hiding the button is not built).
 
+### The score never goes below 0 (owner, 2026-12-25)
+- The running score stops at 0: a wrong answer or extra time at 0 takes nothing. The points line still shows the penalty.
+
 ### Question screen: motion and keys (owner, 2026-12-25)
 - Wide landscape screens: the card slides left when answered and the explanation comes in from the right; the top line and timer bar stay.
 - Other screens: the explanation rises from below; on Next it fades away and the new text fades in. Nothing moves with "reduce motion".
 - The quiz never waits for an animation.
 - Each new question takes the keyboard focus. A to D or 1 to 4 answer Multiple Choice; True or False takes the button's first letter or 1 / 2.
+
+### Matching fit, True or False, Halloween cards (owner, 2026-12-25)
+- Small and sideways phones get tighter Matching rows; every phone a tighter answer list after Check that keeps every meaning. No Check button
+  fixed to the bottom edge. Computers are not changed.
+- On True or False the tick or cross sits at the button's edge, so the word stays centred.
+- With Halloween on, the level cards are pure black over every theme, and the word cards use the dark colours.
 
 ### Say each fact once in the feedback box (owner)
 - When a note in the feedback box already names the correct answer, the box must not also show a line that only repeats it.

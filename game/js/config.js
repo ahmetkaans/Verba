@@ -46,7 +46,7 @@ const CONFIG = {
   POINTS_INCORRECT: 6,           // subtracted
   EXTENSION_SECONDS: 10,
   EXTENSION_PENALTY: 10,         // subtracted
-  SCORE_MIN: 0,                  // clamp applied only on the results screen
+  SCORE_MIN: 0,                  // the running score never goes below this
   SCORE_MAX: 100,
   UNGRADED_TYPES: [],            // types that give/take no points (none since matching is graded)
   MC_OPTIONS: 4,

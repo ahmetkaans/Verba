@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-25
 
+### The score stops at 0, and the design audit's open points
+The score no longer drops below 0 during a quiz. The design audit file is added with the 22 findings that are still open, and the decisions for the finished ones are recorded.
+
 ### Smoother quiz screen, letter keys and clearer Matching (`571999f`)
 Answering now moves smoothly on computers and phones, the keys A to D answer questions, and Matching fits small phones. Halloween cards stay black, True or False words no longer move, and 42 Matching explanations in B1 and B2 read naturally.
 

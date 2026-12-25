@@ -333,7 +333,7 @@ state.quiz = {
   seed,           // this play's question order
   playId,         // the game's identity in the history
   questions, index,
-  score,          // raw running score, can go negative mid-quiz
+  score,          // running score, never below 0
   graded,         // false for UNGRADED_TYPES
   records[],      // one per question, see below
   timer: { totalMs, remainingMs, intervalId, lastTs, extension, lastTickSecond },
@@ -361,8 +361,8 @@ record = { status: 'correct'|'partial'|'incorrect'|'skipped'|'unanswered', userA
 - **Time extension:** `−10` in every question type.
 - Renderers compute the points and call `submitAnswer(outcome, userAnswer, points, note)`. `choicePoints()` gives +12.5 / −6.
 - The score is kept exact (3 × 33.33… = 100). `fmt()` removes float noise and shows at most 2 decimals (6.25, 33.33; in Turkish with a comma, 6,25 and 33,33, display only).
-- The running score is **not** clamped during the quiz (it may be shown as negative).
-- Final score = `clamp(score, 0, 100)`: `clampScore()`, used only once the quiz is over (the results screen and the saved history).
+- The running score **never drops below 0** (owner); a penalty at 0 takes nothing.
+- Final score = `clamp(score, 0, 100)`: `clampScore()` (the results screen and the saved history).
 - `UNGRADED_TYPES` is empty now. A type listed there would give and take no points and show "not graded".
 
 ## Timer and time-out algorithm

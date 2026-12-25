@@ -95,7 +95,7 @@ All tunable numbers are in the `CONFIG` object in `js/config.js`:
 | `POINTS_CORRECT` | 12.5 | added on a correct answer (8 × 12.5 = 100) |
 | `POINTS_INCORRECT` | 6 | subtracted on an incorrect answer |
 | `EXTENSION_SECONDS` / `EXTENSION_PENALTY` | 10 / 10 | time-out extension: +10 s for −10 points |
-| `SCORE_MIN` / `SCORE_MAX` | 0 / 100 | clamp, applied **only on the results screen** |
+| `SCORE_MIN` / `SCORE_MAX` | 0 / 100 | score limits |
 | `UNGRADED_TYPES` | `[]` | types that give/take no points (none: Matching is graded) |
 | `MC_OPTIONS`, `MATCH_PAIRS`, `FILL_BANK_MIN/MAX` | 4, 4, 3–4 | question shape |
 | `MC_MIN_OPTIONS` | 2 | grammar quizzes only: the fewest options of a Multiple Choice question |

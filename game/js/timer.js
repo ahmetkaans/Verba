@@ -101,7 +101,7 @@ function useExtension() {
   rec.extensionUsed = true;
   if (quiz.graded) {
     rec.penalty = -CONFIG.EXTENSION_PENALTY;
-    quiz.score += rec.penalty;
+    quiz.score = Math.max(CONFIG.SCORE_MIN, quiz.score + rec.penalty);
   }
   updateScoreDisplay();
   startTimer(CONFIG.EXTENSION_SECONDS, true);

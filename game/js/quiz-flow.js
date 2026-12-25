@@ -22,7 +22,7 @@ function startQuiz() {
     playId: newPlayId(),                        // the game's identity: on its note, its quit row and its finished record (js/history.js)
     questions,
     index: 0,
-    score: 0,                                   // raw running score, may go negative
+    score: 0,                                   // running score, never below CONFIG.SCORE_MIN
     graded: !CONFIG.UNGRADED_TYPES.includes(state.nav.type),
     records: questions.map(() => ({
       status: 'unanswered',                     // correct | partial | incorrect | skipped | unanswered
@@ -210,7 +210,7 @@ function submitAnswer(outcome, userAnswer, points, note = null) {
   rec.note = note;
   if (quiz.graded) {
     rec.points = points;
-    quiz.score += rec.points;
+    quiz.score = Math.max(CONFIG.SCORE_MIN, quiz.score + rec.points);   // never below 0, also during play
   }
   focusAnswered(q, outcome, quiz.ui);   // Words you missed (js/focus-words.js)
   updateScoreDisplay();

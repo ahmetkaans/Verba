@@ -372,11 +372,13 @@ Built: `docs/GAME_SCREENS.md`, "Screen flow". First text: `docs/archive/ROADMAP_
 
 ### Design audit mock-ups (`DESIGN_AUDIT.md`)
 Mock-ups: `.gitignore/drafts/mockups/design_audit_batch1/`. **Approved and built (owner, 2026-12-25):**
+- **#03 "B":** the running score never drops below 0.
 - **#01:** the question card slides left on wide screens; "Rise and fade" on phones (`GAME_SCREENS.md`, "Answer feedback").
 - **#02 "A":** tighter Matching rows on small and sideways phones, a tighter answer list after Check on every phone; no fixed Check button.
 - **#04 "B":** with Halloween on, the level cards are pure black over every theme; word cards use the dark colours.
 - **#05:** on True or False the tick or cross sits at the button's edge, so the word stays centred.
 - **#16 "B":** focus goes to each new question, and letter keys answer.
+- **Open:** the other 22 findings, kept in detail in `DESIGN_AUDIT.md`.
 
 ### Open questions (ask the owner before building)
 | About | State |
