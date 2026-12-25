@@ -1,5 +1,5 @@
 /* js/match.js - the question screens, part 3: Matching, and the list that maps each question type to its screen
-   Provides: renderMatch, RENDERERS
+   Provides: renderMatch, matchCorrected, RENDERERS
    Needs: CONFIG, el, state, t, submitAnswer, renderMC, renderTF, renderFill */
 'use strict';
 // Either side can be tapped first (owner, 2026-12-09, mock-up "matching_tap"): the word, then its meaning, or the meaning, then its word.
@@ -75,6 +75,9 @@ function renderMatch(q, area) {
     const outcome = correctPairs === q.pairs.length ? 'correct' : correctPairs > 0 ? 'partial' : 'incorrect';
     const note = outcome === 'partial' ? { key: 'pairsCorrect', params: { n: correctPairs, total: q.pairs.length } } : null;
     submitAnswer(outcome, userAnswer, points, note);
+    area.querySelector('.match-columns').replaceWith(matchCorrected(q, ui.pairs));
+    ui.hint.remove();
+    ui.check.remove();
   });
 
   area.append(
@@ -85,6 +88,20 @@ function renderMatch(q, area) {
   );
   state.quiz.ui = ui;
   refresh();
+}
+
+// After Check the two columns become one corrected list (owner's mock-up, 2026-12-25): each word with its right partner, green or red,
+// and under a wrong one what the student chose, crossed out. No number badges, ticks or crosses.
+function matchCorrected(q, chosen) {
+  return el('div', { class: q.grammar ? 'match-fixed halves' : 'match-fixed' }, q.pairs.map((pair, i) => {
+    const ok = chosen.get(i) === i;
+    const row = el('div', { class: `match-fixed-row${ok ? '' : ' is-off'}` }, [
+      el('strong', {}, [pair.left, el('span', { class: 'sr-only', lang: state.lang, text: ` (${t(ok ? 'status.correct' : 'status.incorrect')})` })]),
+      el('span', { text: pair.right }),
+    ]);
+    if (!ok) row.append(el('small', {}, [el('span', { lang: state.lang, text: `${t('matchChose')} ` }), el('s', { text: q.pairs[chosen.get(i)].right })]));
+    return row;
+  }));
 }
 
 const RENDERERS = { mc: renderMC, tf: renderTF, fill: renderFill, match: renderMatch };

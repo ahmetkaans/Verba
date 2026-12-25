@@ -1,12 +1,12 @@
 /* js/achievements-data.js - achievements: the list, the saved store and the rules (which play or event earns which one); no screen code
-   Provides: ACH_KEY, ACH_LIST, ACH_GROUPS, achBlank, achLoad, achSave, achDayKey, achStreak, achTopicNeeded, achPlayFromQuiz, achPlayFromRecord, achApplyPlay, achBackfill, achEarnOne, achGroupIds
+   Provides: ACH_KEY, ACH_LIST, ACH_GROUPS, achBlank, achLoad, achSave, achDayKey, achStreak, achTopicNeeded, achTopicDone, achPlayFromQuiz, achPlayFromRecord, achApplyPlay, achBackfill, achEarnOne, achGroupIds
    Needs: CONFIG, loadPref, savePref, loadHistory, isTestGame, quizIsReal */
 'use strict';
 /* =========================================================================
  * ACHIEVEMENT RULES  (roadmap item 16; owner's decisions and approved mock-up 2026-12-10; docs/GAME_RESULTS.md, "Achievements")
  * A one-time event gives a trophy, forever. The store has a key of its own (lg-achievements): "Clear history" and "Reset calculation" never touch it.
  * Saved as { v:1, earned:{ id: time }, lv:{ id: level the trophy was earned in (its color; none = neutral) }, plays, types:[], diffs:[], levels:[], topics:{ "A1|vocabulary|0": ["mc|easy", ...] }, days:["2026-12-10", ...], peak, backfilled }.
- * Rules (the owner's list of 26, the six hidden ones last):
+ * Rules (the owner's list of 27, the seven hidden ones last):
  *   - every finished real quiz counts as a play (grammar too; a teacher-made test too, but only for the play counts, the days and Night Owl);
  *   - a try-out never counts (except Test Pilot, which needs one);
  *   - the first time the game starts with this feature it counts the plays already in the History and gives their trophies silently (achBackfill).
@@ -24,6 +24,7 @@ const ACH_LIST = [
   { id: 'testPilot', group: 'g7', teacher: true }, { id: 'classIsOpen', group: 'g7', teacher: true },
   { id: 'lastSecond', group: 'g8', hidden: true }, { id: 'skipDay', group: 'g8', hidden: true }, { id: 'nightOwl', group: 'g8', hidden: true },
   { id: 'speedReader', group: 'g8', hidden: true }, { id: 'spookySeason', group: 'g8', hidden: true }, { id: 'behindTheScenes', group: 'g8', hidden: true },
+  { id: 'heisenberg', group: 'g8', hidden: true },
 ];
 
 function achBlank() {
@@ -71,6 +72,14 @@ function achTopicNeeded(level, category, topic) {
     if (quizIsReal({ level, category, topic, type: ty.id, difficulty: df.id })) need.push(`${ty.id}|${df.id}`);
   }));
   return need;
+}
+
+// A topic is finished (the tick on the topic list) when every question type it has a real quiz for was done at least once, in any
+// difficulty. It reads this store, so "Clear history" never removes a tick.
+function achTopicDone(store, level, category, topic) {
+  const need = achTopicNeeded(level, category, topic).map((combo) => combo.split('|')[0]);
+  const done = new Set((store.topics[`${level}|${category}|${topic}`] || []).map((combo) => combo.split('|')[0]));
+  return need.length > 0 && need.every((type) => done.has(type));
 }
 
 // What the rules need to know about a finished quiz that is just ended (state.quiz / state.nav). Also: the result of one History record (achPlayFromRecord).

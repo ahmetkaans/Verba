@@ -16,7 +16,7 @@ Owner. `recordPlay()` (`js/history.js`, called by `showResults()`) saves one rec
 | A game over | yes, it is a finished play |
 | Retry | yes, as a new play |
 | A quiz cut short by a reload, a closed tab or a closed browser | yes, as a **quit play** (see "Quit plays") |
-| A quiz quit with the Quit button or the back arrow of the words pop-up | no |
+| A quiz quit with the Quit button or the back arrow of the word cards pop-up | no |
 | A lorem ipsum quiz, even inside a part that has real quizzes | no |
 
 - A language switch on the results screen never records again (`quiz.recorded`).
@@ -73,12 +73,12 @@ Built by `buildPlayRecord()`.
 **The list** (`openHistory()`, `#screen-history`):
 - It reads the saved plays (`readHistoryPlays()`; records of the wrong shape are skipped).
 - A blocked storage or a list of a newer version shows "The history can't be shown in this browser."
-- The first `CONFIG.HISTORY_PAGE_SIZE` (10) rows, newest first, each with its date, place, type and difficulty, score and count pills.
+- The first `CONFIG.HISTORY_PAGE_SIZE` (10) rows, newest first. Each is a short card: the theme (with the "Teacher" tag), the score, one line "level · type · difficulty · day", and a thin bar of the results (the one of the results screen, with its words read aloud only). The year, the time and the category are on the play's own page, not on the card.
 - "Showing x of y" is a polite live region.
 - **More** adds the next 10 below the rows already there (`showMoreHistory()`: nothing is redrawn, the page does not move). It disappears when all are shown, and the keyboard focus then goes to the count line.
 
 **One play** (`openHistoryPlay()`, `#screen-history-detail`):
-- A play with saved questions is a button (`.history-row`). That includes a perfect play, whose row keeps the line "✓ All answers correct". An old perfect play with no saved questions is a plain box.
+- A play with saved questions is a button (`.history-row`). That includes a perfect play (a full green bar). An old perfect play with no saved questions is a plain box.
 - The detail shows the summary, then cards in the style of the results page, each with a tag (`historyTag()`: Correct, Incorrect, Partly correct / Misspelled, Skipped, Not answered, Time ran out).
 - Points are saved but not shown.
 - Which cards: see "The view pill".
@@ -127,7 +127,7 @@ A quiz cut short by a reload, a closed tab or a closed browser (owner; `docs/ROA
 
 **The note while a quiz runs:**
 - Every game gets an identity when it starts (`state.quiz.playId`, made in `startQuiz()`).
-- When the player presses **Start** on the words pop-up and the first question shows, `renderQuestion()` writes a small note to **`localStorage`** under `lg-quiz-run:` + the identity: the quiz's place and settings and the question number. Opening the pop-up alone saves nothing.
+- When the player presses **Start** on the word cards pop-up and the first question shows, `renderQuestion()` writes a small note to **`localStorage`** under `lg-quiz-run:` + the identity: the quiz's place and settings and the question number. Opening the pop-up alone saves nothing.
 - It is updated once per question, with no continuous writing.
 - A tab removes **only its own note** (`ownQuizRunKey`), whenever the quiz screen is left (`showScreen()`: finished, Quit, game over). So another open tab never removes it.
 
@@ -144,7 +144,7 @@ A quiz cut short by a reload, a closed tab or a closed browser (owner; `docs/ROA
 - When a game finishes (`recordPlay()`), its record **replaces** a quit play with the same identity. So a mistaken quit, made by another tab while the game was running, corrects itself.
 
 **In History:**
-- A quit play is a card (`.history-row.is-quit`) with a small "Quit" tag instead of a score, the line "Quit in question n of total", and a **Play again** button.
+- A quit play is a dimmed card (`.history-row.is-quit`): the theme, the line "Quit · level · type · difficulty", and a round **Play again** button. No date and no question number (they are still saved).
 - It is not pressable and has no detail.
 - "Quit: n" under the subtitle counts the quit plays in the list.
 - A quit on question 1 is recorded too (owner: empty rows are fine).
@@ -208,8 +208,8 @@ Owner. One number out of 100 that sums up all the finished plays, plus a comment
 
 ### The maths
 `overallResult(stats)`.
-- Every play counts as many times as the **weight** of its difficulty (`CONFIG.DIFFICULTIES[].weight`: Easy 1, Medium 2, Hard 3, Very Hard 4; owner): `overall = sum(weight x sum) / sum(weight x plays)`.
-- Example: Easy 100, Medium 70, Hard 40 gives 60. A plain average would give 70 and hide the weak hard result.
+- Every play counts as many times as the **weight** of its difficulty (`CONFIG.DIFFICULTIES[].weight`: Easy 1, Medium 1.25, Hard 1.5, Very Hard 2; owner). The saved totals are per difficulty, so a change of weights needs no change of saved data: `overall = sum(weight x sum) / sum(weight x plays)`.
+- Example: Easy 100, Medium 70, Hard 40 gives 66.0. A plain average would give 70 and hide the weak hard result.
 - It also returns the average of each difficulty (`null` where there are no plays), and `null` overall when there is nothing to average.
 - The values are not rounded; the screen rounds.
 
@@ -233,7 +233,7 @@ In order:
 4. The comment.
 5. The **pills per difficulty** (`.history-pills`: "Easy 82", an en dash where there are no plays).
 6. In the Recent view only: "Your last 4 plays." / "Son 4 oyunun." (the real number of plays used, up to 10; for one: "Your last play." / "Son oyunun.").
-7. The weights line, built from `CONFIG.DIFFICULTIES`: "Harder quizzes count more: Easy ×1, Medium ×2, Hard ×3, Very Hard ×4."
+7. The weights line, built from `CONFIG.DIFFICULTIES`: "Harder quizzes count more: Easy ×1, Medium ×1.25, Hard ×1.5, Very Hard ×2." (Turkish with a decimal comma).
 8. While the shown view has fewer than `CONFIG.OVERALL_MIN_PLAYS` (3) plays: "Play a few more quizzes for a fairer picture."
 
 **The switch:**
@@ -346,7 +346,9 @@ Tests: play-through sections "Tips: the rules", "Tips: the texts" and "Tips: the
 - exact finished sentences in both languages.
 
 ### Achievements (roadmap item 16, owner's decisions and approved mock-up 2026-12-10)
-- 26 achievements, Steam style: a name and a tagline; six are hidden and show "?????" until earned. The list and rules are in `js/achievements-data.js`, the texts in `js/texts-achievements.js` (the Turkish is still a first draft for the owner), the pop-up, page and hooks in `js/achievements.js`.
+
+- Look (owner, 2026-12-25): one drawing per group (`ACH_ART`); a trophy not yet earned has a dashed, empty icon box; the countable ones (plays, question types, difficulties, levels) show a bar and "3 / 4" (`achGoal`).
+- 27 achievements, Steam style: a name and a tagline; seven are hidden and show "?????" until earned. The list and rules are in `js/achievements-data.js`, the texts in `js/texts-achievements.js` (the Turkish is still a first draft for the owner), the pop-up, page and hooks in `js/achievements.js`.
 - **Store:** `lg-achievements` (earned dates, play counter, the types, difficulties, levels, topics and days played, the biggest Words you missed list). It has a key of its own: "Clear history" and "Reset calculation" never touch it. The first time the game starts with it, the plays already in the History give their trophies silently (Last Second and Speed Reader need data the History never kept, so they count from now on).
 - **What counts:** every finished real quiz (grammar too). A teacher-made test counts only for the play counts, the days and Night Owl. A try-out counts for nothing except Test Pilot (a try-out played to the end). A quiz that ended by game over earns no Comeback, Flawless or Speed Reader.
 - **The rules (plays):** First Steps (1 quiz); Warming Up, Regular, Dedicated, Centurion (10, 25, 50, 100 quizzes); Flawless (score 100); No Mercy (100 on Very Hard); Comeback (first three questions wrong or skipped, then finished); Four of a Kind (every type); All Gears (every difficulty); Topic Master (every real quiz of one topic: each type and difficulty); Level Up (two levels).
@@ -356,7 +358,7 @@ Tests: play-through sections "Tips: the rules", "Tips: the texts" and "Tips: the
 - **Sound:** the owner's copyright-free `game/sounds/achievement.mp3` (rule 2, with a licence note), played with the pop-up and with each press of "and n more"; not when the game is muted.
 - **Color (owner, 2026-12-10):** a trophy keeps the CEFR level it was earned in (`lv` in the store) and its pop-up frame, icon and page row use that level's color (A1 teal, A2 blue ...). Event trophies with no level (Word list, Dictionary, Halloween, credits, test code, Clean Slate) stay neutral; Second Chance and Test Pilot take the level of the quiz.
 - **Hidden ones (owner's design A, 2026-12-10):** the card says "Secret achievement unlocked", has a gold frame and icon whatever the level, and slides in as "?????" with a "?" icon; after about a second the icon turns into a trophy and the real name and tagline fade in. "Reduce motion": the real words at once.
-- **Page:** the first row of the History screen ("Achievements", with earned / total) opens it; earned ones in color with their date, the others gray with their tagline. The Teacher mode group shows only in Teacher mode, or once earned; the counter counts what is shown.
+- **Page:** the trophy button in the top bar opens it (the earned / total count is on the page); earned ones in color with their date, the others gray with their tagline. The Teacher mode group shows only in Teacher mode, or once earned; the counter counts what is shown.
 
 ### Words you missed (roadmap item 22, owner's idea and answers 2026-12-10)
 - The game keeps the list itself (`js/focus-words.js`, saved as `lg-focus`, at most `CONFIG.FOCUS_MAX` = 200 words, one list for all levels, newest first). Only a real vocabulary quiz feeds it, in Student and in Teacher mode (not grammar, not teacher-made games, not a try-out).
@@ -367,7 +369,7 @@ Tests: play-through sections "Tips: the rules", "Tips: the texts" and "Tips: the
 
 ### A teacher-made test (roadmap item 10, owner's decisions 2026-12-10)
 - It runs as a game of its own kind: `state.nav` = level of the test, category `test` ("Teacher-made"), topic 0 (the test's name), type `mixed` ("Mixed"), difficulty = the teacher's label; `state.testNow` holds the test. `startTest(test)` starts it; there is no menu path to it yet (the paste box and the form come later).
-- **Start pop-up instead of "Words in this game":** the test's name as its title, "Teacher-made", "Made by {teacher}", "{n} questions", "{n} seconds for each question", and Start. The arrow and Back leave to the main menu.
+- **Start pop-up instead of "Game words":** the test's name as its title, "Teacher-made", "Made by {teacher}", "{n} questions", "{n} seconds for each question", and Start. The arrow and Back leave to the main menu.
 - **Time per question:** the test's `TIME:`, or the seconds of its difficulty when it has none.
 - **Points:** every question is worth 100 ÷ its number of questions (3 to 20) and a wrong answer costs the same share of the −6 (`pointsRight()`, `pointsWrong()` in `js/choice.js`), so a perfect test is always 100. Matching keeps its own rule.
 - **Code (stage 2):** a test gets a six-digit code like a games list: the share service has a second kind, `test`, whose data is the test's plain text (max 20 000 characters, must start with `TEST:`), so every reader checks it with the same strict parser (`createTestCode()`, `openCode()` in `js/game-lists.js`). The same text gives the same code.
@@ -380,3 +382,5 @@ Tests: play-through sections "Tips: the rules", "Tips: the texts" and "Tips: the
   - **Try it myself first:** plays the game as a student (`state.testTry`; `quizIsReal` is false, so nothing is saved: no History row, no overall result, no quit note). The start pop-up and the results say it is a try-out; the ready pop-up opens over the results page at once (owner, 2026-12-10); "Back to my game" (and the arrows, Quit) return to the ready page.
 - **Results:** no "Next exercise" and no "+ Add to My playlist"; the path line reads Level › Teacher-made › name › type › difficulty (the one type of its questions, "Mixed" for a pasted test with several). Quit goes to the main menu.
 - **History and overall result:** the play is saved as any play, with the whole test in `p.testData`; the History line shows the teacher's name after the difficulty. The play counts in the overall result by its difficulty label. A quit test has no "Play again" (no test saved with a quit note).
+
+**A Matching answer is a two-column list** (word, meaning), not one long line: on the results, in History and in the quiz feedback (`answerNode()`; owner, 2026-12-25).

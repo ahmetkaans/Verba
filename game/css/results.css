@@ -8,6 +8,17 @@
   .results-summary li { padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); font-size: 0.9rem; }
   .results-summary li:first-child { background: var(--ok-soft); }
   .results-summary li:nth-last-child(3) { background: var(--bad-soft); }
+ /* The results screen: one bar and one line, one main button, the rest as quiet links (owner's mock-up, 2026-12-25) */
+  .results-bar { display: flex; gap: 3px; height: 8px; margin: 14px 0 8px; }
+  .results-bar i { border-radius: 4px; background: var(--border); }
+  .results-bar i.seg-correct { background: var(--ok); }
+  .results-bar i.seg-partial { background: var(--accent); }
+  .results-bar i.seg-incorrect { background: var(--bad); }
+  .results-line { margin: 0; color: var(--muted); font-size: 0.9rem; }
+  .results-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 24px; row-gap: 4px; }
+  .results-actions > .primary { flex: 1 0 100%; }
+  .results-actions > .quiet, .results-actions > .quiet:hover:not(:disabled) { display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin: 0; height: 44px; min-height: 44px; font: inherit; font-weight: 500; line-height: 1; text-decoration: none; padding: 0 6px; border: 0; background: none; box-shadow: none; color: var(--muted); }
+  .results-actions > .quiet:hover:not(:disabled) { color: var(--fg); }
   .results-hero .actions { justify-content: center; }
   .results-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: var(--gap); }
   .results-list li {
@@ -64,3 +75,8 @@
   }
   .link-btn:hover:not(:disabled) { background: none; color: var(--accent); }
 
+  /* A Matching answer as a list (js/core.js answerNode): the word, then its meaning; also in the quiz feedback */
+  .pair-list { display: grid; grid-template-columns: fit-content(45%) 1fr; margin: 6px 0 4px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface); }
+  .pair-list > * { padding: 8px 12px; border-top: 1px solid var(--border); overflow-wrap: anywhere; }
+  .pair-list b { background: var(--accent-soft); font-weight: 600; }
+  .pair-list > :nth-child(-n+2) { border-top: 0; }

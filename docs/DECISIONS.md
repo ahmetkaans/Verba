@@ -21,7 +21,7 @@ What the owner has decided. Dates, old wording and the stories behind them: `doc
 
 ### Grammar quizzes (owner)
 - In Grammar the True or False activity is named **"Correct or Incorrect"** (`typeName()`: type buttons, path line, History). Turkish stays "Doğru veya Yanlış". Tips and the welcome tour keep the general name.
-- The grammar pop-up (one per topic) replaces "Words in this game".
+- The grammar pop-up (one per topic) replaces "Game words".
 - True or False asks "Is this sentence right?" with the buttons Yes / No (A1 words that do not clash with the right / wrong marking).
 - Typed Fill gives no half points: only the answer or an `accept` form scores.
 - A grammar Fill question may have two or three blanks, one box each, filled with single words or phrases from the bank; all must be right (owner, 2026-12-17).
@@ -56,7 +56,13 @@ Owner; `js/dev-lock.js`, `CONFIG.LOCKED_LEVELS`, `CONFIG.LOCKED_PARTS`, `CONFIG.
 ### Academic Word List
 Owner, 2026-12-25.
 - A main menu group "Academic English" with a coral AWL button, the real list name and the italic "Coxhead (2000)"; the full APA reference in Credits.
+- Friendly names (owner confirmed): a sublist is a **Stage**, a set is a **Round**; the section says these are other names for the sublists of the AWL.
 - Shown as Locked until the section is built. The game earns no money; before any earning, ask Victoria University of Wellington for permission.
+
+### Pages and opening
+Owner, 2026-12-25.
+- Dictionary and My playlist are normal pages, not pop-ups. After a game from the playlist the results stay, with "Back to my playlist".
+- The game opens with "Verba" (mock-up 2), then the page. No green dot; no line around the level buttons.
 
 ### History decisions
 - Every finished real play is recorded with its results-page numbers and the missed questions (owner).
@@ -64,11 +70,15 @@ Owner, 2026-12-25.
 - A quit quiz is not recorded (for now).
 - Only "clear all": no removal of single plays.
 - SmartBoard is not stored.
+- A topic gets a tick when all its question types were done once, any difficulty (owner).
+- The round top bar buttons (Achievements, History, menu tree, Settings) stay in one row on every device; Achievements is a top bar button, not a row in History (owner).
+- The History cards are short: theme, score, one line, a thin bar; no time, category, count pills or quit question number (owner).
+- Difficulty weights in the overall result: Easy 1, Medium 1.25, Hard 1.5, Very Hard 2 (owner).
 - Details: `docs/GAME_RESULTS.md`, "History".
 
-### Question order and the words pop-up (owner)
+### Question order and the word cards pop-up (owner)
 - Every play asks the questions in a new random order. True or False never has three of the same answer in a row.
-- The words pop-up is alphabetical.
+- The word cards pop-up is alphabetical.
 - Retry means the same quiz, not the same order. The stored order does not matter. See Roadmap item 18.
 
 ### Meanings in the pop-up and the Word list (owner)
@@ -77,10 +87,8 @@ Why: with one meaning per word per level, a word that two themes test in differe
 1. A glossary entry may hold several meanings, including several of the same word type.
    - A meaning may carry `"for": [...]`: quiz-key prefixes after `<LEVEL>|vocabulary|` (`"11"` = the whole theme 11, `"3|tf"` = the True or False quizzes of theme 3, `"0|fill|veryhard"` = one quiz).
    - A meaning without `for` belongs to every quiz. For one quiz, the meaning with the most exact matching prefix is the tested one.
-2. The "Words in this game" pop-up shows ALL meanings of every word, the tested meaning FIRST among that word's meanings, with a `*` at its end, **only for a word with more than one meaning** (several word types count).
-   - A pop-up with a `*` ends with the line "* The meaning tested in this game." (Turkish: "* Bu oyunda test edilen anlam.").
-   - The `*` replaces the old underline of the word type.
-3. The Word list on the main menu shows every meaning of a word, in stored order, without labels and without `*`.
+2. **Very important (owner, 2026-12-25): the meaning shown is the one tested in that game.** The "Game words" pop-up shows one card per word with the tested meaning only; the other meanings are behind "+ n more meanings" (2026-12-25; it replaced a list with a `*` on the tested meaning).
+3. The Word list on the main menu shows every meaning of a word, in stored order, without labels.
 4. A quiz that tests a word with several meanings must match exactly one tagged meaning; otherwise the check script reports an error ("a meaning was forgotten").
    - A meaning left out on purpose is written in `.gitignore/plans/questions/glossary_exceptions.txt` (word, word type, reason). A missing meaning that is not on that list is an error.
 - **Not decided:** a word with two meanings that the SAME quiz tests (the script reports it; the owner decides case by case).
@@ -124,11 +132,11 @@ Why: drafting cost far more than planned when words turned out to be above the l
 **All of these rules and tools are for every level (A1 to C1)**; a rule that is only for A1 says so (weak wrong options; the A1 exceptions *these, those, mine ...*).
 
 ### Word audio (owner)
-- A small round speaker button after every word in the Word list and the words pop-up, in the level colour, filled for exactly the length of the sound.
+- A small round speaker button after every word in the Word list and the word cards pop-up, in the level colour, filled for exactly the length of the sound.
 - It plays even when the Settings sound is off.
 - Every word has the button; a word with no recording shows it muted with *Coming soon* / *Yakında* in italics next to it.
 - The audio folder is set only in `CONFIG.AUDIO_FOLDER` (it will move later).
-- Recordings: never regenerate an approved one; one file for a word, and published copies leave the theme folders for the archive; a word with several pronunciations uses the one of the theme's meaning (not built).
+- Recordings: never regenerate an approved one; one file for a word, and published copies leave the theme folders for the archive; a word with several pronunciations uses the one of the theme's meaning (a meaning can name its own recording; none does yet).
 - Details and the workflow: `docs/GAME_LANGUAGE_AND_LOOK.md`, "Word audio", and `.gitignore/plans/audio/AUDIO_GUIDE.md`.
 
 ### Trick or Treat (owner)

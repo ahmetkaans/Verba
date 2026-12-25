@@ -225,7 +225,7 @@ It also covers the mistakes language models typically make (section 10).
 - [ ] One meaning for **every word type the word has at that level**, and one meaning for **every sense that a quiz of the level tests** (never higher-level meanings).
 - [ ] Several senses of one word type carry `"for"` tags that cover every quiz that tests the word.
 - [ ] Short, at the level, never containing the word itself, and **correct for that type** (*welcome* as an adjective describes the guest: "people are happy to see you", not the host).
-- [ ] The pop-up of each quiz shows the tested meaning first with `*` (only for a word with more than one meaning); a sense that is left out on purpose is in `glossary_exceptions.txt`.
+- [ ] **The word card of each quiz shows the meaning that quiz tests**, read word by word, also for a word with one stored meaning; a sense that is left out on purpose is in `glossary_exceptions.txt`.
 
 ### 9. The quiz and the theme as a whole
 

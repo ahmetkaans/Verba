@@ -89,7 +89,7 @@ A question text where two or more people talk is a **dialogue**; each person's l
 **The screen**
 
 - The bank of 3–4 words is shown **above the sentence** (display only). The student **types** one of them into the blank (`.blank-input`), then presses **Check** or Enter.
-- Check is disabled while the input is empty. The input is focused when the question opens.
+- Check is disabled while the input is empty. The input is focused when the question opens. After the answer the blank shows the right word, and a wrong one crossed out above it (`docs/DESIGN.md`).
 - The input has a fixed width (it never hints at the word's length). Autocorrect, auto-capitalization and spell check are off, so phones don't fix the spelling for the student.
 - **Sentence** = `before` + blank + `after`. `fillBefore()` / `fillAfter()` add a space around the blank like normal print: none after an opening quote (`before` ending in `"`) and none before punctuation or a closing quote (`after` starting with `. , ! ? ; : " '`). So `before` can be just `"` when the blank starts a quote.
 

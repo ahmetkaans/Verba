@@ -19,7 +19,7 @@ let treeCloseTimer = null;
 // and the History screens show Main menu and then the page ("You are here"). A chosen step opens that place; the current one only closes the tree.
 function treeSteps() {
   const screen = state.screen;
-  const page = screen === 'vocab' ? t('vocabButton') : screen === 'settings' ? t('settings') : HISTORY_SCREENS.includes(screen) ? t('historyTitle') : null;
+  const page = screen === 'achievements' ? t('achTitle') : screen === 'vocab' ? t('vocabButton') : screen === 'settings' ? t('settings') : screen === 'playlist' ? t('gamesTitle') : screen === 'dictionary' ? t('dictButton') : HISTORY_SCREENS.includes(screen) ? t('historyTitle') : null;
   if (page) {
     return [
       { cap: '', value: t('mainMenu'), chosen: true, current: false, onClick: () => showScreen('level') },

@@ -46,19 +46,6 @@
   .grammar-pop th { font-weight: 500; color: var(--muted); }
   .modal .grammar-pop .gp-wrong { color: var(--bad); }
   .modal .grammar-pop .gp-right { color: var(--ok); }
-  /* "Words in this game" pop-up: word, type, meaning */
-  .modal ul.word-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
-  .word-list li {
-    padding: 8px 12px;
-    background: var(--accent-soft);
-    border-radius: var(--radius-sm);
-  }
-  .word-list .word { font-weight: 500; }
-  .modal .word-list .word-sense { margin: 2px 0 0; color: var(--fg); }
-  .word-list .word-type { margin-right: 4px; color: var(--muted); font-size: 0.85rem; font-style: italic; }
-  /* the last line of the words pop-up when a word shows a * (the * replaced the underline of the used word type, 2026-11-21) */
-  .modal .word-note { margin: 10px 0 0; color: var(--muted); font-size: 0.85rem; }
-
   /* Settings page (owner's choice from mock-ups, 2026-11-21; it was a pop-up before): three grouped cards under small headings, one row per
      setting (name + control, short explanation underneath), hairline dividers between the rows of a card */
   #settings-title:focus { outline: none; }
@@ -86,7 +73,6 @@
   .segmented button svg { width: 18px; height: 18px; flex: none; }
   .segmented button[aria-pressed="true"],
   .segmented button[aria-pressed="true"]:hover:not(:disabled) { background: var(--accent); color: var(--on-accent); font-weight: 500; }
-  .settings-note { margin: 20px 0 0; text-align: center; font-size: 0.85rem; color: var(--muted); }
   .setting-head.can-wrap { flex-wrap: wrap; }
 
   /* Language toggle (Settings): a sliding pill, both names always shown (DESIGN_COMPONENTS.md "Language toggle").
@@ -150,13 +136,13 @@
   .wn-mark svg { width: 11px; height: 11px; }
   details.wn-ver { background: var(--ctrl-fill); border-color: var(--ctrl-line); box-shadow: var(--shadow-ctrl); }
   details.wn-ver[open] { background: var(--surface); }
-  details.wn-ver summary { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; min-height: 28px; }
+  details.wn-ver summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; cursor: pointer; list-style: none; min-height: 28px; }
   details.wn-ver summary::-webkit-details-marker { display: none; }
   details.wn-ver summary::after { content: ""; flex: none; width: 8px; height: 8px; margin-left: 4px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); }
   details.wn-ver[open] summary::after { transform: rotate(-135deg); }
   details.wn-ver summary:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 4px; border-radius: 8px; }
   details.wn-ver[open] .wn-list { margin-top: 12px; }
-  .wn-sum { flex: 1; min-width: 0; font-weight: 500; }
+  .wn-sum { order: 1; flex-basis: 100%; min-width: 0; font-weight: 500; }
 
   /* Locked-level pop-up "Not ready yet" (js/dev-lock.js; owner's mock-up, 2026-11-24): a lock icon, the text with the level's tag, the developer password
      field with a show / hide eye, and two firm pill buttons: "Go back" (the main one) and "Continue". */
@@ -187,9 +173,8 @@
   .welcome-bar i.is-on { background: var(--accent); }
   .welcome-page { flex: 1; }
   .welcome-page.is-entering { animation: rise 0.28s ease-out; }   /* only when the page changes, not after a tap on a control */
-  .modal .welcome-title { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 1.4rem; line-height: 1.25; }
+  .modal .welcome-title { margin: 0 0 6px; font-size: 1.4rem; line-height: 1.25; }
   .welcome-title:focus { outline: none; }
-  .welcome-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--lvl-A1); }   /* the small teal dot before "Verba", as on the level screen */
   .welcome-lead { margin: 6px 0 14px; }
   .welcome-help { margin: 8px 0 0; font-size: 0.9rem; }
   .welcome-help-top { margin: 0 0 16px; }
@@ -273,7 +258,7 @@
   .actions.welcome-actions button.welcome-back:hover:not(:disabled) { background: var(--ctrl-fill); border-color: var(--accent); }
 
   /* Menu tree: a drawer on the right on wide screens, a bottom sheet on phones */
-  #tree-btn, #home-btn { color: var(--accent); }
+  #tree-btn, #home-btn, #ach-btn { color: var(--accent); }
   .tree-overlay {
     position: fixed;
     inset: 0;
@@ -389,7 +374,6 @@
     .modal { padding: 18px; font-size: 0.92rem; }
     .modal h2 { font-size: 1.2rem; }
     .modal .credit-role { font-size: 0.82rem; }
-    .word-list li { padding: 6px 10px; }
     .tree-panel { padding: 16px; }
     .tree-head h2 { font-size: 1.2rem; }
     .tree-step .cap { font-size: 0.74rem; }

@@ -163,16 +163,18 @@ Each question type is a different task:
 
 #### Glossary meanings
 
-Meanings for the "Words in this game" pop-up are written once per level, when the word's first questions are written.
+**Most important (owner):** a word card must show the meaning its game tests. Read every tested word against its card. A one-meaning word used in a new sense passes every script: add the sense, tag both `"for"`.
+
+"Game words" meanings are written once per level, with the word's first questions.
 
 - **Every word type the word has at that level gets its own short meaning** (e.g. *drink*: noun and verb), so the pop-up tells all of them. Never higher-level types or meanings.
-- **The pop-up shows the tested meaning first, marked with `*`** (only for a word with more than one meaning). When a word has several types, the question must name the one it uses (`targetType`, or `type` on a Matching pair).
+- When a word has several types, the question must name the one it uses (`targetType`, or `type` on a Matching pair).
 - Use only words of that level (and lower levels), American English, never the word itself. Keep it short, like a learner's dictionary for that level (*banana: noun, a long yellow fruit*). At Hard and Very Hard the Matching meaning of the same word must differ from it; at Easy and Medium it may be the same (`docs/QUESTION_WORKFLOW.md`, "Review checklist"; owner).
 - **A word can have several meanings** (owner). The glossary is still one entry per word per level, but the entry may hold several meanings.
   - Write one short meaning for every word type of the word, and one meaning for every sense that a quiz tests.
   - When two senses have the same word type, or when a theme tests two senses in different quizzes, each sense gets `"for": [...]` (quiz-key prefixes, see `docs/DECISIONS.md`); the check script then finds the tested sense of every quiz.
   - A sense that is not tested anywhere is left out and written in `.gitignore/plans/questions/glossary_exceptions.txt`.
-  - **A shared word is tested with the meaning that belongs to the theme**, and its pop-up shows that meaning first, marked with `*`.
+  - **A shared word is tested with the meaning that belongs to the theme**,.
   - Before writing, run `multi_meaning_report.py --level <LEVEL>` and decide for every word that is in two or more themes whether the meanings differ.
   - This holds for every level.
 
@@ -208,7 +210,7 @@ Owner decisions. A word already has 2 or 3 tests in its difficulty, in different
 - **Grammar words in explanations** (owner): the main rule stays: explanations use the words of the level.
   - Grammar words are a small exception, used rarely and only when an explanation really needs one, never as a habit or to make writing easier.
   - Which ones each level allows is in "Level settings". None at A1: an absolute beginner may not know *noun* or *verb*. Quoted word endings such as "-teen" are fine at A1.
-  - The "Words in this game" pop-up keeps its small word type labels at every level, including A1, because they show which meaning is used.
+  - The "Game words" pop-up keeps its small word type labels at every level, including A1, because they show which meaning is used.
 - **Names**: a small, international set of first names (e.g. Anna, Tom, Ali, Maria, Ken) and well-known cities (e.g. London, Paris, Tokyo, New York), so names never distract from the tested word.
 - **Say it like a person** (owner; every sentence, explanation and meaning, any level). No script can check this.
   - One believable scene or a clear contrast: each part follows from the part before it. Never a sentence made only to hold words.

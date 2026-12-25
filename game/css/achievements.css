@@ -1,8 +1,4 @@
 /* Achievements (js/achievements.js; owner's approved mock-up, 2026-12-10): the pop-up that slides in on the results screen, and the page behind the History screen's row */
-  .history-ach { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; margin: 0 0 16px; padding: 8px 14px; text-align: left; font-weight: 600; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
-  .history-ach-icon { flex: none; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; color: var(--on-accent); background: var(--accent); }
-  .history-ach-icon svg { width: 20px; height: 20px; }
-  .history-ach-count { margin-left: auto; color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
   .ach-head { display: flex; justify-content: flex-end; margin: 6px 0 8px; }
   .ach-count { font-weight: 600; font-variant-numeric: tabular-nums; }
   .ach-bar { height: 8px; border-radius: 99px; background: var(--border); overflow: hidden; margin-bottom: 16px; }
@@ -56,3 +52,9 @@
     .is-secret .ach-mask, .is-secret .ach-q { display: none; }   /* the real words at once */
     .is-secret .ach-real, .is-secret .ach-tr { opacity: 1; animation: none; }
   }
+  /* Not earned yet: an empty outline; a countable trophy shows how far you are (owner's mock-up, 2026-12-25) */
+  .ach-row.is-locked { background: transparent; }
+  .ach-row.is-locked .ach-icon { background: none; border: 1.5px dashed var(--border); }
+  .ach-progress { display: flex; align-items: center; gap: 10px; margin-top: 6px; font-size: 0.75rem; color: var(--muted); }
+  .ach-progress span { flex: 1; height: 5px; border-radius: 3px; background: var(--border); overflow: hidden; }
+  .ach-progress i { display: block; height: 100%; background: var(--accent); }

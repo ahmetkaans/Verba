@@ -61,7 +61,7 @@ The agreed design of **item 10 and item 23** (the games list, the Student / Teac
 ### Decisions, texts and the Google Sheets code
 
 - ~~English and Turkish texts for every new message~~ DONE: all 33 texts approved by the owner on 2026-12-09, in `.gitignore/drafts/mockups/teacher_mode/teacher_texts.md` (copy them into `game/js/texts.js` when building).
-- **Decided (owner, 2026-12-09):** a finished game is **moved to the end and marked with a tick** (not removed), so no Undo is needed for it; the play button opens "Words in this game" first.
+- **Decided (owner, 2026-12-09):** a finished game is **moved to the end and marked with a tick** (not removed), so no Undo is needed for it; the play button opens "Game words" first.
 - **Finished games (owner, 2026-12-09, option A):** "Play all in order" skips finished games; when all are finished the top button reads "Play all again" (starts from the top, changes no ticks). A game counts as finished only when started from the list (play button or Play all), never from the menus, and never on a teacher's own "My playlist" list (a teacher only tries a game there).
   A finished row keeps its tick and has no play button; there is no un-tick and no new button. To practise a finished game again a student uses the normal menus.
   The same link opened again changes nothing (the ticks stay); a different link replaces the list, clears the ticks, and the replace pop-up says so (owner, 2026-12-09; suggested text: "Your old teacher list will be gone, and so will the games you finished on it.").
@@ -72,7 +72,7 @@ The agreed design of **item 10 and item 23** (the games list, the Student / Teac
   after typing a code the game shows what it found and asks "Open it?"; abuse of free text is handled by a "made by a teacher, not by Verba" note, plain text only, limits and hand deletion (sign-in later) (it draws a random code, checks the sheet, and draws again if taken); if the Google account or script goes, those links die (a self-contained link never dies); a sent link stays frozen;
   one "Create link" button, not a write on every tap.
   **Order decided (owner, 2026-12-09): start with the sheet code** (the self-contained link may come later as a fallback). Decided: games in a code that cannot be played are skipped and the student is told how many; a code never expires (the owner deletes old rows by hand). Answered (mock-up 9): a student can open a link or type the code in a field on the "Teacher's games" tab. Still open: the Turkish texts for the code flow (34 to 46).
-  See `.gitignore/plans/PLAN_teacher_mode.md`.
+  A new code for the same ordered list returns the old one. Built 2026-12-09.
 - Mock-ups and texts: all done and approved (2026-12-09). Nothing was built then. Before any code: the owner's go-ahead (AGENTS.md rules 1 and 17), then `docs/DECISIONS.md` and the file map rows for welcome, menu, results, History, Settings.
 
 ### When it is built, and a reminder
@@ -80,13 +80,13 @@ The agreed design of **item 10 and item 23** (the games list, the Student / Teac
 - The limit goes in `CONFIG` and the README Configuration table (AGENTS.md rule 5). New storage keys, `I18N` texts, `docs/GAME_SCREENS.md`, README, `docs/FILE_MAP*.md` and `docs/DECISIONS.md` change together (rule 11). The History gets one more saved field; check it with the play-through tests. AGENTS.md rules 2, 3 and 11 may need an extra line (item 10).
 - Test all of README "Testing" (phone width, light and dark, "reduce motion", the website and the double-click offline).
 
-*Reminder (owner asked on 2026-12-09)*: when the History tag exists, remind the owner about a History filter that shows only the teacher's games.
+The History filter for the teacher's games is built (design A, below).
 
 - **Matching tap feedback approved (owner, 2026-12-09; found while testing the list pop-up):** mock-up `.gitignore/drafts/mockups/matching_tap/`.
   - A tapped item turns solid accent with light bold text, also under the mouse; a hint line says what to tap next. **Either side can come first.** Built in `js/match.js` and `css/quiz.css`.
   - Texts: "Now choose its meaning." / "Şimdi anlamını seç.", "Now choose its word." / "Şimdi kelimesini seç.", "Now choose its match." / "Şimdi eşini seç." (grammar halves; Turkish still to be reviewed).
-- **Home top bar, design F (owner approved by looking, 2026-12-10; built):** "Verba" with its dot sits right next to the home button, the line "Choose your level." is dropped, and Word list, Dictionary and My playlist become one rounded bar of three cells with thin dividers, in one row on phones (the round buttons stay on the first row) and in one row with everything else on computers and tablets.
+- **Home top bar, design F (owner approved by looking, 2026-12-10; built):** "Verba" sits right next to the home button, the line "Choose your level." is dropped, and Word list, Dictionary and My playlist become one rounded bar of three cells with thin dividers, in one row on phones (the round buttons stay on the first row) and in one row with everything else on computers and tablets.
   - The cards start about 60 px higher on a phone. The earlier title ideas (A to E) and the tile variants (G, H) were not chosen.
-  - Still open: the Turkish name "Alıştırma listem" fits at 375 px, but at 320 px the first row (home, Verba, three round buttons) wraps; a rule for that and a look at dark mode, "reduce motion" and the Halloween ghost spot are needed before building. Mock-up: `.gitignore/drafts/mockups/home_history/mockup.html` (add `?show=home`).
+  - Noted before building, not re-checked since: the Turkish name "Alıştırma listem" fits at 375 px, but at 320 px the first row (home, Verba, three round buttons) wraps; a rule for that and a look at dark mode, "reduce motion" and the Halloween ghost spot are needed before building. Mock-up: `.gitignore/drafts/mockups/home_history/mockup.html` (add `?show=home`).
 - **History filter for the teacher's games, design A (owner chose 2026-12-10; built):** a two-button switch "All plays | Teacher" (Turkish "Tüm oyunlar | Öğretmen") above the list. It shows only when at least one play has the Teacher tag; it changes the list only (the overall result still counts every play); it starts on "All plays" every time the History opens. Built in `js/history-screen.js`.
 - **Loading state for a teacher's code (owner asked 2026-12-10; built):** while a code is looked up (typed or from a link) the playlist pop-up shows a spinner and "Looking for the list…" / "Liste aranıyor…"; a link opens the pop-up at once, the answer then replaces the spinner. "Reduce motion": the ring stands still. Checked in the owner's browser: opening a code from a double-clicked copy works, and the Turkish and light-mode screens look good.

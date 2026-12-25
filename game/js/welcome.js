@@ -77,7 +77,7 @@ function welcomeLanguagePage(fromTurkish) {
     requestAnimationFrame(() => requestAnimationFrame(() => toggle.setAttribute('aria-checked', String(state.lang === 'tr'))));
   }
   return [
-    wel('h2', 'welcome-title', [wel('span', 'welcome-dot'), t('welcomeTitle')], { id: 'welcome-heading', tabindex: '-1' }),
+    wel('h2', 'welcome-title', [t('welcomeTitle')], { id: 'welcome-heading', tabindex: '-1' }),
     wel('p', 'welcome-lead', [t('welcomeIntro')]),
     wel('div', 'welcome-bubbles', [
       wel('span', 'welcome-bubble', ['Hello!'], { lang: 'en' }),

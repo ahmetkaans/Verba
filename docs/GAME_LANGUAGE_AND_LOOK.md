@@ -12,7 +12,7 @@ Owner. The menus and screens are in English or Turkish. The code is in `game/js/
 | the quiz screen, answer feedback, the results screen | the True / False **answer buttons** (the type *name* "True or False" is translated) |
 | the fixed names (Multiple Choice, Easy, level names, …) | topic names, the game name "Verba", level codes (A1 … C1), people's names |
 
-Still English in Turkish mode, as later, separate steps (not started): first the meanings in the "Words in this game" pop-up, then the answer explanations.
+Still English in Turkish mode, as later, separate steps (not started): first the meanings in the "Game words" pop-up, then the answer explanations.
 
 ### How it works
 - `I18N = { en: {…}, tr: {…} }` holds every text, one key per text (`'type.mc'`, `'timeOutBodyPts'`, …).
@@ -157,11 +157,13 @@ One `.mp3` per word in `game/audio/` (owner). The pronunciation buttons are buil
 |---|---|
 | A1 | all 653 words have one |
 | A2 | all 733 words have one |
-| B1 to C1 | none |
+| B1 | 660 of 675 (2026-12-25) |
+| B2 | 71 of 1181 (2026-12-25) |
+| C1 | none |
 
 #### Pronunciation button
 `js/word-audio.js` (section `WORD AUDIO`; owner's design from mock-ups).
-- A small round speaker button right after the word (24px circle, 44px touch area), in every row of the Word list and every card of the "Words in this game" pop-up.
+- A small round speaker button right after the word (24px circle, 44px touch area), in every row of the Word list and every card of the "Game words" pop-up.
 - Its color is the level accent: a tint and thin outline at rest, a solid fill while the sound plays. The fill lasts exactly as long as the sound (the audio's own `ended` event).
 - One word plays at a time. A second tap stops it; so does another word, a new screen (`showScreenRaw`), a closed pop-up (`closeModal`) or a rebuilt list (`renderVocabList`).
 - It plays even when the Settings sound switch is off (owner: "of course").
@@ -203,4 +205,4 @@ The guide is `.gitignore/plans/audio/AUDIO_GUIDE.md` (AGENTS.md rule 14). Only t
 
 - Since 2026-11-28 a new recording is cut from the end of "Next word: <word>." (owner: better intonation). Older ones are the word alone with a dot (a falling tone).
 - An approved recording is never regenerated (Piper is random).
-- A word with two pronunciations uses the one of the theme's meaning: not built, ask the owner.
+- A word with two pronunciations uses the one of the theme's meaning. A meaning with an `audio` name in the glossary gets its own button; none has one yet.

@@ -1,6 +1,6 @@
-/* js/achievements.js - achievements: the pop-up (Steam style), the page (a link on the History screen) and the hooks the rest of the game calls
-   Provides: ACH_PENDING, achAudio, achTimer, achEarnedAt, achSoundPlay, achSecretCard, achToastCard, achGain, achDate, achRow, achEvent, achQuizFinished, achFocusSize, achToast, achFlush, achVisible, achCountText, refreshAchLink, renderAchievements, openAchievements, initAchievements
-   Needs: CONFIG, state, sound, $, el, t, ICONS, showScreen, quizIsReal, ACH_LIST, ACH_GROUPS, achLoad, achSave, achPlayFromQuiz, achApplyPlay, achEarnOne */
+/* js/achievements.js - achievements: the pop-up (Steam style), the page (the trophy button in the top bar) and the hooks the rest of the game calls
+   Provides: ACH_PENDING, achAudio, achTimer, achEarnedAt, achSoundPlay, achSecretCard, achToastCard, achGain, achDate, achRow, achEvent, achQuizFinished, achFocusSize, achToast, achFlush, achVisible, achFrom, renderAchievements, openAchievements, closeAchievements, initAchievements, ACH_ART, achGoal
+   Needs: CONFIG, state, sound, $, el, t, ICONS, showScreen, renderHistoryList, renderResultsContent, renderVocab, quizIsReal, ACH_LIST, ACH_GROUPS, achLoad, achSave, achPlayFromQuiz, achApplyPlay, achEarnOne */
 'use strict';
 /* =========================================================================
  * ACHIEVEMENTS SCREEN  (roadmap item 16; the approved mock-up, owner 2026-12-10)
@@ -8,22 +8,18 @@
  *    At most CONFIG.ACH_TOAST_MAX show; the rest is a button "and n more" that adds the next ones UNDER the ones already shown. It never takes
  *    the keyboard focus, never blocks a tap, and plays the achievement sound (not when the game is muted).
  *  - An achievement earned during a quiz (Second Chance) waits in ACH_PENDING until the results screen.
- *  - The page: reached by the "Achievements" row on the History screen; the Teacher mode group shows only in Teacher mode (or once earned).
+ *  - The page: reached by the trophy button in the top bar; Back returns to the screen it was opened from; the Teacher mode group shows only in Teacher mode (or once earned).
  * ========================================================================= */
 const ACH_PENDING = [];   // ids earned during a quiz, shown when the results screen opens
 let achAudio = null;
 let achTimer = 0;
+let achFrom = 'level';   // the screen the page was opened from (Back goes there)
 
 const achEarnedAt = (store, a) => store.earned[a.id] || null;
 
 // The achievements this player sees: the Teacher mode ones only in Teacher mode, or once earned.
 function achVisible(store) {
   return ACH_LIST.filter((a) => !a.teacher || state.mode === 'teacher' || store.earned[a.id]);
-}
-
-function achCountText(store = achLoad()) {
-  const list = achVisible(store);
-  return t('achLinkCount', { a: list.filter((a) => store.earned[a.id]).length, n: list.length });
 }
 
 // ---- the pop-up ----
@@ -164,6 +160,27 @@ const achDate = (at) => {
   } catch (e) { return new Date(at).toLocaleDateString(); }
 };
 
+// One drawing per group (owner's mock-up, 2026-12-25): start, plays, great scores, variety, habits, words, teacher, hidden.
+const ACH_ART = {
+  g1: '<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>',
+  g2: '<path d="M12 3c1 4 6 5 6 11a6 6 0 0 1-12 0c0-3 2-4 2-6 2 1 3 2 3 4 1-2 2-5 1-9z"/>',
+  g3: '<path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.7l6.2-.9z"/>',
+  g4: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+  g5: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"/>',
+  g6: '<path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/>',
+  g7: '<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v5M8 21h8"/>',
+  g8: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>',
+};
+
+// How far a countable trophy is: [done, needed], or null for the ones that happen in one go.
+function achGoal(a, store) {
+  if (a.plays) return [store.plays, a.plays];
+  if (a.id === 'fourOfAKind') return [store.types.length, CONFIG.TYPES.length];
+  if (a.id === 'allGears') return [store.diffs.length, CONFIG.DIFFICULTIES.length];
+  if (a.id === 'levelUp') return [store.levels.length, 2];
+  return null;
+}
+
 function achRow(a, store) {
   const at = achEarnedAt(store, a);
   const masked = a.hidden && !at;
@@ -176,7 +193,16 @@ function achRow(a, store) {
       ...(at ? [el('div', { class: 'ach-date', text: achDate(at) })] : []),
     ]),
   ]);
-  row.firstChild.innerHTML = masked ? ICONS.questionMark : ICONS.trophy;
+  row.firstChild.innerHTML = masked ? ICONS.questionMark
+    : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ACH_ART[a.group]}</svg>`;
+  const goal = !at && !masked && achGoal(a, store);
+  if (goal) {
+    const done = Math.min(goal[0], goal[1]);
+    row.lastChild.append(el('div', { class: 'ach-progress' }, [
+      el('span', { 'aria-hidden': 'true' }, [el('i', { style: `width:${(done / goal[1]) * 100}%` })]),
+      `${done} / ${goal[1]}`,
+    ]));
+  }
   return row;
 }
 
@@ -196,19 +222,23 @@ function renderAchievements() {
 }
 
 function openAchievements() {
+  if (state.screen !== 'achievements') achFrom = state.screen === 'history-detail' ? 'history' : state.screen;
   renderAchievements();
   showScreen('achievements');
 }
 
-// The "Achievements  8 / 26" row on the History screen.
-function refreshAchLink() {
-  const link = $('#history-ach-count');
-  if (link) link.textContent = achCountText();
+// Back: to the screen the page was opened from; a page whose words are built by code is built again (the language may have changed).
+function closeAchievements() {
+  const target = achFrom === 'quiz' || (achFrom === 'results' && !state.quiz) ? 'level' : achFrom;
+  if (target === 'history') renderHistoryList();
+  if (target === 'results') renderResultsContent();
+  showScreen(target);
+  if (target === 'vocab') renderVocab();
 }
 
 function initAchievements() {
-  $('#history-ach').addEventListener('click', openAchievements);
-  $('#ach-back').addEventListener('click', () => { refreshAchLink(); showScreen('history'); });
-  $('#history-ach-icon').innerHTML = ICONS.trophy;
+  $('#ach-btn').innerHTML = ICONS.trophy;
+  $('#ach-btn').addEventListener('click', openAchievements);
+  $('#ach-back').addEventListener('click', closeAchievements);
   achLoad();   // the first start: trophies for the plays already in the History are given silently (js/achievements-data.js)
 }

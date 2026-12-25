@@ -10,7 +10,7 @@ const modalState = { dismissible: false, opener: null, kind: null, onDismiss: nu
 // While a pop-up, the menu tree or the Dictionary is open, the page behind it can't be reached with the keyboard
 // (Tab, Shift+Tab) or a screen reader: it is made `inert`. Called whenever one of them opens or closes.
 function updateInert() {
-  const active = !$('#modal-overlay').hidden || ['#tree-overlay', '#dict-overlay'].some((sel) => $(sel).classList.contains('is-open'));
+  const active = !$('#modal-overlay').hidden || $('#tree-overlay').classList.contains('is-open');
   ['#topbar', '#app', '#credits-footer'].forEach((sel) => { $(sel).inert = active; });
 }
 
@@ -21,6 +21,7 @@ function updateInert() {
 function openModal({ title = '', body, buttons, dismissible = false, onBack = null, kind = null, onDismiss = null }) {
   modalState.kind = kind;
   modalState.onDismiss = onDismiss;
+  $('#modal-overlay .modal').classList.remove('has-cards', 'cards-fit');   // set by the word cards (js/word-cards.js)
   $('#modal-title').textContent = title;
   $('#modal-title').hidden = !title;
   $('#modal-overlay .modal-head').hidden = !title && !onBack;

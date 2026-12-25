@@ -15,14 +15,14 @@ The shared look is "Warm paper" (owner):
 - Warm cream cards (`.card`, menu buttons) on a neutral cream page, soft shadows.
 - Hairline borders (1.5px on buttons and answer options). Rounded corners: 16px on cards, 12px on controls.
 - A level button is one wide row (owner's styles 17 for light and 15 for dark, 2026-12-10): the level color glows in from the left edge of a white (light) or charcoal (dark) card, the code is large and bold in the level color, the name is smaller, and an arrow sits at the right. Details: DESIGN_COMPONENTS, Level button.
-- A small teal dot sits before "Verba" on the level screen.
+- "Verba" has no dot before it (owner removed it, 2026-12-25).
 - A marker only ever means the level: the glow on level buttons and the stripe on History rows.
 - The round top bar buttons have the soft shadow.
 
 ### Menu and results cards
 
 - Category, topic and question type cards are plain cards with a 600 label and no marker.
-- Difficulty cards show 1 to 4 small dots (Easy to Very Hard, by position), drawn with CSS gradients, with no extra element.
+- Difficulty cards (owner, 2026-12-25): one wide card each in the level's colour, with 1 to 4 rising bars and a glow that grows from Easy to Very Hard; the playlist "+" stays on the right. With one shared time, it is said once above the cards.
 - The breadcrumb is 0.85rem.
 - Results page: the score is 4rem / 600, and the hero card has a 4px accent line on top.
 - Each question card keeps its colored left stripe and has a mark in the top right corner: check = correct, cross = incorrect, dot = partly right. So color is never the only cue.
@@ -46,9 +46,7 @@ The shared look is "Warm paper" (owner):
 
 - Multiple Choice options carry letters A to D (CSS counters, not on True or False).
 - A right or wrong option also shows a check or a cross drawn in CSS, so color is never the only cue.
-- **Fill in the Blanks:** after Check, the typed blank (and the SmartBoard blank) has a mark at its right end: a check (right), a cross (wrong) or a dot (partly right).
-  - The mark is drawn with CSS gradients from the theme colors (no image, no data address). Right padding keeps text from going under it.
-  - The word bank is a quiet tint with a 1px line.
+- **Fill in the Blanks:** after Check (typed and SmartBoard alike) the blank keeps its width, the right word rises into it over a green line with one band of light, and a wrong word stays above it, small and crossed out (accent color when only misspelled). No tick, no cross, no Check button. With "reduce motion" nothing moves (`revealBlanks()` in `js/fill.js`).
 - **Matching:** after Check, a right pair has a solid border and a green number badge, a wrong pair a dashed border and a red badge (shape as well as color). The badge has a 2px ring so it does not eat the border.
 - A disabled main button (Check before an answer) is a flat quiet fill with muted text at full opacity, not a half-faded accent.
 
@@ -254,24 +252,26 @@ They work like the game's own Back buttons (owner; `docs/ROADMAP.md`, item 15). 
 The top bar (`.topbar`) is shown on every screen **except the quiz screen**, to keep the quiz focused.
 
 - **Every button is always shown** and **the bar looks the same on every screen** (owner).
-- Order: **Main menu**, (Word list pill), (Dictionary pill), **History**, **menu tree**, **Settings**.
+- Order: **Main menu**, (Word list pill), (Dictionary pill), **Achievements**, **History**, **menu tree**, **Settings**.
+- The round buttons stay in one row on every width (owner; `docs/GAME_SCREENS.md`, "Top bar").
 - The Main menu button is **alone in the upper left corner**; the other buttons are right-aligned (owner).
 - The button of the page you are on is `.is-current`: a pressed look (accent outline, accent-soft tint, a small inset shadow, full strength). It does nothing, with no hover or ripple.
 - The menu tree is never current: it always opens.
 
-The four round buttons have inline SVG icons:
+The five round buttons have inline SVG icons:
 
 | Button | Icon | Does |
 |---|---|---|
 | Main menu | a house, in the level accent | goes there at once (no question); on the level screen it is "current" and does nothing |
+| Achievements | a trophy, in the accent color | opens the Achievements page |
 | History | a clock with a back arrow, in the accent color (owner) | opens the History screen |
 | Menu tree | a minimal pine tree, in the level accent | opens the menu tree panel |
 | Settings | a gear | opens the **Settings page** |
 
-- The Settings page is a page of its own, not a pop-up: Language, Theme, Trick or Treat, Sound, Same duration, SmartBoard mode, "Work in Progress".
+- The Settings page is a page of its own, not a pop-up: Language, Theme, Trick or Treat, Sound, Same duration, SmartBoard mode.
 - The Same duration switch also stays on the Difficulty screen, always showing the same value.
-- On the screens with no quiz path, the tree works as in the game menus and shows two steps: "Main menu" (a click goes there) and then the page you are on, marked "You are here" (Word list, Settings or History). Nobody should have to learn a different tree for each page (owner).
-- In the Halloween theme a small **ghost** (thin orange line, 30px) sits right next to the Main menu button, opposite the round buttons on the right. It is decoration only (hidden from screen readers).
+- On the screens with no quiz path, the tree works as in the game menus and shows two steps: "Main menu" (a click goes there) and then the page you are on, marked "You are here" (Word list, Settings, History or Achievements). Nobody should have to learn a different tree for each page (owner).
+- In the Halloween theme a small **ghost** (thin orange line, 30px) sits right next to the Main menu button, opposite the round buttons on the right. It is decoration only (hidden from screen readers). Under 440px it hides, to keep the buttons in one row.
 
 ### Word list pill
 
@@ -312,10 +312,15 @@ For dialogue questions (`questionNodes()` in `js/core.js`, `.speaker` in `css/qu
 
 A mock-up is a private HTML page in `.gitignore/drafts/mockups/` (never published). Its job is to show the owner what a change will really look like, so it must look like the game.
 
-- **Look at the real screen first**, then build from the game's own CSS files and class names. A hand-drawn lookalike shows the wrong buttons, spacing and colors, and the owner's approval does not carry over to the real game.
-- **Show phone layouts in a 375 px wide frame** (an iframe), opened through the preview server (`verba-static`), so the game's phone rules apply. Start from `.gitignore/drafts/mockups/_template_frame.html`; its comments list the browser tool tips.
+- **Look at the real screen first**, then start from `.gitignore/drafts/mockups/_template_frame.html`.
+- **Frames show the real game** (owner, 2026-12-25): "Before" and "After" are iframes of `game/index.html`, and "After" only adds the change. No screen, top bar or button is copied by hand: a copy goes out of date. A part that does not exist yet is built from the game's own class names, variables and icons.
+- **Show phone layouts in a 375 px wide frame**, opened through the preview server (`verba-static`), so the game's phone rules apply. The starter's comments list the browser tool tips.
+- **Leave the preview on the mock-up**, never on a test page, when handing it over.
 - **Use real texts, the real date format and the longest names** (question types, difficulties, months), in light and dark and with "reduce motion".
+- **Make it fully clickable** (owner, 2026-12-25): every button shown, main menu ones too, does what it would do in the game, Back included. Press each one before showing it.
 - **Show two or three variants** when a placement or wording is open, so the owner can compare.
+- **Check phones at 375, 360 and 320 px wide, in English and Turkish** (owner, 2026-12-25): a top bar that fits at 375 can wrap at 360. For a top bar change, sweep 280 to 1280 px, also with the Halloween theme (its ghost takes room) and with a scrollbar (a narrow computer window).
+- **Skip the opening animation and the welcome pop-up** (owner, 2026-12-25): every frame opens straight on the screen being compared, without saving anything. The script at the end of `_template_frame.html` does it, hides the frames' scrollbars and gives each frame a temporary copy of the saved data. A mock-up about one of the two shows it.
 - **Say what was not tested** (for example a real mouse drag), and **write each approval into `docs/ROADMAP.md` at once**.
 
 ## Open design work

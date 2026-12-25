@@ -62,7 +62,7 @@ Credits, in this order, each with a tagline under the name (owner's wording):
 
 ### Menu and screen texts
 
-Approved short real English (owner): "Words in this game" and "Start" (the words pop-up), "Back" (its arrow).
+Approved short real English (owner): "Game words" and "Start" (the word cards pop-up), "Back" (its arrow).
 
 - Level screen subtitle: "Choose your level."
 - Screen titles: "What do you want to practice?" (category), "Choose a topic", "Choose a question type", "Choose a difficulty", "Your results".
@@ -105,7 +105,7 @@ The two sides are always "English" and "Türkçe".
 
 ### Settings page texts
 
-Approved (owner); "Work in Progress" is the owner's own text.
+Approved (owner). The "Work in Progress" note was removed (owner, 2026-12-25).
 
 - Title: "Settings".
 - Theme (Auto / Light / Dark): "Choose light or dark colors. Auto follows your device."
@@ -119,7 +119,6 @@ Approved (owner); "Work in Progress" is the owner's own text.
 - SmartBoard mode: "Typing is hard on a smart board. When this is on, activities that ask you to type, like Fill in the Blanks, let you tap a word to put it in the blank instead."
   - While a quiz is on screen the switch is locked and shows "You can change this between quizzes."
   - Instruction text on a tap Fill question: "Tap a word to put it in the blank."
-- Note at the bottom: "Work in Progress".
 
 ### Not-finished pop-up texts
 
@@ -243,7 +242,6 @@ Approved by the owner (2026-11-30), except the last row (screen reader names, fo
 Quit plays:
 
 - "Quit" / "Yarıda bırakıldı"
-- "Quit in question {n} of {total}" / "{n}. soruda bırakıldı"
 - "Play again" / "Yeniden oyna"
 - "Quit: {n}" / "Yarıda bırakılan: {n}"
 
@@ -254,7 +252,7 @@ Quit plays:
 - "Your overall result" / "Genel sonucun".
 - The switch: "All plays" / "Tüm oyunlar" and "Recent plays" / "Son oyunlar".
 - "Your last {n} plays." / "Son {n} oyunun."; for one play, "Your last play." / "Son oyunun."
-- "Harder quizzes count more: Easy ×1, Medium ×2, Hard ×3, Very Hard ×4." / "Zor alıştırmalar daha çok sayılır: Kolay ×1, Orta ×2, Zor ×3, Çok Zor ×4." (the list is built from `CONFIG`).
+- "Harder quizzes count more: Easy ×1, Medium ×1.25, Hard ×1.5, Very Hard ×2." / "Zor alıştırmalar daha çok sayılır: Kolay ×1, Orta ×1,25, Zor ×1,5, Çok Zor ×2." (the list is built from `CONFIG`).
 - "Play a few more quizzes for a fairer picture." / "Daha adil bir sonuç için birkaç alıştırma daha oyna."
 - "Finish a quiz and your overall result will show up here." / "Bir alıştırmayı bitirince genel sonucun burada görünür."
 

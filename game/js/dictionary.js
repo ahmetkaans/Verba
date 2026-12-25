@@ -1,12 +1,11 @@
-/* js/dictionary.js - the Dictionary: every word of the glossaries with all its meanings, found while you type, in a panel that slides down from the top
-   Provides: dictState, dictionaryCasing, dictionaryWords, dictionaryKey, dictionaryFind, dictionaryMark, dictionaryTag, dictionaryItem, dictionaryToggle,
-             renderDictionary, searchDictionary, fitDictionary, openDictionary, closeDictionary, initDictionary
-   Needs: achEvent, CONFIG, QUESTION_BANK, GLOSSARY, ICONS, $, el, t, state, questionTargets, wordAudioButton, stopWordAudio, updateInert,
-          walkerModalClosed, bhOverlayOpened, bhOverlayClosed */
+/* js/dictionary.js - the Dictionary: every word of the glossaries with all its meanings, found while you type, on its own page
+   Provides: secretPhrase, secretReveal, secretSound, dictState, DICT_RECENT_KEY, dictionaryRecent, dictionaryRemember, dictionaryRememberTyped, dictionaryRecentList, dictionaryPop, dictionaryCasing, dictionaryWords, dictionaryKey, dictionaryFind, dictionaryMark, dictionaryTag, dictionaryItem, dictionaryToggle,
+             renderDictionary, searchDictionary, showDictionary, openDictionary, initDictionary
+   Needs: devHash, getAudio, playNote, achEvent, prefersReducedMotion, achEvent, loadPref, savePref, prefersReducedMotion, CONFIG, QUESTION_BANK, GLOSSARY, ICONS, $, el, t, state, questionTargets, wordAudioButton, stopWordAudio, showScreen, pageOrigin, backToScreen */
 'use strict';
 /* =========================================================================
  * DICTIONARY  (owner, 2026-11-30; design chosen from mock-ups: "tap to open"; docs/GAME_SCREENS.md "Dictionary")
- * The words are built from the glossaries when the panel is first opened: nothing is stored, and a new level or meaning shows up by
+ * The words are built from the glossaries when the page is first opened: nothing is stored, and a new level or meaning shows up by
  * itself. A word is one entry, with ALL its meanings of every level.
  * - Level tags (owner): meanings from different levels get one tag for each level, beside its meanings; a word of one level has one tag,
  *   next to the word.
@@ -15,7 +14,55 @@
  * ========================================================================= */
 // words: built once (dictionaryWords). query: the letters searched for. open: null = the automatic choice, '' = all closed, else the word
 // opened by a tap. limit: how many rows are shown.
-const dictState = { words: null, query: '', open: null, limit: 0, timer: 0 };
+const dictState = { words: null, query: '', open: null, limit: 0, from: null, seen: null };   // from: where Back goes
+
+// The last words looked up, newest first, remembered in this browser ("lg-dict-recent"). A word counts when its row is opened, or when it
+// was typed completely and the box is left or cleared.
+const DICT_RECENT_KEY = 'lg-dict-recent';
+
+function dictionaryRecent() {
+  try {
+    const list = JSON.parse(loadPref(DICT_RECENT_KEY, '[]'));
+    return Array.isArray(list) ? list.filter((w) => typeof w === 'string').slice(0, CONFIG.DICTIONARY_RECENT) : [];
+  } catch (e) { return []; }
+}
+
+function dictionaryRemember(word) {
+  savePref(DICT_RECENT_KEY, JSON.stringify([word, ...dictionaryRecent().filter((w) => w !== word)].slice(0, CONFIG.DICTIONARY_RECENT)));
+}
+
+function dictionaryRememberTyped() {
+  const key = dictionaryKey($('#dict-input').value);
+  const hit = key && dictState.words.find((w) => dictionaryKey(w.word) === key);
+  if (hit) dictionaryRemember(hit.word);
+}
+
+// The empty page: the recent words as one list; a tap searches for the word.
+function dictionaryRecentList(words) {
+  return el('div', { class: 'dict-recent' }, [el('h3', { text: t('dictRecent') }), ...words.map((word) => {
+    const button = el('button', { type: 'button' }, [el('span', { lang: 'en', text: word })]);
+    button.addEventListener('click', () => {
+      $('#dict-input').value = word;
+      searchDictionary();
+    });
+    return button;
+  })]);
+}
+
+// New results come up one after another; a row that was already showing stays still.
+function dictionaryPop(box) {
+  if (prefersReducedMotion()) return;
+  const seen = dictState.seen;
+  dictState.seen = new Set();
+  let fresh = 0;
+  box.querySelectorAll('.dict-item').forEach((item) => {
+    const word = item.querySelector('.dict-word').textContent;
+    dictState.seen.add(word);
+    if (seen && seen.has(word)) return;
+    item.animate([{ opacity: 0, transform: 'translateY(14px) scale(0.94)' }, { opacity: 1, transform: 'none' }],
+      { duration: 300, delay: Math.min(fresh++, 10) * 40, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)', fill: 'backwards' });
+  });
+}
 
 // The glossary keys are lower case, so the capital letter of a word (April, Monday) comes from the questions: a word that the questions
 // never write in lower case is shown as they write it. Returns a map: key -> the word to show.
@@ -113,6 +160,7 @@ function dictionaryItem(w, query, open) {
 function dictionaryToggle(item, word) {
   const open = !item.classList.contains('is-open');
   if (open) achEvent('wordDetective');   // Achievements (js/achievements.js)
+  if (open) dictionaryRemember(word);
   dictState.open = open ? word : '';
   document.querySelectorAll('#dict-results .dict-item').forEach((other) => {
     const on = open && other === item;
@@ -131,13 +179,17 @@ function renderDictionary() {
   $('#dict-clear').hidden = !$('#dict-input').value;
   const hint = (text) => box.replaceChildren(el('p', { class: 'dict-hint', role: 'status', text }));
   if (!query) {
-    hint(t('dictHint', { n: dictState.words.length.toLocaleString(state.lang) }));
+    dictState.seen = null;
+    const recent = dictionaryRecent();
+    if (recent.length) box.replaceChildren(dictionaryRecentList(recent));
+    else hint(t('dictHint', { n: dictState.words.length.toLocaleString(state.lang) }));
     return;
   }
   const { starts, inside } = dictionaryFind(dictState.words, query);
   const total = starts.length + inside.length;
   const typed = $('#dict-input').value.trim();
   if (!total) {
+    dictState.seen = null;
     hint(t('dictNone', { q: typed }));
     return;
   }
@@ -159,89 +211,112 @@ function renderDictionary() {
     const more = el('button', { type: 'button', class: 'dict-more', text: t('dictMore') });
     more.addEventListener('click', () => {
       const shown = dictState.limit;
-      const top = box.scrollTop;
+      const top = window.scrollY;
       dictState.limit += CONFIG.DICTIONARY_PAGE_SIZE;
       renderDictionary();
-      box.scrollTop = top;
+      window.scrollTo(0, top);
       const next = box.querySelectorAll('.dict-open')[shown];
       if (next) next.focus({ preventScroll: true });
     });
     box.append(more);
   }
+  dictionaryPop(box);
 }
 
 // The letters changed: a new search from the top, with the automatic choice again.
 function searchDictionary() {
   Object.assign(dictState, { query: dictionaryKey($('#dict-input').value), open: null, limit: CONFIG.DICTIONARY_PAGE_SIZE });
   renderDictionary();
-  $('#dict-results').scrollTop = 0;
+  window.scrollTo(0, 0);
 }
 
-// A phone keyboard covers the lower part of the page: the panel is only as tall as the part that can still be seen.
-function fitDictionary() {
-  const view = window.visualViewport;
-  if (!view || $('#dict-overlay').hidden) return;
-  const overlay = $('#dict-overlay');
-  overlay.style.setProperty('--dict-room', `${view.height}px`);
-  overlay.style.setProperty('--dict-top', `${view.offsetTop}px`);
-}
-
-// The panel always opens empty, in the language of the menus (the language can't change while it is open).
-function openDictionary() {
+// The page is drawn (also when Back returns to it): the labels in the menus' language, then the results of what is typed.
+function showDictionary() {
   if (!dictState.words) dictState.words = dictionaryWords();
-  clearTimeout(dictState.timer);
   const input = $('#dict-input');
-  input.value = '';
-  input.placeholder = t('dictPlaceholder');
+  input.placeholder = t('dictSearchCount', { n: dictState.words.length.toLocaleString(state.lang) });
   input.setAttribute('aria-label', t('dictPlaceholder'));
   $('#dict-clear').setAttribute('aria-label', t('dictClear'));
-  $('#dict-search').setAttribute('aria-label', t('dictSearch'));
-  searchDictionary();
-  const overlay = $('#dict-overlay');
-  overlay.hidden = false;
-  fitDictionary();
-  void overlay.offsetWidth; // let the browser draw the closed position first, so the slide-down plays
-  overlay.classList.add('is-open');
-  updateInert();
-  bhOverlayOpened('dict'); // the browser's Back button closes it first (js/browser-history.js)
-  input.focus({ preventScroll: true }); // inside the tap, so a phone opens its keyboard
+  dictState.query = dictionaryKey(input.value);
+  dictState.limit = dictState.limit || CONFIG.DICTIONARY_PAGE_SIZE;
+  renderDictionary();
 }
 
-function closeDictionary() {
-  const overlay = $('#dict-overlay');
-  if (!overlay.classList.contains('is-open')) return;
-  stopWordAudio();
-  overlay.classList.remove('is-open');
-  updateInert();
-  bhOverlayClosed();
-  clearTimeout(dictState.timer);
-  dictState.timer = setTimeout(() => { overlay.hidden = true; }, CONFIG.DICTIONARY_CLOSE_MS); // a timer, so it also hides with reduced motion
-  $('#dict-btn').focus({ preventScroll: true });
-  walkerModalClosed();
+// The top bar button: the page opens empty, with the cursor in the box.
+function openDictionary() {
+  dictState.from = pageOrigin('dictionary', dictState.from);
+  $('#dict-input').value = '';
+  Object.assign(dictState, { open: null, limit: CONFIG.DICTIONARY_PAGE_SIZE });
+  showScreen('dictionary');
+  $('#dict-input').focus({ preventScroll: true }); // inside the tap, so a phone opens its keyboard
+}
+
+// The easter egg (owner): the secret words typed in the search box, in any capitals, open a pop-up. Only their scrambled form is stored.
+function secretPhrase(input) {
+  if (devHash(input.value.toLowerCase().trim().replace(/\s+/g, ' ')) !== CONFIG.SECRET_PHRASE_HASH) return false;
+  input.value = '';
+  input.blur();
+  searchDictionary();
+  secretReveal();
+  return true;
+}
+
+// "You are Heisenberg.": the screen cuts to black, two heartbeats, the words fade in, then the name hits with a deep boom and green
+// smoke. A tap or a key closes it, and the secret achievement is given then (so its card does not land on the scene). With "reduce
+// motion" nothing moves. It is in English in both languages, like the words that open it.
+function secretReveal() {
+  const smoke = el('span', { class: 'secret-smoke', 'aria-hidden': 'true' }, [el('i'), el('i'), el('i')]);
+  const box = el('button', { type: 'button', class: 'secret', lang: 'en', 'aria-label': 'You are Heisenberg.' }, [
+    smoke,
+    el('span', { class: 'secret-words', 'aria-hidden': 'true' }, [el('span', { class: 'secret-small', text: 'You are' }), el('span', { class: 'secret-big', text: 'Heisenberg.' })]),
+  ]);
+  let ready = false;
+  const close = () => {
+    if (!ready) return;
+    box.remove();
+    document.removeEventListener('keydown', onKey, true);
+    $('#dict-input').focus({ preventScroll: true });
+    achEvent('heisenberg');   // Achievements (js/achievements.js)
+  };
+  const onKey = (e) => { e.preventDefault(); e.stopPropagation(); close(); };
+  box.addEventListener('click', close);
+  document.body.append(box);
+  box.focus({ preventScroll: true });
+  secretSound();
+  document.addEventListener('keydown', onKey, true);
+  setTimeout(() => { ready = true; }, prefersReducedMotion() ? 0 : CONFIG.SECRET_HOLD_MS);
+}
+
+// Two heartbeats, then a long low boom under the name. Made by the Web Audio API like the other sounds; silent when the sound is off.
+function secretSound() {
+  const ctx = getAudio();
+  if (!ctx) return;
+  const hit = CONFIG.SECRET_HIT_S;
+  [
+    { freq: 70, endFreq: 40, start: 0.3, duration: 0.25, gain: 0.3 }, { freq: 62, endFreq: 36, start: 0.55, duration: 0.3, gain: 0.22 },
+    { freq: 70, endFreq: 40, start: 1.3, duration: 0.25, gain: 0.3 }, { freq: 62, endFreq: 36, start: 1.55, duration: 0.3, gain: 0.22 },
+    { freq: 110, endFreq: 30, start: hit, duration: 2.6, gain: 0.5 }, { freq: 55, endFreq: 27.5, type: 'triangle', start: hit, duration: 3.2, gain: 0.4 },
+    { freq: 220, endFreq: 55, type: 'sawtooth', start: hit, duration: 0.5, gain: 0.08 },
+  ].forEach((note) => playNote(ctx, note));
 }
 
 function initDictionary() {
   $('#dict-btn-icon').innerHTML = ICONS.search;
-  $('#dict-search').innerHTML = ICONS.search;
   $('#dict-btn').addEventListener('click', openDictionary);
-  $('#dict-close').addEventListener('click', closeDictionary);
-  $('#dict-input').addEventListener('input', searchDictionary);
+  $('#dict-back').addEventListener('click', () => backToScreen(dictState.from));
+  $('#dict-input').addEventListener('input', () => { if (!secretPhrase($('#dict-input'))) searchDictionary(); });
+  $('#dict-input').addEventListener('change', dictionaryRememberTyped);   // the box is left after typing
   $('#dict-clear').addEventListener('click', () => {
+    dictionaryRememberTyped();
     $('#dict-input').value = '';
     searchDictionary();
     $('#dict-input').focus();
   });
-  // The results are already there while typing: the search button (or Enter) only puts the phone keyboard away.
+  // The results are already there while typing: Enter only remembers the word and puts the phone keyboard away.
   $('#dict-form').addEventListener('submit', (e) => {
     e.preventDefault();
+    dictionaryRememberTyped();
     $('#dict-input').blur();
   });
-  $('#dict-overlay').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeDictionary(); });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && $('#dict-overlay').classList.contains('is-open')) closeDictionary();
-  });
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', fitDictionary);
-    window.visualViewport.addEventListener('scroll', fitDictionary);
-  }
+
 }

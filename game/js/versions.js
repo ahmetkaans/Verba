@@ -11,6 +11,35 @@
  * ========================================================================= */
 const VERSIONS = [
   {
+    id: 'v1.4',
+    date: '2026-12-25',
+    tagline: { en: 'A fresh new look', tr: 'Yepyeni bir görünüm' },
+    features: {
+      en: [
+        'A trophy button at the top opens your achievements, now with drawings and progress bars.',
+        'A finished theme now gets a tick: play all four question types in it.',
+        'On computers the quiz is bigger, and the explanation sits beside the question.',
+        'Fill in the Blanks is easier to read on phones, and your answer now moves into the sentence.',
+        'The words of a game are now cards that you can flip through.',
+        'The Dictionary and My playlist are now full pages, and the Dictionary remembers your recent words.',
+        'Your History is shorter and easier to scan.',
+        'Harder quizzes still count more in your overall result, but the difference is smaller.',
+        'New menus, page animations and an opening animation.',
+      ],
+      tr: [
+        'Üstteki kupa düğmesi başarımlarını açıyor. Artık çizimler ve ilerleme çubukları da var.',
+        'Bitirdiğin temaya artık bir tik geliyor: o temada dört soru türünü de oyna.',
+        'Bilgisayarda sorular artık daha büyük, açıklama da sorunun yanında duruyor.',
+        'Boşluk doldurma telefonda daha rahat okunuyor, cevabın da artık cümlenin içine yerleşiyor.',
+        'Bir alıştırmanın kelimeleri artık tek tek çevirebileceğin kartlar halinde.',
+        'Sözlük ve alıştırma listem artık ayrı birer sayfa. Sözlük son aradığın kelimeleri de hatırlıyor.',
+        'Geçmişin artık daha kısa ve bir bakışta anlaşılıyor.',
+        'Zor alıştırmalar genel sonucunda yine daha çok sayılıyor, ama aradaki fark artık daha küçük.',
+        'Yeni menüler, sayfa geçiş animasyonları ve bir açılış animasyonu.',
+      ],
+    },
+  },
+  {
     id: 'v1.3',
     date: '2026-12-22',
     tagline: { en: 'B1 and B2 are here', tr: 'B1 ve B2 geldi' },

@@ -9,8 +9,7 @@
  * ========================================================================= */
 const ACH_TEXTS = {
   en: {
-    achTitle: 'Achievements', achLink: 'Achievements', achEarned: 'earned', achHidden: '?????', achUnlocked: 'Achievement unlocked', achUnlockedSecret: 'Secret achievement unlocked', achMore: 'and {n} more',
-    achLinkCount: '{a} / {n}',
+    achTitle: 'Achievements', achEarned: 'earned', achHidden: '?????', achUnlocked: 'Achievement unlocked', achUnlockedSecret: 'Secret achievement unlocked', achMore: 'and {n} more',
     'achGroup.g1': 'Getting started', 'achGroup.g2': 'Playing', 'achGroup.g3': 'Scores', 'achGroup.g4': 'Variety', 'achGroup.g5': 'Habits', 'achGroup.g6': 'Words',
     'achGroup.g7': 'Teacher mode', 'achGroup.g8': 'Hidden',
     'ach.firstSteps.name': 'First Steps', 'ach.firstSteps.tag': 'Finish your first quiz.',
@@ -39,10 +38,10 @@ const ACH_TEXTS = {
     'ach.speedReader.name': 'Speed Reader', 'ach.speedReader.tag': 'Finish a quiz in under a minute.',
     'ach.spookySeason.name': 'Spooky Season', 'ach.spookySeason.tag': 'Turn on the Halloween theme.',
     'ach.behindTheScenes.name': 'Behind the Scenes', 'ach.behindTheScenes.tag': 'Open the credits.',
+    'ach.heisenberg.name': 'Heisenberg', 'ach.heisenberg.tag': 'Be the best cook ever.',
   },
   tr: {
-    achTitle: 'Başarımlar', achLink: 'Başarımlar', achEarned: 'kazanıldı', achHidden: '?????', achUnlocked: 'Başarım kazanıldı', achUnlockedSecret: 'Gizli başarım kazanıldı', achMore: 've {n} tane daha',
-    achLinkCount: '{a} / {n}',
+    achTitle: 'Başarımlar', achEarned: 'kazanıldı', achHidden: '?????', achUnlocked: 'Başarım kazanıldı', achUnlockedSecret: 'Gizli başarım kazanıldı', achMore: 've {n} tane daha',
     'achGroup.g1': 'Başlangıç', 'achGroup.g2': 'Oynama', 'achGroup.g3': 'Puanlar', 'achGroup.g4': 'Çeşitlilik', 'achGroup.g5': 'Alışkanlıklar', 'achGroup.g6': 'Kelimeler',
     'achGroup.g7': 'Öğretmen modu', 'achGroup.g8': 'Gizli',
     'ach.firstSteps.name': 'İlk Adımlar', 'ach.firstSteps.tag': 'İlk alıştırmanı bitir.',
@@ -71,6 +70,7 @@ const ACH_TEXTS = {
     'ach.speedReader.name': 'Şimşek', 'ach.speedReader.tag': 'Bir alıştırmayı bir dakikadan kısa sürede bitir.',
     'ach.spookySeason.name': 'Cadılar Bayramı', 'ach.spookySeason.tag': 'Cadılar Bayramı temasını aç.',
     'ach.behindTheScenes.name': 'Emektar', 'ach.behindTheScenes.tag': 'Emeği geçenleri aç.',
+    'ach.heisenberg.name': 'Heisenberg', 'ach.heisenberg.tag': 'Gelmiş geçmiş en iyi aşçı ol.',
   },
 };
 Object.assign(I18N.en, ACH_TEXTS.en);

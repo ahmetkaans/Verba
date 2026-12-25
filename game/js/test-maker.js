@@ -64,7 +64,7 @@ function mkRender() {
 // ---- entry -------------------------------------------------------------------
 // The playlist's button. With a draft that was not finished, the Continue / Remove question comes first.
 function makerEntryButton() {
-  const b = el('button', { type: 'button', class: 'games-wide', text: t('mkEntry') });
+  const b = el('button', { type: 'button', class: 'games-add', text: t('mkEntry') });
   b.addEventListener('click', openMaker);
   return b;
 }

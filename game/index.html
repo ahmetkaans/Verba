@@ -17,19 +17,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/colors.css?v=768b4987">
-<link rel="stylesheet" href="css/layout.css?v=47078929">
-<link rel="stylesheet" href="css/quiz.css?v=e6a42ae1">
-<link rel="stylesheet" href="css/results.css?v=7af3835d">
-<link rel="stylesheet" href="css/history.css?v=6372ab7e">
-<link rel="stylesheet" href="css/dialogs.css?v=7b7b462e">
-<link rel="stylesheet" href="css/games-list.css?v=0df341bd">
+<link rel="stylesheet" href="css/colors.css?v=b118524a">
+<link rel="stylesheet" href="css/layout.css?v=ebb26a62">
+<link rel="stylesheet" href="css/quiz.css?v=a0f089ed">
+<link rel="stylesheet" href="css/results.css?v=4afe043e">
+<link rel="stylesheet" href="css/history.css?v=e15e062c">
+<link rel="stylesheet" href="css/dialogs.css?v=a69d6325">
+<link rel="stylesheet" href="css/word-cards.css?v=c54782af">
+<link rel="stylesheet" href="css/menu-cards.css?v=36041934">
+<link rel="stylesheet" href="css/games-list.css?v=3a51a659">
 <link rel="stylesheet" href="css/test-maker.css?v=1b01a187">
-<link rel="stylesheet" href="css/achievements.css?v=e3a71807">
-<link rel="stylesheet" href="css/dictionary.css?v=53d3d9a9">
-<link rel="stylesheet" href="css/halloween.css?v=b52a93e9">
+<link rel="stylesheet" href="css/achievements.css?v=6d974a06">
+<link rel="stylesheet" href="css/dictionary.css?v=18cd89d3">
+<link rel="stylesheet" href="css/halloween.css?v=712b239e">
 </head>
 <body>
+
+<div class="splash" id="splash" aria-hidden="true"><span><i>V</i><i>e</i><i>r</i><i>b</i><i>a</i></span></div>
 
 <header class="topbar" id="topbar">
   <button class="icon-btn" id="home-btn" type="button" title="Main menu" aria-label="Main menu" data-i18n-label="mainMenu"></button>
@@ -40,6 +44,7 @@
     <button class="pill-btn" id="dict-btn" type="button"><span class="pill-btn-icon" id="dict-btn-icon" aria-hidden="true"></span><span data-i18n="dictButton">Dictionary</span></button>
     <button class="pill-btn" id="games-btn" type="button"><span class="pill-btn-icon" id="games-btn-icon" aria-hidden="true"></span><span data-i18n="gamesTitle">My playlist</span></button>
   </div>
+  <button class="icon-btn" id="ach-btn" type="button" title="Achievements" aria-label="Achievements" data-i18n-label="achTitle"></button>
   <button class="icon-btn" id="history-btn" type="button" title="History" aria-label="History" data-i18n-label="historyTitle"></button>
   <button class="icon-btn" id="tree-btn" type="button" title="Menu tree" aria-label="Menu tree" data-i18n-label="menuTree"></button>
   <button class="icon-btn" id="settings-btn" type="button" title="Settings" aria-label="Settings" data-i18n-label="settings"></button>
@@ -83,6 +88,7 @@
     <button class="back-btn" data-back="type" data-i18n="backArrow">&larr; Back</button>
     <h1 data-i18n="difficultyTitle">Choose a difficulty</h1>
     <p class="breadcrumb"></p>
+    <p class="difficulty-time" id="difficulty-time" hidden></p>
     <div class="grid" id="difficulty-buttons"></div>
     <label class="switch-row">
       <span class="switch">
@@ -115,16 +121,17 @@
     <p class="breadcrumb"></p>
     <div class="card results-hero">
       <p class="results-score" id="results-score"></p>
-      <ul class="results-summary" id="results-summary"></ul>
-      <div class="actions">
+      <div class="results-bar" id="results-bar" aria-hidden="true"></div>
+      <p class="results-line" id="results-summary"></p>
+      <div class="actions results-actions">
         <button class="primary" id="results-next" data-i18n="nextExercise">Next exercise</button>
         <button class="primary" id="results-tryback" data-i18n="mkTryBack" hidden>Back to my game</button>
-        <button id="results-retry" data-i18n="retry">Retry</button>
-        <button id="results-home" data-i18n="mainMenu">Main menu</button>
+        <button class="primary" id="results-playlist" data-i18n="gamesBack" hidden>Back to my playlist</button>
+        <button class="quiet" id="results-retry" data-i18n="retry">Retry</button>
+        <button class="link-btn history-link quiet" id="results-history" type="button"><span class="history-link-icon" id="results-history-icon" aria-hidden="true"></span><span data-i18n="historyLink">See your history</span></button>
       </div>
       <p class="view-note" id="results-trynote" data-i18n="mkTryDone" hidden>This was a try-out. It is not saved in your History.</p>
       <button class="link-btn" id="results-add" type="button" hidden></button>
-      <button class="link-btn history-link" id="results-history" type="button"><span class="history-link-icon" id="results-history-icon" aria-hidden="true"></span><span data-i18n="historyLink">See your history</span></button>
     </div>
     <div class="card tips results-tip" id="results-tip" hidden>
       <ul class="tips-list" id="results-tip-list"></ul>
@@ -139,7 +146,6 @@
     <button class="back-btn" id="history-back" type="button" data-i18n="backArrow">&larr; Back</button>
     <h1 data-i18n="historyTitle">History</h1>
     <p class="subtitle" data-i18n="historySubtitle">Your previous plays, newest first.</p>
-    <button class="history-ach" id="history-ach" type="button"><span class="history-ach-icon" id="history-ach-icon" aria-hidden="true"></span><span data-i18n="achLink">Achievements</span><span class="history-ach-count" id="history-ach-count"></span></button>
     <p class="history-quit-count" id="history-quit-count" hidden></p>
     <div class="card overall" id="overall" hidden>
       <p class="overall-title" id="overall-title" data-i18n="overallTitle">Your overall result</p>
@@ -186,7 +192,7 @@
     </div>
   </section>
 
-  <!-- Screen: Achievements (reached from the History screen; built by js/achievements.js) -->
+  <!-- Screen: Achievements (the trophy button in the top bar; built by js/achievements.js) -->
   <section id="screen-achievements" class="screen" hidden>
     <button class="back-btn" id="ach-back" type="button" data-i18n="backArrow">&larr; Back</button>
     <h1 data-i18n="achTitle">Achievements</h1>
@@ -231,6 +237,26 @@
     <div id="settings-body"></div>
   </section>
 
+  <!-- Screen: My playlist (a page; its content is built by js/games-list-popup.js and js/games-teacher.js) -->
+  <section id="screen-playlist" class="screen" hidden>
+    <button class="back-btn" id="playlist-back" type="button" data-i18n="backArrow">&larr; Back</button>
+    <h1 id="playlist-title" tabindex="-1">My playlist</h1>
+    <div id="playlist-body"></div>
+  </section>
+
+  <!-- Screen: Dictionary (a page; js/dictionary.js) -->
+  <section id="screen-dictionary" class="screen" hidden>
+    <button class="back-btn" id="dict-back" type="button" data-i18n="backArrow">&larr; Back</button>
+    <h1 data-i18n="dictButton">Dictionary</h1>
+    <form class="dict-search" id="dict-form" role="search">
+      <span class="dict-field">
+        <input id="dict-input" type="text" lang="en" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <button type="button" class="dict-clear" id="dict-clear" hidden>&times;</button>
+      </span>
+    </form>
+    <div class="dict-results" id="dict-results"></div>
+  </section>
+
 </main>
 
 <footer id="credits-footer">
@@ -250,25 +276,6 @@
     </div>
     <ol class="tree" id="tree-list"></ol>
   </aside>
-</div>
-
-<div class="dict-overlay" id="dict-overlay" hidden>
-  <div class="dict-sheet" role="dialog" aria-modal="true" aria-labelledby="dict-title">
-    <div class="dict-head">
-      <div class="dict-title">
-        <h2 id="dict-title" data-i18n="dictButton">Dictionary</h2>
-        <button type="button" class="dict-close" id="dict-close" data-i18n="close">Close</button>
-      </div>
-      <form class="dict-search" id="dict-form" role="search">
-        <span class="dict-field">
-          <input id="dict-input" type="text" lang="en" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
-          <button type="button" class="dict-clear" id="dict-clear" hidden>&times;</button>
-        </span>
-        <button type="submit" class="dict-go" id="dict-search"></button>
-      </form>
-    </div>
-    <div class="dict-results" id="dict-results"></div>
-  </div>
 </div>
 
 <div class="modal-overlay" id="modal-overlay" hidden>
@@ -361,56 +368,58 @@
 <script src="data/glossary/b2.js?v=b2776573"></script>
 <script src="data/grammar/a1.js?v=f3579ebe"></script>
 
-<script src="js/config.js?v=19dfbc3a"></script>
-<script src="js/texts.js?v=1c74b550"></script>
+<script src="js/config.js?v=a6d0b59e"></script>
+<script src="js/texts.js?v=d9a04ac9"></script>
 <script src="js/texts-maker.js?v=4088ffe7"></script>
-<script src="js/texts-achievements.js?v=167eb4cf"></script>
-<script src="js/topics.js?v=bfa34457"></script>
-<script src="js/core.js?v=757738a3"></script>
+<script src="js/texts-achievements.js?v=acb8dad4"></script>
+<script src="js/topics.js?v=6f68aff3"></script>
+<script src="js/core.js?v=4a9d71ca"></script>
 <script src="js/language.js?v=3e84ae3b"></script>
 <script src="js/theme.js?v=a924fb0e"></script>
 <script src="js/sound.js?v=f2f23934"></script>
 <script src="js/word-audio.js?v=776766c0"></script>
 <script src="js/confetti.js?v=3a827c02"></script>
-<script src="js/halloween-walker.js?v=dba00c86"></script>
+<script src="js/halloween-walker.js?v=f2f9ca02"></script>
 <script src="js/questions.js?v=6550cfb6"></script>
-<script src="js/page-swap.js?v=93dd8ed6"></script>
-<script src="js/navigation.js?v=78447fdf"></script>
+<script src="js/page-swap.js?v=378cb432"></script>
+<script src="js/navigation.js?v=1115a539"></script>
 <script src="js/next-exercise.js?v=ec0dd67e"></script>
-<script src="js/menu-buttons.js?v=f091e828"></script>
-<script src="js/dialogs.js?v=39005135"></script>
-<script src="js/settings.js?v=764cd0f0"></script>
-<script src="js/versions.js?v=e59874d7"></script>
+<script src="js/menu-buttons.js?v=2fe82a2e"></script>
+<script src="js/dialogs.js?v=f60ae9a1"></script>
+<script src="js/settings.js?v=ab769d89"></script>
+<script src="js/versions.js?v=d9785325"></script>
 <script src="js/dev-lock.js?v=f706e263"></script>
 <script src="js/game-lists.js?v=8281f6a5"></script>
 <script src="js/test-format.js?v=f92ce303"></script>
 <script src="js/test-play.js?v=5c001e26"></script>
 <script src="js/test-maker-data.js?v=a3531a57"></script>
-<script src="js/test-maker.js?v=1579ebd0"></script>
+<script src="js/test-maker.js?v=0e0243f1"></script>
 <script src="js/games-list-ui.js?v=c4fe3426"></script>
-<script src="js/games-list-popup.js?v=c0914e8f"></script>
-<script src="js/games-teacher.js?v=fb3223a2"></script>
-<script src="js/welcome.js?v=712fd0a8"></script>
-<script src="js/menu-tree.js?v=c6052798"></script>
+<script src="js/games-list-popup.js?v=99263104"></script>
+<script src="js/games-teacher.js?v=090a6a0e"></script>
+<script src="js/welcome.js?v=31bf34f3"></script>
+<script src="js/menu-tree.js?v=668c715f"></script>
 <script src="js/grammar-popup.js?v=d8ef84e9"></script>
-<script src="js/quiz-flow.js?v=15dc8c3e"></script>
+<script src="js/word-cards.js?v=0e761262"></script>
+<script src="js/menu-art.js?v=db15f99f"></script>
+<script src="js/quiz-flow.js?v=b05d1a60"></script>
 <script src="js/timer.js?v=0984e883"></script>
 <script src="js/choice.js?v=5fbd7548"></script>
-<script src="js/fill.js?v=a90b50fb"></script>
-<script src="js/match.js?v=314b5f09"></script>
+<script src="js/fill.js?v=ac0a3e31"></script>
+<script src="js/match.js?v=276d6ce2"></script>
 <script src="js/history.js?v=7e013b22"></script>
 <script src="js/overall.js?v=141df766"></script>
 <script src="js/tips.js?v=c54a7e5a"></script>
-<script src="js/results.js?v=290d3ded"></script>
-<script src="js/history-screen.js?v=96204e8c"></script>
+<script src="js/results.js?v=03342c3b"></script>
+<script src="js/history-screen.js?v=182c3454"></script>
 <script src="js/vocab-list.js?v=86ba4a91"></script>
 <script src="js/focus-words.js?v=90729926"></script>
-<script src="js/achievements-data.js?v=84a46d42"></script>
-<script src="js/achievements.js?v=9d34f795"></script>
-<script src="js/dictionary.js?v=8b9390df"></script>
+<script src="js/achievements-data.js?v=877cc1bb"></script>
+<script src="js/achievements.js?v=f327155a"></script>
+<script src="js/dictionary.js?v=80fbdc97"></script>
 <script src="js/ui-effects.js?v=76800e65"></script>
-<script src="js/browser-history.js?v=d2db8962"></script>
+<script src="js/browser-history.js?v=78e06fde"></script>
 <script src="js/demo-data.js?v=60117df4"></script>
-<script src="js/init.js?v=3c274364"></script>
+<script src="js/init.js?v=4fbedb27"></script>
 </body>
 </html>

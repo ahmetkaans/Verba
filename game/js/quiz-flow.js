@@ -1,8 +1,8 @@
 /* js/quiz-flow.js - starting a quiz, the words pop-up (grammar quizzes: the grammar pop-up), one question, answering, quitting
-   Provides: startQuiz, questionTargets, quizTargetWords, glossarySenses, testedSenseIndex, wordRow, openWordPreview, currentQuestion, currentRecord,
-             renderQuestion, updateScoreDisplay, submitAnswer, goNext, skipQuestion, requestQuit
-   Needs: CONFIG, wordAudioButton, el, fmt, englishText, noteText, hashString, mulberry32, makeLorem, state, $, playSound, t, GLOSSARY,
-          quizKey, getQuestions, prepareQuiz, correctAnswerText, showScreen, getQuestionSeconds, openModal,
+   Provides: startQuiz, questionTargets, quizTargetWords, glossarySenses, testedSenseIndex, openWordPreview, currentQuestion, currentRecord,
+             renderQuestion, sizePrompt, fitQuiz, updateScoreDisplay, submitAnswer, goNext, skipQuestion, requestQuit
+   Needs: CONFIG, wordCards, el, fmt, englishText, noteText, hashString, mulberry32, makeLorem, state, $, playSound, t, GLOSSARY,
+          quizKey, getQuestions, prepareQuiz, correctAnswerText, answerNode, showScreen, getQuestionSeconds, openModal,
           closeModal, startTimer, resumeTimer, pauseTimer, stopTimer, renderFillTap, RENDERERS, showResults, sinkWalker, saveQuizRun, newPlayId,
           openGrammarPopup, isTestGame, openTestStart, makerAfterTry, focusAnswered, focusMissed */
 'use strict';
@@ -106,22 +106,6 @@ function testedSenseIndex(senses, used, key) {
   return best;
 }
 
-// One row of the words pop-up: the word, then ALL its meanings (the Word list screen has its own rows, vocabRow in vocab-list.js).
-// senses = [{ type, meaning, for? }]. When the word has more than one meaning, the meaning this quiz tests (testedSenseIndex) comes FIRST and ends with *
-// (owner, 2026-11-21); a word with one meaning has no *. used = the word type the question names; key = the quiz key.
-function wordRow(word, senses, used, key) {
-  const tested = senses.length > 1 ? testedSenseIndex(senses, used, key) : -1;
-  const ordered = tested >= 0 ? [senses[tested], ...senses.filter((s, i) => i !== tested)] : senses;
-  return el('li', {}, [
-    el('div', { class: 'word-line' }, [el('span', { class: 'word', text: word }), wordAudioButton(word)]),
-    ...ordered.map((s, i) => el('p', { class: 'word-sense' }, [
-      el('span', { class: 'word-type', text: s.type }),
-      ` ${s.meaning}${tested >= 0 && i === 0 ? ' *' : ''}`,   // a no-break space: the * never stands alone at the start of a line
-      ...(s.audio ? [wordAudioButton(word, s.audio)] : []),   // a meaning said another way has its own recording (owner, 2026-12-05)
-    ])),
-  ]);
-}
-
 function openWordPreview(start) {
   // The arrow leaves before the quiz begins: same place as Quit, the Difficulty screen (nothing was answered yet).
   // The browser's Back button does the same.
@@ -136,17 +120,15 @@ function openWordPreview(start) {
   }
   const level = state.nav.level;
   const key = quizKey(state.nav);
-  let anyStar = false;
-  const list = el('ul', { class: 'word-list', lang: 'en' }, quizTargetWords(state.quiz.questions).map(({ word, type }) => {
+  // One card per tested word. The meaning this quiz tests comes first: it is the only one shown until the player asks for the others.
+  const cards = quizTargetWords(state.quiz.questions).map(({ word, type }) => {
     const senses = glossarySenses(level, word);
-    if (senses.length > 1) anyStar = true;   // wordRow() puts a * on the tested meaning of such a word
-    return wordRow(word, senses, type || senses[0].type, key);
-  }));
-  // When any word shows a *, the last line of the pop-up says what it means (English or Turkish, by the language setting).
-  const body = anyStar ? el('div', {}, [list, el('p', { class: 'word-note', lang: state.lang, text: t('wordsStarNote') })]) : list;
+    const tested = senses.length > 1 ? testedSenseIndex(senses, type || senses[0].type, key) : -1;
+    return { word, senses: tested > 0 ? [senses[tested], ...senses.filter((s, i) => i !== tested)] : senses };
+  });
   openModal({
     title: t('wordsTitle'),
-    body,
+    body: wordCards(cards),
     buttons: [{ label: t('start'), primary: true, onClick: start }],
     onBack: leave,
     onDismiss: leave,
@@ -173,8 +155,33 @@ function renderQuestion() {
   const area = $('#quiz-question');
   area.replaceChildren();
   (q.type === 'fill' && state.smartBoard ? renderFillTap : RENDERERS[q.type])(q, area);
+  sizePrompt(area);
+  fitQuiz();
   startTimer(getQuestionSeconds(), false);
   saveQuizRun(); // a reload from here on is recorded as a quit in the history
+}
+
+// Phones: the sentence gets a tiny bit smaller for every extra letter: 1.25rem up to CONFIG.PROMPT_SHORT letters, then in a straight line
+// down to 1.1rem at CONFIG.PROMPT_LONG, never smaller. Set before the question shows (css/quiz.css uses it up to 600px wide).
+function sizePrompt(area) {
+  const prompt = area.querySelector('.prompt');
+  if (!prompt) return;
+  const share = Math.min(1, Math.max(0, (prompt.textContent.length - CONFIG.PROMPT_SHORT) / (CONFIG.PROMPT_LONG - CONFIG.PROMPT_SHORT)));
+  prompt.style.setProperty('--prompt-size', `${(1.25 - 0.15 * share).toFixed(3)}rem`);
+}
+
+// Wide screens: the quiz takes the biggest size at which the whole page does not scroll, else its normal size. Run on each new question
+// and when the window changes size; not when the answer appears (the question must not shrink under the player's eyes).
+function fitQuiz() {
+  const quiz = $('#screen-quiz');
+  quiz.style.zoom = '';
+  if (quiz.hidden || window.innerWidth < CONFIG.QUIZ_FIT_MIN_WIDTH) return;
+  const page = document.documentElement;
+  for (const zoom of CONFIG.QUIZ_FIT_ZOOMS) {
+    quiz.style.zoom = zoom;
+    if (page.scrollHeight <= page.clientHeight) return;
+  }
+  quiz.style.zoom = '';
 }
 
 function updateScoreDisplay() {
@@ -218,13 +225,14 @@ function submitAnswer(outcome, userAnswer, points, note = null) {
   const lines = [el('p', {}, [el('strong', { text: heading })])];
   if (note) lines.push(el('p', { text: noteText(note) }));
   // The answer and the explanation are English content: they carry lang="en" inside the (maybe Turkish) line.
-  const labelled = (key, value) => el('p', {}, [`${t(key)}: `, englishText(value)]);
-  if (outcome === 'correct') {
+  const labelled = (key, value) => el('p', {}, [`${t(key)}: `, key === 'explanation' ? englishText(value) : answerNode(value)]);
+  if (outcome === 'correct' && q.type !== 'match') {
     // Say each fact once (docs/DECISIONS.md "Confirmed decisions", owner 2026-11-11): the note "Also correct: ..." already names
     // the answer, so a correct answer with that note has no "Answer" line.
     if (!(note && note.key === 'alsoCorrect')) lines.push(labelled('answer', correctAnswerText(q)));
-  } else {
-    lines.push(labelled('correctAnswer', correctAnswerText(q)));
+  } else if (outcome !== 'correct') {
+    // Matching shows its answers in the question card itself (js/match.js matchCorrected), so they are not repeated here
+    if (q.type !== 'match') lines.push(labelled('correctAnswer', correctAnswerText(q)));
     if (q.explanation) lines.push(labelled('explanation', q.explanation));   // a teacher-made question may have none: then no line
   }
   if (quiz.graded) lines.push(el('p', { class: 'points', text: `${t('points')}: ${points > 0 ? '+' : ''}${fmt(points)}` }));

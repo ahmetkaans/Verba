@@ -37,6 +37,7 @@ Add `--file` for another file. `--list` lists the headings; `--find <word>` find
    - A script makes it from `ORG_<LEVEL>_WORDS.md`.
 6. **At plan time:** `py -I .gitignore/tools/questions/multi_meaning_report.py --out <file> --level <LEVEL>`.
    - For every word in two or more themes, decide whether they test different meanings.
+   - **The meaning on a word card must be the one that game tests** (owner; `docs/QUESTION_METHOD.md`, "Glossary meanings"). Check every tested word, also one with a single stored meaning.
    - Such a word gets tagged meanings in the glossary draft (`docs/QUESTION_METHOD.md`, "Writing the questions"; `docs/DECISIONS.md`, "Confirmed decisions").
 7. **A new level** (for example when the owner gives a new `ORG_<LEVEL>_WORDS.md`):
    - First compare its layout with `ORG_A1_WORDS.md`: headings, the "Words" lines, the full word-type list.

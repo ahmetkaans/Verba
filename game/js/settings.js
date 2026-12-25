@@ -102,7 +102,7 @@ function translateSettings() {
 }
 
 // The Settings page is built once, at start-up: three cards (Language; Look: Theme and Trick or Treat; Play: Sound, same duration,
-// SmartBoard mode) under small headings, then the "Work in Progress" note.
+// SmartBoard mode) under small headings.
 function initSettings() {
   const texts = [];
   const languageControl = languageToggle();
@@ -152,7 +152,6 @@ function initSettings() {
     ...group('settingsGroupLanguage', [languageRow]),
     ...group('settingsGroupLook', [themeRow, halloweenRow.row]),
     ...group('settingsGroupPlay', [modeRow, soundRow.row, durationRow.row, smartBoardRow.row]),
-    settingText(texts, 'p', { class: 'settings-note' }, 'workInProgress'),
   );
   $('#settings-back').addEventListener('click', closeSettings);
 }

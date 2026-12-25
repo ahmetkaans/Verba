@@ -1,8 +1,78 @@
 /* js/fill.js - the question screens, part 2: Fill in the Blanks, typed and tapped (SmartBoard), one blank or several (grammar)
    Provides: fillBefore, fillAfter, renderFill, keepBlankAboveKeyboard, renderFillTap, manyBlankSentence, submitManyBlanks,
-             renderFillMany, renderFillTapMany
-   Needs: CONFIG, el, questionNodes, state, t, normalizeAnswer, alsoCorrectForms, judgeFill, isManyBlanks, manyBlankParts, judgeManyBlanks, submitAnswer, pointsRight, pointsWrong */
+             renderFillMany, renderFillTapMany, glueBlanks, revealBlanks
+   Needs: CONFIG, $, el, questionNodes, state, t, normalizeAnswer, alsoCorrectForms, judgeFill, isManyBlanks, manyBlankParts, judgeManyBlanks, submitAnswer, pointsRight, pointsWrong */
 'use strict';
+// An opening quote and the closing punctuation are put in one unbreakable piece with their blank.
+function glueBlanks(sentence) {
+  sentence.querySelectorAll('.blank-input, .blank-slot').forEach((box) => {
+    const glue = el('span', { class: 'blank-glue' });
+    const prior = box.previousSibling;
+    const next = box.nextSibling;
+    const open = prior && prior.nodeType === 3 && /["'(\u201c\u2018]+$/.exec(prior.textContent);
+    const close = next && next.nodeType === 3 && /^\s*[.,!?;:"'\u201d\u2019)]+/.exec(next.textContent);
+    box.before(glue);
+    if (open) { glue.append(open[0]); prior.textContent = prior.textContent.slice(0, -open[0].length); }
+    glue.append(box);
+    if (close) { glue.append(close[0].trim()); next.textContent = next.textContent.slice(close[0].length); }
+    // a typed blank grows only when the typed word is longer than it, so its width never gives the answer's length away
+    if (box.tagName === 'INPUT') box.addEventListener('input', () => {
+      box.style.width = '';
+      if (box.scrollWidth > box.clientWidth) box.style.width = `${box.scrollWidth + 8}px`;
+    });
+  });
+}
+
+// After the answer is handed in: each blank becomes a slot of the same width. items: { box, typed, right, status: 'right' | 'near' | 'wrong' }.
+// The right word rises into the slot while the line turns green from left to right and one band of light crosses the word; a wrong
+// (or misspelled) word lifts out of the way, shrinks and is crossed out above. With "reduce motion" nothing moves.
+function revealBlanks(items) {
+  const check = $('#quiz-question .check-btn');
+  if (check) check.remove();
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  items.forEach(({ box, typed, right, status }, index) => {
+    const width = box.offsetWidth;
+    const lineColor = getComputedStyle(box).borderBottomColor;
+    const good = status === 'right';
+    const word = el('span', { class: 'blank-word', text: good ? typed : right });
+    const line = el('i', { class: 'blank-line' });
+    const slot = el('span', { class: `blank-done${status === 'near' ? ' is-near' : ''}` }, [word, line]);
+    slot.style.width = `${width}px`;
+    const strike = good ? null : el('i');
+    const mine = good ? null : el('del', { class: 'blank-mine' }, [el('span', {}, [typed, strike])]);
+    if (mine) slot.append(mine);
+    box.replaceWith(slot);
+    const delay = index * 450;
+    const wider = word.offsetWidth + 6;
+    if (wider > width) {   // a longer right word widens its blank, smoothly
+      slot.style.width = `${wider}px`;
+      if (!still) slot.animate([{ width: `${width}px` }, { width: `${wider}px` }], { duration: 500, delay, easing: 'ease-in-out', fill: 'backwards' });
+    }
+    if (still) return;
+    const glide = 'cubic-bezier(0.22, 1, 0.36, 1)';
+    const soft = 'cubic-bezier(0.65, 0, 0.35, 1)';
+    const move = (node, frames, at, duration, easing = glide) => node.animate(frames, { duration, delay: delay + at, easing, fill: 'backwards' });
+    const at = good ? 0 : 320;
+    const was = el('i', { class: 'blank-line' });   // the old line, until the green one has crossed it
+    was.style.background = lineColor;
+    line.before(was);
+    was.animate([{ opacity: 1 }, { opacity: 1, offset: 0.99 }, { opacity: 0 }], { duration: delay + at + 950, fill: 'forwards' });
+    move(line, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], at + 150, 800, soft);
+    const green = getComputedStyle(word).color;
+    if (good) move(word, [{ color: getComputedStyle(document.body).color }, { color: green }], 0, 650, 'ease');
+    else move(word, [{ opacity: 0, transform: 'translateY(12px)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], at, 700);
+    // the band of light: the word is painted with a moving gradient for a moment, then gets its plain color back
+    setTimeout(() => {
+      word.style.cssText = `background:linear-gradient(105deg, ${green} 40%, #fff 50%, ${green} 60%) 100% 0 / 300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent`;
+      word.animate([{ backgroundPosition: '100% 0' }, { backgroundPosition: '0% 0' }], { duration: 900, easing: soft }).onfinish = () => { word.style.cssText = ''; };
+    }, delay + at + 700);
+    if (!mine) return;
+    const red = getComputedStyle(mine).color;
+    move(mine, [{ transform: 'translateY(1.35em) scale(1.667)', color: red }, { transform: 'none', color: red }], 120, 760);
+    move(strike, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], 820, 420);
+  });
+}
+
 // Typed fill: the word bank is shown above the sentence; the student types one word into the blank.
 // Spaces around the blank like normal print: none after an opening quote ("___) and none before
 // punctuation or a closing quote (___. / ___!" / ___,).
@@ -40,6 +110,7 @@ function renderFill(q, area) {
       input.classList.add('is-wrong');
       submitAnswer('incorrect', typed, -pointsWrong());
     }
+    revealBlanks([{ box: input, typed, right: q.answer, status: result === 'correct' ? 'right' : result === 'misspelled' ? 'near' : 'wrong' }]);
   };
   input.addEventListener('input', () => { check.disabled = !input.value.trim(); });
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
@@ -50,6 +121,7 @@ function renderFill(q, area) {
     el('p', { class: 'prompt fill-sentence' }, [...questionNodes(fillBefore(q.before)), input, ...questionNodes(fillAfter(q.after))]),
     check,
   );
+  glueBlanks(area.querySelector('.fill-sentence'));
   state.quiz.ui = { input, check };
   input.focus({ preventScroll: true });
   keepBlankAboveKeyboard(input);
@@ -69,6 +141,7 @@ function submitManyBlanks(q, values, boxes) {
   const main = values.every((value, i) => normalizeAnswer(value) === normalizeAnswer(q.answer[i]));
   submitAnswer(all ? 'correct' : 'incorrect', values.join(' / '), all ? pointsRight() : -pointsWrong(),
     all && !main ? { key: 'alsoCorrect', params: { answer: q.answer.join(' / ') } } : null);
+  revealBlanks(boxes.map((box, i) => ({ box, typed: values[i], right: q.answer[i], status: right[i] ? 'right' : 'wrong' })));
 }
 
 // Typed, two or more blanks: one box per blank. Enter goes to the next empty box; with all boxes filled it checks.
@@ -101,6 +174,7 @@ function renderFillMany(q, area) {
   });
   check.addEventListener('click', submit);
   area.append(el('p', { class: 'instructions', text: t('typeManyInstruction') }), bank, manyBlankSentence(q, (i) => inputs[i]), check);
+  glueBlanks(area.querySelector('.fill-sentence'));
   state.quiz.ui = { inputs, check };
   inputs[0].focus({ preventScroll: true });
   inputs.forEach(keepBlankAboveKeyboard);
@@ -149,6 +223,7 @@ function renderFillTapMany(q, area) {
   });
   area.append(el('p', { class: 'instructions', text: t('tapManyInstruction') }), el('div', { class: 'word-bank' }, chips),
     manyBlankSentence(q, (i) => slots[i]), check);
+  glueBlanks(area.querySelector('.fill-sentence'));
   state.quiz.ui = ui;
   refresh();
 }
@@ -218,6 +293,7 @@ function renderFillTap(q, area) {
       slot.classList.add('is-wrong');
       submitAnswer('incorrect', word, -pointsWrong());
     }
+    revealBlanks([{ box: slot, typed: word, right: q.answer, status: slot.classList.contains('is-correct') ? 'right' : 'wrong' }]);
   });
   area.append(
     el('p', { class: 'instructions', text: t('tapInstruction') }),
@@ -225,6 +301,7 @@ function renderFillTap(q, area) {
     el('p', { class: 'prompt fill-sentence' }, [...questionNodes(fillBefore(q.before)), slot, ...questionNodes(fillAfter(q.after))]),
     check,
   );
+  glueBlanks(area.querySelector('.fill-sentence'));
   state.quiz.ui = ui;
   refresh();
 }

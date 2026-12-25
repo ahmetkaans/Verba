@@ -1,8 +1,8 @@
 /* js/menu-buttons.js - the topic, level, category and type buttons (with the gray "not finished" ones); menu start-up
    Provides: renderTopicButtons, renderCategoryButtons, renderTypeButtons, renderLevelGroups, appendAwlGroup, openAwlSoon, renderMenus, initMenus
    Needs: typeName, CONFIG, el, loadPref, state, $, t, getTopics, ICONS, hasRealQuizzes, showScreen, renderButtons,
-          setSameDuration, goHome, openNextExercise, openCredits, setSmartBoard, openSettings, setMode, loadGameMode, loadGameLists, startQuiz, goNext,
-          requestQuit, isLevelLocked, isPartLocked, isTestGame, makerAfterTry, openModal, closeModal */
+          setSameDuration, openNextExercise, openCredits, setSmartBoard, openSettings, setMode, loadGameMode, loadGameLists, startQuiz, goNext,
+          requestQuit, fitQuiz, achLoad, achTopicDone, isLevelLocked, isPartLocked, isTestGame, makerAfterTry, openModal, closeModal */
 'use strict';
 /* =========================================================================
  * MENU BUTTONS (topic, level, category and question type buttons; the menus' start-up)
@@ -15,8 +15,9 @@
 function renderTopicButtons() {
   const { level, category } = state.nav;
   const categoryFinished = hasRealQuizzes(level, category);
+  const store = achLoad();
   renderButtons($('#topic-buttons'), getTopics(state.nav).map((name, i) => ({
-    id: i, label: name, lang: 'en', unfinished: categoryFinished && !hasRealQuizzes(level, category, i),
+    id: i, label: name, lang: 'en', look: 'topic', done: achTopicDone(store, level, category, i), unfinished: categoryFinished && !hasRealQuizzes(level, category, i),
   })), (item) => {
     state.nav.topic = item.id;
     showScreen('type');
@@ -28,7 +29,7 @@ function renderCategoryButtons() {
   const level = state.nav.level;
   const levelFinished = !!level && hasRealQuizzes(level);
   renderButtons($('#category-buttons'), CONFIG.CATEGORIES.map((c) => ({
-    ...c, label: t(`category.${c.id}`), unfinished: levelFinished && !hasRealQuizzes(level, c.id),
+    ...c, label: t(`category.${c.id}`), look: 'category', unfinished: levelFinished && !hasRealQuizzes(level, c.id),
     locked: isPartLocked(level, c.id), lockLevel: level,   // a locked part (CONFIG.LOCKED_PARTS, js/dev-lock.js)
   })), (item) => {
     state.nav.category = item.id;
@@ -38,7 +39,7 @@ function renderCategoryButtons() {
 
 // The question type names depend on the category (grammar): built each time the type screen is shown (showScreen) and when the language changes.
 function renderTypeButtons() {
-  renderButtons($('#type-buttons'), CONFIG.TYPES.map((x) => ({ ...x, label: typeName(x.id, state.nav.category) })), (item) => {
+  renderButtons($('#type-buttons'), CONFIG.TYPES.map((x) => ({ ...x, label: typeName(x.id, state.nav.category), look: 'type' })), (item) => {
     state.nav.type = item.id;
     showScreen('difficulty');
   });
@@ -115,9 +116,10 @@ function initMenus() {
   $('#credits-btn').addEventListener('click', openCredits);
   $('#quiz-quit').addEventListener('click', requestQuit);
   $('#quiz-next').addEventListener('click', goNext);
+  // the quiz size follows the window; not while typing (a tablet's keyboard also resizes the page)
+  window.addEventListener('resize', () => { if (state.screen === 'quiz' && !(document.activeElement && document.activeElement.matches('input'))) fitQuiz(); });
   $('#results-next').addEventListener('click', openNextExercise);
   $('#results-retry').addEventListener('click', startQuiz);
   $('#results-tryback').addEventListener('click', () => { showScreen('level'); makerAfterTry(); });
-  $('#results-home').addEventListener('click', goHome);
 }
 

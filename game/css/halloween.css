@@ -38,7 +38,6 @@
   html[data-halloween="on"] .card,
   html[data-halloween="on"] .vocab-page,
   html[data-halloween="on"] .modal,
-  html[data-halloween="on"] .dict-sheet,
   html[data-halloween="on"] .settings-card,
   html[data-halloween="on"] .history-row,
   html[data-halloween="on"] .icon-btn,
@@ -58,6 +57,11 @@
   /* The ghost in the top bar's left corner (only in the Halloween theme) */
   .topbar-ghost { display: none; margin-right: auto; align-self: center; color: var(--accent); }
   html[data-halloween="on"] .topbar-ghost { display: inline-flex; }
+  /* Phones: the ghost leaves, so the round buttons stay in one row (layout.css) */
+  @media (max-width: 439px) {
+    html[data-halloween="on"] .topbar .topbar-ghost { display: none; }
+    html[data-halloween="on"] .topbar:not(.has-brand) #home-btn { margin-right: auto; }
+  }
 
   /* In Settings, Auto / Light / Dark are grayed out while Halloween is on */
   .segmented button:disabled,

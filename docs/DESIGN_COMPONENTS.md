@@ -7,7 +7,9 @@ How each button, switch, pop-up, toggle and card looks and behaves. Colors, moti
 ### Menu and level buttons
 
 - **Menu button** (`.menu-btn`): a card button in a grid, with an optional `<small>` sub-label (seconds on difficulty buttons).
-- **Level button** (`.level-btn`; owner's styles 17 for light and 15 for dark, 2026-12-10): one wide row per level on every width, in a grid of code, name and arrow.
+- **Matching after Check** (owner, 2026-12-25; `matchCorrected`): the two columns become one corrected list (word, right partner; green or red stripe; under a wrong one "You chose:" and the choice crossed out). The feedback box below does not repeat the answers.
+- **Menu page cards** (owner, 2026-12-25; `js/menu-art.js`, `css/menu-cards.css`): Category = the home level card in the level colour, name and arrow. Topic = one row each (two columns from 700px), a drawing for a vocabulary theme (by name, `THEME_ART_RULES`), a number and a short English example for a grammar topic (`GRAMMAR_EXAMPLES`). Question type = the symbol above the name (True or False is letters: T · F, C · I in grammar, D · Y in Turkish). No short lines of text under the names.
+- **Level button** (`.level-btn`; owner's styles 17 for light and 15 for dark, 2026-12-10): one wide row per level (two side by side from 700px on the main menu), in a grid of code, name and arrow.
   - The card is white (light) or charcoal (dark). The level color glows in from the left edge: a radial gradient drawn once from the border box, or it shows again as a thin color on the right edge.
   - The code is 1.45rem bold in the level color (in dark it also glows). The name is smaller and an arrow (›) sits at the right. 16px radius, 1px edge, a soft colored shadow (light only).
   - Hover (mouse only, not with "reduce motion"): the button tilts 1° and grows 2% with a springy overshoot, plus a colored ring (light) or glow (dark).
@@ -23,11 +25,11 @@ How each button, switch, pop-up, toggle and card looks and behaves. Colors, moti
 - The round icon button `.add-game`, drawn **36 px** with a 44 px touch area (its `::after`), sits in the top right (8 px from the edges); the card gets 56 px of right padding. "+" at rest; "-" on the accent color once the game is on the list (`.is-added`). A game that cannot be played has no button. At 20 games the other buttons are dimmed (`.is-full`, `aria-disabled`, still pressable: they only say "Your list is full"). The "Next" tag moves left of the button.
 - **Notification bar** (`.note-bar`, `role="status"`): dark (`--fg` on `--bg`), centered at the top (12 px), only as wide as its text, 52 px high, above the pop-up backdrop (layer 1000, the backdrop is 900). Slides in from the top; with "reduce motion" it fades. A 3 px line drains over 4 seconds. An Undo button is bold text, no underline, and is only used after a row is removed in the list pop-up (a later step). It is hidden at every screen change.
 
-### The "My playlist" pop-up
+### The "My playlist" page
 
 `js/games-list-popup.js`, `css/games-list.css` (owner's mock-ups 2 and 9, 2026-12-09).
 
-- Top-bar pill `#games-btn` (list icon, same pill as Word list and Dictionary). The pop-up has the title, an X at the top right (44 px touch area) and the count line in muted text.
+- Top-bar pill `#games-btn` (list icon, same pill as Word list and Dictionary). A normal page: Back, the title, the count line in muted text; the rows scroll with the page.
 - Row: a 4 px left border in the level color, bold title, a muted 0.76 rem line with the level in its color, a 36 px round "-" and a small six-dot handle (touch area 44 px). A dragged row gets a shadow and an accent outline; the others fade a little.
 - Top button: a wide primary pill with a play triangle (52 px high). Row: a 36 px play button (outlined; filled in the accent color on the "Up next" row, which also has a soft tint, a 4 px level bar and a small accent tag), the "-", the handle. A finished row: a 24 px green tick in place of the play button, no handle, dimmed text.
 - Teacher side: a wide primary pill "Create code"; then the code box (`--ctrl-fill`, the digits at 2 rem, a small underlined link, two 48 px pills side by side). A stale code is shown at 45 % opacity.
@@ -61,7 +63,11 @@ How each button, switch, pop-up, toggle and card looks and behaves. Colors, moti
 
 ### Quiz screen parts
 
-- **Quiz header:** progress, running score, timer text (`.quiz-meta`) and a rounded timer bar (`.timer-bar`, states `.is-low`, `.is-extension`).
+- **Quiz header:** Back and the "topic · type" line share one row (under 400px the line sits under Back), then progress, running score, timer text (`.quiz-meta`) and a rounded timer bar (`.timer-bar`, states `.is-low`, `.is-extension`).
+- **Quiz size** (owner): from 1000px wide the quiz takes the biggest of `CONFIG.QUIZ_FIT_ZOOMS` that needs no scrolling (`fitQuiz()`; on a new question and on resize, never when the answer appears). Landscape from 800px: the feedback and Next sit beside the question. Short landscape (up to 500px high): answers in two columns. From 900px the corrected Matching pairs are 2 by 2.
+- **Phone sentences** (up to 600px): weight 500, size from 1.25rem (up to `CONFIG.PROMPT_SHORT` letters) down to 1.1rem (`PROMPT_LONG`), set before the question shows.
+- **Feedback box:** the points sit in its top right corner, on the heading's line.
+- **Finished topic** (owner): a round green tick before the arrow on the topic list, once every question type of the topic was done at least once, any difficulty (`achTopicDone()`; kept with the achievements, so "Clear history" does not remove it).
 - **Question card** (`#quiz-question.card`): options are full-width 56px buttons. True / False are side by side.
 - **Feedback box** (`.feedback.ok` / `.feedback.bad`): a green or red tint.
   - **Each fact is said once** (owner): a line that only repeats another is left out.
@@ -73,20 +79,20 @@ How each button, switch, pop-up, toggle and card looks and behaves. Colors, moti
 ### Word bank and blanks
 
 - **Word bank and typed blank** (`.word-bank`, `.chip`, `.blank-input`):
-  - An accent-tinted bank with a thin line and pill chips (display only) above the sentence.
-  - The blank is a text input inside the sentence, with a light accent tint and an accent underline.
-  - Its width is fixed (9.5em), so it never hints at the word's length. The focus ring is in the accent color.
-  - After Check it turns green (correct), red (wrong) or level-color tint (misspelled).
+  - A row of outlined pill chips (display only) above the sentence; no box around them (owner, 2026-12-25).
+  - The blank is a text input inside the sentence: only an accent underline (a light tint while focused), so the sentence reads as one line.
+  - Its width is fixed (8.5em, on phones 6em), so it never hints at the word's length; it grows only when the typed word is longer.
+  - After Check: see `docs/DESIGN.md`, the Fill answer style. An opening quote and the closing punctuation never part from the blank.
 - **SmartBoard Fill** (`.chip` buttons, `.blank-slot`):
   - The bank words are tappable pills. A tap puts the word into the blank at once; the placed one is faded with a dashed border.
   - The blank is a tappable box with the same size and accent underline as the typed blank. Tapping the word in it takes it out.
-  - It turns green or red after Check. No new animation.
+  - After Check it behaves like the typed blank.
 
 ### Matching columns
 
 The selected item (`.is-selected`, either side) is solid accent with light bold text, also under the mouse (the hover and press rules are beaten on purpose); the hint line `.match-hint` above the columns keeps its height so nothing jumps (owner's mock-up, 2026-12-09).
 
-**Matching** (`.match-columns`, `.match-item`) has two columns.
+**Matching** (`.match-columns`, `.match-item`) has two columns in one grid: the two boxes of a row are always the same height (owner, 2026-12-25).
 
 - **Phones:** the word column is only as wide as its longest word (words never break in the middle), and the meanings get the rest. The pair number badge sits on the box's top right corner. So long meanings don't wrap into tall, narrow boxes.
 - **From 600px:** equal columns, with the badge inside the box on the right.
@@ -103,24 +109,24 @@ The selected item (`.is-selected`, either side) is solid accent with light bold 
 
 The History screens (`#screen-history`, `#screen-history-detail`, `css/history.css`, `js/history-screen.js`; owner's design) use the neutral accent, like the main menu. In the Halloween theme the cards get the 2px orange outline.
 
-The list shows one card per play, newest first (`.history-row`):
+The list shows one short card per play, newest first (`.history-row`, a two-column grid):
 
-- the date and time (muted, small) and the path (level, category, topic);
-- the question type and difficulty;
-- the score out of 100 on the right (accent color, large);
-- the results-page counts as small pills (Misspelled only when above 0).
+- the theme in semibold, with the "Teacher" tag beside it; the score at the right (accent color, 1.5rem, without "/ 100");
+- one muted line: level · type · difficulty · day ("19 Nov"); a teacher-made test adds the teacher's name;
+- a thin (4px) bar of the results, the same as on the results screen.
 
 Kinds of play:
 
 | Play | Card |
 |---|---|
-| With questions to review | a button with a small arrow at the bottom right |
-| Perfect | a plain card with a green line "All answers correct" and no arrow |
+| With saved questions | a button (no arrow) |
+| Perfect, with nothing saved to open | a plain card |
+| Not graded | "Not graded" in small muted text instead of the score |
 | Quit | not pressable: see below |
 
 - A **quit play** is a quiz cut short by a reload, a closed tab or a closed browser (owner).
-- It has a small outlined "Quit" tag where the score would be, the line "Quit in question n of total" and a **Play again** button.
-- Play again is a small play triangle and text, accent color, outlined. It starts the quiz again **from the beginning**, never where it was left.
+- It is dimmed: the theme, "Quit · level · type · difficulty", and the playlist's round play button (32px to see, 46px to tap; "Play again" read aloud). No bar.
+- The button starts the quiz again **from the beginning**, never where it was left.
 - "Quit: n" in small muted text under the subtitle counts the quit plays.
 
 Under the cards:
@@ -182,7 +188,7 @@ On a brand-new History the block is not shown (the list message says it). After 
 
 ### Settings page cards
 
-The Settings page (`#screen-settings`; owner) is a normal screen: Back button, title "Settings", then three cream cards under small muted capital headings, then the "Work in Progress" note.
+The Settings page (`#screen-settings`; owner) is a normal screen: Back button, title "Settings", then three cream cards under small muted capital headings.
 
 | Heading (Turkish) | Rows |
 |---|---|
@@ -265,34 +271,33 @@ The Settings page (`#screen-settings`; owner) is a normal screen: Back button, t
 - A pop-up may have no title (the reload notice, owner: one sentence and one button). The title row is then hidden, and the sentence names the pop-up for screen readers.
 - **Every new pop-up must keep this behavior (owner's rule): use `openModal()`.**
 
-### Words pop-up rows
+### Word cards
 
-The **"Words in this game" pop-up** (`.word-list`) is a modal before every quiz (and Retry).
+The **"Game words" pop-up** (`css/word-cards.css`, `js/word-cards.js`) is a modal before every vocabulary quiz (and Retry). Owner's choice from mock-ups, 2026-12-25; it replaced a list of tinted rows.
 
-- One soft accent-tinted row per tested word: the word (medium weight), then one line per meaning it has at that level, with the type (small, muted, italic) and its meaning.
-- **For a word with more than one meaning, the meaning this quiz tests comes first and ends with a `*`.** A no-break space comes before it, so it never stands alone on a line.
-- When any word shows a `*`, a small muted last line (`.word-note`, 0.85rem) says "* The meaning tested in this game." / "* Bu oyunda test edilen anlam."
-- One button, **Start** (primary).
-- A round **back arrow** icon button (`#modal-back`, the style of the top bar icon buttons, a left-pointing arrow) sits left of the title and leaves to the Difficulty screen.
-- The list scrolls inside the modal when it is long (Matching: up to 16 words).
+- **One card at a time:** the word in a colour gradient (darker on the light theme) with its speaker beside it, the word type, the meaning. A glowing multicolour edge turns slowly. The edge of a second card shows underneath, except on the last word.
+- **A real card:** it stays solid, never fades, and leaves straight to the side it is pushed (the arrows: › to the left, ‹ to the right). The next word already lies underneath and comes up. Nothing may cut a sliding card with a straight line, and the card on top is always the one leaving.
+- A card's lines **pop in one by one** (the page change style). "+ n more meanings" opens the space smoothly.
+- Under the card one long **pill**: two round arrows and "3 of 8". No dots and no instruction line.
+- One button, **Start** (primary), always visible; a round **back arrow** (`#modal-back`) left of the title leaves to the Difficulty screen.
+- On a screen too short for the pop-up it scrolls as usual. Reduced motion: cards swap with no movement.
 
 ### Pronunciation button look
 
-`.audio-btn` in `.word-line` (owner): a 24px round speaker button right after the word, in the Word list and the "Words in this game" pop-up. The touch area is 44px.
+`.audio-btn` (owner): a 24px round speaker button right after the word, in the Word list and on the word cards. The touch area is 44px.
 
 - At rest: a 22% accent tint and a thin accent outline (a plain tint is nearly invisible on the cream light surface).
 - While the sound plays, for exactly as long as it lasts: a solid accent fill with a soft halo and the two-wave speaker.
-- On the tinted word cards of the pop-up the resting fill is the surface color.
 - A word with no recording keeps the button, muted and inactive, with the small muted note "Coming soon" / "Yakında" in italics next to it.
 - It plays even when the sound switch is off.
 
-### Dictionary panel
+### Dictionary page
 
-`#dict-overlay`, `.dict-sheet` (`css/dictionary.css`; owner's mock-up "tap to open").
+`#screen-dictionary` (`css/dictionary.css`; owner's mock-up "tap to open").
 
-- A panel that slides down from the top (0.28s), 720px wide at most, 86% of the screen height, bottom corners 20px, over the dim backdrop. No motion with "reduce motion".
+- A normal page. The search row stays at the top while the results scroll.
 - It belongs to no level: the **neutral accent**. Only the level tags and the word types in the meanings use level colors.
-- Search row: a rounded field with a clear button and a round 48px search button.
+- Search row: a rounded field with a clear button (no search button). Empty page: the last words looked up as one list (`.dict-recent`); new results pop in one after another. Playlist rows are separate cards with a one-line title.
 - Results: one rounded list for each group under a small muted heading. A row is 52px or taller; the open row is lightly tinted and its meanings follow. An example sentence is one line under its meaning: a small level-colored label (e.g. / örn.), then muted text (`.dict-ex`).
 - The typed letters have a soft highlight. A level tag is small, outlined and tinted in its level color.
 - In the Halloween theme the panel has the 2px orange outline.
@@ -338,7 +343,7 @@ A **word row** has 14px above and below and a thin divider.
 - Then **one line for each meaning:** the type in small italics in the level accent color, a dot, the meaning in the normal text color. So the type and the meaning never look alike (owner). The lines of one word start at the same left edge.
 - **No word type is underlined, and nothing is starred or labeled** (owner): the list shows every meaning of the word, in stored order, not the one a game uses.
 
-The "Words in this game" pop-up keeps its own row look (see "Words pop-up rows").
+The "Game words" pop-up has its own card look (see "Word cards").
 
 ### "What's new?" button and pop-up
 
@@ -352,6 +357,7 @@ The "Words in this game" pop-up keeps its own row look (see "Words pop-up rows")
 - The list area scrolls inside the pop-up (max height 90% of the screen minus 190px), so the main **Close** button (a 52px pill) stays in view.
 - Texts: `whatsNew`, `whatsNewLatest` in `I18N`; the versions are in `VERSIONS`.
 - v1.1 tagline: "A2 is here" / "A2 geldi" (approved by the owner, 2026-11-30).
+- v1.4 tagline: "A fresh new look" / "Yepyeni bir görünüm" (2026-12-25; the Turkish lines are not reviewed yet). Its 9 lines are in `js/versions.js`.
 - v1.3 tagline: "B1 and B2 are here" / "B1 ve B2 geldi" (my proposal, 2026-12-22; the Turkish lines are not reviewed yet). Its 7 lines are in `js/versions.js`.
 - v1.2 tagline: "Make your own playlist" / "Kendi alıştırma listeni yap" (my proposal, 2026-12-10: the owner has not named it yet; the Turkish lines are not reviewed yet). Its 6 lines are in `js/versions.js`.
 - v1.0 tagline: "The first version of Verba" / "Verba'nın ilk sürümü". Its 15 lines are in `js/versions.js`.
@@ -393,7 +399,7 @@ On a phone the pop-up stays above the keyboard. The keyboard focus starts in the
 
 | Page | Holds |
 |---|---|
-| 1 | a small teal dot before "Verba"; the bubbles "Hello!" (level-teal tint) and "Merhaba!" (neutral); a small muted capital label "LANGUAGE"; the Language pill at full width (50px, the thumb with the firm shadow) |
+| 1 | the title; the bubbles "Hello!" (level-teal tint) and "Merhaba!" (neutral); a small muted capital label "LANGUAGE"; the Language pill at full width (50px, the thumb with the firm shadow) |
 | 2 | three **theme preview tiles**: a mini page in the theme's own colors (Auto half and half) with the name under it |
 | 3 | a card with the SmartBoard name, the normal switch, its help text and a dashed **demo box** |
 | 4 | four numbered lines, each with a small sample |
@@ -404,3 +410,7 @@ On a phone the pop-up stays above the keyboard. The keyboard focus starts in the
 - **Page 3, switch on:** tappable word chips ("Tap a word to put it in the blank."). The placed word turns dashed and muted; tapping it again takes it out.
 - **Page 4 samples:** the level codes in their level colors; the four question type names as small outlined tags; the four difficulty names with 1 to 4 dots; a Word list row (the word, the round sound icon, the type in italics and the meaning).
 - **Page 5:** the first card has a strip of the level codes with only the finished ones solid (`CONFIG.WELCOME_FINISHED_LEVELS`), the others at 35% strength.
+
+### The opening
+
+`.splash` (`css/layout.css`, `openingPlay()`; owner's mock-up 2, 2026-12-25): "Verba" alone in the middle, its letters popping in one by one, then it fades and grows a little while the page (or the welcome pop-up) pops in. None with reduced motion.

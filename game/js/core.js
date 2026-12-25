@@ -1,5 +1,5 @@
 /* js/core.js - the state object and the small helper tools (element builder, number format, saved settings, seeded random)
-   Provides: el, fmt, englishText, questionNodes, questionSpan, noteText, clampScore, findById, loadPref, savePref, prefersReducedMotion,
+   Provides: el, fmt, englishText, answerNode, questionNodes, questionSpan, noteText, clampScore, findById, loadPref, savePref, prefersReducedMotion,
              hashString, mulberry32, makeLorem, state, $
    Needs: CONFIG, t, LOREM_WORDS */
 'use strict';
@@ -53,6 +53,15 @@ function fmt(n) {
 // English content (a question, an answer, an explanation) inside a Turkish line says so with lang="en".
 function englishText(text) {
   return el('span', { lang: 'en', text });
+}
+
+// The correct answer of a question for Results, History and the quiz feedback. A Matching answer ("word → meaning; word → meaning", as
+// correctAnswerText() builds it and History stores it) is shown as a two-column list; every other answer as it is. It is split only at a
+// ";" that starts a new pair, because a meaning may have its own ";".
+function answerNode(text) {
+  const pairs = String(text).split(/; (?=[^;→]+ → )/).map((part) => part.split(' → '));
+  if (pairs.length < 2 || pairs.some((p) => p.length !== 2)) return englishText(text);
+  return el('span', { class: 'pair-list', lang: 'en' }, pairs.flatMap(([left, right]) => [el('b', { text: left }), el('span', { text: right })]));
 }
 
 // A question text with a line break ("\n") is a DIALOGUE: each speaker is on a line of their own and the speaker's name is bold

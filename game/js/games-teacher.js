@@ -1,6 +1,6 @@
 /* js/games-teacher.js - the student's side of "My playlist": the code field, the "Open this list?" screens, clearing the teacher's list, a #code link at start-up (teacher mode, build plan step 7)
    Provides: fmtCode, gamesTeacherNodes, gamesFoundView, gamesCheckView, gamesEntryError, openEntryCode, acceptFound, declineFound, clearTeacherList, takeLinkCode, openLinkCode, openPendingLinkCode
-   Needs: startTest, el, t, state, openCode, parseCode, codeFromHash, makeTeacherList, saveGameLists, showNote, listPop, renderGamesList, openGamesList, closeGamesList, gameRow, modalState */
+   Needs: startTest, el, t, state, openCode, parseCode, codeFromHash, makeTeacherList, saveGameLists, showNote, listPop, renderGamesList, openGamesList, closeGamesList, gameRow */
 'use strict';
 /* =========================================================================
  * TEACHER LISTS  (owner's mock-up 9, 2026-12-09: docs/ROADMAP_TEACHER_MODE.md)
@@ -63,8 +63,8 @@ function openEntryCode() {
   openCode(code).then((r) => {
     listPop.entryBusy = false;
     listPop.loading = false;
-    if (modalState.kind !== 'playlist') return;   // the pop-up was closed while waiting
-    if (r.ok && r.kind === 'test') { closeGamesList(); startTest(r.test); return; }   // the code of a teacher-made test: it starts at once (js/test-play.js)
+    if (state.screen !== 'playlist') return;   // the page was left while waiting
+    if (r.ok && r.kind === 'test') { startTest(r.test); return; }   // the code of a teacher-made test: it starts at once (js/test-play.js)
     if (!r.ok) listPop.entryError = gamesEntryError(r.error);
     else if (!r.keys.length) listPop.entryError = 'entryErrNone';
     else if (state.lists.teacher && state.lists.teacher.code === r.code) listPop.entry = '';
@@ -153,15 +153,15 @@ function takeLinkCode() {
   return code;
 }
 
-// Looks the code up and opens the pop-up on the Teacher's games tab: at "Open this list?", or with the error and the code typed in the field.
+// Looks the code up and opens the page on the Teacher's games tab: at "Open this list?", or with the error and the code typed in the field.
 // In Teacher mode the link only lets the teacher look at the games (a read-only check view); nothing is opened or kept.
 function openLinkCode(code) {
   if (!code) return;
   const looking = state.mode !== 'student';
-  openGamesList({ tab: 'teacher', loading: true });   // the pop-up opens at once with a spinner while the service answers
+  openGamesList({ tab: 'teacher', loading: true });   // the page opens at once with a spinner while the service answers
   openCode(code).then((r) => {
-    if (modalState.kind !== 'playlist' || !listPop.loading) return;   // closed while waiting
-    if (r.ok && r.kind === 'test') { closeGamesList(); startTest(r.test); return; }   // a link to a teacher-made test starts it, in either mode
+    if (state.screen !== 'playlist' || !listPop.loading) return;   // left while waiting
+    if (r.ok && r.kind === 'test') { startTest(r.test); return; }   // a link to a teacher-made test starts it, in either mode
     if (looking) {
       listPop.loading = false;
       listPop.view = 'check';

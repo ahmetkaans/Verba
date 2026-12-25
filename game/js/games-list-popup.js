@@ -1,21 +1,22 @@
-/* js/games-list-popup.js - the "My playlist" menu button and its pop-up: the games in clear rows, remove with Undo, drag to reorder, the teacher's code (teacher mode, build plan step 4)
-   Provides: listPop, listSource, renderAfterMove, gamesTabs, GAMES_LIST_COPIED_MS, GAMES_LIST_DONE_MS, GAMES_LIST_GLIDE_MS, gameIsDone, listNextKey, startFromList, afterListGame, finishAnimation, gameRowInfo, shareLinkFor, copyText, openGamesList, closeGamesList, renderGamesList, gameRow, gamesCodeBox, removeListGame, startRowDrag, moveRowWithKey, saveListChange, makeCode, initGamesList
-   Needs: makerEntryButton, gamesTeacherNodes, gamesFoundView, gamesCheckView, refreshResultsAdd, initResultsAdd, finishGame, startQuiz, ICONS, el, $, t, state, typeName, getTopics, parseGameKey, gameStatus, removeGame, restoreGame, moveGame, saveGameLists, createCode, CONFIG, showNote, hideNote, refreshGameAddButton, openModal, closeModal, modalState */
+/* js/games-list-popup.js - the "My playlist" menu button and its page: the games in clear rows, remove with Undo, drag to reorder, the teacher's code (teacher mode, build plan step 4)
+   Provides: listPop, listSource, renderAfterMove, gamesTabs, GAMES_LIST_COPIED_MS, GAMES_LIST_DONE_MS, GAMES_LIST_GLIDE_MS, gameIsDone, listNextKey, startFromList, afterListGame, finishAnimation, gameRowInfo, shareLinkFor, copyText, openGamesList, closeGamesList, leaveGamesList, renderGamesList, gameRow, gamesShare, gamesCodeBox, removeListGame, startRowDrag, moveRowWithKey, saveListChange, makeCode, initGamesList
+   Needs: makerEntryButton, gamesTeacherNodes, gamesFoundView, gamesCheckView, refreshResultsAdd, initResultsAdd, finishGame, startQuiz, ICONS, el, $, t, state, typeName, getTopics, parseGameKey, gameStatus, removeGame, restoreGame, moveGame, saveGameLists, createCode, CONFIG, showNote, refreshGameAddButton, showScreen, pageOrigin, backToScreen */
 'use strict';
 /* =========================================================================
- * PLAYLIST POPUP  (owner's mock-ups 2 and 9, 2026-12-09: docs/ROADMAP_TEACHER_MODE.md)
- * One button in the top bar, "My playlist" (the same name in both modes), opens a pop-up with the list in state.lists.mine. One row per game:
+ * PLAYLIST PAGE  (owner's mock-ups 2 and 9, 2026-12-09: docs/ROADMAP_TEACHER_MODE.md; a page since 2026-12-25)
+ * One button in the top bar, "My playlist" (the same name in both modes), opens a page with the list in state.lists.mine. One row per game:
  * a bold topic title, under it "level · question type · difficulty" (the level in its color), a flat round "-" and a six-dot handle to drag the
- * row. Only the X closes the pop-up (and the browser's Back button, as for every pop-up). Teacher mode adds "Create code" above the rows: the
+ * row. The page's Back button (and the browser's) goes back to where it was opened from. Teacher mode adds "Create code" above the rows: the
  * service gives a six-digit code for exactly this ordered list; the code box shows it with "Copy the link" and "Copy the code". A list changed after
  * the code was made turns the code gray with a note. The student's "Teacher's games" side, opening a code and playing from the list come in later steps.
  * ========================================================================= */
 const GAMES_LIST_COPIED_MS = 1500;
-const GAMES_LIST_DONE_MS = 500;    // after the pop-up opens on the results page: how long until the tick appears
+const GAMES_LIST_DONE_MS = 500;    // after the page opens after a game: how long until the tick appears
 const GAMES_LIST_GLIDE_MS = 650;   // how long a finished row glides to the end of the list
-// What the pop-up remembers while the page is open: the last code made (and the exact list it opens), a waiting call, an error text key.
+// What the page remembers while the page is open: the last code made (and the exact list it opens), a waiting call, an error text key.
 const listPop = { code: null, keys: [], timer: null, busy: false, error: null, copyFallback: false, dragging: false, upNext: false, after: null, replay: false,
-  tab: 'mine', view: 'list', found: null, entry: '', entryError: null, entryBusy: false, loading: false };   // tab: 'mine' | 'teacher' (Student mode only); view: 'list' | 'found' (js/games-teacher.js)
+  tab: 'mine', view: 'list', found: null, entry: '', entryError: null, entryBusy: false, loading: false,
+  from: null, afterGame: null, restore: null, share: false };   // share: the panel behind the share button is open   // afterGame: the list game just finished, not yet shown here; restore: ends a running tick animation   // tab: 'mine' | 'teacher' (Student mode only); view: 'list' | 'found' (js/games-teacher.js)
 
 // A key -> the three parts of its row.
 function gameRowInfo(key) {
@@ -47,16 +48,17 @@ function copyText(text) {
   return Promise.resolve(fallback());
 }
 
-// Which list the pop-up shows now: the student's "Teacher's games" tab shows the teacher's list; everything else the own list.
+// Which list the page shows now: the student's "Teacher's games" tab shows the teacher's list; everything else the own list.
 function listSource() {
   return state.mode === 'student' && listPop.tab === 'teacher' ? 'teacher' : 'mine';
 }
 
 // opts.tab: 'teacher' opens the Teacher's games tab; opts.found: a code already looked up (a link): the "Open this list?" screen comes first.
-// opts.finishing: the key of the game just played (the pop-up opens on the results page and shows its tick); opts.upNext: highlight the next row;
-// opts.replay: "Play all again" is running (no ticks change; the next row is the one after the game just played).
+// Opened from the results of a list game, it shows that game's tick and, in "Play all", the next row.
 function openGamesList(opts) {
-  const o = opts && (opts.finishing || opts.tab || opts.found || opts.loading) ? opts : {};   // (a click passes its event: not an option set)
+  let o = opts && (opts.tab || opts.found || opts.loading) ? opts : {};   // (a click passes its event: not an option set)
+  const f = state.screen === 'results' ? listPop.afterGame : null;
+  if (f) o = { finishing: f.key, upNext: f.all, replay: f.replay, source: f.source, tab: f.source === 'teacher' ? 'teacher' : 'mine' };
   listPop.error = null;
   listPop.tab = state.mode === 'student' && o.tab === 'teacher' ? 'teacher' : 'mine';
   listPop.found = o.found || null;
@@ -68,26 +70,33 @@ function openGamesList(opts) {
   listPop.upNext = !!o.upNext;
   listPop.replay = !!o.replay;
   listPop.after = o.replay ? o.finishing : null;
-  openModal({ title: t('gamesTitle'), body: el('div', { class: 'games-pop' }), buttons: [], dismissible: true, kind: 'playlist' });
-  renderGamesList();
-  $('#modal-body .games-x').focus({ preventScroll: true });
-  if (o.finishing) finishAnimation(o.finishing, o.source || 'mine');
+  listPop.share = false;
+  listPop.from = pageOrigin('playlist', listPop.from);
+  if (state.screen === 'playlist') renderGamesList();
+  else showScreen('playlist');   // showScreen draws the list
+  $('#playlist-title').focus({ preventScroll: true });
+  if (f) finishAnimation();
 }
 
+// The Back button, and "Close" of the check view.
 function closeGamesList() {
+  backToScreen(listPop.from);
+}
+
+// The page is left by any way (called by showScreenRaw).
+function leaveGamesList() {
   clearTimeout(listPop.timer);
+  if (listPop.restore) listPop.restore();
   listPop.upNext = false;
   listPop.after = null;
   listPop.replay = false;
-  hideNote();
-  closeModal();
 }
 
 // The list may be changed under the cards of a difficulty screen: their buttons follow.
 function saveListChange() {
   saveGameLists(state.lists);
   document.querySelectorAll('.add-game').forEach(refreshGameAddButton);
-  refreshResultsAdd();   // the pop-up opens over the results screen: its add line follows
+  refreshResultsAdd();   // the results screen's add line follows
 }
 
 // Ticks: on the teacher's list always; on the student's own list only in Student mode (the teacher's own list is only for trying games).
@@ -104,7 +113,7 @@ function listNextKey(source = listSource()) {
   return keys.find((k) => !gameIsDone(k, source) && playable(k)) || null;
 }
 
-// A game from the list: the pop-up closes, "Words in this game" opens, then the quiz. all: it is part of "Play all in order".
+// A game from the list: the "Game words" pop-up opens, then the quiz. all: it is part of "Play all in order".
 // source: 'mine' or 'teacher' (a play from the teacher's list is tagged "Teacher" in the History).
 function startFromList(key, all, replay, source = listSource()) {
   const nav = parseGameKey(key);
@@ -112,38 +121,52 @@ function startFromList(key, all, replay, source = listSource()) {
   Object.assign(state.nav, nav);
   state.nextHint = null;
   state.pendingList = { key, all: !!all, replay: !!replay, source };
-  closeGamesList();
   startQuiz();
 }
 
-// The results screen of a game that began in the list: the pop-up opens over it. Called by showResults.
+// The results screen of a game that began in the list: "Back to my playlist" shows there. The tick is saved at once; the page shows it
+// happening the next time it is opened from these results. Called by showResults.
 function afterListGame() {
   const f = state.fromList;
   state.fromList = null;
-  if (!f || modalState.kind === 'playlist') return;
-  openGamesList({ finishing: f.key, upNext: f.all, replay: f.replay, source: f.source, tab: f.source === 'teacher' ? 'teacher' : 'mine' });
+  listPop.afterGame = f ? { ...f, before: null } : null;
+  $('#results-playlist').hidden = !f;
+  $('#results-next').classList.toggle('primary', !f);
+  if (!f) return;
+  const list = state.lists[f.source];
+  if (!list || (f.source === 'mine' && state.mode !== 'student') || !list.keys.includes(f.key) || gameIsDone(f.key, f.source) || f.replay) return;
+  listPop.afterGame.before = list;
+  state.lists[f.source] = finishGame(list, f.key);
+  saveListChange();
 }
 
 // The tick (spec: the play button and handle fade, a tick takes their place), then the row glides to the end of the list. "Reduce motion": the
-// tick only fades in and the row jumps. Ends with the list in its real new state, saved.
-function finishAnimation(key, source) {
-  const list = state.lists[source];
-  if (!list || (source === 'mine' && state.mode !== 'student') || !list.keys.includes(key) || gameIsDone(key, source) || listPop.replay) return;
+// tick only fades in and the row jumps. The list is drawn as it was before the game, then moves to its saved state.
+function finishAnimation() {
+  const { key, source, before } = listPop.afterGame;
+  listPop.afterGame.before = null;   // shown once
+  if (!before) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  state.lists[source] = before;
+  listPop.restore = () => {
+    listPop.restore = null;
+    state.lists[source] = finishGame(state.lists[source], key);
+    saveListChange();
+  };
+  renderGamesList();
   listPop.timer = setTimeout(() => {
     const row = [...document.querySelectorAll('.games-row')].find((r) => r.dataset.gameKey === key);
-    if (!row) return;
-    row.classList.add('is-finishing');
-    const mark = el('span', { class: 'games-tick', 'aria-label': t('gameRowDone'), text: '✓' });
-    row.querySelector('.games-play')?.replaceWith(mark);
+    if (row) {
+      row.classList.add('is-finishing');
+      row.querySelector('.games-play')?.replaceWith(el('span', { class: 'games-tick', 'aria-label': t('gameRowDone'), text: '✓' }));
+    }
     listPop.timer = setTimeout(() => {
-      const before = new Map([...document.querySelectorAll('.games-row')].map((r) => [r.dataset.gameKey, r.getBoundingClientRect().top]));
-      state.lists[source] = finishGame(state.lists[source], key);
-      saveListChange();
+      const tops = new Map([...document.querySelectorAll('.games-row')].map((r) => [r.dataset.gameKey, r.getBoundingClientRect().top]));
+      if (listPop.restore) listPop.restore();
       renderGamesList();
       if (reduce) return;
       document.querySelectorAll('.games-row').forEach((r) => {
-        const dy = before.get(r.dataset.gameKey) - r.getBoundingClientRect().top;
+        const dy = tops.get(r.dataset.gameKey) - r.getBoundingClientRect().top;
         if (!dy) return;
         r.style.transition = 'none';
         r.style.transform = `translateY(${dy}px)`;
@@ -156,32 +179,32 @@ function finishAnimation(key, source) {
 }
 
 function renderGamesList() {
-  const body = $('#modal-body');
-  if (modalState.kind !== 'playlist' || !body) return;
-  const closeBtn = el('button', { type: 'button', class: 'icon-btn games-x', 'aria-label': t('close'), title: t('close'), text: '✕' });   // the only way out besides Back
-  closeBtn.addEventListener('click', closeGamesList);
-  $('#modal-title').textContent = t(listPop.view === 'check' ? 'checkTitle' : listPop.view === 'found' ? (state.lists.teacher ? 'replaceTitle' : 'foundTitle') : 'gamesTitle');
-  if (listPop.loading) {   // a code is being looked up: a spinner and one line, nothing to press but the X
-    body.replaceChildren(el('div', { class: 'games-pop' }, [closeBtn, el('div', { class: 'games-loading', role: 'status' }, [el('span', { class: 'games-spinner', 'aria-hidden': 'true' }), el('p', { text: t('gamesLoading') })])]));
+  const body = $('#playlist-body');
+  if (state.screen !== 'playlist') return;
+  $('#playlist-title').textContent = t(listPop.view === 'check' ? 'checkTitle' : listPop.view === 'found' ? (state.lists.teacher ? 'replaceTitle' : 'foundTitle') : 'gamesTitle');
+  if (listPop.loading) {   // a code is being looked up: a spinner and one line
+    body.replaceChildren(el('div', { class: 'games-pop' }, [el('div', { class: 'games-loading', role: 'status' }, [el('span', { class: 'games-spinner', 'aria-hidden': 'true' }), el('p', { text: t('gamesLoading') })])]));
     return;
   }
   if (listPop.view === 'check') {   // a teacher who opened a code link: the games in it to look at, nothing to play or keep (js/games-teacher.js)
-    body.replaceChildren(el('div', { class: 'games-pop' }, [closeBtn, ...gamesCheckView()]));
+    body.replaceChildren(el('div', { class: 'games-pop' }, gamesCheckView()));
     return;
   }
   if (listPop.view === 'found') {   // "Open this list?" / "Open the new list from your teacher?" (js/games-teacher.js)
-    body.replaceChildren(el('div', { class: 'games-pop' }, [closeBtn, ...gamesFoundView()]));
+    body.replaceChildren(el('div', { class: 'games-pop' }, gamesFoundView()));
     return;
   }
   const source = listSource();
   const list = state.lists[source] || { keys: [], finished: [] };
   const keys = list.keys;
   const done = keys.filter((k) => gameIsDone(k, source)).length;
-  const root = el('div', { class: 'games-pop' }, [closeBtn]);
+  const root = el('div', { class: 'games-pop' });
   if (state.mode === 'student') root.append(gamesTabs());
-  if (keys.length) root.append(el('p', { class: 'games-count', text: t(done ? 'gamesCountDone' : 'gamesCount', { n: keys.length, max: CONFIG.GAMES_LIST_MAX, f: done }) }));
-  if (source === 'mine' && state.mode === 'teacher' && keys.length) root.append(...gamesCodeBox());
-  if (source === 'mine' && state.mode === 'teacher') root.append(makerEntryButton());   // the test maker (js/test-maker.js)
+  const teaching = source === 'mine' && state.mode === 'teacher';
+  if (keys.length) {
+    const count = el('p', { class: 'games-count', text: t(done ? 'gamesCountDone' : 'gamesCount', { n: keys.length, max: CONFIG.GAMES_LIST_MAX, f: done }) });
+    root.append(teaching ? gamesShare(count) : count);
+  }
   if (!keys.length && source === 'mine') root.append(el('p', { class: 'games-empty', text: t('gamesEmpty') }));
   if (keys.length) {
     const next = listNextKey(source);
@@ -196,8 +219,23 @@ function renderGamesList() {
     const upKey = listPop.upNext || done ? listNextKey(source) : null;   // always shown once a game has a tick, so a returning student sees where they stopped
     root.append(el('div', { class: 'games-rows', id: 'games-rows' }, keys.map((k) => gameRow(k, k === upKey, source))));
   }
+  if (teaching) root.append(makerEntryButton());   // the test maker (js/test-maker.js), under the list
   if (source === 'teacher') root.append(...gamesTeacherNodes());
   body.replaceChildren(root);
+}
+
+// Teacher mode (owner's mock-up, 2026-12-25): the list comes first; the code waits behind a share button beside the title.
+function gamesShare(count) {
+  const button = el('button', { type: 'button', class: 'icon-btn games-share', 'aria-label': t('share'), title: t('share'), 'aria-expanded': String(listPop.share) });
+  button.innerHTML = ICONS.share;
+  button.addEventListener('click', () => {
+    listPop.share = !listPop.share;
+    renderGamesList();
+    $('#playlist-body .games-share').focus({ preventScroll: true });
+  });
+  const head = el('div', { class: 'games-head' }, [count, button]);
+  if (!listPop.share) return head;
+  return el('div', {}, [head, el('div', { class: 'games-panel' }, gamesCodeBox())]);
 }
 
 // The two tabs of the Student side: "My games | Teacher's games".
@@ -330,16 +368,15 @@ function startRowDrag(e, row) {
   const tops = rows.map((r) => r.offsetTop);
   const mids = rows.map((r) => r.offsetTop + r.offsetHeight / 2);
   const startY = e.clientY;
-  const startScroll = list.scrollTop;
+  const startScroll = window.scrollY;
   const glide = matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : 'transform 0.18s ease-out';
   let to = from;
   row.classList.add('is-dragged');
   list.classList.add('is-dragging');
   const move = (ev) => {
-    const rect = list.getBoundingClientRect();
-    if (ev.clientY < rect.top + 28) list.scrollTop -= 10;
-    else if (ev.clientY > rect.bottom - 28) list.scrollTop += 10;
-    const raw = ev.clientY - startY + list.scrollTop - startScroll;
+    if (ev.clientY < 60) window.scrollBy(0, -10);
+    else if (ev.clientY > window.innerHeight - 40) window.scrollBy(0, 10);
+    const raw = ev.clientY - startY + window.scrollY - startScroll;
     const lo = tops[0] - tops[from];
     const hi = tops[rows.length - 1] - tops[from];
     const dy = Math.max(lo, Math.min(hi, raw));
@@ -407,5 +444,7 @@ function moveRowWithKey(e, row, grip) {
 function initGamesList() {
   $('#games-btn-icon').innerHTML = ICONS.playlist;
   $('#games-btn').addEventListener('click', openGamesList);
+  $('#playlist-back').addEventListener('click', closeGamesList);
+  $('#results-playlist').addEventListener('click', openGamesList);
   initResultsAdd();
 }

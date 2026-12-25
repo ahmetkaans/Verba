@@ -87,10 +87,11 @@ All tunable numbers are in the `CONFIG` object in `js/config.js`:
 | Key | Value | Meaning |
 |---|---|---|
 | `DIFFICULTIES[].seconds` | Easy 60, Medium 45, Hard 30, Very Hard 20 | per-question time with the switch OFF |
-| `DIFFICULTIES[].weight` | Easy 1, Medium 2, Hard 3, Very Hard 4 | how much a finished play of this difficulty counts in the overall result (a harder quiz counts more; owner). The History screen shows these numbers |
+| `DIFFICULTIES[].weight` | Easy 1, Medium 1.25, Hard 1.5, Very Hard 2 | weight of a play in the overall result (owner); shown on History |
 | `SAME_DURATION_SECONDS` | 60 | per-question time for every difficulty with the switch ON |
 | `TIMER_TICK_MS` | 100 | how often the quiz timer is redrawn, in milliseconds |
 | `QUESTIONS_PER_QUIZ` | 8 | |
+| `PROMPT_*`, `QUIZ_FIT_*` | `js/config.js` | quiz text and screen size |
 | `POINTS_CORRECT` | 12.5 | added on a correct answer (8 × 12.5 = 100) |
 | `POINTS_INCORRECT` | 6 | subtracted on an incorrect answer |
 | `EXTENSION_SECONDS` / `EXTENSION_PENALTY` | 10 / 10 | time-out extension: +10 s for −10 points |
@@ -113,8 +114,8 @@ All tunable numbers are in the `CONFIG` object in `js/config.js`:
 | `LOCKED_LEVELS` | `['C1']` | the levels that ask for the developer password (level buttons, Word list level tabs, "Next exercise" into them); empty the list to open them all (`docs/DECISIONS.md`, "Locked levels") |
 | `LOCKED_PARTS` | Grammar of A1 to B2 | single parts of an open level that ask for the same password (category button, "Next exercise"; owner); empty the list to open them |
 | `DEV_PASSWORD_HASH` | a short scrambled text | the developer password, scrambled by `devHash()` in `js/dev-lock.js`; the password is written nowhere in the game or the docs. To change it: run `devHash('new password')` in the browser's console and paste the result here. A curtain, not security |
-| `DICTIONARY_PAGE_SIZE` | 40 | Dictionary: results shown at first, and added by each press of "More" |
-| `DICTIONARY_CLOSE_MS` | 280 | how long the Dictionary's close animation runs before the panel is hidden (matches the CSS, 0.28 s) |
+| `DICTIONARY_PAGE_SIZE` | 40 | Dictionary: results at first and per "More" |
+| `DICTIONARY_RECENT` | 5 | Dictionary: recent words shown |
 | `TEST_LIMITS` | see `js/config.js` | the limits of a teacher-made test: 3 to 20 questions, name 40 characters, question 300, explanation 200, option 60, 3 or 4 options, 4 pairs, 5 to 300 seconds, 20 000 characters in all |
 | `GAMES_LIST_MAX` | 20 | the most games in My playlist or in the teacher's list (the share service allows the same) |
 | `GAMES_LIST_CATEGORY_CODES` | `v`, `g` | the letter of each category in a game key such as `A2.v3.mc.2`; never change a letter once codes exist |
@@ -139,7 +140,9 @@ All tunable numbers are in the `CONFIG` object in `js/config.js`:
 | `TIPS_RETRY_MIN_EARLIER`, `TIPS_RETRY_DROP` | 3, 25 | tips: retry needs this many earlier plays of that difficulty and the last play this many points below their average |
 | `TIPS_BALANCE_MIN_PLAYS`, `TIPS_BALANCE_SHARE`, `TIPS_BALANCE_MIN_AVERAGE` | 10, 0.7, 70 | tips: the difficulty hint needs this many plays, this share of them in one difficulty (not Very Hard) and an average of at least this much in it |
 | `TIPS_TYPE_MIN_PLAYS`, `TIPS_TYPE_SHARE` | 10, 0.6 | tips: the question type hint needs this many plays and this share of them in one question type |
-| `PAGE_SWAP` | 100, 260, 28, 6 | page change: out, in, step (ms), most steps |
+| `WORD_CARDS` | 60,380,360 | cards |
+| `OPENING` | 850,350,260 | the name at start: ms |
+| `PAGE_SWAP` | 100, 260, 28, 6 | page change: out, in, step ms, steps |
 | `TREE_CLOSE_MS` | 280 | how long the menu tree's close animation runs before the panel is hidden (matches the CSS, 0.28 s) |
 | `LEVEL_GROUPS` | A: A1, A2; B: B1, B2; C: C1 | which levels sit in which group on the level screen (`id` + `levels`). Group headings, level names and the names of categories, types and difficulties are **texts**, so they live in `I18N` (English and Turkish), not here |
 
@@ -150,7 +153,7 @@ All tunable numbers are in the `CONFIG` object in `js/config.js`:
 - `TOPICS_BY_SECTION` holds real topic names per section, keyed `level|category` (e.g. `'A1|grammar'`). Array order = button order. Any number of topics is allowed.
 - `DEFAULT_TOPICS` (10 lorem ipsum names) is used for every section without an entry.
 - `getTopics(nav)` returns the right list. `renderTopicButtons()` rebuilds the topic grid each time a category is chosen; `breadcrumbParts()` also uses `getTopics()`.
-- `nav.topic` is the topic's **index** in that list, so quiz keys (`quizKey()`, `QUESTION_BANK`) use the index. Don't reorder a section's topics after real questions are added for it.
+- `nav.topic` is the topic's **index** in that list, so quiz keys (`quizKey()`, `QUESTION_BANK`) use the index. Don't reorder a section's topics after real questions are added for it: saved and shared game codes use the topic's number too.
 - In the code every menu item at this step is a "topic". In the docs, Vocabulary items are called **vocabulary themes** and Grammar items **grammar topics**.
 - Decided so far: **A1 Vocabulary** (15 vocabulary themes, in textbook order) and **A1 Grammar** (21 grammar topics); their words are in `ORG_A1_WORDS.md`. The A2 Vocabulary themes are named too.
 - Which quizzes have real questions: see `docs/QUESTION_BANK.md`, "Content (questions)". The others use lorem ipsum.

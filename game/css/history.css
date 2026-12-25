@@ -3,12 +3,16 @@
 
   .history-filter { margin: 14px 0 12px; }
   .history-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap); }
+  /* One short card per play: the theme and the score, one small line, a thin bar (owner's mock-up "clutter2") */
   .history-row {
     position: relative;
-    display: block;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2px 14px;
     width: 100%;
     min-height: 0;
-    padding: 14px 40px 14px 16px;
+    padding: 12px 16px;
     text-align: left;
     font-weight: 400;
     background: var(--surface);
@@ -16,9 +20,9 @@
     border-radius: var(--radius);
     box-shadow: var(--shadow);
   }
-  div.history-row { cursor: default; padding-right: 16px; }
+  div.history-row { cursor: default; }
   /* The level of the play as a stripe on the left edge (js/history-screen.js sets data-level); the same stripe as the level cards */
-  .history-row { overflow: hidden; padding-left: 22px; }
+  .history-row { overflow: hidden; }
   .history-row::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--row-level, var(--muted)); }
   .history-row.is-quit::before { opacity: 0.5; }
   .history-row[data-level="A1"] { --row-level: var(--lvl-A1); }
@@ -26,28 +30,26 @@
   .history-row[data-level="B1"] { --row-level: var(--lvl-B1); }
   .history-row[data-level="B2"] { --row-level: var(--lvl-B2); }
   .history-row[data-level="C1"] { --row-level: var(--lvl-C1); }
-  .history-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-  .history-dline { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; }
-  .history-dline .history-date { display: block; }
-  .history-tag.is-teacher { color: var(--accent); font-size: 0.72rem; padding: 0 8px; }
-  .history-date, .history-meta { display: block; color: var(--muted); font-size: 0.85rem; }
-  .history-path { display: block; margin: 2px 0; font-weight: 500; }
-  .history-score { flex: none; color: var(--accent); font-size: 1.8rem; font-weight: 600; line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .history-score .score-num { font-size: inherit; }
-  .history-score .score-max { font-size: 0.85rem; }
+  .history-path { grid-column: 1; overflow-wrap: anywhere; font-weight: 600; }
+  .history-tag.is-teacher { margin-left: 4px; color: var(--accent); font-size: 0.72rem; padding: 0 8px; vertical-align: 1px; }
+  .history-meta { grid-column: 1 / -1; color: var(--muted); font-size: 0.82rem; }
+  .history-score { grid-column: 2; grid-row: 1; justify-self: end; color: var(--accent); font-size: 1.5rem; font-weight: 600; line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .history-ungraded { display: inline-block; color: var(--muted); font-size: 0.82rem; font-weight: 400; }
+  .history-ungraded::first-letter { text-transform: uppercase; }
+  .history-bar { grid-column: 1 / -1; height: 4px; margin: 8px 0 0; }
+
+  /* A quit play: dimmed, and a round Play again button (never pressable, never counted in a calculation) */
+  .history-quit-count { margin: -12px 0 16px; color: var(--muted); font-size: 0.85rem; }
+  .history-row.is-quit { padding-top: 8px; padding-bottom: 8px; }
+  .history-row.is-quit .history-path, .history-row.is-quit .history-meta { grid-column: 1; opacity: 0.7; }
+  .history-play { grid-column: 2; grid-row: 1 / span 2; position: relative; }
+  .history-play::after { content: ""; position: absolute; inset: -7px; }   /* 32px to see, 46px to tap */
+  /* The retry tip's button (css of the tips below adds its place) */
+  .history-again { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin-top: 10px; padding: 6px 14px; color: var(--accent); font-weight: 500; }
+
+  /* The pills of the overall result block: one per difficulty */
   .history-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .history-pills span { padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); font-size: 0.8rem; }
-  /* The pill order is fixed at its ends: Correct is first, Incorrect is third from last. The words stay, so color is not the only cue. */
-  .history-row .history-pills span:first-child { background: var(--ok-soft); }
-  .history-row .history-pills span:nth-last-child(3) { background: var(--bad-soft); }
-  .history-arrow { position: absolute; right: 14px; bottom: 10px; color: var(--accent); font-size: 1.25rem; line-height: 1; }
-  .history-perfect { display: block; margin-top: 10px; color: var(--ok); font-weight: 500; }
-
-  /* A quit play: a "Quit" tag instead of a score, where it was left, and Play again (never pressable, never counted in a calculation) */
-  .history-quit-count { margin: -12px 0 16px; color: var(--muted); font-size: 0.85rem; }
-  .history-quit-line { display: block; margin-top: 10px; color: var(--muted); }
-  .history-again { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin-top: 10px; padding: 6px 14px; color: var(--accent); font-weight: 500; }
-  .history-again svg { width: 16px; height: 16px; }
 
   /* The overall result block at the top of the History screen: title, the All plays / Recent plays switch (the Settings .segmented), the number, the comment, the pills */
   .overall { margin-bottom: 16px; padding: 18px 16px 14px; box-shadow: inset 0 4px 0 var(--accent), var(--shadow); }

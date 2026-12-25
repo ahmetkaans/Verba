@@ -1,13 +1,13 @@
 /* js/history-screen.js - the History screens: the overall result block, the list of finished plays, one play in detail, and the buttons that open them
    Provides: historyShown, updateHistoryFilter, setHistoryFilter, HISTORY_SCREENS, OVERALL_VIEW_KEY, historyView, overallView, renderOverall, setOverallView,
              tipWithAction, renderTips, updateHistoryResets, askHistoryReset, showHistoryAfterReset, askClearHistory, askResetCalculation, isPlayRecord, readHistoryPlays, historyDate, historyPath, historyMeta, historyCounts,
-             historyScore, historyTag, historyRow, appendHistoryRows, updateHistoryFooter, renderHistoryList, renderHistoryDetail,
+             historyScore, historyTag, historyTitle, historyDay, historyRow, appendHistoryRows, updateHistoryFooter, renderHistoryList, renderHistoryDetail,
              historyQuitRow, historyPlayAgain, updateHistoryQuitCount, refreshHistoryScreen, openHistory, closeHistory, openHistoryPlay,
              backToHistoryList, showMoreHistory, initHistory
-   Needs: renderAchievements, refreshAchLink, typeName, CONFIG, el, fmt, englishText, questionSpan, noteText, state, $, t, ICONS, loadHistory, clearHistory, loadStats, resetStats, overallResult, overallBand,
+   Needs: renderAchievements, achFrom, typeName, CONFIG, el, fmt, englishText, answerNode, questionSpan, noteText, state, $, t, ICONS, loadHistory, clearHistory, loadStats, resetStats, overallResult, overallBand,
           loadPref, savePref, currentTips, tipElement, showAllQuestions, updateViewPill, allCorrectCard, openModal, closeModal,
           showScreen, renderResultsContent, getTopics,
-          quizIsReal, startQuiz, isTestData, testTypeName, startTest */
+          quizIsReal, startQuiz, resultsBarParts, resultsBarText, isTestData, testTypeName, startTest */
 'use strict';
 /* =========================================================================
  * HISTORY SCREEN  (list newest first, "More" shows CONFIG.HISTORY_PAGE_SIZE rows each press; a row opens that play;
@@ -84,21 +84,30 @@ function historyTag(m) {
   return el('span', { class: `history-tag is-${m.status}`, text: t(key) });
 }
 
-// A play cut short by a reload: a "Quit" tag instead of a score, where it was left, and Play again (when that quiz still exists).
+// The list's cards are short (owner's mock-up "clutter2"): the theme, one small line and, for a finished play, a thin bar of its results.
+function historyTitle(p) {
+  return el('span', { class: 'history-path' }, [
+    p.topicName,
+    ...(p.teacher ? [' ', el('span', { class: 'history-tag is-teacher', text: t('historyTeacherTag') })] : []),
+  ]);
+}
+
+// "25 Dec": the card leaves the year and the time out; the play's own page shows the full date.
+function historyDay(at) {
+  const date = new Date(at);
+  return Number.isFinite(date.getTime()) ? new Intl.DateTimeFormat(state.lang === 'tr' ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'short' }).format(date) : '';
+}
+
+// A play cut short by a reload: dimmed, "Quit" in its line instead of a score, and a round Play again button (when that quiz still exists).
 // It has no detail and is never counted in any calculation.
 function historyQuitRow(p) {
-  const top = el('span', { class: 'history-top' }, [
-    el('span', {}, [
-      el('span', { class: 'history-date', text: historyDate(p.at) }),
-      el('span', { class: 'history-path', text: historyPath(p) }),
-      el('span', { class: 'history-meta', text: historyMeta(p) }),
-    ]),
-    el('span', { class: 'history-tag is-quit', text: t('historyQuitTag') }),
-  ]);
-  const children = [top, el('span', { class: 'history-quit-line', text: t('historyQuitIn', { n: p.quitIn, total: p.total }) })];
+  const children = [
+    historyTitle(p),
+    el('span', { class: 'history-meta', text: `${t('historyQuitTag')} · ${p.level} · ${historyMeta(p)}` }),
+  ];
   if (quizIsReal(p) && getTopics(p)[p.topic] === p.topicName) {
-    const again = el('button', { class: 'history-again', type: 'button' }, [el('span', { class: 'history-again-icon', 'aria-hidden': 'true' }), el('span', { text: t('historyPlayAgain') })]);
-    again.firstChild.innerHTML = ICONS.play;
+    const again = el('button', { class: 'icon-btn games-ib history-play', type: 'button', 'aria-label': t('historyPlayAgain'), title: t('historyPlayAgain') });
+    again.innerHTML = ICONS.play;
     again.addEventListener('click', () => historyPlayAgain(p));
     children.push(again);
   }
@@ -113,27 +122,25 @@ function historyPlayAgain(p) {
 }
 
 // A play with saved questions is a button that opens it (a perfect play too, since 2026-11-12: it can show its questions with the pill); a
-// play with nothing saved to open (an older perfect play) is a plain box that says so.
+// play with nothing saved to open (an older perfect play) is a plain box.
 function historyRow(p) {
   if (p.end === 'quit') return historyQuitRow(p);
-  // The date line spans the row (the "Teacher" tag sits right after the date); the score stays at the top right, level with it (owner's mock-up 7, frame X)
-  const dateLine = el('span', { class: 'history-dline' }, [
-    el('span', { class: 'history-date', text: historyDate(p.at) }),
-    ...(p.teacher ? [el('span', { class: 'history-tag is-teacher', text: t('historyTeacherTag') })] : []),
-  ]);
-  const top = el('span', { class: 'history-top' }, [
-    el('span', {}, [
-      el('span', { class: 'history-path', text: historyPath(p) }),
-      el('span', { class: 'history-meta', text: historyMeta(p) }),
-    ]),
-    el('span', { class: 'history-score' }, historyScore(p)),
-  ]);
-  const pills = el('span', { class: 'history-pills' }, historyCounts(p).map((text) => el('span', { text })));
-  const perfect = el('span', { class: 'history-perfect', text: `✓ ${t('historyPerfect')}` });
+  const counts = {};
+  ['correct', 'partial', 'incorrect', 'skipped', 'unanswered'].forEach((status) => { counts[status] = Number(p.counts[status]) || 0; });
+  const score = p.graded === false
+    ? [el('span', { class: 'history-ungraded', text: t('notGraded') })]
+    : [fmt(Number(p.score) || 0), el('span', { class: 'sr-only', text: ` / ${Number(p.max) || 0}` })];
+  const children = [
+    historyTitle(p),
+    el('span', { class: 'history-score' }, score),
+    el('span', { class: 'history-meta', text: `${p.level} · ${historyMeta(p)} · ${historyDay(p.at)}` }),
+    el('span', { class: 'results-bar history-bar', 'aria-hidden': 'true' }, resultsBarParts(counts)),
+    el('span', { class: 'sr-only', text: resultsBarText(counts, p.type) }),
+  ];
   if (!p.missed.length && !(p.correct && p.correct.length)) {
-    return el('li', {}, [el('div', { class: 'history-row is-perfect', 'data-level': p.level }, [dateLine, top, pills, perfect])]);
+    return el('li', {}, [el('div', { class: 'history-row is-perfect', 'data-level': p.level }, children)]);
   }
-  const button = el('button', { class: 'history-row', type: 'button', 'data-level': p.level }, [dateLine, top, pills, ...(p.missed.length ? [] : [perfect]), el('span', { class: 'history-arrow', 'aria-hidden': 'true', text: '›' })]);
+  const button = el('button', { class: 'history-row', type: 'button', 'data-level': p.level }, children);
   button.addEventListener('click', () => openHistoryPlay(p.id));
   return el('li', {}, [button]);
 }
@@ -175,7 +182,7 @@ function renderOverall() {
   }));
   $('#overall-recent-note').hidden = view !== 'recent';
   $('#overall-recent-note').textContent = result.plays === 1 ? t('overallRecentOne') : t('overallRecentLine', { n: result.plays });
-  $('#overall-weights').textContent = t('overallWeights', { list: CONFIG.DIFFICULTIES.map((d) => `${t(`difficulty.${d.id}`)} ×${d.weight}`).join(', ') });
+  $('#overall-weights').textContent = t('overallWeights', { list: CONFIG.DIFFICULTIES.map((d) => `${t(`difficulty.${d.id}`)} ×${fmt(d.weight)}`).join(', ') });
   $('#overall-few').hidden = result.plays >= CONFIG.OVERALL_MIN_PLAYS;
   $('#overall-few').textContent = t('overallFew');
 }
@@ -334,7 +341,7 @@ function renderHistoryDetail() {
       el('p', { class: 'history-qhead' }, [el('strong', { text: t('questionNumber', { n: m.n }) }), historyTag(m)]),
       el('p', {}, [questionSpan(m.question)]),
       row(t('yourAnswer'), englishText(m.userAnswer ?? '—')),
-      row(t('correctAnswer'), englishText(m.correctAnswer)),
+      row(t('correctAnswer'), answerNode(m.correctAnswer)),
     ];
     if (m.note) children.push(row(t('note'), noteText(m.note)));
     if (m.extensionUsed) children.push(row(t('extraTime'), t('used')));
@@ -354,10 +361,10 @@ function refreshHistoryScreen() {
 }
 
 function openHistory() {
-  if (!HISTORY_SCREENS.includes(state.screen)) historyView.from = state.screen;
+  const opener = state.screen === 'achievements' ? achFrom : state.screen;   // from Achievements: where that was opened from
+  if (!HISTORY_SCREENS.includes(opener)) historyView.from = opener;
   Object.assign(historyView, readHistoryPlays(), { shown: CONFIG.HISTORY_PAGE_SIZE, scrollY: 0, openId: null, only: 'all' });
   renderHistoryList();
-  refreshAchLink();
   showScreen('history');
 }
 

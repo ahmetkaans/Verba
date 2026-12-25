@@ -1,7 +1,7 @@
 /* js/init.js - start-up: the order in which the parts are started
    Provides: (none)
    Needs: initLanguage, recordInterruptedQuiz, wasReloaded, openReloadNotice, welcomeNeeded, openWelcome, openWelcomeNotice, refreshWelcome, initWhatsNew, applyStaticTexts, initSound, initTheme, showScreen, initMenus, initTree,
-          initHistory, initVocab, initAchievements, initDictionary, initGamesList, takeLinkCode, openPendingLinkCode, openMakerResume, $, WELCOME, state, initSettings, initViewPills, initModal, initBrowserHistory, initButtonRipple */
+          initHistory, initVocab, initAchievements, initDictionary, initGamesList, takeLinkCode, openPendingLinkCode, openMakerResume, $, WELCOME, state, initSettings, initViewPills, initModal, initBrowserHistory, initButtonRipple, openingPlay */
 'use strict';
 /* =========================================================================
  * INIT
@@ -29,6 +29,7 @@ initViewPills();
 initWhatsNew(); // the "What's new?" button next to Credits (js/versions.js)
 applyStaticTexts();
 showScreen('level');
+openingPlay();   // the name, then the page pops in (js/page-swap.js)
 initButtonRipple(); // the ripple on buttons for mouse users (js/ui-effects.js)
 initBrowserHistory(); // the browser's Back and Forward buttons (js/browser-history.js); after the first screen is shown
 if (!WELCOME.open && !WELCOME.notice) openPendingLinkCode(); // with the welcome pop-up open, the link waits for its end (finishWelcome)

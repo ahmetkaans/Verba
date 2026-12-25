@@ -1,8 +1,8 @@
 /* js/results.js - the results screen
-   Provides: statusLabel, renderResultsContent, renderResultsList, renderResultsTip, SHOW_ALL_KEY, showAllQuestions, updateViewPill, allCorrectCard,
+   Provides: statusLabel, renderResultsContent, renderResultsBar, resultsBarParts, resultsBarText, renderResultsList, renderResultsTip, SHOW_ALL_KEY, showAllQuestions, updateViewPill, allCorrectCard,
              toggleViewPill, initViewPills, showResults
    Needs: achQuizFinished, launchConfetti, CONFIG, el, fmt, englishText, questionSpan, noteText, clampScore, state, $, t, questionText, loadPref, savePref, ICONS, renderHistoryDetail,
-          correctAnswerText, showScreen, getNextExercise, stopTimer, recordPlay, resultsTips, tipElement, afterListGame, refreshResultsAdd, isTestGame, makerShowReady */
+          correctAnswerText, answerNode, showScreen, getNextExercise, stopTimer, recordPlay, resultsTips, tipElement, afterListGame, refreshResultsAdd, isTestGame, makerShowReady */
 'use strict';
 /* =========================================================================
  * RESULTS
@@ -28,13 +28,7 @@ function renderResultsContent() {
   $('#results-score').replaceChildren(...(quiz.graded
     ? [el('span', { class: 'score-num', text: fmt(finalScore) }), el('span', { class: 'score-max', text: ` / ${CONFIG.SCORE_MAX}` })]
     : [el('span', { class: 'score-na', text: t('scoreNotGraded') })]));
-  $('#results-summary').replaceChildren(
-    el('li', { text: `${t('count.correct')}: ${counts.correct}` }),
-    ...(counts.partial ? [el('li', { text: `${t(type === 'fill' ? 'count.misspelled' : 'count.partial')}: ${counts.partial}` })] : []),
-    el('li', { text: `${t('count.incorrect')}: ${counts.incorrect}` }),
-    el('li', { text: `${t('count.skipped')}: ${counts.skipped}` }),
-    el('li', { text: `${t('count.unanswered')}: ${counts.unanswered}` }),
-  );
+  renderResultsBar(counts, type);
 
   renderResultsList();
 
@@ -43,6 +37,22 @@ function renderResultsContent() {
   $('#results-trynote').hidden = !state.testTry;
   refreshResultsAdd();   // Teacher mode: "+ Add to My playlist" for this game
   renderResultsTip();
+}
+
+// One coloured bar and one line, "5 right · 2 wrong · 1 not answered" (owner's mock-up, 2026-12-25): only what happened is named.
+function renderResultsBar(counts, type) {
+  $('#results-bar').replaceChildren(...resultsBarParts(counts));
+  $('#results-summary').textContent = resultsBarText(counts, type);
+}
+
+// The bar and its line are also on the History cards (js/history-screen.js). counts: { correct, partial, incorrect, skipped, unanswered }.
+function resultsBarParts(counts) {
+  return Object.keys(counts).filter((status) => counts[status] > 0).map((status) => el('i', { class: `seg-${status}`, style: `flex: ${counts[status]}` }));
+}
+
+function resultsBarText(counts, type) {
+  return Object.keys(counts).filter((status) => counts[status] > 0).map((status) =>
+    t(`short.${status === 'partial' && type === 'fill' ? 'misspelled' : status}`, { n: counts[status] })).join(' · ');
 }
 
 // ---- Which questions the cards show (owner, 2026-11-12) ----
@@ -88,7 +98,7 @@ function renderResultsList() {
     const children = [
       el('p', {}, [el('strong', {}, [`${t('questionNumber', { n: i + 1 })} `, questionSpan(questionText(q))])]),
       row(t('yourAnswer'), englishText(rec.userAnswer ?? '—')),
-      row(t('correctAnswer'), englishText(correctAnswerText(q))),
+      row(t('correctAnswer'), answerNode(correctAnswerText(q))),
       row(t('result'), statusLabel(rec, quiz.graded, q.type)),
     ];
     if (rec.note) children.push(row(t('note'), noteText(rec.note)));

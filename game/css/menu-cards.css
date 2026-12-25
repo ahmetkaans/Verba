@@ -1,0 +1,57 @@
+/* css/menu-cards.css - the cards of the Category, Topic and Question type pages (js/menu-art.js) */
+/* =========================================================================
+ * MENU PAGE CARDS  (owner's mock-up, 2026-12-25)
+ * ========================================================================= */
+  #category-buttons { grid-template-columns: 1fr; }
+  /* Category: the home page card (.level-btn), name and arrow */
+  .menu-btn.level-btn.menu-cat { grid-template-columns: 1fr auto; min-height: 84px; padding-left: 22px; text-align: left; }
+  .menu-cat .menu-name { color: var(--lb-name); font-size: 1.3rem; text-shadow: none; }
+  .menu-cat.is-unfinished .menu-name { color: var(--lb-name-locked); }
+  .menu-cat .unfinished-tag { grid-column: 2; }
+
+  .menu-ic { display: grid; place-items: center; flex: none; min-width: 40px; height: 40px; border-radius: 12px; color: var(--accent); background: var(--accent-soft); font-size: 0.9rem; font-weight: 700; white-space: nowrap; }
+  .menu-ic svg { width: 22px; height: 22px; }
+
+  /* Topic: one row each: picture or number, name (and example), arrow; two columns on a wide screen */
+  #topic-buttons { grid-template-columns: 1fr; }
+  @media (min-width: 700px) { #topic-buttons { grid-template-columns: 1fr 1fr; } }
+  .menu-btn.menu-topic { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 14px; row-gap: 0; min-height: 64px; padding: 10px 14px; text-align: left; }
+  .menu-topic::after { content: "›"; grid-column: 3; grid-row: 1 / span 2; font-size: 1.4rem; font-weight: 400; color: var(--muted); }
+  .menu-topic .menu-ic { grid-column: 1; grid-row: 1 / span 2; }
+  .menu-topic .menu-name { grid-column: 2; grid-row: 1 / span 2; }
+  .menu-topic.is-unfinished .menu-name { grid-row: 1; }
+  .menu-topic .unfinished-tag { grid-column: 2; grid-row: 2; justify-self: start; }
+  .menu-topic .menu-name small { display: block; margin-top: 2px; }
+  .menu-topic .menu-name small b { color: var(--accent); font-weight: 600; }
+
+  /* Question type: the symbol in the middle, above the name */
+  .menu-btn.menu-type { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 10px; padding: 18px 12px 16px; text-align: center; }
+  .menu-type .menu-ic { min-width: 48px; height: 48px; border-radius: 14px; }
+  .menu-type .menu-ic svg { width: 26px; height: 26px; }
+  /* Difficulty (owner's mock-up, 2026-12-25): one wide card each in the level's colour; 1 to 4 rising bars, and the glow grows with them.
+     The "+" of My playlist stays, in the middle of the right side */
+  #difficulty-buttons { grid-template-columns: 1fr; gap: 12px; }
+  .menu-btn.menu-diff { display: grid; grid-template-columns: 34px 1fr; align-content: center; align-items: center; column-gap: 18px; min-height: 76px; padding: 12px 18px; text-align: left;
+    border: 1px solid transparent; border-radius: 18px; box-shadow: var(--shadow-ctrl);
+    background: radial-gradient(circle at 0% 50%, color-mix(in srgb, var(--chip) var(--diff-glow), transparent), transparent 68%), var(--surface);
+    background-repeat: no-repeat; background-origin: border-box; }   /* without these the glow repeats into the 1px border as a line */
+  .menu-btn-wrap.has-add > .menu-btn.menu-diff { padding-right: 64px; }
+  .menu-btn.menu-diff.is-next { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .menu-diff-bars { grid-column: 1; grid-row: 1 / span 2; display: flex; align-items: flex-end; gap: 2px; height: 28px; }
+  .menu-diff-bars i { width: 7px; border-radius: 4px; background: color-mix(in srgb, var(--chip) 18%, transparent); }
+  .menu-diff-bars i:nth-child(1) { height: 10px; }
+  .menu-diff-bars i:nth-child(2) { height: 16px; }
+  .menu-diff-bars i:nth-child(3) { height: 22px; }
+  .menu-diff-bars i:nth-child(4) { height: 28px; }
+  .menu-diff-bars i.is-on { background: var(--chip); box-shadow: 0 0 8px color-mix(in srgb, var(--chip) 45%, transparent); }
+  .menu-diff .menu-name { grid-column: 2; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; }
+  .menu-diff small { grid-column: 2; }
+  .menu-diff:not(:has(small)) .menu-diff-bars { grid-row: 1; }
+  .menu-btn-wrap.has-add > .menu-diff + .add-game { top: 50%; right: 14px; transform: translateY(-50%); }
+  .menu-btn-wrap.has-add > .menu-diff .next-tag { right: 60px; }
+  .difficulty-time { margin: 0 0 12px; color: var(--muted); font-size: 0.9rem; }
+  /* A finished topic: a round tick in its own column, before the arrow */
+  .menu-btn.menu-topic.is-done { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+  .menu-topic.is-done::after { grid-column: 4; }
+  .menu-done { grid-column: 3; grid-row: 1 / span 2; width: 24px; height: 24px; border-radius: 50%; background: var(--ok); display: grid; place-items: center; }
+  .menu-done::before { content: ""; width: 6px; height: 11px; margin-top: -2px; border: solid var(--on-accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }

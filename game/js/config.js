@@ -29,12 +29,19 @@ const CONFIG = {
   // (a harder quiz counts more; the History screen tells the player these numbers).
   DIFFICULTIES: [
     { id: 'easy', seconds: 60, weight: 1 },
-    { id: 'medium', seconds: 45, weight: 2 },
-    { id: 'hard', seconds: 30, weight: 3 },
-    { id: 'veryhard', seconds: 20, weight: 4 },
+    { id: 'medium', seconds: 45, weight: 1.25 },
+    { id: 'hard', seconds: 30, weight: 1.5 },
+    { id: 'veryhard', seconds: 20, weight: 2 },
   ],
   SAME_DURATION_SECONDS: 60,     // used for every difficulty when the switch is ON
+  SECRET_PHRASE_HASH: '14lmijm99s4',   // the easter egg's words, scrambled by devHash() in lower case (js/dictionary.js)
+  SECRET_HIT_S: 2.6,        // the easter egg: seconds until the name hits (css/dictionary.css uses the same)
+  SECRET_HOLD_MS: 3600,     // the easter egg: a tap or a key closes it only after this
   QUESTIONS_PER_QUIZ: 8,
+  PROMPT_SHORT: 40,              // phones: up to this many letters a quiz sentence has its full size ...
+  PROMPT_LONG: 115,              // ... and from here its smallest
+  QUIZ_FIT_MIN_WIDTH: 1000,      // screens this wide (px) try to show the quiz bigger ...
+  QUIZ_FIT_ZOOMS: [1.25, 1.2, 1.15, 1.1, 1.05],   // ... at the first of these sizes that needs no scrolling
   POINTS_CORRECT: 12.5,
   POINTS_INCORRECT: 6,           // subtracted
   EXTENSION_SECONDS: 10,
@@ -62,10 +69,12 @@ const CONFIG = {
   CONFETTI_MIN_MATCH_SCORE: 75,  // matching: final score >= this
   CONFETTI_COUNT: 90,
   CONFETTI_MS: 2800,
+  OPENING: { HOLD_MS: 850, MIN_HOLD_MS: 350, OUT_MS: 260 },   // the name shown while the game opens (js/page-swap.js): gone this long after the page loads; shown at least this long; its fade
   PAGE_SWAP: { OUT_MS: 100, IN_MS: 260, STEP_MS: 28, MAX_STEPS: 6 }, // page change (js/page-swap.js): old page out; each new part in; delay between parts; most delayed part
+  WORD_CARDS: { SWIPE_PX: 60, THROW_MS: 380, OPEN_MS: 360 }, // "Game words" cards (js/word-cards.js): slide distance that changes the word; card leaving; extra meanings open
   TREE_CLOSE_MS: 280,            // menu tree: how long the close animation runs before the panel is hidden (matches the CSS)
   DICTIONARY_PAGE_SIZE: 40,      // Dictionary: results shown at first, and added by each press of "More"
-  DICTIONARY_CLOSE_MS: 280,      // Dictionary: how long the close animation runs before the panel is hidden (matches the CSS)
+  DICTIONARY_RECENT: 5,          // Dictionary: how many of the last words looked up are offered on the empty page
   TEST_LIMITS: {                 // a teacher-made test (js/test-format.js; owner's limits, 2026-12-10)
     minQuestions: 3, maxQuestions: 20, maxName: 40, maxPrompt: 300, maxExplain: 200, maxOption: 60, maxBankWord: 30, maxPair: 50,
     mcMin: 3, mcMax: 4, bankMin: 3, bankMax: 4, pairs: 4, minSeconds: 5, maxSeconds: 300, maxChars: 20000,
