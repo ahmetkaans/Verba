@@ -370,6 +370,14 @@ Built: `docs/GAME_SCREENS.md`, "Screen flow". First text: `docs/archive/ROADMAP_
 - Started: safe leftovers moved aside (2026-12-09), nine finished plans deleted (2026-12-25). Nothing is deleted without the owner's yes: a list comes first, and finished or retired files go to the archive, not to the bin (AGENTS.md rules 16 a and 14).
 - Open to ask when it starts: which folders are included, how "will not be used" is decided, and whether a script should find the candidates.
 
+### Design audit mock-ups (`DESIGN_AUDIT.md`)
+Mock-ups: `.gitignore/drafts/mockups/design_audit_batch1/`. **Approved and built (owner, 2026-12-25):**
+- **#01:** the question card slides left on wide screens; "Rise and fade" on phones (`GAME_SCREENS.md`, "Answer feedback").
+- **#02 "A":** tighter Matching rows on small and sideways phones, a tighter answer list after Check on every phone; no fixed Check button.
+- **#04 "B":** with Halloween on, the level cards are pure black over every theme; word cards use the dark colours.
+- **#05:** on True or False the tick or cross sits at the button's edge, so the word stays centred.
+- **#16 "B":** focus goes to each new question, and letter keys answer.
+
 ### Open questions (ask the owner before building)
 | About | State |
 |---|---|

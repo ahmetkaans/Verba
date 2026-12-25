@@ -2,7 +2,7 @@
    Provides: renderTopicButtons, renderCategoryButtons, renderTypeButtons, renderLevelGroups, appendAwlGroup, openAwlSoon, renderMenus, initMenus
    Needs: typeName, CONFIG, el, loadPref, state, $, t, getTopics, ICONS, hasRealQuizzes, showScreen, renderButtons,
           setSameDuration, openNextExercise, openCredits, setSmartBoard, openSettings, setMode, loadGameMode, loadGameLists, startQuiz, goNext,
-          requestQuit, fitQuiz, achLoad, achTopicDone, isLevelLocked, isPartLocked, isTestGame, makerAfterTry, openModal, closeModal */
+          requestQuit, quizKeyDown, fitQuiz, achLoad, achTopicDone, isLevelLocked, isPartLocked, isTestGame, makerAfterTry, openModal, closeModal */
 'use strict';
 /* =========================================================================
  * MENU BUTTONS (topic, level, category and question type buttons; the menus' start-up)
@@ -116,6 +116,7 @@ function initMenus() {
   $('#credits-btn').addEventListener('click', openCredits);
   $('#quiz-quit').addEventListener('click', requestQuit);
   $('#quiz-next').addEventListener('click', goNext);
+  document.addEventListener('keydown', quizKeyDown);
   // the quiz size follows the window; not while typing (a tablet's keyboard also resizes the page)
   window.addEventListener('resize', () => { if (state.screen === 'quiz' && !(document.activeElement && document.activeElement.matches('input'))) fitQuiz(); });
   $('#results-next').addEventListener('click', openNextExercise);

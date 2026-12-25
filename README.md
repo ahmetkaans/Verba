@@ -143,6 +143,7 @@ All tunable numbers are in the `CONFIG` object in `js/config.js`:
 | `WORD_CARDS` | 60,380,360 | cards |
 | `OPENING` | 850,350,260 | the name at start: ms |
 | `PAGE_SWAP` | 100, 260, 28, 6 | page change: out, in, step ms, steps |
+| `QUIZ_MOTION` | see file | quiz motion: ms and px |
 | `TREE_CLOSE_MS` | 280 | how long the menu tree's close animation runs before the panel is hidden (matches the CSS, 0.28 s) |
 | `LEVEL_GROUPS` | A: A1, A2; B: B1, B2; C: C1 | which levels sit in which group on the level screen (`id` + `levels`). Group headings, level names and the names of categories, types and difficulties are **texts**, so they live in `I18N` (English and Turkish), not here |
 

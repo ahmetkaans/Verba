@@ -28,6 +28,11 @@
     --overlay: rgba(0, 0, 0, 0.82);
     --tint: 0%;
     --soft: 14%;
+    /* Level buttons: pure black cards with the dark theme's glow, whatever theme is underneath (owner, 2026-12-25); word cards: the dark colours */
+    --lb-base: #000000; --lb-glow: 38%;
+    --lb-code-pct: 100%; --lb-code-mix: #000; --lb-code-glow: 16px; --lb-s1: transparent; --lb-drop: 0%;
+    --lb-name: #ECECEC; --lb-name-locked: #8B8F96; --lb-ring: 0px; --lb-lift-y: 0px; --lb-lift-b: 24px; --lb-lift-pct: 35%; --lb-hover-pct: 100%; --lb-hover-mix: #000;
+    --card-word-1: #5EC8B6; --card-word-2: #8F9DFF;
     --line: 2px; /* width of the orange outlines: 2px so the round buttons and corners stay smooth (1px looked jagged) */
     color-scheme: dark;
   }

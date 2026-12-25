@@ -400,3 +400,4 @@ record = { status: 'correct'|'partial'|'incorrect'|'skipped'|'unanswered', userA
 - Results: the summary shows "Misspelled" / "Partly correct" counts when there are any. Partial result cards have a level-color left border (`st-partial`) and a "Note" line.
 - The points are in the top right corner of the box. Fill also shows the answer inside its blank (`docs/DESIGN.md`).
 - Then a **Next** button (labelled **See results** on the last question). No auto-advance. No voluntary skip: skip exists only in the time-out pop-up.
+- **Motion and keys:** `js/quiz-motion.js`, `quizKeyDown()`; see `DECISIONS.md`.

@@ -1,10 +1,10 @@
 /* js/quiz-flow.js - starting a quiz, the words pop-up (grammar quizzes: the grammar pop-up), one question, answering, quitting
    Provides: startQuiz, questionTargets, quizTargetWords, glossarySenses, testedSenseIndex, openWordPreview, currentQuestion, currentRecord,
-             renderQuestion, sizePrompt, fitQuiz, updateScoreDisplay, submitAnswer, goNext, skipQuestion, requestQuit
+             renderQuestion, sizePrompt, fitQuiz, updateScoreDisplay, submitAnswer, goNext, skipQuestion, requestQuit, quizKeyDown
    Needs: CONFIG, wordCards, el, fmt, englishText, noteText, hashString, mulberry32, makeLorem, state, $, playSound, t, GLOSSARY,
           quizKey, getQuestions, prepareQuiz, correctAnswerText, answerNode, showScreen, getQuestionSeconds, openModal,
           closeModal, startTimer, resumeTimer, pauseTimer, stopTimer, renderFillTap, RENDERERS, showResults, sinkWalker, saveQuizRun, newPlayId,
-          openGrammarPopup, isTestGame, openTestStart, makerAfterTry, focusAnswered, focusMissed */
+          openGrammarPopup, isTestGame, openTestStart, makerAfterTry, focusAnswered, focusMissed, quizCardPlace, quizAnswerArrives, quizLeaving */
 'use strict';
 /* =========================================================================
  * QUIZ FLOW
@@ -158,6 +158,8 @@ function renderQuestion() {
   sizePrompt(area);
   fitQuiz();
   startTimer(getQuestionSeconds(), false);
+  // The keyboard and a screen reader go on from the question (a typed Fill has already focused its own box)
+  if (!area.contains(document.activeElement)) area.focus({ preventScroll: true });
   saveQuizRun(); // a reload from here on is recorded as a quit in the history
 }
 
@@ -219,6 +221,7 @@ function submitAnswer(outcome, userAnswer, points, note = null) {
   // Renderers mark the right element(s) with .is-correct before calling submitAnswer.
   if (outcome === 'correct') area.querySelectorAll('.is-correct').forEach((node) => node.classList.add('pop'));
 
+  const place = quizCardPlace();   // before the explanation changes the layout (js/quiz-motion.js)
   const fb = $('#quiz-feedback');
   fb.className = `feedback ${{ correct: 'ok', partial: 'partial', incorrect: 'bad' }[outcome]}`;
   const heading = t({ correct: 'feedback.correct', partial: q.type === 'fill' ? 'feedback.almost' : 'feedback.partial', incorrect: 'feedback.incorrect' }[outcome]);
@@ -242,14 +245,17 @@ function submitAnswer(outcome, userAnswer, points, note = null) {
   const next = $('#quiz-next');
   next.textContent = t(quiz.index === quiz.questions.length - 1 ? 'seeResults' : 'next');
   next.hidden = false;
-  next.focus();
+  next.focus({ preventScroll: true });
+  quizAnswerArrives(place);
 }
 
 function goNext() {
   const quiz = state.quiz;
   if (quiz.index < quiz.questions.length - 1) {
     quiz.index++;
+    const arrive = quizLeaving();
     renderQuestion();
+    arrive();
   } else {
     showResults();
   }
@@ -261,6 +267,22 @@ function skipQuestion() {
   currentRecord().status = 'skipped';
   focusMissed(currentQuestion(), 'skipped');   // Words you missed (js/focus-words.js)
   goNext();
+}
+
+// Answering with a key: A to D or 1 to 4 on Multiple Choice; on True or False the first letter of the button (T / F, or Y / N) or 1 / 2.
+// Never while typing, after the answer, or while a pop-up or the menu tree is open (they make the page inert).
+function quizKeyDown(e) {
+  const quiz = state.quiz;
+  if (state.screen !== 'quiz' || !quiz || quiz.answered || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  if ($('#quiz-question').closest('[inert]') || (e.target.closest && e.target.closest('input, textarea, select'))) return;
+  const options = [...document.querySelectorAll('#quiz-question .option')];
+  if (!options.length) return;
+  const key = e.key.toLowerCase();
+  let i = currentQuestion().type === 'tf' ? options.findIndex((o) => o.textContent.charAt(0).toLowerCase() === key) : 'abcd'.indexOf(key);
+  if (i < 0) i = '1234'.indexOf(key);
+  if (key.length !== 1 || !options[i]) return;
+  e.preventDefault();
+  options[i].click();
 }
 
 function requestQuit() {

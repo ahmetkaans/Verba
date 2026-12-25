@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-25
 
+### Smoother quiz screen, letter keys and clearer Matching
+Answering now moves smoothly on computers and phones, the keys A to D answer questions, and Matching fits small phones. Halloween cards stay black, True or False words no longer move, and 42 Matching explanations in B1 and B2 read naturally.
+
 ### Matching pill switches and a shorter setting name (`44fa13e`)
 Theme, Mode, Language and History switches now look alike, and the welcome theme previews sit inside the same pill. The long setting about question time is now called Fixed question time.
 

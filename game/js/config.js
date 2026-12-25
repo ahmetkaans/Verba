@@ -71,6 +71,7 @@ const CONFIG = {
   CONFETTI_MS: 2800,
   OPENING: { HOLD_MS: 850, MIN_HOLD_MS: 350, OUT_MS: 260 },   // the name shown while the game opens (js/page-swap.js): gone this long after the page loads; shown at least this long; its fade
   PAGE_SWAP: { OUT_MS: 100, IN_MS: 260, STEP_MS: 28, MAX_STEPS: 6 }, // page change (js/page-swap.js): old page out; each new part in; delay between parts; most delayed part
+  QUIZ_MOTION: { SLIDE_MS: 450, IN_MS: 350, IN_DELAY_MS: 220, PHONE_IN_DELAY_MS: 120, NEXT_DELAY_MS: 80, OUT_MS: 200, TEXT_MS: 300, TEXT_DELAY_MS: 120, SIDE_PX: 28, RISE_PX: 24, SINK_PX: 20 }, // the question screen (js/quiz-motion.js): the card's slide; the explanation coming in (wait: wide, phone; Next after it); the old one leaving; the new text; distances
   WORD_CARDS: { SWIPE_PX: 60, THROW_MS: 380, OPEN_MS: 360 }, // "Game words" cards (js/word-cards.js): slide distance that changes the word; card leaving; extra meanings open
   TREE_CLOSE_MS: 280,            // menu tree: how long the close animation runs before the panel is hidden (matches the CSS)
   DICTIONARY_PAGE_SIZE: 40,      // Dictionary: results shown at first, and added by each press of "More"
