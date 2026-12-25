@@ -1,5 +1,5 @@
 /* js/welcome.js - the welcome pop-up: six pages shown once, on the first visit (and to a player of an earlier version who has not seen it)
-   Provides: WELCOME, WELCOME_PAGES, WELCOME_SEEN_KEY, WELCOME_PAGE_KEY, WELCOME_BUILDERS, welcomeStorageWorks, welcomeNeeded, wel, welcomeIcon,
+   Provides: welcomeSlide, WELCOME, WELCOME_PAGES, WELCOME_SEEN_KEY, WELCOME_PAGE_KEY, WELCOME_BUILDERS, welcomeStorageWorks, welcomeNeeded, wel, welcomeIcon,
              welcomeLanguagePage, welcomeThemePage, welcomeSmartBoardPage, welcomeLevelChips, welcomeTourPage, welcomeGoodPage, welcomeModePage, welcomeGoToPage,
              renderWelcome, openWelcome, openWelcomeNotice, endWelcomeNotice, refreshWelcome, finishWelcome
    Needs: openPendingLinkCode, CONFIG, ICONS, THEMES, $, el, t, state, loadPref, savePref, openModal, closeModal, setLanguage, setTheme, setSmartBoard,
@@ -240,6 +240,7 @@ function renderWelcome(focusSel, fromTurkish, entering = false) {
   const page = wel('div', `welcome-page${entering ? ' is-entering' : ''}`, WELCOME_BUILDERS[WELCOME.page](fromTurkish));
   WELCOME.root.replaceChildren(wel('p', 'welcome-step', [t('welcomeStep', { n: WELCOME.page + 1, total: WELCOME_PAGES })]), bar, page);
   $('#modal-overlay .modal').setAttribute('aria-labelledby', 'welcome-heading');
+  welcomeSlide(entering);
 
   const next = el('button', { type: 'button', class: 'primary welcome-next' }, [t(last ? 'welcomeGo' : 'next'), welcomeIcon('arrowRight')]);
   next.addEventListener('click', () => (last ? finishWelcome() : welcomeGoToPage(WELCOME.page + 1)));
@@ -252,6 +253,20 @@ function renderWelcome(focusSel, fromTurkish, entering = false) {
   $('#modal-actions').replaceChildren(...buttons);
   const target = (focusSel && $(`#modal-overlay ${focusSel}`)) || next;
   target.focus({ preventScroll: true });
+}
+
+// The pop-up's page is built again after a tap, so a new switch would not move by itself: it is put back on the old side for a
+// moment and then on the new one, and its highlight slides (css/dialogs.css, "Pill switches").
+function welcomeSlide(entering) {
+  const buttons = Array.from(WELCOME.root.querySelectorAll('.segmented > button, .welcome-tiles > button'));
+  const now = buttons.findIndex((b) => b.getAttribute('aria-pressed') === 'true');
+  const old = entering ? -1 : WELCOME.pressed;
+  WELCOME.pressed = now;
+  if (old < 0 || now < 0 || old === now || !buttons[old]) return;
+  const press = (i) => buttons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+  press(old);
+  void WELCOME.root.offsetWidth;
+  press(now);
 }
 
 // Opens it on the page the player reached last time (page 1 for a new player).

@@ -203,6 +203,8 @@ The Settings page (`#screen-settings`; owner) is a normal screen: Back button, t
 
 ### Language toggle
 
+**Pill switches** (owner, 2026-12-25): every `.segmented` switch (theme, mode, History, My playlist) and the welcome theme tiles look like the Language pill; one accent highlight slides under the choice. In Settings and the welcome pop-up the Language pill is full width, 50px. A browser without `:has` keeps the filled button and the ringed tile.
+
 `.lang-toggle`, `.lang-thumb`, `.lang-lbl` (owner): a calm **sliding pill**, 176 × 44px, fully rounded.
 
 - The track is a faint level-accent tint (11% accent over the surface) with a 1px accent-tinted border.

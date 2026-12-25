@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-25
 
+### Matching pill switches and a shorter setting name
+Theme, Mode, Language and History switches now look alike, and the welcome theme previews sit inside the same pill. The long setting about question time is now called Fixed question time.
+
 ### Version 1.4: new menus, pages and quiz screens (`0e510a9`)
 Menus, the Dictionary, My playlist, History, achievements and the word cards have a new look, the quiz is bigger on computers, and finished topics get a tick. What's new shows v1.4, and there is one more secret achievement to find.
 

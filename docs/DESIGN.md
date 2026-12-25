@@ -314,7 +314,7 @@ A mock-up is a private HTML page in `.gitignore/drafts/mockups/` (never publishe
 
 - **Look at the real screen first**, then start from `.gitignore/drafts/mockups/_template_frame.html`.
 - **Frames show the real game** (owner, 2026-12-25): "Before" and "After" are iframes of `game/index.html`, and "After" only adds the change. No screen, top bar or button is copied by hand: a copy goes out of date. A part that does not exist yet is built from the game's own class names, variables and icons.
-- **Show phone layouts in a 375 px wide frame**, opened through the preview server (`verba-static`), so the game's phone rules apply. The starter's comments list the browser tool tips.
+- **Show phone layouts in a 375 px wide frame**, opened through the preview server (`verba-static`), so the game's phone rules apply. The address must end in `index.html`: the preview server does not open a folder's page. The starter's comments list the browser tool tips.
 - **Leave the preview on the mock-up**, never on a test page, when handing it over.
 - **Use real texts, the real date format and the longest names** (question types, difficulties, months), in light and dark and with "reduce motion".
 - **Make it fully clickable** (owner, 2026-12-25): every button shown, main menu ones too, does what it would do in the game, Back included. Press each one before showing it.

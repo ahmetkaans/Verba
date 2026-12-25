@@ -23,7 +23,7 @@ Fixed by the owner, with their Turkish names (owner):
 | True or False | Doğru veya Yanlış |
 | Matching | Eşleştirme |
 | Easy / Medium / Hard / Very Hard | Kolay / Orta / Zor / Çok Zor |
-| "Same duration per question across all difficulty settings" | Tüm zorluk seviyelerinde soru başına aynı süre |
+| "Fixed question time" | Sabit soru süresi |
 | Credits | Emeği Geçenler |
 | Back | Geri |
 | Time out | Süre doldu |
@@ -115,7 +115,7 @@ Approved (owner). The "Work in Progress" note was removed (owner, 2026-12-25).
   - Turkish: name "Şeker mi şaka mı", "Bütün oyuna siyah turuncu bir Cadılar Bayramı görünümü verir."
   - The name is the owner's; the explanation and the note above were drafted with the owner's go-ahead.
 - Sound: "Play sounds for correct and wrong answers and for the timer."
-- Same duration per question across all difficulty settings (the fixed name, as on the Difficulty screen): "Every question gets 60 seconds, whatever the difficulty." (the number comes from `CONFIG.SAME_DURATION_SECONDS`).
+- Fixed question time (the fixed name, as on the Difficulty screen): "Every question gets 60 seconds, whatever the difficulty." (the number comes from `CONFIG.SAME_DURATION_SECONDS`).
 - SmartBoard mode: "Typing is hard on a smart board. When this is on, activities that ask you to type, like Fill in the Blanks, let you tap a word to put it in the blank instead."
   - While a quiz is on screen the switch is locked and shows "You can change this between quizzes."
   - Instruction text on a tap Fill question: "Tap a word to put it in the blank."

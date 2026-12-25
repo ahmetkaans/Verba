@@ -57,10 +57,12 @@
   label.setting-head { min-height: 44px; cursor: pointer; }
   .setting-name { font-weight: 500; }
   .setting-help { margin: 4px 0 0; font-size: 0.9rem; color: var(--muted); }
-  .segmented { display: flex; gap: 4px; margin-top: 8px; padding: 4px; background: var(--accent-soft); border-radius: var(--radius-sm); }
+  .segmented { position: relative; display: flex; gap: 0; margin-top: 8px; padding: 3px; background: color-mix(in srgb, var(--accent) 11%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--surface)); border-radius: 26px; }
   .segmented button {
+    position: relative;
+    border-radius: 22px;
     flex: 1 1 0;
-    min-height: 44px;
+    min-height: 42px;
     padding: 8px;
     display: inline-flex;
     align-items: center;
@@ -183,7 +185,10 @@
   .welcome-bubble { padding: 9px 16px; border-radius: 18px 18px 18px 5px; font-weight: 500; color: var(--lvl-A1); background: color-mix(in srgb, var(--lvl-A1) 14%, var(--surface)); }
   .welcome-bubble.is-second { border-radius: 18px 18px 5px 18px; color: var(--fg); background: color-mix(in srgb, var(--fg) 7%, var(--surface)); }
   .welcome-label { margin: 0 0 8px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-  .lang-toggle.welcome-lang { width: 100%; height: 50px; border-radius: 25px; background: var(--ctrl-fill); border-color: var(--ctrl-line); border-width: 1.5px; }
+  #setting-language { width: 100%; margin-top: 8px; }
+  #setting-language, .lang-toggle.welcome-lang { height: 50px; border-radius: 25px; }
+  #setting-language .lang-thumb { height: 42px; border-radius: 21px; }
+  .lang-toggle.welcome-lang { width: 100%; }
   .welcome-lang .lang-thumb { height: 42px; border-radius: 21px; box-shadow: var(--shadow-ctrl); }
   /* the three theme tiles */
   .welcome-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -195,6 +200,21 @@
   button.welcome-tile[aria-pressed="true"], button.welcome-tile[aria-pressed="true"]:hover:not(:disabled) {
     background: var(--surface); border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent), var(--shadow-ctrl);
   }
+  /* Pill switches (owner's mock-up, 2026-12-25): one highlight slides under the chosen side of every .segmented and under the chosen
+     theme tile. Pure CSS; a browser without :has (an old smart board) keeps the filled button and the ringed tile above. */
+  @supports selector(:has(*)) {
+    .segmented::before, .welcome-tiles::before { content: ""; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / 2); border-radius: 22px; background: var(--accent); box-shadow: var(--shadow-ctrl); transition: transform 0.28s cubic-bezier(0.34, 1.3, 0.64, 1); }
+    .segmented:has(> :nth-child(3))::before, .welcome-tiles::before { width: calc((100% - 6px) / 3); }
+    .segmented:has(> :nth-child(2)[aria-pressed="true"])::before, .welcome-tiles:has(> :nth-child(2)[aria-pressed="true"])::before { transform: translateX(100%); }
+    .segmented:has(> :nth-child(3)[aria-pressed="true"])::before, .welcome-tiles:has(> :nth-child(3)[aria-pressed="true"])::before { transform: translateX(200%); }
+    .segmented:not(:has(> [aria-pressed="true"]:not(:disabled)))::before, .welcome-tiles:not(:has(> [aria-pressed="true"]:not(:disabled)))::before { opacity: 0; }
+    .segmented button[aria-pressed="true"], .segmented button[aria-pressed="true"]:hover:not(:disabled), .segmented button:hover:not(:disabled) { background: transparent; box-shadow: none; }
+    .welcome-tiles { position: relative; gap: 0; padding: 3px; border-radius: 22px; background: color-mix(in srgb, var(--accent) 11%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--surface)); }
+    .welcome-tiles button.welcome-tile, .welcome-tiles button.welcome-tile:hover:not(:disabled), .welcome-tiles button.welcome-tile[aria-pressed="true"], .welcome-tiles button.welcome-tile[aria-pressed="true"]:hover:not(:disabled) { border-color: transparent; border-radius: 19px; background: transparent; box-shadow: none; }
+    .welcome-tiles button.welcome-tile[aria-pressed="true"] .welcome-tile-name { color: var(--on-accent); }
+    .welcome-tiles .welcome-tile[aria-pressed="true"] .welcome-check { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .segmented::before, .welcome-tiles::before { transition: none; } }
   .welcome-mini { position: relative; display: block; height: 60px; margin-bottom: 8px; border-radius: 10px; border: 1px solid rgba(0, 0, 0, 0.14); overflow: hidden; color: #2A241C; }
   .welcome-mini::after { content: ""; position: absolute; left: 9px; right: 9px; top: 12px; height: 8px; border-radius: 4px; background: currentColor; opacity: 0.7; box-shadow: 0 14px 0 -1px currentColor, 0 26px 0 -1px currentColor; }
   .welcome-mini.is-light { background: #F8F3EA; }
