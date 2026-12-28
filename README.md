@@ -41,7 +41,7 @@ Verba/
 ├── CHANGELOG.md      what changed and when, in plain language
 ├── LICENSE           the licence: all rights reserved; playing on the official website is allowed (English and Turkish)
 └── .gitignore/       private, only on the owner's PC, never uploaded: checks and tools, drafts, word lists,
-                      plans, and the old single-file version of the game
+                      plans, and archived recordings and tools
 ```
 
 ## Where things are

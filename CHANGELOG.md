@@ -2,6 +2,11 @@
 
 What changed in Verba, in plain language. The newest change is at the top. Every commit adds one entry here: its date, a short title and two or three sentences about what was added or changed. The code in brackets is the commit's ID on GitHub, so you can open that exact version.
 
+## 2026-12-28
+
+### Rules for new windows and tidy notes (documentation only)
+The working rules now ask for details to be saved after each finished step and for notes not to pile up. The file map points to the new place of old archive files.
+
 ## 2026-12-25
 
 ### The score stops at 0, and the design audit's open points (`87a5824`)

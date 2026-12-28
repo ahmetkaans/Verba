@@ -114,7 +114,7 @@ Rules a script checks fully (12, 13, 16 c, 16 d) are in Appendix A; their number
 19. **Clean-desk flush (owner).** Before the final reply of a finished task, save its lessons, open items and state in their permanent file.
     - A memory note or plan file needs no permission. Rule files, `docs/QUESTION_METHOD.md` and game files only as rules 1 and 17 allow. `CHANGELOG.md` only with a commit (rule 7).
     - End the reply with 3 lines: `Saved to disk`, `Uncommitted / open`, `Next step`.
-    - Overwrite the state note, never append. Retire a dated or finished note in the same flush `MEMORY.md`: about 30 lines, 4 KB, 150 characters a line. Upkeep: RULES_FULL rule 19.
+    - Save after every finished step (replace what is outdated, run `notes_check.py`), then say if a new window is safe.
 20. **No helper agents (owner).** No helper agents or sub-sessions for reviews or searches, and don't recommend them. Split a big task into steps.
     - One exception: the helper review of a theme, one agent, once per theme (`docs/ADDING_QUESTIONS.md`, step 3b and "Helper review").
 
