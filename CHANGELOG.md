@@ -4,7 +4,7 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-28
 
-### Rules for new windows and tidy notes (documentation only)
+### Rules for new windows and tidy notes (documentation only) (`6f32782`)
 The working rules now ask for details to be saved after each finished step and for notes not to pile up. The file map points to the new place of old archive files.
 
 ## 2026-12-25
