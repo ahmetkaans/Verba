@@ -1,8 +1,8 @@
 /* js/menu-buttons.js - the topic, level, category and type buttons (with the gray "not finished" ones); menu start-up
-   Provides: renderTopicButtons, renderCategoryButtons, renderTypeButtons, renderLevelGroups, appendAwlGroup, openAwlSoon, renderMenus, initMenus
+   Provides: renderTopicButtons, renderCategoryButtons, renderTypeButtons, renderLevelGroups, appendAwlGroup, renderMenus, initMenus
    Needs: typeName, CONFIG, el, loadPref, state, $, t, getTopics, ICONS, hasRealQuizzes, showScreen, renderButtons,
           setSameDuration, openNextExercise, openCredits, setSmartBoard, openSettings, setMode, loadGameMode, loadGameLists, startQuiz, goNext,
-          requestQuit, quizKeyDown, fitQuiz, achLoad, achTopicDone, isLevelLocked, isPartLocked, isTestGame, makerAfterTry, openModal, closeModal */
+          requestQuit, quizKeyDown, fitQuiz, achLoad, achTopicDone, isLevelLocked, isPartLocked, isTestGame, makerAfterTry, initAwl, renderAwlTopic, openAwl, awlBack */
 'use strict';
 /* =========================================================================
  * MENU BUTTONS (topic, level, category and question type buttons; the menus' start-up)
@@ -13,6 +13,7 @@
 
 // Topics depend on level + category: built each time the topic screen is shown (showScreen).
 function renderTopicButtons() {
+  if (renderAwlTopic()) return;   // the Academic Word List: its Stages and Rounds (js/awl.js)
   const { level, category } = state.nav;
   const categoryFinished = hasRealQuizzes(level, category);
   const store = achLoad();
@@ -60,25 +61,15 @@ function renderLevelGroups(container, onPick) {
   }));
 }
 
-// The Academic Word List button in its own group under the levels (main menu only). The section is not built yet: the button
-// looks locked and only says so (no developer password, there is nothing behind it).
+// The Academic Word List button in its own group under the levels (main menu only). Locked like a level (CONFIG.LOCKED_LEVELS).
 function appendAwlGroup(container) {
   const grid = el('div', { class: 'grid' });
-  renderButtons(grid, [{ id: 'AWL', label: 'AWL', sub: 'Academic Word List', lang: 'en', locked: true, onLocked: openAwlSoon }], () => {});
+  renderButtons(grid, [{ id: CONFIG.AWL.level, label: CONFIG.AWL.level, sub: 'Academic Word List', lang: 'en', locked: isLevelLocked(CONFIG.AWL.level) }], openAwl);
   const btn = grid.firstChild;
   btn.classList.add('level-btn');
   btn.style.setProperty('--chip', 'var(--lvl-AWL)');
   btn.querySelector('small').append(el('em', { class: 'level-source', text: 'Coxhead (2000)' }));
   container.append(el('div', { class: 'level-group' }, [el('h2', { class: 'level-group-title', text: t('levelGroup.academic') }), grid]));
-}
-
-function openAwlSoon() {
-  openModal({
-    title: t('lockedTitle'),
-    body: el('p', { text: t('awlSoon') }),
-    buttons: [{ label: t('goBack'), primary: true, onClick: closeModal }],
-    dismissible: true,
-  });
 }
 
 // The level and question type buttons (and the category buttons); built again when the language changes.
@@ -93,6 +84,7 @@ function renderMenus() {
 }
 
 function initMenus() {
+  initAwl();
   renderMenus();
 
   const sw = $('#same-duration-switch');
@@ -108,6 +100,7 @@ function initMenus() {
 
   document.querySelectorAll('[data-back]').forEach((btn) => {
     btn.addEventListener('click', () => {
+      if (awlBack(btn.dataset.back)) return;
       showScreen(btn.dataset.back === 'difficulty' && isTestGame(state.nav) ? 'level' : btn.dataset.back);   // a test has no Difficulty screen
       if (state.testTry && btn.dataset.back === 'difficulty') makerAfterTry();   // the arrow of a try-out's results: back to the test maker
     });

@@ -71,7 +71,7 @@ const I18N = {
     'voice.linkData': 'Dataset', 'voice.linkVoice': 'Voice', 'voice.linkCardOnline': 'Model card (on Hugging Face)', 'voice.linkCardCopy': 'Model card (our copy)',
 
     chooseLevel: 'Choose your level.',
-    'levelGroup.A': 'A – Basic user', 'levelGroup.B': 'B – Independent user', 'levelGroup.C': 'C – Proficient user', 'levelGroup.academic': 'Academic English', awlSoon: 'The Academic Word List is still being prepared.',
+    'levelGroup.A': 'A – Basic user', 'levelGroup.B': 'B – Independent user', 'levelGroup.C': 'C – Proficient user', 'levelGroup.academic': 'Academic English', 'type.mix': 'Mixed', awlChooseStage: 'Choose a stage', awlChooseRound: 'Choose a round', awlStage: 'Stage {n}', awlRound: 'Round {n}', awlStageStep: 'Stage', awlRoundStep: 'Round', awlNote: 'Stages are the sublists of the Academic Word List. Stage 1 has the most common words.',
     'levelName.A1': 'Beginner', 'levelName.A2': 'Elementary', 'levelName.B1': 'Intermediate',
     'levelName.B2': 'Upper Intermediate', 'levelName.C1': 'Advanced',
     practiceTitle: 'What do you want to practice?', topicTitle: 'Choose a topic',
@@ -247,7 +247,7 @@ const I18N = {
     'voice.linkData': 'Veri seti', 'voice.linkVoice': 'Ses', 'voice.linkCardOnline': "Model kartı (Hugging Face'teki)", 'voice.linkCardCopy': 'Model kartı (bizdeki kopya)',
 
     chooseLevel: 'Seviyeni seç.',
-    'levelGroup.A': 'A – Temel kullanıcı', 'levelGroup.B': 'B – Bağımsız kullanıcı', 'levelGroup.C': 'C – Yetkin kullanıcı', 'levelGroup.academic': 'Akademik İngilizce', awlSoon: 'Academic Word List henüz hazırlanıyor.',
+    'levelGroup.A': 'A – Temel kullanıcı', 'levelGroup.B': 'B – Bağımsız kullanıcı', 'levelGroup.C': 'C – Yetkin kullanıcı', 'levelGroup.academic': 'Akademik İngilizce', 'type.mix': 'Karışık', awlChooseStage: 'Aşama seç', awlChooseRound: 'Tur seç', awlStage: 'Aşama {n}', awlRound: 'Tur {n}', awlStageStep: 'Aşama', awlRoundStep: 'Tur', awlNote: 'Aşamalar, Academic Word List\'in alt listeleridir. Aşama 1, en sık kullanılan sözcükleri içerir.',
     'levelName.A1': 'Başlangıç', 'levelName.A2': 'Temel', 'levelName.B1': 'Orta',
     'levelName.B2': 'Orta Üstü', 'levelName.C1': 'İleri',
     practiceTitle: 'Neyi çalışmak istiyorsun?', topicTitle: 'Bir konu seç',

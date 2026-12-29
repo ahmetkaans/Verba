@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-29
 
+### Version 1.5: C1 and the Academic Word List are open
+The Academic Word List section is in the game with 57 rounds, and its words are in the Dictionary and in Words you missed. C1 and AWL are unlocked; most of their recordings are still waiting to be heard. What's new shows v1.5, and a new check covers the AWL questions.
+
 ### C1 vocabulary questions, still locked (`b113a81`)
 All 24 C1 vocabulary themes are now in the game, with 384 quizzes and the meanings of their words. C1 stays locked, and most C1 words have no recording yet.
 

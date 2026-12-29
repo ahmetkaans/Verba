@@ -1,7 +1,7 @@
 /* js/next-exercise.js - the order of the next quiz, the way to the main menu, the end-of-category pop-up
    Provides: getNextExercise, levelCategoryLabel, goHome, goToNextExercise, goToNextExerciseAsking,
              openNextExercise
-   Needs: CONFIG, state, t, getTopics, isInUnfinished, showScreen, openModal, closeModal, openUnfinishedConfirm, isLevelLocked, isPartLocked, openLockedLevel */
+   Needs: CONFIG, state, t, getTopics, isInUnfinished, showScreen, openModal, closeModal, openUnfinishedConfirm, isLevelLocked, isPartLocked, openLockedLevel, awlNext, isAwl */
 'use strict';
 /* =========================================================================
  * NEXT EXERCISE  (results screen: difficulty -> question type -> topic; the student chooses at the end of a category)
@@ -9,6 +9,7 @@
 // The next quiz after `nav`: { nav } for the next quiz, { options: [{ nav }] } when the category's topics are finished
 // (the student decides where to go), or null after the very last quiz.
 function getNextExercise(nav) {
+  if (isAwl(nav)) return awlNext(nav);
   const diffs = CONFIG.DIFFICULTIES;
   const types = CONFIG.TYPES;
   const d = diffs.findIndex((x) => x.id === nav.difficulty);

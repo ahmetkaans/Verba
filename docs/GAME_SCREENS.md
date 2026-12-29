@@ -60,7 +60,7 @@ Level (A1 A2 B1 B2 C1)
 - The group headings (`levelGroup.A` …: A - Basic user, B - Independent user, C - Proficient user) and the level names under the codes (`levelName.A1` …: Beginner, Elementary, Intermediate, Upper Intermediate, Advanced) are `I18N` texts, in both languages.
 - `CONFIG.LEVELS` stays the ordered list of codes used everywhere else (accent, Next exercise, tree).
 - To add a level (for example C2): add it to `LEVELS` and to a group in `LEVEL_GROUPS`, add `levelName.C2` to both languages of `I18N`, and give it a `--lvl-` color.
-- Under them, the main menu only: group **Academic English**, one locked **AWL** button (`appendAwlGroup()`; colour `--lvl-AWL`), not built yet: "Not ready yet", no password.
+- Under them, the main menu only: group **Academic English**, one **AWL** button (`appendAwlGroup()`; colour `--lvl-AWL`). Behind it (`js/awl.js`): the Stages, a Stage's Rounds, then Easy or Hard; no Category or Question type page. A Round is one mixed quiz of 10.
 
 ### Vocabulary screen
 The **Word list** (owner; `docs/ROADMAP.md` item 17; `js/vocab-list.js`, `#screen-vocab`). It shows the words that the game tests, without starting a quiz.
@@ -315,7 +315,7 @@ Six pages in one pop-up:
 
 ### Locked levels and parts
 `js/dev-lock.js`, `CONFIG.LOCKED_LEVELS`, `CONFIG.LOCKED_PARTS`, `CONFIG.DEV_PASSWORD_HASH`.
-- A locked level (C1) or part (A1 to B2 Grammar) opens the "Not ready yet" pop-up instead, with "Go back" (the main button) or the developer password.
+- A locked level (none now) or part (A1 to B2 Grammar) opens the "Not ready yet" pop-up instead, with "Go back" (the main button) or the developer password.
 - The full decision is in `docs/DECISIONS.md`, "Locked levels".
 
 ## State

@@ -37,6 +37,8 @@ const CONFIG = {
   SECRET_PHRASE_HASH: '14lmijm99s4',   // the easter egg's words, scrambled by devHash() in lower case (js/dictionary.js)
   SECRET_HIT_S: 2.6,        // the easter egg: seconds until the name hits (css/dictionary.css uses the same)
   SECRET_HOLD_MS: 3600,     // the easter egg: a tap or a key closes it only after this
+  // The Academic Word List section (js/awl.js; owner, 2026-12-29): a Round is one mixed quiz; only these difficulties, with these times.
+  AWL: { level: 'AWL', category: 'vocabulary', type: 'mix', questions: 10, seconds: { easy: 60, hard: 45 } },
   QUESTIONS_PER_QUIZ: 8,
   PROMPT_SHORT: 40,              // phones: up to this many letters a quiz sentence has its full size ...
   PROMPT_LONG: 115,              // ... and from here its smallest
@@ -111,7 +113,7 @@ const CONFIG = {
   TIPS_TYPE_SHARE: 0.6,          // ... and this share of them in one question type
   AUDIO_FOLDER: 'audio/',        // the word recordings (pronunciation buttons, js/word-audio.js): the folder, relative to index.html or a full web address; the ONLY place that knows it (docs/GAME_LANGUAGE_AND_LOOK.md "Word audio")
   AUDIO_EXTENSION: '.mp3',       // the file ending of a recording; the file name is made from the word by wordAudioFile()
-  LOCKED_LEVELS: ['C1'], // levels a normal player can't enter: they ask for the developer password (js/dev-lock.js; owner, 2026-11-24). Empty the list to open them all.
+  LOCKED_LEVELS: [], // levels a normal player can't enter: they ask for the developer password (js/dev-lock.js; owner, 2026-11-24). Empty the list to open them all.
   LOCKED_PARTS: [{ level: 'A1', category: 'grammar' }, { level: 'A2', category: 'grammar' }, { level: 'B1', category: 'grammar' }, { level: 'B2', category: 'grammar' }], // single parts of an open level that are locked the same way (owner, 2026-11-25): the Grammar buttons of A1 to B2 and "Next exercise" into them. Empty the list to open them.
   DEV_PASSWORD_HASH: '289n62pun6a', // the scrambled developer password (not the password itself; made by devHash() in js/dev-lock.js). A curtain against casual players, not real security: the files are public.
   WELCOME_FINISHED_LEVELS: ['A1', 'A2', 'B1', 'B2'], // the welcome pop-up's last page: these level codes are shown solid, the others pale ("A1 to B2 are finished"); the sentence itself is a text (welcomeNoteFinished). Change both when another level is finished.

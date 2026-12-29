@@ -1,7 +1,7 @@
 /* js/dictionary.js - the Dictionary: every word of the glossaries with all its meanings, found while you type, on its own page
    Provides: secretPhrase, secretReveal, secretSound, dictState, DICT_RECENT_KEY, dictionaryRecent, dictionaryRemember, dictionaryRememberTyped, dictionaryRecentList, dictionaryPop, dictionaryCasing, dictionaryWords, dictionaryKey, dictionaryFind, dictionaryMark, dictionaryTag, dictionaryItem, dictionaryToggle,
              renderDictionary, searchDictionary, showDictionary, openDictionary, initDictionary
-   Needs: devHash, getAudio, playNote, achEvent, prefersReducedMotion, achEvent, loadPref, savePref, prefersReducedMotion, CONFIG, QUESTION_BANK, GLOSSARY, ICONS, $, el, t, state, questionTargets, wordAudioButton, stopWordAudio, showScreen, pageOrigin, backToScreen */
+   Needs: isLevelLocked, devHash, getAudio, playNote, achEvent, prefersReducedMotion, achEvent, loadPref, savePref, prefersReducedMotion, CONFIG, QUESTION_BANK, GLOSSARY, ICONS, $, el, t, state, questionTargets, wordAudioButton, stopWordAudio, showScreen, pageOrigin, backToScreen */
 'use strict';
 /* =========================================================================
  * DICTIONARY  (owner, 2026-11-30; design chosen from mock-ups: "tap to open"; docs/GAME_SCREENS.md "Dictionary")
@@ -14,7 +14,7 @@
  * ========================================================================= */
 // words: built once (dictionaryWords). query: the letters searched for. open: null = the automatic choice, '' = all closed, else the word
 // opened by a tap. limit: how many rows are shown.
-const dictState = { words: null, query: '', open: null, limit: 0, from: null, seen: null };   // from: where Back goes
+const dictState = { words: null, query: '', open: null, limit: 0, from: null, seen: null, locked: true };   // from: where Back goes
 
 // The last words looked up, newest first, remembered in this browser ("lg-dict-recent"). A word counts when its row is opened, or when it
 // was typed completely and the box is left or cleared.
@@ -79,12 +79,13 @@ function dictionaryCasing(bank = QUESTION_BANK) {
   return written;
 }
 
-// Every word of the glossaries, in alphabetical order: [{ word, levels: [{ level, senses }] }], levels in the order of CONFIG.LEVELS.
-// A key written with a capital letter in the glossary (IT) stays as it is and stays a word of its own.
+// Every word of the glossaries, in alphabetical order: [{ word, levels: [{ level, senses }] }], levels in the order of CONFIG.LEVELS,
+// then the Academic Word List once it is unlocked. A key written with a capital letter in the glossary (IT) stays as it is and stays a word of its own.
 function dictionaryWords(glossary = GLOSSARY, bank = QUESTION_BANK) {
   const casing = dictionaryCasing(bank);
   const words = new Map();
-  CONFIG.LEVELS.forEach((level) => {
+  const levels = isLevelLocked(CONFIG.AWL.level) ? CONFIG.LEVELS : [...CONFIG.LEVELS, CONFIG.AWL.level];
+  levels.forEach((level) => {
     Object.entries(glossary[level] || {}).forEach(([key, entry]) => {
       if (!words.has(key)) words.set(key, { word: key === key.toLowerCase() ? casing.get(key) || key : key, levels: [] });
       words.get(key).levels.push({ level, senses: [].concat(entry) });
@@ -232,7 +233,8 @@ function searchDictionary() {
 
 // The page is drawn (also when Back returns to it): the labels in the menus' language, then the results of what is typed.
 function showDictionary() {
-  if (!dictState.words) dictState.words = dictionaryWords();
+  const locked = isLevelLocked(CONFIG.AWL.level);
+  if (!dictState.words || dictState.locked !== locked) { dictState.words = dictionaryWords(); dictState.locked = locked; }   // an unlock adds words
   const input = $('#dict-input');
   input.placeholder = t('dictSearchCount', { n: dictState.words.length.toLocaleString(state.lang) });
   input.setAttribute('aria-label', t('dictPlaceholder'));

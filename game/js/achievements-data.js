@@ -118,9 +118,9 @@ function achApplyPlay(store, p) {
   const day = achDayKey(p.at);
   if (!store.days.includes(day)) store.days = [...store.days, day].sort().slice(-60);
   if (!p.test) {
-    if (!store.types.includes(p.type)) store.types.push(p.type);
+    if (CONFIG.TYPES.some((x) => x.id === p.type) && !store.types.includes(p.type)) store.types.push(p.type);   // AWL's mixed quiz is no type
     if (!store.diffs.includes(p.difficulty)) store.diffs.push(p.difficulty);
-    if (!store.levels.includes(p.level)) store.levels.push(p.level);
+    if (CONFIG.LEVELS.includes(p.level) && !store.levels.includes(p.level)) store.levels.push(p.level);   // AWL is no level
     const key = `${p.level}|${p.category}|${p.topic}`;
     const combos = new Set(store.topics[key] || []);
     combos.add(`${p.type}|${p.difficulty}`);

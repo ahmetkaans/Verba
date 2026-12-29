@@ -1,6 +1,6 @@
 /* js/menu-tree.js - the menu tree panel; also the pop-up listeners (initModal)
    Provides: treeSteps, renderTree, openTree, closeTree, initTree, initModal, TREE_STEPS, treeCloseTimer
-   Needs: fitModalToKeyboard, CONFIG, el, state, $, t, ICONS, breadcrumbParts, showScreen, SCREEN_DEPTH, HISTORY_SCREENS, goHome, updateInert, closeModal, modalState, bhOverlayOpened, bhOverlayClosed */
+   Needs: fitModalToKeyboard, CONFIG, el, state, $, t, ICONS, breadcrumbParts, showScreen, SCREEN_DEPTH, HISTORY_SCREENS, goHome, updateInert, closeModal, modalState, bhOverlayOpened, bhOverlayClosed, awlTreeSteps, isAwl */
 'use strict';
 /* =========================================================================
  * MENU TREE  (the student's path through the menu; a chosen step opens that menu screen)
@@ -26,6 +26,7 @@ function treeSteps() {
       { cap: '', value: page, chosen: true, current: true, onClick: null },
     ];
   }
+  if (isAwl(state.nav)) return awlTreeSteps();
   const values = breadcrumbParts();
   const depth = Math.min(SCREEN_DEPTH[screen], TREE_STEPS.length); // how many steps are chosen on this screen
   const current = Math.min(depth, TREE_STEPS.length - 1);          // the step being chosen (the last one on results)

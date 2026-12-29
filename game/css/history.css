@@ -30,6 +30,7 @@
   .history-row[data-level="B1"] { --row-level: var(--lvl-B1); }
   .history-row[data-level="B2"] { --row-level: var(--lvl-B2); }
   .history-row[data-level="C1"] { --row-level: var(--lvl-C1); }
+  .history-row[data-level="AWL"] { --row-level: var(--lvl-AWL); }
   .history-path { grid-column: 1; overflow-wrap: anywhere; font-weight: 600; }
   .history-tag.is-teacher { margin-left: 4px; color: var(--accent); font-size: 0.72rem; padding: 0 8px; vertical-align: 1px; }
   .history-meta { grid-column: 1 / -1; color: var(--muted); font-size: 0.82rem; }

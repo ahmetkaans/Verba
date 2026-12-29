@@ -2,7 +2,7 @@
    Provides: quizKey, hasRealQuizzes, isInUnfinished, quizIsReal, getQuestions, generateLoremQuestions, prepareQuiz,
              orderQuestions, balancedPositions, runTooLong, mcPositions, editDistance, normalizeAnswer, fillAnswers, alsoCorrectForms, judgeFill,
              tfLabels, isManyBlanks, manyBlankParts, judgeManyBlanks, questionText, correctAnswerText
-   Needs: CONFIG, state, hashString, mulberry32, makeLorem, QUESTION_BANK, fillBefore, fillAfter */
+   Needs: CONFIG, state, hashString, mulberry32, makeLorem, QUESTION_BANK, fillBefore, fillAfter, questionsPerQuiz */
 'use strict';
 /* =========================================================================
  * QUESTIONS
@@ -29,7 +29,7 @@ function isInUnfinished(nav) {
 function quizIsReal(nav) {
   if (nav.category === 'test') return nav === state.nav && Boolean(state.testNow) && !state.testTry;   // a teacher-made test: only the running one (js/test-play.js)
   const bank = QUESTION_BANK[quizKey(nav)];
-  return Boolean(bank) && bank.length >= (nav.type === 'match' ? CONFIG.MATCH_MIN_QUESTIONS : CONFIG.QUESTIONS_PER_QUIZ);
+  return Boolean(bank) && bank.length >= (nav.type === 'match' ? CONFIG.MATCH_MIN_QUESTIONS : questionsPerQuiz(nav));
 }
 
 // Stored shapes: the correct answer is first (mc options[0], fill bank[0]); prepareQuiz() shuffles.
@@ -37,7 +37,7 @@ function getQuestions(nav) {
   if (quizIsReal(nav)) {
     const bank = QUESTION_BANK[quizKey(nav)];
     // Matching quizzes have a variable length: use every question of the entry.
-    return nav.type === 'match' ? bank : bank.slice(0, CONFIG.QUESTIONS_PER_QUIZ);
+    return nav.type === 'match' ? bank : bank.slice(0, questionsPerQuiz(nav));
   }
   return generateLoremQuestions(nav);
 }

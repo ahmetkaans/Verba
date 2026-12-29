@@ -1,5 +1,5 @@
 /* js/focus-words.js - "Words you missed": the vocabulary words a student missed, kept by the game itself (roadmap item 22), and the page that shows them
-   Provides: FOCUS_KEY, focusSame, focusText, focusLoad, focusSave, focusAdd, focusRemove, focusCount, focusActive, focusAnswered, focusMissed, focusRow, renderFocusList, askClearFocus
+   Provides: FOCUS_KEY, focusKeeps, focusSame, focusText, focusLoad, focusSave, focusAdd, focusRemove, focusCount, focusActive, focusAnswered, focusMissed, focusRow, renderFocusList, askClearFocus
    Needs: achEvent, achFocusSize, CONFIG, loadPref, savePref, questionTargets, glossarySenses, vocabRow, el, t, state, quizIsReal, openModal, closeModal, ICONS */
 'use strict';
 /* =========================================================================
@@ -13,12 +13,13 @@
  * Saved: { v: 1, words: [{ level, word, type, reason: 'wrong' | 'skipped' | 'timeout', at }] }. A word is listed once (the newest reason wins).
  * ========================================================================= */
 const FOCUS_KEY = 'lg-focus';
+const focusKeeps = (level) => CONFIG.LEVELS.includes(level) || level === CONFIG.AWL.level;   // the levels and the Academic Word List
 
 function focusLoad() {
   let saved = null;
   try { saved = JSON.parse(loadPref(FOCUS_KEY, 'null')); } catch (e) { saved = null; }
   if (!saved || saved.v !== 1 || !Array.isArray(saved.words)) return [];
-  return saved.words.filter((w) => w && CONFIG.LEVELS.includes(w.level) && typeof w.word === 'string' && w.word
+  return saved.words.filter((w) => w && focusKeeps(w.level) && typeof w.word === 'string' && w.word
     && ['wrong', 'skipped', 'timeout'].includes(w.reason) && Number.isFinite(w.at));
 }
 
@@ -45,7 +46,7 @@ function focusCount() {
 
 // Only a real vocabulary quiz feeds the list, in either mode (owner, 2026-12-10: a teacher learns too, and clears the list with one button; grammar and teacher-made games have no words).
 function focusActive() {
-  return Boolean(state.quiz) && state.nav.category === 'vocabulary' && quizIsReal(state.nav);
+  return Boolean(state.quiz) && state.nav.category === 'vocabulary' && focusKeeps(state.nav.level) && quizIsReal(state.nav);
 }
 
 // Called by submitAnswer() with the question, its outcome and the renderer's state (Matching keeps its pairs there).

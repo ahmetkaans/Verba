@@ -37,6 +37,7 @@ function bhView(overlay = null) {
   return {
     screen: state.screen,
     overlay,
+    awlStage: state.screen === 'topic' ? state.awlStage : null,   // the Stage page and a Stage's Rounds are two views
     vocab: state.screen === 'vocab' ? { step: v.step, level: v.level, theme: v.theme } : null,
     openId: state.screen === 'history-detail' ? historyView.openId : null,
   };
@@ -44,7 +45,7 @@ function bhView(overlay = null) {
 
 // The same view? On the Word list topic step the level tab is not a difference (a tab only changes the step in place).
 function bhSame(a, b) {
-  if (!a || !b || a.screen !== b.screen || a.overlay !== b.overlay || a.openId !== b.openId) return false;
+  if (!a || !b || a.screen !== b.screen || a.overlay !== b.overlay || a.openId !== b.openId || a.awlStage !== b.awlStage) return false;
   if (!a.vocab || !b.vocab) return !a.vocab && !b.vocab;
   return a.vocab.step === b.vocab.step && (a.vocab.step === 'theme' || a.vocab.step === 'focus' || (a.vocab.level === b.vocab.level && a.vocab.theme === b.vocab.theme));
 }
@@ -182,6 +183,7 @@ function bhShow(view) {
   try {
     if (view.vocab) Object.assign(state.vocab, view.vocab, { tab: null });
     if (view.screen === 'history' || view.screen === 'history-detail') historyView.openId = view.openId;
+    if (view.screen === 'topic') state.awlStage = view.awlStage;
     showScreenRaw(view.screen);
     if (view.screen === 'vocab') renderVocab();
     else if (view.screen === 'history') renderHistoryList();

@@ -11,6 +11,33 @@
  * ========================================================================= */
 const VERSIONS = [
   {
+    id: 'v1.5',
+    date: '2026-12-29',
+    tagline: { en: 'C1 and academic words', tr: 'C1 ve akademik kelimeler' },
+    features: {
+      en: [
+        'C1 Vocabulary is ready: learn words in 24 new themes.',
+        'The Academic Word List is here: 570 words for university English, in 10 stages.',
+        'Academic words are also in the Dictionary, and the ones you miss are saved in your Word list.',
+        'Audio for most C1 words and some academic words is coming soon.',
+        'You can now hear most B2 words.',
+        'Answering moves more smoothly, and on a keyboard you can answer with the keys A to D.',
+        'Matching now fits small phones.',
+        'Your score no longer drops below 0.',
+      ],
+      tr: [
+        'C1 Kelime Bilgisi hazır: 24 yeni temayla kelime öğren.',
+        'Akademik Kelime Listesi geldi: üniversite İngilizcesi için 570 kelime, 10 aşamada.',
+        'Akademik kelimeler artık sözlükte de var, kaçırdıkların da kelime listende saklanıyor.',
+        'C1 kelimelerinin çoğunun ve bazı akademik kelimelerin sesi yakında geliyor.',
+        'Artık B2 kelimelerinin çoğunu dinleyebilirsin.',
+        'Cevap verirken geçişler daha akıcı, klavyede A, B, C, D tuşlarıyla da cevap verebilirsin.',
+        'Eşleştirme artık küçük telefonlara da sığıyor.',
+        'Puanın artık 0\'ın altına düşmüyor.',
+      ],
+    },
+  },
+  {
     id: 'v1.4',
     date: '2026-12-25',
     tagline: { en: 'A fresh new look', tr: 'Yepyeni bir görünüm' },

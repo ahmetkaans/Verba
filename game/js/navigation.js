@@ -3,7 +3,7 @@
              renderDifficultyButtons, SCREEN_DEPTH, pageOrigin, backToScreen
    Needs: gameAddButton, hideNote, typeName, bhNavigate, walkerModalClosed, stopConfetti, stopWordAudio, clearQuizRun, HISTORY_SCREENS, vocabAccent, CONFIG, el, findById, savePref, state, $, t, getTopics, renderCategoryButtons,
           renderTopicButtons, renderTypeButtons, openUnfinishedConfirm, refreshSettings, startQuiz, ICONS, dressMenuButton, openLockedLevel, isTestGame, testTypeName, pageSwapLeave, pageSwapArrive,
-          leaveGamesList, renderGamesList, showDictionary, historyView, settingsFrom, listPop, dictState, renderResultsContent, renderVocab */
+          leaveGamesList, renderGamesList, showDictionary, historyView, settingsFrom, listPop, dictState, renderResultsContent, renderVocab, difficultiesFor, awlCrumb, isAwl */
 'use strict';
 /* =========================================================================
  * NAVIGATION / MENUS
@@ -25,6 +25,7 @@ function breadcrumbParts() {
 function refreshBreadcrumb() {
   const crumb = $(`#screen-${state.screen} .breadcrumb`);
   if (!crumb) return;
+  if (isAwl(state.nav)) { crumb.textContent = awlCrumb(); return; }
   const parts = breadcrumbParts();
   // Only what is needed to know where you are (owner, 2026-12-25): from the topic on; before a topic, the level and category; in a quiz
   // only the topic and the question type. The menu tree shows the whole path.
@@ -159,7 +160,7 @@ function renderButtons(container, items, onClick) {
 function getQuestionSeconds() {
   if (state.nav.category === 'test' && state.testNow) return state.testNow.seconds || findById(CONFIG.DIFFICULTIES, state.nav.difficulty).seconds;   // a teacher-made test: its own time
   if (state.nav.sameDuration) return CONFIG.SAME_DURATION_SECONDS;
-  return findById(CONFIG.DIFFICULTIES, state.nav.difficulty).seconds;
+  return findById(difficultiesFor(state.nav), state.nav.difficulty).seconds;
 }
 
 // The "same duration" switch lives on the Difficulty screen and in Settings; both always show this one value.
@@ -172,7 +173,7 @@ function setSameDuration(value, save = true) {
 }
 
 function renderDifficultyButtons() {
-  const items = CONFIG.DIFFICULTIES.map((d) => ({
+  const items = difficultiesFor(state.nav).map((d) => ({
     ...d,
     label: t(`difficulty.${d.id}`),
     sub: state.nav.sameDuration ? null : t('secondsShort', { n: d.seconds }),   // one shared time is said once, above the cards

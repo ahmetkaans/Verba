@@ -11,7 +11,7 @@ Planned work. Items 19, 24 to 26 and 31 are ideas. Nothing marked as an idea or 
 | Item | What | State |
 |---|---|---|
 | 1 | Menu items and content | filled over time |
-| 2 | AWL (Academic Word List) section | not built |
+| 2 | AWL (Academic Word List) section | built |
 | 3 | History | built; export / import open |
 | 4 | Overall performance | built |
 | 5 | Reset button for history | built |
@@ -55,6 +55,8 @@ The full first text of the built items 3 to 9, 12, 13, 15, 17, 18, 20, 28 and 29
 
 ### Item 2: AWL section
 AWL (Academic Word List) will be a whole separate section of the game, apart from the levels A1 to C1. The levels' Vocabulary is not split: it keeps leading straight to its vocabulary themes.
+- **Approved (owner, 2026-12-29):** a Round is one mixed quiz of 10 questions: Stage → Round → Easy or Hard, with no question type page (mock-up variant A). Built the same day.
+- Wording approved the same day: Stage / Aşama, Round / Tur, Mixed / Karışık, "Choose a stage" / "Aşama seç", "Choose a round" / "Tur seç", and on the Stage page "Stages are the sublists of the Academic Word List. Stage 1 has the most common words." / "Aşamalar, Academic Word List'in alt listeleridir. Aşama 1, en sık kullanılan sözcükleri içerir."
 
 ### Item 10: the two modes
 **Built 2026-12-09 and 12-10** (owner's idea); the first idea is below.

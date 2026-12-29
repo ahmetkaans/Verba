@@ -90,6 +90,8 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 | `.gitignore/tools/run_all_tests.py` | the WHOLE regression suite with one PASS / FAIL summary (rule 16 d); `--quick` skips slow steps, `--list` shows the steps |
 | `.gitignore/tools/sync_check.py` | ONE check that registration, question files, script tags, glossary, recordings and doc paths are in step (owner, rule 16 c) |
 | `.gitignore/tools/test_sync_check.py` | self-test of `sync_check.py` on broken copies of `game/` and on made-up doc paths |
+| `.gitignore/tools/awl_check.py` | checks the Academic Word List questions and meanings in `game/data/awl/` (and that they match the drafts) |
+| `.gitignore/tools/test_awl_check.py` | self-test of `awl_check.py` on broken copies of the AWL data |
 | `.gitignore/tools/check_filemap.ps1` | file map check, also for stale function and constant names in the docs; run after any structural change or doc edit (F) |
 | `.gitignore/tools/test_check_filemap.py` | self-test of the split-docs part of `check_filemap.ps1`, on a scratch copy of the docs and the game |
 | `.gitignore/tools/lib/jsnames.ps1` | the scanner behind the header check of `check_filemap.ps1`; not run by hand |
@@ -390,20 +392,17 @@ The Python question tools are ports of PowerShell scripts. The originals are ret
 | File | What and when |
 |---|---|
 | `.gitignore/archive/tools/serve.ps1` | the old test server (served only an `index.html` in the project folder), replaced by `serve_test.ps1` |
-| `.gitignore/Removables/from_archive_2026-12-28/private_tools_backup_2026-12-09.zip` | a restore point of `tools/`, `plans/`, `drafts/` and `words/` (1,840 files, 6 MB, made 2026-12-09 before the teacher-mode build); never changed |
 | `.gitignore/archive/tools/batch_themes_11_14/` | the batch helpers that wrote the A1 themes 11 to 14; retired, the themes are written |
-| `.gitignore/Removables/from_archive_2026-12-28/single-file-2026-11-02/index.html` | the old single-file game with its notes and a READ_ME_FIRST.txt; never changed, never read for a task |
 | `.gitignore/archive/tools/dryrun_split.ps1` | dry run of the folder split into a scratch folder, with the text proofs |
 | `.gitignore/archive/tools/split_css.ps1` | folder split step 2: cut the old `<style>` block into the five css files |
 | `.gitignore/archive/tools/split_data.ps1` | folder split step 3: moved the question bank and glossary into `game/data/` |
 | `.gitignore/archive/tools/split_code1.ps1` | folder split step 4a: moved the first nine sections of the script into `game/js/` |
 | `.gitignore/archive/tools/split_code2.ps1` | folder split step 4b: moved the rest of the script into 14 more files of `game/js/` and removed the main script from the page |
 
-- The restore points exist because git does not hold the private folders. The second was made after the refreshed `playthrough.js`, a repaired A2 theme 1 draft and new level-share exceptions.
 - Batch helpers: `make_plan`, `check_plan`, `cross_check`, `merge_drafts`, `themes_11_13`, `themes_14`.
-- Each split script was used once, proves that nothing changed and is kept as the record. The private plan: `.gitignore/Removables/from_archive_2026-12-28/FOLDER_SPLIT_PLAN.md`.
+- Each split script was used once, proves that nothing changed and is kept as the record.
 
 **Git leftovers (local only, nothing to do with them).**
 - The tag `before-split` marks the last version where the whole game was one `index.html`.
 - It exists only on the owner's PC (never pushed) and may not be deleted without asking. A new session can ignore it.
-- To look at the old single-file game: `git checkout before-split` (look only, then `git checkout main`). A copy is in `.gitignore/Removables/from_archive_2026-12-28/` until the owner deletes it.
+- To look at the old single-file game: `git checkout before-split` (look only, then `git checkout main`).

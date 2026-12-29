@@ -91,6 +91,7 @@ All tunable numbers are in the `CONFIG` object in `js/config.js`:
 | `SAME_DURATION_SECONDS` | 60 | per-question time for every difficulty with the switch ON |
 | `TIMER_TICK_MS` | 100 | how often the quiz timer is redrawn, in milliseconds |
 | `QUESTIONS_PER_QUIZ` | 8 | |
+| `AWL` | 10; 60 s, 45 s | AWL questions and times (`js/awl.js`) |
 | `PROMPT_*`, `QUIZ_FIT_*` | `js/config.js` | quiz text and screen size |
 | `POINTS_CORRECT` | 12.5 | added on a correct answer (8 × 12.5 = 100) |
 | `POINTS_INCORRECT` | 6 | subtracted on an incorrect answer |
@@ -111,7 +112,7 @@ All tunable numbers are in the `CONFIG` object in `js/config.js`:
 | `CONFETTI_MIN_MATCH_SCORE` | 75 | Matching: confetti when final score ≥ this |
 | `CONFETTI_COUNT` / `CONFETTI_MS` | 90 / 2800 | confetti pieces and duration |
 | `AUDIO_FOLDER` / `AUDIO_EXTENSION` | `audio/` / `.mp3` | the folder of the word recordings (relative to `index.html`, or a full web address) and their file ending. The only place that knows the folder; file names come from `wordAudioFile()` (`docs/GAME_LANGUAGE_AND_LOOK.md` "Word audio") |
-| `LOCKED_LEVELS` | `['C1']` | the levels that ask for the developer password (level buttons, Word list level tabs, "Next exercise" into them); empty the list to open them all (`docs/DECISIONS.md`, "Locked levels") |
+| `LOCKED_LEVELS` | `[]` | the levels that ask for the developer password; empty the list to open all (`docs/DECISIONS.md`, "Locked levels") |
 | `LOCKED_PARTS` | Grammar of A1 to B2 | single parts of an open level that ask for the same password (category button, "Next exercise"; owner); empty the list to open them |
 | `DEV_PASSWORD_HASH` | a short scrambled text | the developer password, scrambled by `devHash()` in `js/dev-lock.js`; the password is written nowhere in the game or the docs. To change it: run `devHash('new password')` in the browser's console and paste the result here. A curtain, not security |
 | `DICTIONARY_PAGE_SIZE` | 40 | Dictionary: results at first and per "More" |

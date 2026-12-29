@@ -126,6 +126,7 @@
   body[data-level="B1"] { --accent: var(--lvl-B1); }
   body[data-level="B2"] { --accent: var(--lvl-B2); }
   body[data-level="C1"] { --accent: var(--lvl-C1); }
+  body[data-level="AWL"] { --accent: var(--lvl-AWL); }
 
   * { box-sizing: border-box; }
 

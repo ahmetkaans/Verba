@@ -42,7 +42,8 @@ A banner is the first uppercase words of a `/* ===` comment. A function belongs 
 | `PAGE SWAP` | the page change animation (old page out, new parts pop in) | pageSwapLeave, pageSwapArrive, popIn, screenParts, openingPlay | - | `js/page-swap.js` |
 | `NAVIGATION / MENUS` | screens, path line, button builder, difficulty, same duration | breadcrumbParts, refreshBreadcrumb, markTopbarButton, showScreen, showScreenRaw, renderButtons, getQuestionSeconds, setSameDuration, renderDifficultyButtons, pageOrigin, backToScreen | SCREEN_DEPTH | `js/navigation.js` |
 | `NEXT EXERCISE` | order of the next quiz (asks first before an unfinished part), the way home, end-of-category pop-up | getNextExercise, levelCategoryLabel, goHome, goToNextExercise, goToNextExerciseAsking, openNextExercise | - | `js/next-exercise.js` |
-| `MENU BUTTONS` | topic, level, category and type buttons (with the gray "not finished" ones; the level buttons in their groups are a function the Vocabulary screen uses too); menu start-up | renderTopicButtons, renderCategoryButtons, renderTypeButtons, renderLevelGroups, appendAwlGroup, openAwlSoon, renderMenus, initMenus | - | `js/menu-buttons.js` |
+| `MENU BUTTONS` | topic, level, category and type buttons (with the gray "not finished" ones; the level buttons in their groups are a function the Vocabulary screen uses too); menu start-up | renderTopicButtons, renderCategoryButtons, renderTypeButtons, renderLevelGroups, appendAwlGroup, renderMenus, initMenus | - | `js/menu-buttons.js` |
+| `ACADEMIC WORD LIST` | the AWL section: pages, Back, menu tree, next quiz | awlTopicName, initAwl, difficultiesFor, questionsPerQuiz, renderAwlTopic, openAwl, awlBack, awlCrumb, awlTreeSteps, awlNext | isAwl, AWL_ROUNDS | `js/awl.js` |
 | `MODAL` | pop-up engine, inert page behind it, the "not finished yet" question, the reload notice, Credits | updateInert, openModal, closeModal, fitModalToKeyboard, openUnfinishedConfirm, wasReloaded, openReloadNotice, openCredits, openVoiceCredit | modalState | `js/dialogs.js` |
 | `SETTINGS` | the Settings page (a page of its own, not a pop-up) and the Language toggle | refreshSettings, setMode, setSmartBoard, settingText, settingSwitch, languageToggle, translateSettings, initSettings, openSettings, closeSettings | settingsUi, settingsFrom | `js/settings.js` |
 | `VERSIONS` | the version list for players, in very plain words, and the "What's new?" pop-up beside Credits (Roadmap item 29) | versionDate, versionNode, openWhatsNew, initWhatsNew | VERSIONS, WHATS_NEW_MONTHS | `js/versions.js` |
@@ -91,7 +92,7 @@ More on single banners:
 |---|---|---|---|---|
 | `VOCAB LIST` | the Vocabulary lists (Roadmap item 17): the words a topic or one quiz tests, with their meanings | vocabularyWords | - | `js/vocab-list.js` |
 | `VOCABULARY SCREEN` | the Word list screen on a notebook page | vocabAccent, vocabCount, vocabSub, vocabRow, vocabTabs, selectVocabTab, renderVocabList, vocabLevelTabs, selectVocabLevel, renderVocabTopics, renderVocab, openVocab, vocabBack, refreshVocab, initVocab | - | `js/vocab-list.js` |
-| `FOCUS WORDS` | Words you missed: the missed vocabulary words the game keeps by itself, and their page in the Word list (roadmap item 22) | focusLoad, focusSave, focusAdd, focusRemove, focusCount, focusActive, focusAnswered, focusMissed, focusRow, renderFocusList, askClearFocus | FOCUS_KEY, focusSame, focusText | `js/focus-words.js` |
+| `FOCUS WORDS` | Words you missed: the missed vocabulary words the game keeps by itself, and their page in the Word list (roadmap item 22) | focusLoad, focusSave, focusAdd, focusRemove, focusCount, focusActive, focusAnswered, focusMissed, focusRow, renderFocusList, askClearFocus | FOCUS_KEY, focusKeeps, focusSame, focusText | `js/focus-words.js` |
 | `ACHIEVEMENT RULES` | the 27 achievements, their saved store (`lg-achievements`) and the rules: which finished quiz or event earns which one | achBlank, achLoad, achSave, achDayKey, achStreak, achTopicNeeded, achTopicDone, achPlayFromQuiz, achPlayFromRecord, achApplyPlay, achBackfill, achEarnOne | ACH_KEY, ACH_LIST, ACH_GROUPS, achGroupIds | `js/achievements-data.js` |
 | `ACHIEVEMENTS SCREEN` | the Steam-style pop-up (with "and n more"), the sound, the achievements page and the hooks the game calls | achSoundPlay, achSecretCard, achToastCard, achGain, achGoal, achRow, achEvent, achQuizFinished, achFocusSize, achToast, achFlush, achVisible, renderAchievements, openAchievements, closeAchievements, initAchievements | ACH_PENDING, achAudio, achTimer, achEarnedAt, achDate, ACH_ART | `js/achievements.js` |
 | `DICTIONARY` | the Dictionary page: all glossary words, searched while typing | dictionaryRecent, dictionaryRemember, dictionaryRememberTyped, dictionaryRecentList, dictionaryPop, dictionaryCasing, dictionaryWords, dictionaryKey, dictionaryFind, dictionaryMark, dictionaryTag, dictionaryItem, dictionaryToggle, renderDictionary, searchDictionary, showDictionary, openDictionary, secretPhrase, secretReveal, secretSound, initDictionary | dictState, DICT_RECENT_KEY | `js/dictionary.js` |
@@ -150,40 +151,40 @@ They are in `game/data/`. The page loads them with script tags, in this order, b
 | Data file | Holds |
 |---|---|
 | `data/start.js` | creates the three empty lists the data files fill (`GAME_DATA.questions`, `GAME_DATA.glossary`, `GAME_DATA.grammar`) |
-| `data/questions/a1-vocabulary-00-greetings-and-feelings.js` | A1 Vocabulary, theme 0: 16 quizzes (4 types x 4 difficulties) |
+| `data/questions/a1-vocabulary-00-greetings-and-feelings.js` | A1 Vocabulary, theme 0: 16 quizzes |
 | `data/questions/a1-vocabulary-01-numbers-and-amounts.js` | A1 Vocabulary, theme 1: 16 quizzes |
-| `data/questions/a1-vocabulary-02-people-and-family.js` | A1 Vocabulary, theme 2: 16 quizzes (4 types x 4 difficulties) |
-| `data/questions/a1-vocabulary-03-school-and-classroom.js` | A1 Vocabulary, theme 3: 16 quizzes (4 types x 4 difficulties) |
-| `data/questions/a1-vocabulary-04-time-and-dates.js` | A1 Vocabulary, theme 4: 16 quizzes (4 types x 4 difficulties) |
-| `data/questions/a1-vocabulary-05-home-and-daily-routine.js` | A1 Vocabulary, theme 5: 16 quizzes (4 types x 4 difficulties) |
-| `data/questions/a1-vocabulary-06-food-and-drink.js` | A1 Vocabulary, theme 6: 16 quizzes (4 types x 4 difficulties) |
-| `data/questions/a1-vocabulary-07-clothes-and-colors.js` | A1 Vocabulary, theme 7: 16 quizzes (4 types x 4 difficulties) |
-| `data/questions/a1-vocabulary-08-town-and-shopping.js` | A1 Vocabulary, theme 8: 16 quizzes (4 types x 4 difficulties) |
-| `data/questions/a1-vocabulary-09-free-time-and-sports.js` | A1 Vocabulary, theme 9: 16 quizzes (4 types x 4 difficulties) |
-| `data/questions/a1-vocabulary-10-body-and-health.js` | A1 Vocabulary, theme 10: 16 quizzes (4 types x 4 difficulties) |
-| `data/questions/a1-vocabulary-11-nature-and-animals.js` | A1 Vocabulary, theme 11: 16 quizzes (4 types x 4 difficulties) |
-| `data/questions/a1-vocabulary-12-travel-and-the-world.js` | A1 Vocabulary, theme 12: 16 quizzes (4 types x 4 difficulties) |
-| `data/questions/a1-vocabulary-13-jobs-and-technology.js` | A1 Vocabulary, theme 13: 16 quizzes (4 types x 4 difficulties) |
-| `data/questions/a1-vocabulary-14-learning-and-ideas.js` | A1 Vocabulary, theme 14: 16 quizzes (4 types x 4 difficulties) |
-| `data/questions/a2-vocabulary-00-personality-and-relationships.js` | A2 Vocabulary, theme 0 (Personality and Relationships): 16 quizzes (4 types x 4 difficulties), 104 questions |
-| `data/questions/a2-vocabulary-01-daily-life-and-habits.js` | A2 Vocabulary, theme 1 (Daily Life and Habits): 16 quizzes (4 types x 4 difficulties), 104 questions |
-| `data/questions/a2-vocabulary-02-home-and-household.js` | A2 Vocabulary, theme 2 (Home and Household): 16 quizzes (4 types x 4 difficulties), 104 questions |
-| `data/questions/a2-vocabulary-03-food-and-cooking.js` | A2 Vocabulary, theme 3 (Food and Cooking): 16 quizzes (4 types x 4 difficulties), 104 questions |
-| `data/questions/a2-vocabulary-04-shopping-and-money.js` | A2 Vocabulary, theme 4 (Shopping and Money): 16 quizzes (4 types x 4 difficulties), 104 questions. Its two Very Hard Fill rows *quality* and *quantity* have a bank of 3, not 4 (owner) |
-| `data/questions/a2-vocabulary-05-clothes-and-appearance.js` | A2 Vocabulary, theme 5 (Clothes and Appearance): 16 quizzes (4 types x 4 difficulties), 104 questions |
-| `data/questions/a2-vocabulary-06-health-and-body.js` | A2 Vocabulary, theme 6 (Health and Body): 16 quizzes (4 types x 4 difficulties), 104 questions; 43 glossary entries in `data/glossary/a2.js` |
-| `data/questions/a2-vocabulary-07-school-and-learning.js` | A2 Vocabulary, theme 7 (School and Learning): 16 quizzes (4 types x 4 difficulties), 111 questions; 63 glossary entries in `data/glossary/a2.js` |
-| `data/questions/a2-vocabulary-08-work-and-careers.js` | A2 Vocabulary, theme 8 (Work and Careers): 16 quizzes (4 types x 4 difficulties), 108 questions; 52 glossary entries in `data/glossary/a2.js` |
-| `data/questions/a2-vocabulary-09-travel-and-transport.js` | A2 Vocabulary, theme 9 (Travel and Transport): 16 quizzes (4 types x 4 difficulties), 104 questions; 42 glossary entries in `data/glossary/a2.js`, and *gas* has two meanings tagged by theme |
-| `data/questions/a2-vocabulary-10-places-and-directions.js` | A2 Vocabulary, theme 10 (Places and Directions): 16 quizzes (4 types x 4 difficulties), 108 questions; 56 new glossary entries in `data/glossary/a2.js`, and *gate* and *hall* have two meanings tagged by theme |
-| `data/questions/a2-vocabulary-11-weather-nature-and-environment.js` | A2 Vocabulary, theme 11 (Weather, Nature and Environment): 16 quizzes (4 types x 4 difficulties), 105 questions; 47 new or changed glossary entries in `data/glossary/a2.js`, and *field* and *rock* have two meanings tagged by theme |
-| `data/questions/a2-vocabulary-12-free-time-and-entertainment.js` | A2 Vocabulary, theme 12 (Free Time and Entertainment): 16 quizzes (4 types x 4 difficulties), 112 questions; 61 new or changed glossary entries in `data/glossary/a2.js` (*field* and *rock* are counted with theme 11) |
-| `data/questions/a2-vocabulary-13-media-technology-and-communication.js` | A2 Vocabulary, theme 13 (Media, Technology and Communication): 16 quizzes (4 types x 4 difficulties), 108 questions; 54 new or changed glossary entries in `data/glossary/a2.js`, and *button*, *cell*, *chip*, *speaker*, *background* and *ring* have meanings tagged by theme |
-| `data/questions/a2-vocabulary-14-opinions-ideas-and-experiences.js` | A2 Vocabulary, theme 14 (Opinions, Ideas and Experiences): 16 quizzes (4 types x 4 difficulties), 112 questions; 114 new or changed glossary entries in `data/glossary/a2.js`, and *direct*, *experience* and *rest* have a second meaning tagged by theme |
+| `data/questions/a1-vocabulary-02-people-and-family.js` | A1 Vocabulary, theme 2: 16 quizzes |
+| `data/questions/a1-vocabulary-03-school-and-classroom.js` | A1 Vocabulary, theme 3: 16 quizzes |
+| `data/questions/a1-vocabulary-04-time-and-dates.js` | A1 Vocabulary, theme 4: 16 quizzes |
+| `data/questions/a1-vocabulary-05-home-and-daily-routine.js` | A1 Vocabulary, theme 5: 16 quizzes |
+| `data/questions/a1-vocabulary-06-food-and-drink.js` | A1 Vocabulary, theme 6: 16 quizzes |
+| `data/questions/a1-vocabulary-07-clothes-and-colors.js` | A1 Vocabulary, theme 7: 16 quizzes |
+| `data/questions/a1-vocabulary-08-town-and-shopping.js` | A1 Vocabulary, theme 8: 16 quizzes |
+| `data/questions/a1-vocabulary-09-free-time-and-sports.js` | A1 Vocabulary, theme 9: 16 quizzes |
+| `data/questions/a1-vocabulary-10-body-and-health.js` | A1 Vocabulary, theme 10: 16 quizzes |
+| `data/questions/a1-vocabulary-11-nature-and-animals.js` | A1 Vocabulary, theme 11: 16 quizzes |
+| `data/questions/a1-vocabulary-12-travel-and-the-world.js` | A1 Vocabulary, theme 12: 16 quizzes |
+| `data/questions/a1-vocabulary-13-jobs-and-technology.js` | A1 Vocabulary, theme 13: 16 quizzes |
+| `data/questions/a1-vocabulary-14-learning-and-ideas.js` | A1 Vocabulary, theme 14: 16 quizzes |
+| `data/questions/a2-vocabulary-00-personality-and-relationships.js` | A2 Vocabulary, theme 0 (Personality and Relationships): 16 quizzes, 104 questions |
+| `data/questions/a2-vocabulary-01-daily-life-and-habits.js` | A2 Vocabulary, theme 1 (Daily Life and Habits): 16 quizzes, 104 questions |
+| `data/questions/a2-vocabulary-02-home-and-household.js` | A2 Vocabulary, theme 2 (Home and Household): 16 quizzes, 104 questions |
+| `data/questions/a2-vocabulary-03-food-and-cooking.js` | A2 Vocabulary, theme 3 (Food and Cooking): 16 quizzes, 104 questions |
+| `data/questions/a2-vocabulary-04-shopping-and-money.js` | A2 Vocabulary, theme 4 (Shopping and Money): 16 quizzes, 104 questions. Its two Very Hard Fill rows *quality* and *quantity* have a bank of 3, not 4 (owner) |
+| `data/questions/a2-vocabulary-05-clothes-and-appearance.js` | A2 Vocabulary, theme 5 (Clothes and Appearance): 16 quizzes, 104 questions |
+| `data/questions/a2-vocabulary-06-health-and-body.js` | A2 Vocabulary, theme 6 (Health and Body): 16 quizzes, 104 questions; 43 glossary entries in `data/glossary/a2.js` |
+| `data/questions/a2-vocabulary-07-school-and-learning.js` | A2 Vocabulary, theme 7 (School and Learning): 16 quizzes, 111 questions; 63 glossary entries in `data/glossary/a2.js` |
+| `data/questions/a2-vocabulary-08-work-and-careers.js` | A2 Vocabulary, theme 8 (Work and Careers): 16 quizzes, 108 questions; 52 glossary entries in `data/glossary/a2.js` |
+| `data/questions/a2-vocabulary-09-travel-and-transport.js` | A2 Vocabulary, theme 9 (Travel and Transport): 16 quizzes, 104 questions; 42 glossary entries in `data/glossary/a2.js`, and *gas* has two meanings tagged by theme |
+| `data/questions/a2-vocabulary-10-places-and-directions.js` | A2 Vocabulary, theme 10 (Places and Directions): 16 quizzes, 108 questions; 56 new glossary entries in `data/glossary/a2.js`, and *gate* and *hall* have two meanings tagged by theme |
+| `data/questions/a2-vocabulary-11-weather-nature-and-environment.js` | A2 Vocabulary, theme 11 (Weather, Nature and Environment): 16 quizzes, 105 questions; 47 new or changed glossary entries in `data/glossary/a2.js`, and *field* and *rock* have two meanings tagged by theme |
+| `data/questions/a2-vocabulary-12-free-time-and-entertainment.js` | A2 Vocabulary, theme 12 (Free Time and Entertainment): 16 quizzes, 112 questions; 61 new or changed glossary entries in `data/glossary/a2.js` (*field* and *rock* are counted with theme 11) |
+| `data/questions/a2-vocabulary-13-media-technology-and-communication.js` | A2 Vocabulary, theme 13 (Media, Technology and Communication): 16 quizzes, 108 questions; 54 new or changed glossary entries in `data/glossary/a2.js`, and *button*, *cell*, *chip*, *speaker*, *background* and *ring* have meanings tagged by theme |
+| `data/questions/a2-vocabulary-14-opinions-ideas-and-experiences.js` | A2 Vocabulary, theme 14 (Opinions, Ideas and Experiences): 16 quizzes, 112 questions; 114 new or changed glossary entries in `data/glossary/a2.js`, and *direct*, *experience* and *rest* have a second meaning tagged by theme |
 
 #### Data files: B1 questions
 
-B1 Vocabulary. Each file: 16 quizzes (4 types x 4 difficulties); meanings in `data/glossary/b1.js`.
+B1 Vocabulary. Each file: 16 quizzes; meanings in `data/glossary/b1.js`.
 
 | Data file | Holds |
 |---|---|
@@ -208,7 +209,7 @@ B1 Vocabulary. Each file: 16 quizzes (4 types x 4 difficulties); meanings in `da
 
 #### Data files: B2 questions
 
-B2 Vocabulary. Each file: 16 quizzes (4 types x 4 difficulties); meanings in `data/glossary/b2.js`.
+B2 Vocabulary. Each file: 16 quizzes; meanings in `data/glossary/b2.js`.
 
 | Data file | Holds |
 |---|---|
@@ -239,7 +240,7 @@ B2 Vocabulary. Each file: 16 quizzes (4 types x 4 difficulties); meanings in `da
 
 #### Data files: C1 questions
 
-C1 Vocabulary. Each file: 16 quizzes (4 types x 4 difficulties); meanings in `data/glossary/c1.js`.
+C1 Vocabulary. Each file: 16 quizzes; meanings in `data/glossary/c1.js`.
 
 | Data file | Holds |
 |---|---|
@@ -278,6 +279,24 @@ C1 Vocabulary. Each file: 16 quizzes (4 types x 4 difficulties); meanings in `da
 | `data/glossary/b2.js` | the word meanings of level B2; same shape as `a1.js`, key `"B2"` |
 | `data/glossary/c1.js` | the word meanings of level C1; same shape as `a1.js`, key `"C1"` |
 | `data/grammar/a1.js` | the grammar pop-ups of level A1, key `"A1\|grammar\|<topic index>"`; empty until a text is approved |
+
+#### Data files: Academic Word List
+
+Built from the private drafts; do not edit by hand.
+
+| Data file | Holds |
+|---|---|
+| `data/awl/awl-01.js` | AWL Stage 1 questions |
+| `data/awl/awl-02.js` | AWL Stage 2 questions |
+| `data/awl/awl-03.js` | AWL Stage 3 questions |
+| `data/awl/awl-04.js` | AWL Stage 4 questions |
+| `data/awl/awl-05.js` | AWL Stage 5 questions |
+| `data/awl/awl-06.js` | AWL Stage 6 questions |
+| `data/awl/awl-07.js` | AWL Stage 7 questions |
+| `data/awl/awl-08.js` | AWL Stage 8 questions |
+| `data/awl/awl-09.js` | AWL Stage 9 questions |
+| `data/awl/awl-10.js` | AWL Stage 10 questions |
+| `data/awl/awl-meanings.js` | the meanings of the AWL words |
 
 ### CSS anchors
 

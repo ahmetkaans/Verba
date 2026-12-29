@@ -59,7 +59,7 @@ What the owner has decided. Dates, old wording and the stories behind them: `doc
 
 ### Locked levels
 Owner; `js/dev-lock.js`, `CONFIG.LOCKED_LEVELS`, `CONFIG.LOCKED_PARTS`, `CONFIG.DEV_PASSWORD_HASH`.
-- C1 is not ready for players. The owner opened A2 (2026-11-30) and B1 and B2 (2026-12-22); their Grammar parts stay locked.
+- The owner opened A2 (2026-11-30), B1 and B2 (2026-12-22), and C1 and the AWL section (2026-12-29); no level is locked now. Grammar parts stay locked.
 - A single part of an open level can be locked the same way: the Grammar parts of **A1, A2, B1 and B2** are locked.
 - A level button, a Word list level tab and a "Next exercise" that leads into one of them open the **"Not ready yet" pop-up**: "Go back" (the main button) or the developer password. Escape, a click outside and the browser's Back mean "Go back".
 - The level buttons and tabs show a lock tag ("Locked" / "Kilitli").
@@ -72,7 +72,9 @@ Owner; `js/dev-lock.js`, `CONFIG.LOCKED_LEVELS`, `CONFIG.LOCKED_PARTS`, `CONFIG.
 Owner, 2026-12-25.
 - A main menu group "Academic English" with a coral AWL button, the real list name and the italic "Coxhead (2000)"; the full APA reference in Credits.
 - Friendly names (owner confirmed): a sublist is a **Stage**, a set is a **Round**; the section says these are other names for the sublists of the AWL.
-- Shown as Locked until the section is built. The game earns no money; before any earning, ask Victoria University of Wellington for permission.
+- A Round is one mixed quiz of 10, Easy (60 s) or Hard (45 s); no question type page (owner, 2026-12-29).
+- AWL mistakes go into "Words you missed"; the Dictionary shows AWL words once it is unlocked (owner, 2026-12-29).
+- Built 2026-12-29, unlocked the same day (owner). The game earns no money; before any earning, ask Victoria University of Wellington for permission.
 
 ### Pages and opening
 Owner, 2026-12-25.
