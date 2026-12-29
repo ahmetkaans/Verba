@@ -4,7 +4,7 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-29
 
-### Version 1.6: Child Mode
+### Version 1.6: Child Mode (`b1180d0`)
 A second, simpler face of the game for children, chosen on the first screen or in Settings. The welcome pop-up is up to date, and What's new shows v1.6.
 
 ### Version 1.5: C1 and the Academic Word List are open (`b571da0`)
