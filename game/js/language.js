@@ -1,7 +1,7 @@
 /* js/language.js - the saved language, the static texts of the page, switching the language
    Provides: initLanguage, applyStaticTexts, setLanguage
    Needs: t, LANGS, loadPref, savePref, state, refreshBreadcrumb, renderDifficultyButtons, renderMenus,
-          renderTopicButtons, translateSettings, renderResultsContent, refreshHistoryScreen, refreshVocab */
+          renderTopicButtons, translateSettings, renderResultsContent, refreshHistoryScreen, refreshVocab, childTopbar */
 'use strict';
 /* =========================================================================
  * LANGUAGE  (English / Turkish, chosen in Settings, remembered in localStorage "lg-lang")
@@ -29,6 +29,7 @@ function setLanguage(lang, save = true) {
   if (save) savePref('lg-lang', lang);
   applyStaticTexts();
   renderMenus();
+  childTopbar();
   if (state.screen === 'topic') renderTopicButtons();   // the "Not finished" tags are texts too
   renderDifficultyButtons();
   refreshBreadcrumb();

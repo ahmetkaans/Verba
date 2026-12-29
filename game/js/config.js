@@ -39,6 +39,8 @@ const CONFIG = {
   SECRET_HOLD_MS: 3600,     // the easter egg: a tap or a key closes it only after this
   // The Academic Word List section (js/awl.js; owner, 2026-12-29): a Round is one mixed quiz; only these difficulties, with these times.
   AWL: { level: 'AWL', category: 'vocabulary', type: 'mix', questions: 10, seconds: { easy: 60, hard: 45 } },
+  // Child Mode (js/child.js; owner, 2026-12-29): the order of the question types at each difficulty, and how many words a Dictionary search shows.
+  CHILD: { types: ['mc', 'tf', 'match', 'fill'], dictionaryWords: 5 },
   QUESTIONS_PER_QUIZ: 8,
   PROMPT_SHORT: 40,              // phones: up to this many letters a quiz sentence has its full size ...
   PROMPT_LONG: 115,              // ... and from here its smallest
@@ -116,7 +118,7 @@ const CONFIG = {
   LOCKED_LEVELS: [], // levels a normal player can't enter: they ask for the developer password (js/dev-lock.js; owner, 2026-11-24). Empty the list to open them all.
   LOCKED_PARTS: [{ level: 'A1', category: 'grammar' }, { level: 'A2', category: 'grammar' }, { level: 'B1', category: 'grammar' }, { level: 'B2', category: 'grammar' }], // single parts of an open level that are locked the same way (owner, 2026-11-25): the Grammar buttons of A1 to B2 and "Next exercise" into them. Empty the list to open them.
   DEV_PASSWORD_HASH: '289n62pun6a', // the scrambled developer password (not the password itself; made by devHash() in js/dev-lock.js). A curtain against casual players, not real security: the files are public.
-  WELCOME_FINISHED_LEVELS: ['A1', 'A2', 'B1', 'B2'], // the welcome pop-up's last page: these level codes are shown solid, the others pale ("A1 to B2 are finished"); the sentence itself is a text (welcomeNoteFinished). Change both when another level is finished.
+  WELCOME_FINISHED_LEVELS: ['A1', 'A2', 'B1', 'B2', 'C1', 'AWL'], // the welcome pop-up's last page: these level codes are shown solid, the others pale ("Vocabulary is ready from A1 to C1"); the sentence itself is a text (welcomeNoteFinished). Change both when another level is finished.
   HALLOWEEN_WALKER_DELAY_SECONDS: 3,      // Trick or Treat: the walker starts this long after the page opens (or after the switch is turned on)
   HALLOWEEN_WALKER_STOP_SECONDS: 2.5,       // it stops this long, and looks back
   HALLOWEEN_WALKER_SPEED: 28,               // walking speed in px per second, the same on every screen width (a calm walk; its feet and rope are made for it)

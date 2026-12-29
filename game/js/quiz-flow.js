@@ -154,7 +154,7 @@ function renderQuestion() {
   $('#quiz-next').hidden = true;
   const area = $('#quiz-question');
   area.replaceChildren();
-  (q.type === 'fill' && state.smartBoard ? renderFillTap : RENDERERS[q.type])(q, area);
+  (q.type === 'fill' && (state.smartBoard || state.child) ? renderFillTap : RENDERERS[q.type])(q, area);
   sizePrompt(area);
   fitQuiz();
   startTimer(getQuestionSeconds(), false);

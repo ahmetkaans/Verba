@@ -1,6 +1,6 @@
 /* js/focus-words.js - "Words you missed": the vocabulary words a student missed, kept by the game itself (roadmap item 22), and the page that shows them
    Provides: FOCUS_KEY, focusKeeps, focusSame, focusText, focusLoad, focusSave, focusAdd, focusRemove, focusCount, focusActive, focusAnswered, focusMissed, focusRow, renderFocusList, askClearFocus
-   Needs: achEvent, achFocusSize, CONFIG, loadPref, savePref, questionTargets, glossarySenses, vocabRow, el, t, state, quizIsReal, openModal, closeModal, ICONS */
+   Needs: achEvent, achFocusSize, CONFIG, loadPref, savePref, questionTargets, glossarySenses, vocabRow, el, t, state, quizIsReal, openModal, closeModal, ICONS, childFocusList */
 'use strict';
 /* =========================================================================
  * FOCUS WORDS  (owner's idea and answers, 2026-12-10: docs/ROADMAP.md item 22)
@@ -107,6 +107,7 @@ function renderFocusList(box, refresh) {
     box.replaceChildren(el('p', { class: 'vocab-empty', text: t(focusText('focusEmpty')) }));
     return;
   }
+  if (state.child) { box.replaceChildren(childFocusList(words, refresh)); return; }
   const clear = el('button', { type: 'button', class: 'link-btn focus-clear', text: t('focusClear') });
   clear.addEventListener('click', () => askClearFocus(refresh));
   box.replaceChildren(

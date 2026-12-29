@@ -255,7 +255,7 @@ function renderVocab(focus = true) {
 // The Word list button: always starts at the topic step of the first level (A1); the level tabs change the level.
 function openVocab() {
   achEvent('helloVerba');   // Achievements (js/achievements.js)
-  Object.assign(state.vocab, { step: 'theme', level: CONFIG.LEVELS[0], theme: null, tab: null });
+  Object.assign(state.vocab, { step: state.child ? 'focus' : 'theme', level: CONFIG.LEVELS[0], theme: null, tab: null });   // Child Mode: "My words"
   showScreen('vocab');
   renderVocab();
 }
@@ -263,7 +263,7 @@ function openVocab() {
 // Back: one step back (the list: to the topics); from the first step to the main menu.
 function vocabBack() {
   const v = state.vocab;
-  if (v.step === 'theme') {
+  if (v.step === 'theme' || state.child) {
     showScreen('level');
     return;
   }

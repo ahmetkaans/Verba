@@ -198,7 +198,7 @@ function renderDictionary() {
   const auto = dictionaryKey(first.word) === query || total === 1 ? first.word : '';
   const open = dictState.open === null ? auto : dictState.open;
   box.replaceChildren();
-  let left = dictState.limit;
+  let left = state.child ? CONFIG.CHILD.dictionaryWords : dictState.limit;
   [['dictStarts', starts], ['dictInside', inside]].forEach(([key, words]) => {
     if (!words.length || left <= 0) return;
     const shown = words.slice(0, left);

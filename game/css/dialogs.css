@@ -247,7 +247,6 @@
   .welcome-item-body { flex: 1; min-width: 0; }
   .modal .welcome-item-body p { margin: 0 0 8px; }
   .welcome-sample { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .welcome-lv { padding: 3px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; color: var(--on-accent); background: var(--c); }
   .welcome-lv.is-pale { opacity: 0.35; }
   .welcome-tag { padding: 3px 9px; border: 1px solid var(--ctrl-line); border-radius: 10px; font-size: 0.75rem; color: var(--muted); }
   .welcome-diff { display: inline-flex; align-items: center; gap: 6px; }

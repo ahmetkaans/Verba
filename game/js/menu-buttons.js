@@ -2,7 +2,7 @@
    Provides: renderTopicButtons, renderCategoryButtons, renderTypeButtons, renderLevelGroups, appendAwlGroup, renderMenus, initMenus
    Needs: typeName, CONFIG, el, loadPref, state, $, t, getTopics, ICONS, hasRealQuizzes, showScreen, renderButtons,
           setSameDuration, openNextExercise, openCredits, setSmartBoard, openSettings, setMode, loadGameMode, loadGameLists, startQuiz, goNext,
-          requestQuit, quizKeyDown, fitQuiz, achLoad, achTopicDone, isLevelLocked, isPartLocked, isTestGame, makerAfterTry, initAwl, renderAwlTopic, openAwl, awlBack */
+          requestQuit, quizKeyDown, fitQuiz, achLoad, achTopicDone, isLevelLocked, isPartLocked, isTestGame, makerAfterTry, initAwl, renderAwlTopic, openAwl, awlBack, childBack, loadChild, childTopics, childPath */
 'use strict';
 /* =========================================================================
  * MENU BUTTONS (topic, level, category and question type buttons; the menus' start-up)
@@ -23,6 +23,7 @@ function renderTopicButtons() {
     state.nav.topic = item.id;
     showScreen('type');
   });
+  if (childPath(state.nav)) childTopics();
 }
 
 // Categories depend on the level: built each time the category screen is shown (showScreen) and when the language changes.
@@ -93,6 +94,7 @@ function initMenus() {
   setSmartBoard(loadPref('lg-smartboard', '0') === '1', false);
   setMode(loadGameMode(), false);
   state.lists = loadGameLists();
+  loadChild();
 
   const settingsBtn = $('#settings-btn');
   settingsBtn.innerHTML = ICONS.settings;
@@ -100,7 +102,7 @@ function initMenus() {
 
   document.querySelectorAll('[data-back]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      if (awlBack(btn.dataset.back)) return;
+      if (awlBack(btn.dataset.back) || childBack(btn.dataset.back)) return;
       showScreen(btn.dataset.back === 'difficulty' && isTestGame(state.nav) ? 'level' : btn.dataset.back);   // a test has no Difficulty screen
       if (state.testTry && btn.dataset.back === 'difficulty') makerAfterTry();   // the arrow of a try-out's results: back to the test maker
     });

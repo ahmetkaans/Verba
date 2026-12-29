@@ -1,0 +1,70 @@
+/* css/child.css - Child Mode (js/child.js). Every part is one of the game's own (icon button, level card, topic card, History row, Dictionary
+   list): only what shows, the size and the arrangement change. Loaded last. */
+  /* Top bar: round icon buttons with a word under each */
+  body.child #tree-btn, body.child #dict-btn, body.child #whatsnew-btn, body.child .footer-dot, body.child .topbar-brand, body.child .topbar-ghost,
+  body.child:not(.child-teacher) #games-btn { display: none !important; }
+  body.child .topbar { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-around; column-gap: 4px; margin-bottom: 30px; }
+  body.child .topbar-tools { display: contents; }
+  body.child .topbar .icon-btn { position: relative; overflow: visible; flex: 0 0 44px; width: 44px; height: 44px; min-height: 44px; margin: 0 !important; padding: 0; }
+  body.child .topbar .icon-btn > span:not(.pill-btn-icon) { display: none; }
+  body.child .topbar .pill-btn-icon { display: inline-flex; }
+  body.child .topbar .icon-btn::after { content: attr(data-child-label); position: absolute; top: calc(100% + 4px); left: 50%; transform: translateX(-50%);
+    font-size: 10.5px; font-weight: 500; line-height: 1.2; color: var(--muted); white-space: nowrap; }
+  @media (max-width: 360px) {
+    body.child .topbar { column-gap: 0; }
+    body.child .topbar .icon-btn::after { font-size: 9px; letter-spacing: -0.02em; }
+  }
+
+  /* Levels: two beside each other, the code over the name, a line between the groups */
+  body.child .level-group-title, body.child .level-source { display: none; }
+  body.child .level-group + .level-group { border-top: 2px solid var(--border); margin-top: 14px; padding-top: 14px; }
+  body.child #level-buttons .level-group .grid { grid-template-columns: 1fr 1fr; }
+  body.child #level-buttons .level-group .grid > :only-child { grid-column: 1 / -1; }
+  body.child #level-buttons .level-btn { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; min-height: 104px; padding: 14px 16px; font-size: 2.2rem; text-align: left; }
+  body.child #level-buttons .level-btn small { display: block; font-size: 0.9rem; }
+  body.child #level-buttons .level-btn::after { display: none; }
+
+  /* Themes: the progress at the right of the topic card */
+  .menu-btn.menu-topic.is-child { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+  .menu-btn.menu-topic.is-child::after { grid-column: 4; }
+  .child-progress { grid-column: 3; grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+  .child-dots { display: flex; gap: 4px; }
+  .child-dots b { width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--accent); }
+  .child-dots b.is-on { background: var(--accent); }
+  .child-stars { color: #E3B341; font-size: 0.95rem; letter-spacing: 1px; }   /* the gold of a secret achievement */
+  .menu-btn.menu-topic.is-full { border-color: #E3B341; box-shadow: 0 0 0 1px rgba(227, 179, 65, 0.25), 0 0 20px rgba(227, 179, 65, 0.28); }
+  .menu-btn .next-tag.child-done { top: -9px; color: #3A2A00; background: linear-gradient(135deg, #F6DC8C, #D9A21B); }
+
+  /* Quiz, results: no playlist "+" and no History link */
+  body.child .add-game, body.child #results-add, body.child #results-history, body.child #results-tip { display: none !important; }
+
+  /* History: the cards only, and "Clear history" */
+  body.child #overall, body.child #tips, body.child #history-filter, body.child #history-how, body.child #history-quit-count,
+  body.child #screen-history .subtitle, body.child #history-reset { display: none !important; }
+  body.child .history-row .history-again { grid-column: 1 / -1; justify-self: start; }
+
+  /* Dictionary: one meaning, no level tags, types or recent words */
+  body.child .dict-tags, body.child .dict-types, body.child .dict-recent, body.child .dict-group, body.child .dict-more { display: none; }
+  body.child .dict-list ~ .dict-list, body.child .dict-block:nth-child(n+2), body.child .dict-senses p:nth-child(n+2) { display: none; }
+
+  /* Words you missed: no notebook around it */
+  body.child .vocab-rings, body.child .vocab-ribbon, body.child #vocab-sub, body.child #vocab-levels { display: none !important; }
+  body.child #screen-vocab .vocab-page { background: none; border: 0; box-shadow: none; padding: 0; }
+  body.child .vocab-page h1 { margin-bottom: 14px; }
+  .child-words .dict-row { gap: 10px; padding: 12px 14px 0 16px; }
+  .child-words .dict-word { margin-right: auto; }
+  .child-words .focus-remove { flex: none; width: 36px; height: 36px; min-height: 36px; padding: 0; }
+  .child-words .dict-word { font-size: 1.25rem; font-weight: 600; }
+  .child-words p { margin: 0; padding: 0 16px 14px; color: var(--muted); }
+
+  /* The teacher's games: play only */
+  body.child #playlist-body .segmented, body.child #playlist-body .games-head button { display: none; }
+
+  /* Settings: the choices Child Mode makes itself */
+  body.child #settings-body .setting.not-for-child { display: none; }
+
+  /* Welcome, page 1: the two cards (the theme tiles' own look) */
+  .welcome .child-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; width: 100%; padding: 12px 40px 12px 14px; margin-top: 8px; text-align: left; }
+  .welcome .child-choice strong { font-size: 1.05rem; }
+  .welcome .child-choice small { color: var(--muted); line-height: 1.35; font-weight: 400; }
+  .welcome .welcome-lang { margin-bottom: 14px; }

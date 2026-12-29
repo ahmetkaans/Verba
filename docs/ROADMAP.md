@@ -397,13 +397,17 @@ Mock-ups: `.gitignore/drafts/mockups/design_audit_batch1/`. **Approved and built
 
 ### Draft design: history, overall calculation, resets, recommendations (owner's ideas)
 The history, the overall result, the two reset buttons and the tips are **built** (see their sections). Achievements (item 16) are built; export / import (item 3) is **not**.
+- **Planned (owner, 2026-12-29):** export and import of the History **with its details** (each play and its questions), so a player can keep it or move it to another device. Not designed: ask first, mock-up first.
 The first draft of this design: `docs/archive/ROADMAP_DONE.md`, the section of the same name.
+
+### Child Mode
+Built 2026-12-29 on branch `child-mode` (`docs/DECISIONS.md`, "Child Mode"); released as v1.6 the same day. Later: grammar questions written for children.
 
 ### Later, not planned yet: splitting the file
 The split into files is done: `game/index.html`, `game/css/`, `game/js/` and `game/data/` (`docs/FILE_MAP.md`, "File map"). Each code file has a Provides / Needs header that the map check verifies.
 
 **Idea, not decided or built: load less data at start.** Today every data file loads when the page opens. The idea: load a theme file only when its quiz starts, with a small manifest listing the real quizzes and a loader that adds a script tag on demand (this also works from a double-clicked folder).
-- **Not done now (owner).**
+- **Planned 2026-12-29, not built (owner):** `.gitignore/plans/PLAN_load_on_demand.md` (load a level's questions when it is first needed). Easy Mode comes first.
 - **When to bring it up:** the data passes about 1 MB (passed: 2.5 MB on 2026-12-25), or the game feels slow to open.
 - **Cautions:** ask the owner first (AGENTS.md rule 1; AGENTS.md changes only when the owner asks). The gray "Not finished" menu buttons depend on knowing which quizzes exist (`hasRealQuizzes()` reads the loaded keys), so the manifest must stay true. Test as a website and by double-click.
 - The teacher mode and test maker (item 10) would live in the game and reuse its question types.

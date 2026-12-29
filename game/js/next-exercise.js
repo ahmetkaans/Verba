@@ -1,7 +1,7 @@
 /* js/next-exercise.js - the order of the next quiz, the way to the main menu, the end-of-category pop-up
    Provides: getNextExercise, levelCategoryLabel, goHome, goToNextExercise, goToNextExerciseAsking,
              openNextExercise
-   Needs: CONFIG, state, t, getTopics, isInUnfinished, showScreen, openModal, closeModal, openUnfinishedConfirm, isLevelLocked, isPartLocked, openLockedLevel, awlNext, isAwl */
+   Needs: CONFIG, state, t, getTopics, isInUnfinished, showScreen, openModal, closeModal, openUnfinishedConfirm, isLevelLocked, isPartLocked, openLockedLevel, awlNext, isAwl, childStart, childPath */
 'use strict';
 /* =========================================================================
  * NEXT EXERCISE  (results screen: difficulty -> question type -> topic; the student chooses at the end of a category)
@@ -10,6 +10,7 @@
 // (the student decides where to go), or null after the very last quiz.
 function getNextExercise(nav) {
   if (isAwl(nav)) return awlNext(nav);
+  if (childPath(nav)) return { nav };   // the theme's next game (openNextExercise starts it)
   const diffs = CONFIG.DIFFICULTIES;
   const types = CONFIG.TYPES;
   const d = diffs.findIndex((x) => x.id === nav.difficulty);
@@ -64,6 +65,7 @@ function goToNextExerciseAsking(nav) {
 }
 
 function openNextExercise() {
+  if (childPath(state.nav)) { childStart(state.nav.level, state.nav.topic); return; }
   const next = getNextExercise(state.nav);
   if (!next) return;
   if (next.nav) { goToNextExerciseAsking(next.nav); return; }

@@ -7,7 +7,7 @@
    Needs: renderAchievements, achFrom, typeName, CONFIG, el, fmt, englishText, answerNode, questionSpan, noteText, state, $, t, ICONS, loadHistory, clearHistory, loadStats, resetStats, overallResult, overallBand,
           loadPref, savePref, currentTips, tipElement, showAllQuestions, updateViewPill, allCorrectCard, openModal, closeModal,
           showScreen, renderResultsContent, getTopics,
-          quizIsReal, startQuiz, resultsBarParts, resultsBarText, isTestData, testTypeName, startTest */
+          quizIsReal, startQuiz, resultsBarParts, resultsBarText, isTestData, testTypeName, startTest, childHistoryRow */
 'use strict';
 /* =========================================================================
  * HISTORY SCREEN  (list newest first, "More" shows CONFIG.HISTORY_PAGE_SIZE rows each press; a row opens that play;
@@ -124,6 +124,7 @@ function historyPlayAgain(p) {
 // A play with saved questions is a button that opens it (a perfect play too, since 2026-11-12: it can show its questions with the pill); a
 // play with nothing saved to open (an older perfect play) is a plain box.
 function historyRow(p) {
+  if (state.child) return childHistoryRow(p);
   if (p.end === 'quit') return historyQuitRow(p);
   const counts = {};
   ['correct', 'partial', 'incorrect', 'skipped', 'unanswered'].forEach((status) => { counts[status] = Number(p.counts[status]) || 0; });

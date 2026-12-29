@@ -2,7 +2,7 @@
    Provides: statusLabel, renderResultsContent, renderResultsBar, resultsBarParts, resultsBarText, renderResultsList, renderResultsTip, SHOW_ALL_KEY, showAllQuestions, updateViewPill, allCorrectCard,
              toggleViewPill, initViewPills, showResults
    Needs: achQuizFinished, launchConfetti, CONFIG, el, fmt, englishText, questionSpan, noteText, clampScore, state, $, t, questionText, loadPref, savePref, ICONS, renderHistoryDetail,
-          correctAnswerText, answerNode, showScreen, getNextExercise, stopTimer, recordPlay, resultsTips, tipElement, afterListGame, refreshResultsAdd, isTestGame, makerShowReady */
+          correctAnswerText, answerNode, showScreen, getNextExercise, stopTimer, recordPlay, resultsTips, tipElement, afterListGame, refreshResultsAdd, isTestGame, makerShowReady, childFinished, childPath */
 'use strict';
 /* =========================================================================
  * RESULTS
@@ -33,6 +33,7 @@ function renderResultsContent() {
   renderResultsList();
 
   $('#results-next').hidden = isTestGame(state.nav) || !getNextExercise(state.nav);   // hidden after the very last quiz
+  $('#results-next').textContent = t(childPath(state.nav) ? 'childNextGame' : 'nextExercise');
   $('#results-tryback').hidden = !state.testTry;   // a try-out from the test maker: "Back to my game" and a note that it was not saved
   $('#results-trynote').hidden = !state.testTry;
   refreshResultsAdd();   // Teacher mode: "+ Add to My playlist" for this game
@@ -138,6 +139,7 @@ function showResults() {
   renderResultsContent();
   showScreen('results');
   achQuizFinished();   // Achievements (js/achievements.js): counts this quiz, shows what it earned
+  childFinished();     // Child Mode: the theme moves on to its next game (js/child.js)
   const finalScore = clampScore(quiz.score);
   const minScore = state.nav.type === 'match' ? CONFIG.CONFETTI_MIN_MATCH_SCORE : CONFIG.CONFETTI_MIN_SCORE;
   if (quiz.graded && finalScore >= minScore) launchConfetti();

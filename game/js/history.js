@@ -54,7 +54,7 @@ function buildPlayRecord(quiz, nav) {
     type: nav.type,
     difficulty: nav.difficulty,
     seconds: getQuestionSeconds(),
-    sameDuration: nav.sameDuration,
+    sameDuration: nav.sameDuration || state.child,
     graded: quiz.graded,
     score: clampScore(quiz.score),
     max: CONFIG.SCORE_MAX,
@@ -153,7 +153,7 @@ function saveQuizRun() {
     ownQuizRunKey = `${QUIZ_RUN_KEY}:${quiz.playId}`;
     localStorage.setItem(ownQuizRunKey, JSON.stringify({
       id: quiz.playId, at: Date.now(), level: nav.level, category: nav.category, topic: nav.topic, topicName: getTopics(nav)[nav.topic], type: nav.type,
-      difficulty: nav.difficulty, seconds: getQuestionSeconds(), sameDuration: nav.sameDuration, total: quiz.questions.length, question: quiz.index + 1,
+      difficulty: nav.difficulty, seconds: getQuestionSeconds(), sameDuration: nav.sameDuration || state.child, total: quiz.questions.length, question: quiz.index + 1,
     }));
   } catch (e) { /* storage blocked or full: nothing is noted */ }
 }

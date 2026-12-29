@@ -92,6 +92,7 @@ All tunable numbers are in the `CONFIG` object in `js/config.js`:
 | `TIMER_TICK_MS` | 100 | how often the quiz timer is redrawn, in milliseconds |
 | `QUESTIONS_PER_QUIZ` | 8 | |
 | `AWL` | 10; 60 s, 45 s | AWL questions and times (`js/awl.js`) |
+| `CHILD` | see code | `js/child.js` |
 | `PROMPT_*`, `QUIZ_FIT_*` | `js/config.js` | quiz text and screen size |
 | `POINTS_CORRECT` | 12.5 | added on a correct answer (8 × 12.5 = 100) |
 | `POINTS_INCORRECT` | 6 | subtracted on an incorrect answer |
@@ -112,7 +113,7 @@ All tunable numbers are in the `CONFIG` object in `js/config.js`:
 | `CONFETTI_MIN_MATCH_SCORE` | 75 | Matching: confetti when final score ≥ this |
 | `CONFETTI_COUNT` / `CONFETTI_MS` | 90 / 2800 | confetti pieces and duration |
 | `AUDIO_FOLDER` / `AUDIO_EXTENSION` | `audio/` / `.mp3` | the folder of the word recordings (relative to `index.html`, or a full web address) and their file ending. The only place that knows the folder; file names come from `wordAudioFile()` (`docs/GAME_LANGUAGE_AND_LOOK.md` "Word audio") |
-| `LOCKED_LEVELS` | `[]` | the levels that ask for the developer password; empty the list to open all (`docs/DECISIONS.md`, "Locked levels") |
+| `LOCKED_LEVELS` | `[]` | levels behind the developer password (`docs/DECISIONS.md`, "Locked levels") |
 | `LOCKED_PARTS` | Grammar of A1 to B2 | single parts of an open level that ask for the same password (category button, "Next exercise"; owner); empty the list to open them |
 | `DEV_PASSWORD_HASH` | a short scrambled text | the developer password, scrambled by `devHash()` in `js/dev-lock.js`; the password is written nowhere in the game or the docs. To change it: run `devHash('new password')` in the browser's console and paste the result here. A curtain, not security |
 | `DICTIONARY_PAGE_SIZE` | 40 | Dictionary: results at first and per "More" |
@@ -121,7 +122,7 @@ All tunable numbers are in the `CONFIG` object in `js/config.js`:
 | `GAMES_LIST_MAX` | 20 | the most games in My playlist or in the teacher's list (the share service allows the same) |
 | `GAMES_LIST_CATEGORY_CODES` | `v`, `g` | the letter of each category in a game key such as `A2.v3.mc.2`; never change a letter once codes exist |
 | `GAMES_SERVICE_URL` / `GAMES_SERVICE_TIMEOUT_MS` | the owner's Google Apps Script address / 10000 | the address of the share service (Google Sheet + Apps Script, code in the private `.gitignore/drafts/sheet_service/`; empty means codes answer "no service") and how long to wait for it |
-| `WELCOME_FINISHED_LEVELS` | `['A1', 'A2', 'B1', 'B2']` | the welcome pop-up's last page: these level codes are shown solid, the others pale; change it together with the text `welcomeNoteFinished` when another level is finished |
+| `WELCOME_FINISHED_LEVELS` | `['A1', 'A2', 'B1', 'B2', 'C1', 'AWL']` | the welcome pop-up's last page: these level codes are shown solid, the others pale; change it together with the text `welcomeNoteFinished` when another level is finished |
 | `HALLOWEEN_WALKER_DELAY_SECONDS` | 3 | Trick or Treat: the walker starts this long after the page opens (or after the Settings page is left, when the switch was turned on there) |
 | `HALLOWEEN_WALKER_STOP_SECONDS` | 2.5 | it stops this long to look back |
 | `HALLOWEEN_WALKER_SPEED` | 28 | walking speed in px per second, the same on every screen width (about 22 s for a pass on a 340 px phone, about 55 s on a 1280 px screen) |

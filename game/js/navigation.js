@@ -3,7 +3,7 @@
              renderDifficultyButtons, SCREEN_DEPTH, pageOrigin, backToScreen
    Needs: gameAddButton, hideNote, typeName, bhNavigate, walkerModalClosed, stopConfetti, stopWordAudio, clearQuizRun, HISTORY_SCREENS, vocabAccent, CONFIG, el, findById, savePref, state, $, t, getTopics, renderCategoryButtons,
           renderTopicButtons, renderTypeButtons, openUnfinishedConfirm, refreshSettings, startQuiz, ICONS, dressMenuButton, openLockedLevel, isTestGame, testTypeName, pageSwapLeave, pageSwapArrive,
-          leaveGamesList, renderGamesList, showDictionary, historyView, settingsFrom, listPop, dictState, renderResultsContent, renderVocab, difficultiesFor, awlCrumb, isAwl */
+          leaveGamesList, renderGamesList, showDictionary, historyView, settingsFrom, listPop, dictState, renderResultsContent, renderVocab, difficultiesFor, awlCrumb, isAwl, childScreen, childTopbar */
 'use strict';
 /* =========================================================================
  * NAVIGATION / MENUS
@@ -50,6 +50,8 @@ function markTopbarButton(btn, current) {
 
 // Shows a screen only (no history step): used by showScreen and by the browser's Back and Forward (bhShow).
 function showScreenRaw(name) {
+  name = childScreen(name);   // Child Mode skips some pages (js/child.js)
+  childTopbar();
   const onHistory = HISTORY_SCREENS.includes(name);
   const onVocab = name === 'vocab';   // the Vocabulary screen (js/vocab-list.js): its own path and level accent
   const onSettings = name === 'settings'; // the Settings page (js/settings.js): no path, neutral accent
@@ -159,7 +161,7 @@ function renderButtons(container, items, onClick) {
 
 function getQuestionSeconds() {
   if (state.nav.category === 'test' && state.testNow) return state.testNow.seconds || findById(CONFIG.DIFFICULTIES, state.nav.difficulty).seconds;   // a teacher-made test: its own time
-  if (state.nav.sameDuration) return CONFIG.SAME_DURATION_SECONDS;
+  if (state.nav.sameDuration || state.child) return CONFIG.SAME_DURATION_SECONDS;
   return findById(difficultiesFor(state.nav), state.nav.difficulty).seconds;
 }
 

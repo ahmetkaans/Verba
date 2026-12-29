@@ -11,6 +11,23 @@
  * ========================================================================= */
 const VERSIONS = [
   {
+    id: 'v1.6',
+    date: '2026-12-29',
+    tagline: { en: 'Child Mode', tr: 'Çocuk Modu' },
+    features: {
+      en: [
+        'New Child Mode: a simpler screen with bigger buttons, made for children.',
+        'Children tap a theme and play; stars show how far they have got.',
+        'Choose it on the first screen or in Settings.',
+      ],
+      tr: [
+        'Yeni Çocuk Modu: çocuklar için daha sade ekran ve daha büyük düğmeler.',
+        'Temaya dokun ve oyna; yıldızlar ne kadar ilerlediğini gösterir.',
+        'İlk ekrandan ya da Ayarlar\'dan seçebilirsin.',
+      ],
+    },
+  },
+  {
     id: 'v1.5',
     date: '2026-12-29',
     tagline: { en: 'C1 and academic words', tr: 'C1 ve akademik kelimeler' },

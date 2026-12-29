@@ -60,7 +60,7 @@ Level (A1 A2 B1 B2 C1)
 - The group headings (`levelGroup.A` …: A - Basic user, B - Independent user, C - Proficient user) and the level names under the codes (`levelName.A1` …: Beginner, Elementary, Intermediate, Upper Intermediate, Advanced) are `I18N` texts, in both languages.
 - `CONFIG.LEVELS` stays the ordered list of codes used everywhere else (accent, Next exercise, tree).
 - To add a level (for example C2): add it to `LEVELS` and to a group in `LEVEL_GROUPS`, add `levelName.C2` to both languages of `I18N`, and give it a `--lvl-` color.
-- Under them, the main menu only: group **Academic English**, one **AWL** button (`appendAwlGroup()`; colour `--lvl-AWL`). Behind it (`js/awl.js`): the Stages, a Stage's Rounds, then Easy or Hard; no Category or Question type page. A Round is one mixed quiz of 10.
+- Under them, the main menu only: group **Academic English**, one **AWL** button (`appendAwlGroup()`). Behind it (`js/awl.js`): Stages, Rounds, then Easy or Hard. A Round is one mixed quiz of 10.
 
 ### Vocabulary screen
 The **Word list** (owner; `docs/ROADMAP.md` item 17; `js/vocab-list.js`, `#screen-vocab`). It shows the words that the game tests, without starting a quiz.
@@ -284,6 +284,9 @@ Below, after a line: **Academic Word List** and its APA reference (`openCredits(
 - **The Word list, the Settings page and the History screens all show the same two steps** (owner: "nobody can memorize every different page style"): "Main menu", then the page's own name (Word list / Settings / History, "You are here").
 - "Main menu" calls `showScreen('level')`. The page's own name only closes the tree.
 - The Back buttons stay as they are. The owner did not want different steps on each page.
+
+### Child Mode
+See `docs/DECISIONS.md` (`js/child.js`).
 
 ### Welcome pop-up on the first visit
 `js/welcome.js`; CSS in `css/dialogs.css`, "Welcome pop-up". `init.js` opens it before the reload notice.

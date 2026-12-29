@@ -220,7 +220,8 @@ function renderGamesList() {
     root.append(el('div', { class: 'games-rows', id: 'games-rows' }, keys.map((k) => gameRow(k, k === upKey, source))));
   }
   if (teaching) root.append(makerEntryButton());   // the test maker (js/test-maker.js), under the list
-  if (source === 'teacher') root.append(...gamesTeacherNodes());
+  if (source === 'teacher' && !state.child) root.append(...gamesTeacherNodes());   // Child Mode: play only (no code box, no "Clear")
+  if (state.child) $('#playlist-title').textContent = t('childTeacherGames');
   body.replaceChildren(root);
 }
 

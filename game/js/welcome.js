@@ -1,9 +1,9 @@
 /* js/welcome.js - the welcome pop-up: six pages shown once, on the first visit (and to a player of an earlier version who has not seen it)
    Provides: welcomeSlide, WELCOME, WELCOME_PAGES, WELCOME_SEEN_KEY, WELCOME_PAGE_KEY, WELCOME_BUILDERS, welcomeStorageWorks, welcomeNeeded, wel, welcomeIcon,
-             welcomeLanguagePage, welcomeThemePage, welcomeSmartBoardPage, welcomeLevelChips, welcomeTourPage, welcomeGoodPage, welcomeModePage, welcomeGoToPage,
+             welcomeLanguagePage, welcomeChildCards, welcomeThemePage, welcomeSmartBoardPage, welcomeLevelChips, welcomeTourPage, welcomeGoodPage, welcomeModePage, welcomeGoToPage,
              renderWelcome, openWelcome, openWelcomeNotice, endWelcomeNotice, refreshWelcome, finishWelcome
    Needs: openPendingLinkCode, CONFIG, ICONS, THEMES, $, el, t, state, loadPref, savePref, openModal, closeModal, setLanguage, setTheme, setSmartBoard,
-          currentTheme, halloweenOn, LANGS, LANG_NAMES, MODES, setMode */
+          currentTheme, halloweenOn, LANGS, LANG_NAMES, MODES, setMode, setChild */
 'use strict';
 /* =========================================================================
  * WELCOME POP-UP  (`docs/ROADMAP.md`, "Welcome pop-up"; owner's idea 2026-11-23, mock-ups and decisions 2026-11-24)
@@ -14,7 +14,7 @@
  * page reached (a player who left halfway continues there). A player of an earlier version has neither, so sees it once.
  * Built on the pop-up engine (openModal) but with its own title row, step counter, progress bar and buttons.
  * ========================================================================= */
-const WELCOME = { open: false, notice: false, page: 0, demoWord: null, root: null };   // notice: the two-language link note is open (before the welcome pop-up)
+const WELCOME = { open: false, notice: false, page: 0, demoWord: null, root: null, child: false };   // notice: the two-language link note is open (before the welcome pop-up)
 const WELCOME_PAGES = 6;
 const WELCOME_SEEN_KEY = 'lg-welcome-seen';
 const WELCOME_PAGE_KEY = 'lg-welcome-page';
@@ -50,7 +50,7 @@ function welcomeLanguagePage(fromTurkish) {
   const toggle = el('div', {
     class: 'lang-toggle welcome-lang', id: 'welcome-language', role: 'switch', tabindex: '0',
     'aria-checked': String(fromTurkish === undefined ? state.lang === 'tr' : fromTurkish),
-    'aria-label': `${t('languageName')}: ${LANG_NAMES[state.lang]}`, 'aria-describedby': 'welcome-language-help',
+    'aria-label': `${t('languageName')}: ${LANG_NAMES[state.lang]}`,
   }, [
     el('span', { class: 'lang-thumb' }),
     ...LANGS.map((lang) => el('span', { class: `lang-lbl${lang === state.lang ? ' is-on' : ''}`, lang, text: LANG_NAMES[lang] })),
@@ -79,14 +79,22 @@ function welcomeLanguagePage(fromTurkish) {
   return [
     wel('h2', 'welcome-title', [t('welcomeTitle')], { id: 'welcome-heading', tabindex: '-1' }),
     wel('p', 'welcome-lead', [t('welcomeIntro')]),
-    wel('div', 'welcome-bubbles', [
-      wel('span', 'welcome-bubble', ['Hello!'], { lang: 'en' }),
-      wel('span', 'welcome-bubble is-second', ['Merhaba!'], { lang: 'tr' }),
-    ]),
     wel('div', 'welcome-label', [t('languageName')]),
     toggle,
-    wel('p', 'welcome-help', [t('languageHelp')], { id: 'welcome-language-help' }),
+    wel('div', 'welcome-label', [t('childAsk')]),
+    ...welcomeChildCards(),
   ];
+}
+
+// Page 1: Standard Mode or Child Mode (js/child.js), as two tiles with the theme tiles' tick. Standard goes on to page 2; Child Mode ends here.
+function welcomeChildCards() {
+  return [[false, 'childStandard', 'childStandardNote'], [true, 'childMode', 'childModeNote']].map(([value, name, note]) => {
+    const card = el('button', { type: 'button', class: 'welcome-tile child-choice', 'aria-pressed': String(WELCOME.child === value), 'data-child': String(value) },
+      [wel('span', 'welcome-check'), el('strong', { text: t(name) }), el('small', { text: t(note) })]);
+    card.querySelector('.welcome-check').innerHTML = ICONS.check;
+    card.addEventListener('click', () => { WELCOME.child = value; renderWelcome(`.child-choice[data-child="${value}"]`); });
+    return card;
+  });
 }
 
 // Page 2: the theme as three preview tiles (Auto is half and half). Grayed out while Trick or Treat is on, as in Settings.
@@ -153,10 +161,10 @@ function welcomeSmartBoardPage() {
   ];
 }
 
-// The small level labels (A1 ... C1) in the level colors; `finished` = the codes shown at full strength, the others pale (all full when undefined).
+// The small level tags (A1 ... C1, AWL) in the level colors; `finished` = the codes shown at full strength, the others pale (all full when undefined).
 function welcomeLevelChips(finished) {
-  return CONFIG.LEVELS.map((level) => wel('span', `welcome-lv${finished && !finished.includes(level) ? ' is-pale' : ''}`, [level],
-    { style: `--c: var(--lvl-${level})` }));
+  return [...CONFIG.LEVELS, CONFIG.AWL.level].map((level) => wel('span', `dict-tag welcome-lv${finished && !finished.includes(level) ? ' is-pale' : ''}`, [level],
+    { style: `--chip: var(--lvl-${level})` }));   // the Dictionary's level tag (owner, 2026-12-29)
 }
 
 // Page 4: what the game offers, each line with a small sample (levels, question types, difficulties, a word with its sound button).
@@ -242,8 +250,14 @@ function renderWelcome(focusSel, fromTurkish, entering = false) {
   $('#modal-overlay .modal').setAttribute('aria-labelledby', 'welcome-heading');
   welcomeSlide(entering);
 
-  const next = el('button', { type: 'button', class: 'primary welcome-next' }, [t(last ? 'welcomeGo' : 'next'), welcomeIcon('arrowRight')]);
-  next.addEventListener('click', () => (last ? finishWelcome() : welcomeGoToPage(WELCOME.page + 1)));
+  const first = WELCOME.page === 0;
+  if (first && WELCOME.child) WELCOME.root.querySelectorAll('.welcome-step, .welcome-bar').forEach((x) => { x.hidden = true; });   // Child Mode has this one page
+  const next = el('button', { type: 'button', class: 'primary welcome-next' }, [t(first || last ? 'welcomeGo' : 'next'), welcomeIcon('arrowRight')]);
+  next.addEventListener('click', () => {
+    if (first) setChild(WELCOME.child);
+    if (first && WELCOME.child) { setTheme('auto'); setMode('student'); finishWelcome(); return; }
+    if (last) finishWelcome(); else welcomeGoToPage(WELCOME.page + 1);
+  });
   const buttons = [next];
   if (WELCOME.page > 0) {
     const back = el('button', { type: 'button', class: 'welcome-back', title: t('back'), 'aria-label': t('back') }, [welcomeIcon('back')]);

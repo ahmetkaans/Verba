@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-29
 
+### Version 1.6: Child Mode
+A second, simpler face of the game for children, chosen on the first screen or in Settings. The welcome pop-up is up to date, and What's new shows v1.6.
+
 ### Version 1.5: C1 and the Academic Word List are open (`b571da0`)
 The Academic Word List section is in the game with 57 rounds, and its words are in the Dictionary and in Words you missed. C1 and AWL are unlocked; most of their recordings are still waiting to be heard. What's new shows v1.5, and a new check covers the AWL questions.
 
