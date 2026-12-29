@@ -1,7 +1,7 @@
 /* js/navigation.js - screens, the path line, the button builder (with the gray "not finished" buttons), difficulty buttons, the same-duration switch
    Provides: breadcrumbParts, refreshBreadcrumb, markTopbarButton, showScreen, showScreenRaw, renderButtons, getQuestionSeconds, setSameDuration,
              renderDifficultyButtons, SCREEN_DEPTH, pageOrigin, backToScreen
-   Needs: gameAddButton, hideNote, typeName, bhNavigate, walkerModalClosed, stopConfetti, stopWordAudio, clearQuizRun, HISTORY_SCREENS, vocabAccent, CONFIG, el, findById, savePref, state, $, t, getTopics, renderCategoryButtons,
+   Needs: gameAddButton, hideNote, typeName, bhNavigate, stopConfetti, stopWordAudio, clearQuizRun, HISTORY_SCREENS, vocabAccent, CONFIG, el, findById, savePref, state, $, t, getTopics, renderCategoryButtons,
           renderTopicButtons, renderTypeButtons, openUnfinishedConfirm, refreshSettings, startQuiz, ICONS, dressMenuButton, openLockedLevel, isTestGame, testTypeName, pageSwapLeave, pageSwapArrive,
           leaveGamesList, renderGamesList, showDictionary, historyView, settingsFrom, listPop, dictState, renderResultsContent, renderVocab, difficultiesFor, awlCrumb, isAwl, childScreen, childTopbar */
 'use strict';
@@ -87,7 +87,6 @@ function showScreenRaw(name) {
   markTopbarButton($('#games-btn'), onList);           // on My playlist
   markTopbarButton($('#dict-btn'), onDict);            // on the Dictionary
   markTopbarButton($('#tree-btn'), false);             // the tree is never "current": it always opens
-  if (leftSettings) walkerModalClosed();    // leaving a page where the Halloween walker waits: its few seconds start now
   refreshBreadcrumb();
   // These grids depend on the chosen level / category (the gray "not finished" buttons too): built each time they are shown.
   if (name === 'category') renderCategoryButtons();

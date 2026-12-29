@@ -1,6 +1,6 @@
 /* js/word-cards.js - the flashcards of the "Game words" pop-up: one word per card, slid away like a real card
    Provides: wordCards
-   Needs: CONFIG, state, $, el, t, wordAudioButton, stopWordAudio */
+   Needs: CONFIG, state, $, el, t, wordAudioButton, meaningNode, stopWordAudio */
 'use strict';
 /* =========================================================================
  * WORD CARDS  (owner's choice from mock-ups, 2026-12-25; docs/DESIGN_COMPONENTS.md "Word cards")
@@ -35,7 +35,7 @@ function wordCards(items) {
     modal.classList.toggle('cards-fit', modal.scrollHeight <= modal.clientHeight + 1);
   };
 
-  const senseLine = (word, sense) => [sense.meaning, ...(sense.audio ? [wordAudioButton(word, sense.audio)] : [])];
+  const senseLine = (word, sense) => [meaningNode(sense), ...(sense.audio ? [wordAudioButton(word, sense.audio)] : [])];
 
   // The meanings the quiz does not test wait behind a button; the space opens smoothly.
   const moreMeanings = (word, rest) => {

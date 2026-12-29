@@ -1,6 +1,6 @@
 /* js/dialogs.js - the pop-up engine, the inert page behind it, the "not finished yet" question, the reload notice, Credits
    Provides: updateInert, openModal, closeModal, fitModalToKeyboard, openUnfinishedConfirm, wasReloaded, openReloadNotice, openCredits, openVoiceCredit, modalState
-   Needs: achEvent, el, $, t, CREDITS, VOICE_LINKS, stopWordAudio, walkerModalClosed, bhOverlayOpened, bhOverlayClosed */
+   Needs: achEvent, el, $, t, CREDITS, VOICE_LINKS, stopWordAudio, bhOverlayOpened, bhOverlayClosed */
 'use strict';
 /* =========================================================================
  * MODAL
@@ -56,7 +56,6 @@ function closeModal() {
   const opener = modalState.opener;
   modalState.opener = null;
   if (opener && opener.isConnected && !opener.disabled) opener.focus({ preventScroll: true });
-  walkerModalClosed(); // Trick or Treat turned on in Settings: the walker's few seconds start now
 }
 
 // Phones: the keyboard covers the lower part of the page. A pop-up with a text field (the locked-level password) is centred in the part

@@ -1,11 +1,12 @@
 /* js/sound.js - Web Audio sounds and mute
-   Provides: getAudio, playNote, playSound, setMuted, initSound, sound, SOUNDS
+   Provides: getAudio, playNote, playSound, setMuted, setSayWords, initSound, sound, SOUNDS
    Needs: loadPref, savePref, refreshSettings */
 'use strict';
 /* =========================================================================
  * SOUND  (Web Audio API, no files; mute remembered in localStorage "lg-muted")
  * ========================================================================= */
-const sound = { ctx: null, muted: loadPref('lg-muted', '0') === '1' };
+// say: the answered word is said aloud ("lg-say"), a switch of its own for classrooms; muted silences it too.
+const sound = { ctx: null, muted: loadPref('lg-muted', '0') === '1', say: loadPref('lg-say', '1') === '1' };
 
 // Each note: { freq, endFreq?, type?, start (s), duration (s), gain }
 const SOUNDS = {
@@ -59,6 +60,12 @@ function playSound(name) {
 function setMuted(muted) {
   sound.muted = muted;
   savePref('lg-muted', muted ? '1' : '0');
+  refreshSettings();
+}
+
+function setSayWords(say) {
+  sound.say = say;
+  savePref('lg-say', say ? '1' : '0');
   refreshSettings();
 }
 

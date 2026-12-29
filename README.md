@@ -89,7 +89,7 @@ All tunable numbers are in the `CONFIG` object in `js/config.js`:
 | `DIFFICULTIES[].seconds` | Easy 60, Medium 45, Hard 30, Very Hard 20 | per-question time with the switch OFF |
 | `DIFFICULTIES[].weight` | Easy 1, Medium 1.25, Hard 1.5, Very Hard 2 | weight of a play in the overall result (owner); shown on History |
 | `SAME_DURATION_SECONDS` | 60 | per-question time for every difficulty with the switch ON |
-| `TIMER_TICK_MS` | 100 | how often the quiz timer is redrawn, in milliseconds |
+| `TIMER_TICK_MS` | 100 | how often the quiz timer is redrawn (ms) |
 | `QUESTIONS_PER_QUIZ` | 8 | |
 | `AWL` | 10; 60 s, 45 s | AWL questions and times (`js/awl.js`) |
 | `CHILD` | see code | `js/child.js` |
@@ -108,6 +108,7 @@ All tunable numbers are in the `CONFIG` object in `js/config.js`:
 | `SPELL_SHORT_MAX_LENGTH` | 5 | answers up to this many letters count as short |
 | `SPELL_MAX_EDITS_SHORT` / `SPELL_MAX_EDITS_LONG` | 1 / 2 | allowed spelling differences for short / longer answers |
 | `TIMER_LOW_RATIO` | 0.25 | timer bar pulses below this fraction |
+| `WORD_SAY_DELAY_MS` | 650 | answer word |
 | `TICK_LAST_SECONDS` | 5 | tick sound in the last N seconds (normal and extra time) |
 | `CONFETTI_MIN_SCORE` | 80 | Multiple Choice, Fill, True or False: confetti when final score ≥ this |
 | `CONFETTI_MIN_MATCH_SCORE` | 75 | Matching: confetti when final score ≥ this |
@@ -123,11 +124,6 @@ All tunable numbers are in the `CONFIG` object in `js/config.js`:
 | `GAMES_LIST_CATEGORY_CODES` | `v`, `g` | the letter of each category in a game key such as `A2.v3.mc.2`; never change a letter once codes exist |
 | `GAMES_SERVICE_URL` / `GAMES_SERVICE_TIMEOUT_MS` | the owner's Google Apps Script address / 10000 | the address of the share service (Google Sheet + Apps Script, code in the private `.gitignore/drafts/sheet_service/`; empty means codes answer "no service") and how long to wait for it |
 | `WELCOME_FINISHED_LEVELS` | `['A1', 'A2', 'B1', 'B2', 'C1', 'AWL']` | the welcome pop-up's last page: these level codes are shown solid, the others pale; change it together with the text `welcomeNoteFinished` when another level is finished |
-| `HALLOWEEN_WALKER_DELAY_SECONDS` | 3 | Trick or Treat: the walker starts this long after the page opens (or after the Settings page is left, when the switch was turned on there) |
-| `HALLOWEEN_WALKER_STOP_SECONDS` | 2.5 | it stops this long to look back |
-| `HALLOWEEN_WALKER_SPEED` | 28 | walking speed in px per second, the same on every screen width (about 22 s for a pass on a 340 px phone, about 55 s on a 1280 px screen) |
-| `HALLOWEEN_WALKER_TUGS_BEFORE_STOP` / `_TUGS_AFTER_STOP` | [2.5, 5.8] / [3.5, 8] | seconds (from the start / from walking on again) when it tugs the rope hard |
-| `HALLOWEEN_WALKER_SINK_SECONDS` | 2.2 | sinking into the ground when a quiz starts (the quiz waits this long) |
 | `FOCUS_MAX` | 200 | Words you missed: the most words kept; the oldest go first |
 | `ACH_*` | see `js/config.js` | Achievements: pop-up, sound, two limits |
 | `HISTORY_MAX` | 500 | finished plays kept in the history; when it is full the oldest are dropped first |
@@ -231,7 +227,6 @@ Start the test server with the same command as above and open the address with `
 - About 6 seconds after the page loads, `window.__playtest.summary` holds the result. There should be no errors in the browser console.
 - Every check should pass. A failure is looked into before anything else; an outdated check is updated only when the new behavior is wanted.
 - The number of checks changes a little when a theme is written, and grows with new tests.
-- Known timing flake, not a bug: the Halloween walker timing check can fail by a few milliseconds ("2.989 s instead of 3 s"). It happens when the Browser pane of the desktop app is hidden, because a hidden page runs its timers slower: show the pane and run the test again.
 - The test finds the first theme that is still lorem ipsum by itself (the name LOREM at the top of the test file), so writing a new theme needs no change to it.
 - It uses only the game's global names, so it must work the same after files are split; run it before and after every split step.
 - Stop the server as above, with `'*serve_test.ps1*'` in the filter.
@@ -243,7 +238,7 @@ What it covers:
 | Playing | Multiple Choice, True or False, typed and tapped Fill in the Blanks and Matching (right, wrong and misspelled answers), on real and placeholder quizzes |
 | Rules | scores, timer, time-out, extra time, game over, Quit, Next exercise, same duration |
 | Screens | language and theme switches, Settings, Credits, the menu tree and menu buttons, the gray "not finished" buttons with their pop-up (menus and Next exercise) |
-| Trick or Treat | the switch, the grayed Theme row, Turkish texts, one pass of the walker, menu changes, sinking when a quiz starts, no second pass |
+| Trick or Treat | the switch, the grayed Theme row, Turkish texts, menu changes |
 | Word list | the lists of all 15 A1 themes compared with an independent union of the words of their quizzes (plus a made-up bank); the screen with real clicks: topic rows and counts, tabs (click and keys), Back, a gray topic, Turkish |
 
 ### Checks after a change
@@ -271,7 +266,6 @@ The self-tests (`test_check_questions.py`) always run from the main folder, beca
 
 ### Reaching any screen quickly
 - In the browser console, set `state.nav` and call `startQuiz()` or `showResults()`.
-- With Trick or Treat on and the walker still on screen, `startQuiz()` first lets it sink and starts the quiz about 2.2 s later.
 - The order of Next exercise can be tested with `getNextExercise(nav)` (all quizzes are visited once, in order).
 
 ### Website check

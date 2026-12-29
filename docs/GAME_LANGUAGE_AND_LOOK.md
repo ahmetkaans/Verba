@@ -79,40 +79,13 @@ The "not graded" texts are not reachable in the game: set `CONFIG.UNGRADED_TYPES
 - Saved in `localStorage["lg-theme"]`. An inline script in `<head>` applies it before the first paint.
 
 ### Trick or Treat, the Halloween theme
-Owner. `setHalloween` in `js/theme.js`, the walker in `js/halloween-walker.js`, the look in `css/halloween.css`.
+Owner. `setHalloween` in `js/theme.js`, the look in `css/halloween.css`.
 - A whole third theme that **replaces Auto / Light / Dark while it is on**.
 - Off by default; a switch row in Settings after Theme; kept in `localStorage["lg-halloween"]` (`'1'` = on).
 - `halloweenOn` holds it, and `html[data-halloween]` is `on` or `off`. The `<head>` script sets the attribute before the first paint (no flash).
 - In `halloween.css` the tokens are redefined under `html[data-halloween="on"]:root` (the `:root` at the end makes it stronger than the dark theme selectors), and a few outlines are added (2px orange, the token `--line`). Nothing in the other CSS files changes.
 - While it is on, the three Theme buttons are disabled (grayed) and the Theme help text becomes "Halloween mode is on. Turn off Trick or Treat to choose Auto, Light or Dark." (`refreshSettings` swaps its text key, so `translateSettings` keeps working).
 - The saved Auto / Light / Dark choice is kept and applies again when Halloween is turned off.
-
-### The walker
-`startWalker`, `stopWalker`, `sinkWalker`. A hooded figure with a lantern drags a skeleton along the bottom of the page.
-
-**Once per page visit:**
-- It starts `CONFIG.HALLOWEEN_WALKER_DELAY_SECONDS` after the page opens.
-- On the Settings page, or with a pop-up open, `startWalker` sets `walker.waiting`. `showScreenRaw` (leaving Settings) or `closeModal` then calls `walkerModalClosed`.
-- If its time comes during a quiz, it does not appear.
-- It crosses once, stops in the middle to look back, tugs the rope now and then, and leaves.
-- `walker.done` stays true afterwards, so switching the theme off and on does not repeat it.
-
-**How it is drawn:**
-- Inline SVG built in `walkerMarkup()` (no image files), put into the empty `#walker` strip: `position: fixed`, `z-index: -1`. It is behind every screen, so cards cover it and nothing can be tapped.
-- The strip is outside all screens: **changing menus never touches it**.
-- Everything is computed from one clock (`walker.t`, which adds the time since the last frame, at most 0.05 s, so a hidden tab never makes it jump).
-- The speed is always `HALLOWEEN_WALKER_SPEED`, so a wider screen means a longer pass. A faster walk looked like a frantic shuffle: the feet and rope are made for a calm one.
-- The feet, bumps and dust follow the distance walked, so nothing slides.
-
-**When a quiz starts while it is on screen** (`startQuiz` asks `sinkWalker(startQuiz)`):
-- A 2.2 s script, stretched to the `CONFIG` time: everything eases to a stop; a hole opens in the ground (a gap in the ground line with glowing ends, a beam of light, light on the ground); the lantern flares.
-- The figure sinks into the hole (clipped at the ground line) with sparks and dirt flying up, and the lantern light goes out. The rope drags the skeleton to the hole and down, and the hole closes. It never comes back.
-- The quiz waits `HALLOWEEN_WALKER_SINK_SECONDS` and then starts, unless the player left the screen meanwhile. A timer is the fallback if the browser pauses animation frames.
-
-**Off and settings:**
-- With "reduce motion" on it does not run. Switched off mid-pass, it goes at once.
-- All its numbers are in `CONFIG` (`HALLOWEEN_WALKER_*`). To change the look, edit `halloween.css` (tokens, outlines) or the drawing in `walkerMarkup()`.
-- **Testing note:** a preview pane may not run animation frames, so the play-through test advances the walker by calling `tickWalker(fakeTime)` itself.
 
 ### Sound effects
 `initSound`, `getAudio`, `playNote`, `playSound(name)`.
@@ -148,9 +121,10 @@ Owner. `setHalloween` in `js/theme.js`, the walker in `js/halloween-walker.js`, 
 - **Storage:** `loadPref` / `savePref` wrap `localStorage` in try/catch. If storage is blocked (private mode, `data:` previews) the game works and simply doesn't remember.
 - **Correct animation:** on a correct answer, `submitAnswer()` adds `.pop` to every `.is-correct` element of the question.
 - **Confetti** (`launchConfetti`, `stopConfetti`): a `<canvas>` overlay drawn with `requestAnimationFrame` in the five level colors (read from CSS `--lvl-*`). Triggered at the end of `showResults()` for a graded quiz with a final score ≥ `CONFETTI_MIN_SCORE` (80), or ≥ `CONFETTI_MIN_MATCH_SCORE` (75) for Matching. Removed after `CONFETTI_MS`, or by `showScreen()`.
-- **Reduced motion:** `prefersReducedMotion()` skips confetti and the walker (`startWalker()` marks it done and never draws it). CSS disables all animations and transitions under `prefers-reduced-motion: reduce`.
+- **Reduced motion:** `prefersReducedMotion()` skips confetti. CSS disables all animations and transitions under `prefers-reduced-motion: reduce`.
 
 ### Word audio
+- **The answered word** (`sayWord`, `spokenAnswer`): said `WORD_SAY_DELAY_MS` after a Multiple Choice or Fill answer; `docs/DECISIONS.md`, "The answered word is said". Saved in `localStorage["lg-say"]` (`'0'` = off).
 One `.mp3` per word in `game/audio/` (owner). The pronunciation buttons are built. The game never needs the private tools; it only plays the files.
 
 | Level | Recordings |

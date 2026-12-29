@@ -71,17 +71,3 @@
   /* In Settings, Auto / Light / Dark are grayed out while Halloween is on */
   .segmented button:disabled,
   .segmented button[aria-pressed="true"]:disabled { background: transparent; color: var(--muted); font-weight: 400; opacity: 0.5; }
-
-  /* Halloween walker (js/halloween-walker.js): a strip along the bottom, behind everything, never tappable.
-     Its ground line sits just above the Credits link. */
-  .walker {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 72px;
-    height: 110px;
-    z-index: -1;
-    pointer-events: none;
-    overflow: hidden;
-  }
-  .walker svg { display: block; width: 100%; height: 100%; }

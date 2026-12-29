@@ -180,6 +180,7 @@ The pop-up of *order* covers stores as well as restaurants, and *club* covers a 
   - Such a sense carries `"for": ["11"]`: a list of quiz-key prefixes after `<LEVEL>|vocabulary|`. `"3"` = a whole theme, `"3|tf"` = its True or False quizzes, `"0|fill|veryhard"` = one quiz.
   - A sense without `for` belongs to every quiz. For a quiz, the sense with the most exact matching prefix is the tested one.
   - The check script (check 23), the pop-up and the Word list all read `for`.
+- **Turkish meanings** (owner, 2026-12-30): a sense may carry `"tr"`, a short Turkish translation of the WORD in that sense (not of the English definition). The game shows it when the menus are in Turkish (`meaningNode` in `js/language.js`); a sense without one shows English. So far: A1. A new or changed A1 meaning needs its `tr` written or checked by hand.
 - **Grammar topics** (owner): no glossary and no word list. Questions go in `data/questions/` like any theme.
   - A question's `target` is the tested form (*am*, *is*, *are*).
   - A Multiple Choice question may have fewer than 4 options (at least `MC_MIN_OPTIONS`).

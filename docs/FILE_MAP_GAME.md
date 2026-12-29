@@ -27,12 +27,11 @@ A banner is the first uppercase words of a `/* ===` comment. A function belongs 
 | `TOPICS AND DATA` | topic names, credits, the two lists the data files fill, lorem words, icons | getTopics | DEFAULT_TOPICS, TOPICS_BY_SECTION, CREDITS, VOICE_LINKS, QUESTION_BANK, GLOSSARY, LOREM_WORDS, ICONS | `js/topics.js` |
 | `STATE` | the state object | - | state | `js/core.js` |
 | `HELPERS` | element builder, number format, storage, seeded random | el, fmt, englishText, answerNode, questionNodes, questionSpan, noteText, clampScore, findById, loadPref, savePref, prefersReducedMotion, hashString, mulberry32, makeLorem | - | `js/core.js` |
-| `LANGUAGE` | saved language, static texts, switching language | initLanguage, applyStaticTexts, setLanguage | - | `js/language.js` |
+| `LANGUAGE` | saved language, static texts, switching language | initLanguage, meaningNode, applyStaticTexts, setLanguage | - | `js/language.js` |
 | `THEME` | Auto, Light, Dark; Trick or Treat (the Halloween theme) | setTheme, initTheme, setHalloween | THEMES, currentTheme, halloweenOn | `js/theme.js` |
-| `SOUND` | Web Audio sounds and mute | getAudio, playNote, playSound, setMuted, initSound | sound, SOUNDS | `js/sound.js` |
-| `WORD AUDIO` | the pronunciation button after a word (Word list and word cards pop-up): the file name and address of a word's recording, one sound at a time, the "Coming soon" note | wordAudioFile, wordAudioUrl, probeWordAudio, stopWordAudio, wordAudioEnded, wordAudioButton | audioHas, audioMissing, audioProbes, audioNow | `js/word-audio.js` |
+| `SOUND` | Web Audio sounds and mute | getAudio, playNote, playSound, setMuted, setSayWords, initSound | sound, SOUNDS | `js/sound.js` |
+| `WORD AUDIO` | the pronunciation button and the spoken answer: a recording's address, one sound at a time, "Coming soon" | wordAudioFile, wordAudioUrl, probeWordAudio, stopWordAudio, wordAudioEnded, playWordAudio, sayWord, wordAudioButton | audioHas, audioMissing, audioProbes, audioNow | `js/word-audio.js` |
 | `CONFETTI` | results confetti | launchConfetti, stopConfetti | confetti | `js/confetti.js` |
-| `HALLOWEEN WALKER` | Trick or Treat: the hooded lantern figure; it walks the bottom once, drags a skeleton, sinks when a quiz starts | walkerSmooth, walkerKeys, walkerRotate, walkerEase, walkerOut, walkerMarkup, planWalker, walkerPosition, renderWalker, tickWalker, beginWalker, finishWalker, startWalker, walkerModalClosed, stopWalker, sinkWalker | WALKER_HEIGHT, WALKER_GROUND, WALKER_SCALE, WALKER_FIGURE_MIDDLE, WALKER_X0, WALKER_RAMP, WALKER_TAU, walker | `js/halloween-walker.js` |
 
 ### Banners: questions, menus and pop-ups
 
@@ -73,7 +72,7 @@ More on single banners:
 |---|---|---|---|---|
 | `MENU ART` | the drawings, grammar examples and card shapes of the Category, Topic and Question type pages | dressMenuButton | MENU_ART, THEME_ART_RULES, GRAMMAR_EXAMPLES | `js/menu-art.js` |
 | `WORD CARDS` | the flashcards of the "Game words" pop-up: slide, arrows, extra meanings | wordCards | - | `js/word-cards.js` |
-| `QUIZ FLOW` | start a quiz, word cards pop-up, one question, answer, quit | startQuiz, questionTargets, quizTargetWords, glossarySenses, testedSenseIndex, openWordPreview, currentQuestion, currentRecord, renderQuestion, sizePrompt, fitQuiz, updateScoreDisplay, submitAnswer, goNext, skipQuestion, quizKeyDown, requestQuit | - | `js/quiz-flow.js` |
+| `QUIZ FLOW` | start a quiz, word cards pop-up, one question, answer, quit | startQuiz, questionTargets, quizTargetWords, glossarySenses, testedSenseIndex, openWordPreview, currentQuestion, currentRecord, renderQuestion, sizePrompt, fitQuiz, updateScoreDisplay, submitAnswer, spokenAnswer, goNext, skipQuestion, quizKeyDown, requestQuit | - | `js/quiz-flow.js` |
 | `QUIZ MOTION` | motion | quizCardPlace, quizSideBySide, quizSlideCard, quizAnswerArrives, quizLeaving | - | `js/quiz-motion.js` |
 | `TIMER` | timer, time-out pop-up, extra time, game over | startTimer, resumeTimer, pauseTimer, stopTimer, tick, renderTimer, onTimeUp, useExtension, gameOver | - | `js/timer.js` |
 | `RENDERERS` | one renderer per question type | renderChoiceButtons, pointsRight, pointsWrong, choicePoints, submitChoice, renderMC, renderTF, fillBefore, fillAfter, glueBlanks, revealBlanks, renderFill, keepBlankAboveKeyboard, renderFillTap, manyBlankSentence, submitManyBlanks, renderFillMany, renderFillTapMany, renderMatch, matchCorrected | RENDERERS | `js/choice.js`, `js/fill.js`, `js/match.js` |
@@ -138,7 +137,6 @@ More on single banners:
 | `screen-achievements` | Achievements: the counter, the bar and the trophies in groups (reached by the trophy button in the top bar) |
 | `screen-settings` | the Settings page (owner): the back button `settings-back`, the title `settings-title` and `settings-body`, which `js/settings.js` fills with three cards (Language; Look; Play) |
 | `screen-vocab` | the Word list screen: the notebook page (the ribbon `vocab-ribbon`, the title `vocab-title`, the small line `vocab-sub`), the step buttons and topic rows (`vocab-buttons`), the list with its difficulty tabs and words (`vocab-list`); opened by the Word list button `vocab-btn` on the level screen |
-| `walker` | the strip along the bottom where the Halloween walker is drawn (empty and hidden except during its one pass) |
 | `credits-footer` | footer with the Credits link and, next to it, the "What's new?" button `whatsnew-btn` (with a dot between them) |
 | `tree-overlay` | menu tree panel |
 | `screen-playlist` | the My playlist page (`playlist-back`, `playlist-title`, `playlist-body`) |
@@ -318,7 +316,6 @@ The look itself is described in docs/DESIGN.md and docs/DESIGN_COMPONENTS.md.
 | `Halloween theme` | `halloween.css` | the Trick or Treat tokens: AMOLED black, one orange, light text |
 | `Halloween screens` | `halloween.css` | orange outlines (2px, `--line`) on cards, buttons, pop-ups and top bar buttons; dashed amber for unfinished buttons |
 | `The ghost` | `halloween.css` | the ghost in the top bar's left corner (Halloween only) |
-| `Halloween walker` | `halloween.css` | the strip behind the page where the walker is drawn (fixed, never tappable) |
 | `Quiz header` | `quiz.css` | progress, score, timer bar |
 | `Fill in the blanks` | `quiz.css` | word bank, instructions |
 | `Typed blank` | `quiz.css` | the typed blank |

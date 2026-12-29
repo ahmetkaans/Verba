@@ -1,7 +1,7 @@
 /* js/settings.js - the Settings page and the Language toggle
    Provides: refreshSettings, setSmartBoard, settingText, settingSwitch, languageToggle, translateSettings,
              initSettings, openSettings, closeSettings, settingsUi, settingsFrom, MODES, setMode
-   Needs: CONFIG, el, savePref, state, $, setLanguage, setMuted, sound, t, LANGS, LANG_NAMES, setTheme, THEMES,
+   Needs: CONFIG, el, savePref, state, $, setLanguage, setMuted, setSayWords, sound, t, LANGS, LANG_NAMES, setTheme, THEMES,
           currentTheme, halloweenOn, setHalloween, ICONS, setSameDuration, showScreen, renderResultsContent, saveGameMode, welcomeStorageWorks, setChild */
 'use strict';
 /* =========================================================================
@@ -26,6 +26,7 @@ function refreshSettings() {
   settingsUi.themeHelp.textContent = t(themeHelpKey);
   settingsUi.halloweenSwitch.checked = halloweenOn;
   settingsUi.soundSwitch.checked = !sound.muted;
+  settingsUi.saySwitch.checked = sound.say;
   settingsUi.durationSwitch.checked = state.nav.sameDuration;
   settingsUi.smartBoardSwitch.checked = state.smartBoard;
   settingsUi.modeButtons.forEach((btn, i) => { btn.setAttribute('aria-pressed', String(MODES[i] === state.mode)); });
@@ -125,6 +126,7 @@ function initSettings() {
   ]);
   const halloweenRow = settingSwitch(texts, 'setting-halloween', 'halloweenName', 'halloweenHelp', null, (on) => setHalloween(on));
   const soundRow = settingSwitch(texts, 'setting-sound', 'soundName', 'soundHelp', null, (on) => setMuted(!on));
+  const sayRow = settingSwitch(texts, 'setting-say', 'sayName', 'sayHelp', null, (on) => setSayWords(on));
   const durationRow = settingSwitch(texts, 'setting-duration', 'sameDuration', 'durationHelp',
     { n: CONFIG.SAME_DURATION_SECONDS }, (on) => setSameDuration(on));
   const smartBoardRow = settingSwitch(texts, 'setting-smartboard', 'smartBoardName', 'smartBoardHelp', null, (on) => setSmartBoard(on));
@@ -153,7 +155,7 @@ function initSettings() {
   ]);
   [modeRow, durationRow.row, smartBoardRow.row, halloweenRow.row].forEach((row) => row.classList.add('not-for-child'));
   settingsUi = { childButtons, texts, modeButtons, modeNote, languageToggle: languageControl, themeButtons, themeHelp, halloweenSwitch: halloweenRow.input, soundSwitch: soundRow.input,
-    durationSwitch: durationRow.input, smartBoardSwitch: smartBoardRow.input, smartBoardLock };
+    saySwitch: sayRow.input, durationSwitch: durationRow.input, smartBoardSwitch: smartBoardRow.input, smartBoardLock };
   refreshSettings();
   const group = (key, rows) => [
     settingText(texts, 'h2', { class: 'settings-group' }, key),
@@ -163,7 +165,7 @@ function initSettings() {
     el('div', { class: 'settings-card' }, [childRow]),
     ...group('settingsGroupLanguage', [languageRow]),
     ...group('settingsGroupLook', [themeRow, halloweenRow.row]),
-    ...group('settingsGroupPlay', [modeRow, soundRow.row, durationRow.row, smartBoardRow.row]),
+    ...group('settingsGroupPlay', [modeRow, soundRow.row, sayRow.row, durationRow.row, smartBoardRow.row]),
   );
   $('#settings-back').addEventListener('click', closeSettings);
 }

@@ -1,6 +1,6 @@
 /* js/language.js - the saved language, the static texts of the page, switching the language
-   Provides: initLanguage, applyStaticTexts, setLanguage
-   Needs: t, LANGS, loadPref, savePref, state, refreshBreadcrumb, renderDifficultyButtons, renderMenus,
+   Provides: initLanguage, meaningNode, applyStaticTexts, setLanguage
+   Needs: t, el, LANGS, loadPref, savePref, state, refreshBreadcrumb, renderDifficultyButtons, renderMenus,
           renderTopicButtons, translateSettings, renderResultsContent, refreshHistoryScreen, refreshVocab, childTopbar */
 'use strict';
 /* =========================================================================
@@ -9,6 +9,13 @@
 function initLanguage() {
   const saved = loadPref('lg-lang', 'en');
   state.lang = LANGS.includes(saved) ? saved : 'en';
+}
+
+// A word's meaning in the language of the menus ("tr" in the glossary; only some levels have it), else in English. The word and its type
+// stay English. A separate choice of the meaning language (planned) would change only this function.
+function meaningNode(sense) {
+  const turkish = state.lang === 'tr' ? sense.tr : '';
+  return el('span', { lang: turkish ? 'tr' : 'en', text: turkish || sense.meaning });
 }
 
 // Static texts carry data-i18n="key" (their text) or data-i18n-label="key" (tooltip and screen reader name).

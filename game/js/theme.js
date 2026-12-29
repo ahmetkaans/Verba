@@ -1,6 +1,6 @@
 /* js/theme.js - the theme: Auto, Light, Dark; and Trick or Treat, the Halloween theme that replaces them while it is on
    Provides: setTheme, initTheme, setHalloween, THEMES, currentTheme, halloweenOn
-   Needs: achEvent, loadPref, savePref, refreshSettings, startWalker, stopWalker */
+   Needs: achEvent, loadPref, savePref, refreshSettings */
 'use strict';
 /* =========================================================================
  * THEME  (Auto / Light / Dark, chosen in Settings, remembered in localStorage "lg-theme";
@@ -25,8 +25,6 @@ function setHalloween(value, save = true) {
   document.documentElement.dataset.halloween = value ? 'on' : 'off';
   if (save) savePref('lg-halloween', value ? '1' : '0');
   if (save && value) achEvent('spookySeason');   // Achievements (js/achievements.js)
-  if (value) startWalker();
-  else stopWalker();
   refreshSettings();
 }
 

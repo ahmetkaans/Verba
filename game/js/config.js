@@ -68,6 +68,7 @@ const CONFIG = {
   SPELL_MAX_EDITS_LONG: 2,       // allowed spelling differences for longer answers
   TIMER_TICK_MS: 100,
   TIMER_LOW_RATIO: 0.25,         // timer bar pulses below this fraction
+  WORD_SAY_DELAY_MS: 650,        // the answered word is said this long after the answer, so it does not fall on the right / wrong sound
   TICK_LAST_SECONDS: 5,          // tick sound in the last N seconds (normal and extra time)
   CONFETTI_MIN_SCORE: 80,        // final score >= this (multiple choice, fill, true/false)
   CONFETTI_MIN_MATCH_SCORE: 75,  // matching: final score >= this
@@ -119,11 +120,5 @@ const CONFIG = {
   LOCKED_PARTS: [{ level: 'A1', category: 'grammar' }, { level: 'A2', category: 'grammar' }, { level: 'B1', category: 'grammar' }, { level: 'B2', category: 'grammar' }], // single parts of an open level that are locked the same way (owner, 2026-11-25): the Grammar buttons of A1 to B2 and "Next exercise" into them. Empty the list to open them.
   DEV_PASSWORD_HASH: '289n62pun6a', // the scrambled developer password (not the password itself; made by devHash() in js/dev-lock.js). A curtain against casual players, not real security: the files are public.
   WELCOME_FINISHED_LEVELS: ['A1', 'A2', 'B1', 'B2', 'C1', 'AWL'], // the welcome pop-up's last page: these level codes are shown solid, the others pale ("Vocabulary is ready from A1 to C1"); the sentence itself is a text (welcomeNoteFinished). Change both when another level is finished.
-  HALLOWEEN_WALKER_DELAY_SECONDS: 3,      // Trick or Treat: the walker starts this long after the page opens (or after the switch is turned on)
-  HALLOWEEN_WALKER_STOP_SECONDS: 2.5,       // it stops this long, and looks back
-  HALLOWEEN_WALKER_SPEED: 28,               // walking speed in px per second, the same on every screen width (a calm walk; its feet and rope are made for it)
-  HALLOWEEN_WALKER_TUGS_BEFORE_STOP: [2.5, 5.8], // seconds after the start: hard tugs on the rope before the stop
-  HALLOWEEN_WALKER_TUGS_AFTER_STOP: [3.5, 8],    // seconds after it walks on again
-  HALLOWEEN_WALKER_SINK_SECONDS: 2.2,       // sinking into the ground when a quiz starts (the quiz waits this long)
 };
 

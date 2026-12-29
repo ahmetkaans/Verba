@@ -1,7 +1,7 @@
 /* js/dictionary.js - the Dictionary: every word of the glossaries with all its meanings, found while you type, on its own page
    Provides: secretPhrase, secretReveal, secretSound, dictState, DICT_RECENT_KEY, dictionaryRecent, dictionaryRemember, dictionaryRememberTyped, dictionaryRecentList, dictionaryPop, dictionaryCasing, dictionaryWords, dictionaryKey, dictionaryFind, dictionaryMark, dictionaryTag, dictionaryItem, dictionaryToggle,
              renderDictionary, searchDictionary, showDictionary, openDictionary, initDictionary
-   Needs: isLevelLocked, devHash, getAudio, playNote, achEvent, prefersReducedMotion, achEvent, loadPref, savePref, prefersReducedMotion, CONFIG, QUESTION_BANK, GLOSSARY, ICONS, $, el, t, state, questionTargets, wordAudioButton, stopWordAudio, showScreen, pageOrigin, backToScreen */
+   Needs: isLevelLocked, devHash, getAudio, playNote, achEvent, prefersReducedMotion, achEvent, loadPref, savePref, prefersReducedMotion, CONFIG, QUESTION_BANK, GLOSSARY, ICONS, $, el, t, state, questionTargets, wordAudioButton, meaningNode, stopWordAudio, showScreen, pageOrigin, backToScreen */
 'use strict';
 /* =========================================================================
  * DICTIONARY  (owner, 2026-11-30; design chosen from mock-ups: "tap to open"; docs/GAME_SCREENS.md "Dictionary")
@@ -139,7 +139,7 @@ function dictionaryItem(w, query, open) {
   ]);
   const detail = el('div', { class: 'dict-detail' }, w.levels.map(({ level, senses }) => {
     const lines = el('div', { class: 'dict-senses', lang: 'en' }, senses.map((s) => el('p', {}, [
-      el('i', { text: s.type }), ` · ${s.meaning}`,
+      el('i', { text: s.type }), ' · ', meaningNode(s),
       // A meaning said another way has its own recording and button ("audio" in the glossary; owner, 2026-12-05).
       ...(s.audio ? [wordAudioButton(w.word, s.audio)] : []),
       // An example sentence (owner, 2026-12-05): an optional "example" of a sense; the label follows the language setting, the sentence stays English.

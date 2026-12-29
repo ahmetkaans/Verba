@@ -1,5 +1,5 @@
 /* js/word-audio.js - the pronunciation button: plays the recording of a word, shows "Coming soon" when the word has no recording
-   Provides: wordAudioFile, wordAudioUrl, probeWordAudio, stopWordAudio, wordAudioEnded, wordAudioButton, audioHas, audioMissing, audioProbes, audioNow
+   Provides: wordAudioFile, wordAudioUrl, probeWordAudio, stopWordAudio, wordAudioEnded, playWordAudio, sayWord, wordAudioButton, audioHas, audioMissing, audioProbes, audioNow
    Needs: CONFIG, ICONS, el, t, state */
 'use strict';
 /* =========================================================================
@@ -61,6 +61,33 @@ function wordAudioEnded(audio) {
   audioNow = null;
 }
 
+// Plays one recording and keeps its button's "playing" colour while it lasts.
+function playWordAudio(audio, btn) {
+  stopWordAudio();
+  audioNow = { audio, btn };
+  btn.classList.add('is-playing');
+  audio.addEventListener('ended', () => wordAudioEnded(audio));
+  audio.addEventListener('error', () => wordAudioEnded(audio));
+  audio.play().catch(() => wordAudioEnded(audio));
+}
+
+// The answered word, said by itself a moment after the answer (owner, 2026-12-30). pair = its wordAudioButton(); stillThere() tells whether
+// the answer is still on screen. Call it inside the tap: iPhones let a page play later only what a tap started, so the sound is first
+// started silently. A word with no recording stays silent.
+function sayWord(pair, url, stillThere) {
+  if (audioMissing.has(url)) return;
+  const audio = new Audio(url);
+  audio.muted = true;
+  audio.play().catch(() => {});
+  audio.pause();
+  setTimeout(() => {
+    if (!stillThere() || audioMissing.has(url)) return;
+    audio.currentTime = 0;
+    audio.muted = false;
+    playWordAudio(audio, pair.querySelector('.audio-btn'));
+  }, CONFIG.WORD_SAY_DELAY_MS);
+}
+
 // One word, or one meaning of it (file = the "audio" name of that meaning): the button and, after it, the note that shows only when there
 // is no recording. Returns the pair as one element.
 function wordAudioButton(word, file) {
@@ -79,13 +106,9 @@ function wordAudioButton(word, file) {
   btn.addEventListener('click', () => {
     if (audioMissing.has(url)) return;
     if (audioNow && audioNow.btn === btn) { stopWordAudio(); return; }   // a second tap stops it
-    stopWordAudio();
     const audio = new Audio(url);
-    audioNow = { audio, btn };
-    btn.classList.add('is-playing');
-    audio.addEventListener('ended', () => wordAudioEnded(audio));
-    audio.addEventListener('error', () => { wordAudioEnded(audio); markMissing(); });
-    audio.play().catch(() => wordAudioEnded(audio));
+    audio.addEventListener('error', markMissing);
+    playWordAudio(audio, btn);
   });
   if (audioMissing.has(url)) markMissing();
   else if (!audioHas.has(url)) {

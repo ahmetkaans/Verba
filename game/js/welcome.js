@@ -313,7 +313,7 @@ function endWelcomeNotice() {
   refreshWelcome();
 }
 
-// Called once the saved settings are loaded (the pop-up opens first, so the Halloween walker waits for it): shows the real theme and SmartBoard state.
+// Called once the saved settings are loaded: shows the real theme and SmartBoard state.
 function refreshWelcome() {
   if (WELCOME.open) renderWelcome();
 }

@@ -1,7 +1,7 @@
 /* js/child.js - Child Mode: the short path (level, theme, play), the progress of each theme and the simpler pages
    Provides: CHILD_KEY, CHILD_PROGRESS_KEY, childPath, childGames, childProgress, childCount, childStep, childScreen, childBack, setChild, loadChild, childTopbar, childTopics, childStart, childFinished, childHistoryRow, childFocusList
    Needs: CONFIG, state, $, el, t, fmt, loadPref, savePref, showScreen, startQuiz, getTopics, openModal, closeModal, renderTopicButtons, settingsFrom, renderHistoryList, renderVocab, historyTitle, historyDay,
-          historyPlayAgain, quizIsReal, glossarySenses, wordAudioButton, focusLoad, focusSave, focusRemove, ICONS, refreshSettings, listPop, renderDifficultyButtons, isTestGame */
+          historyPlayAgain, quizIsReal, glossarySenses, wordAudioButton, meaningNode, focusLoad, focusSave, focusRemove, ICONS, refreshSettings, listPop, renderDifficultyButtons, isTestGame */
 'use strict';
 /* =========================================================================
  * CHILD MODE  (owner's mock-up and answers, 2026-12-29: docs/DECISIONS.md, "Child Mode")
@@ -155,7 +155,7 @@ function childFocusList(words, refresh) {
     remove.addEventListener('click', () => { focusSave(focusRemove(focusLoad(), w.level, w.word)); refresh(); });
     return el('li', { class: 'dict-item' }, [
       el('div', { class: 'dict-row' }, [el('span', { class: 'dict-word', text: w.word }), wordAudioButton(w.word), remove]),
-      el('p', { text: (glossarySenses(w.level, w.word)[0] || {}).meaning || '' }),
+      el('p', {}, glossarySenses(w.level, w.word).slice(0, 1).map(meaningNode)),
     ]);
   }));
 }

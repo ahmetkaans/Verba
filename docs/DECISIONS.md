@@ -120,6 +120,14 @@ Why: with one meaning per word per level, a word that two themes test in differe
    - A meaning left out on purpose is written in `.gitignore/plans/questions/glossary_exceptions.txt` (word, word type, reason). A missing meaning that is not on that list is an error.
 - **Not decided:** a word with two meanings that the SAME quiz tests (the script reports it; the owner decides case by case).
 
+### Turkish word meanings (owner)
+- With the menus in Turkish, a word's meaning shows in Turkish (word cards, Word list, Dictionary, Words you missed); in English it shows in English. Words, word types, examples and quiz questions (Match too) stay English. Levels without Turkish show English.
+- Planned later: a separate choice of the meaning language, following the menu language until the player changes it.
+
+### The answered word is said (owner, 2026-12-30)
+- After the answer to a Multiple Choice or Fill in the Blanks question of a vocabulary quiz (right or wrong), the correct word is said once, with a button to hear it again. Not in True or False or Matching.
+- Settings "Say the answer": on by default; Sound off silences it too. A word, or a form such as *books*, without its own recording stays silent, with no button and no message.
+
 ### Dictionary (owner)
 - A button next to Word list (under it on phones) opens a panel from the top with a search box; results show while typing.
 - A word shows **all its meanings across the game**. Level tags: when meanings come from different levels, one tag per level beside its meanings; otherwise one tag.

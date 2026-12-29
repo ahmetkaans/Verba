@@ -46,13 +46,6 @@ Level (A1 A2 B1 B2 C1)
 - Every pop-up opens scrolled to its top (`openModal` resets the scroll and focuses its main button without scrolling), so a long pop-up starts at its top.
 - **Grammar quizzes** show the grammar pop-up instead (`openGrammarPopup()`, `js/grammar-popup.js`). The title is the topic name; Start, the arrow and Back work the same. See `docs/QUESTION_BANK.md`, "Content (questions)".
 
-### Starting a quiz while the Halloween walker is on screen
-- Trick or Treat only. `startQuiz()` begins with `if (sinkWalker(startQuiz)) return;`, so the quiz does **not** start at once.
-- The walker sinks into the ground first (`CONFIG.HALLOWEEN_WALKER_SINK_SECONDS`, 2.2 s). Then `startQuiz()` runs again by itself, only if the player is still on the same screen.
-- A timer is the fallback if the browser pauses animation frames.
-- When the walker is not on screen (not yet started, already gone, Halloween off, reduce motion), `sinkWalker` answers false and the quiz starts at once.
-- See `docs/GAME_LANGUAGE_AND_LOOK.md`, "Theme, sound and confetti".
-
 ### Level screen
 - **The title (owner's design F, 2026-12-10):** "Verba" (no dot, owner 2026-12-25) is `.topbar-brand` in the top bar, right of the Main menu button (shown while `#topbar` has `.has-brand`, set by `showScreen()`: home, Word list, Settings, History; owner, 2026-12-22). The old big title and "Choose your level." line stay in the page for screen readers only. Word list, Dictionary and My playlist are one rounded bar of three cells (`#topbar-tools`): one row on computers, a second row on phones.
 - `#level-buttons` is built by `renderMenus()`, which `initMenus()` calls and which runs again when the language changes.
@@ -163,7 +156,7 @@ Owner; `wasReloaded()` and `openReloadNotice()` in `dialogs.js`, called from `in
 - Not shown while the welcome pop-up is due: `init.js` opens the welcome pop-up instead.
 - It has **no title**: `openModal()` without `title` hides the title row and names the pop-up by its sentence (`aria-labelledby` points to `#modal-body`).
 - Escape and a click outside close it.
-- It is opened **before** `initTheme()`, so with Trick or Treat on, the Halloween walker sees an open pop-up and waits for it to close (`startWalker`).
+- It is opened **before** `initTheme()`.
 - If the browser can't tell (no navigation record), nothing is shown and nothing breaks.
 - **The browser's Back and Forward buttons work:** every screen, pop-up and the menu tree is a step in the browser's history ("BROWSER HISTORY" in the file map; `docs/ROADMAP.md` item 15). Back on the main menu leaves the game.
 
@@ -310,7 +303,7 @@ Six pages in one pop-up:
   - `lg-welcome-page` = the page reached, 0 to 5. The pop-up continues there after a reload or a new visit. Set to 0 at the end.
 - A player of an earlier version has neither, so sees it once. (Page 6 was added later: a player who already pressed "Let's go" never sees it, starts in Student mode and finds the switch in Settings.)
 - A browser that cannot save (private mode) never shows it (`welcomeStorageWorks()`), because it could not remember.
-- While it is open, the reload notice is not shown and the Halloween walker waits, as for any pop-up.
+- While it is open, the reload notice is not shown.
 - **No contact line** (the owner will not create an e-mail address for now) and **no button to open it again** (owner).
 - Texts: the `welcome*` keys in `I18N` (the Turkish is for the owner's review). The Language, Theme and SmartBoard names and helps are the Settings texts, except the shorter SmartBoard sentence `welcomeSmartBoardHelp`.
 - The "A1 and A2 are finished" note is the text `welcomeNoteFinished`, and the solid level codes come from `CONFIG.WELCOME_FINISHED_LEVELS`. Change both when another level is finished.

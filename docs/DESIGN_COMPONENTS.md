@@ -216,41 +216,6 @@ The Settings page (`#screen-settings`; owner) is a normal screen: Back button, t
 - A tap on the left or right half picks that side. Left / Right pick a side; Space / Enter switch.
 - Under "reduce motion" the slide is off. The row wraps (name above, toggle below) if a very narrow screen needs it.
 
-### Halloween walker drawing
-
-`#walker`, `js/halloween-walker.js` (owner; Halloween theme only): a short decoration along the bottom.
-
-**Look:** a **dark silhouette** style.
-
-- Figures are filled `#171009` with a thin orange rim (`#FF8A1F`).
-- A faint lantern glow: two thin amber rings and a ring of light on the ground, flat, no blur.
-- A hooded, cloaked figure (dark face opening, two small glowing eyes) holds a lantern up in one hand and a rope in the other.
-- The rope ties around the wrist of a skeleton that lies on its back and is dragged.
-- The skeleton slides with slow bumps, its skull and legs swing loosely, small dust puffs rise behind it and a scratch line trails on the ground.
-- The figure's feet lift and land, its cloak sways, the lantern swings and the flame flickers.
-
-**The one pass per visit:**
-
-- It starts a few seconds after the page opens. When the switch was turned on in Settings, it starts a few seconds after the player leaves the Settings page, so it is not hidden behind the page.
-- It walks in from the left and eases to a stop in the middle. The rope goes slack and the skeleton slides a little further.
-- The face turns back toward the skeleton for a moment. Then it walks on: the skeleton lags and the rope pulls tight.
-- Now and then it gives the rope a hard tug (the skeleton jerks forward). It leaves on the right.
-- It never returns in the same visit.
-
-**Behavior:**
-
-- It lives behind everything and outside the screens, so changing menus never cuts it.
-- It cannot be tapped and is hidden from screen readers.
-- With "reduce motion" it does not run. It is not on the quiz screen.
-
-**Sinking:** when a quiz is about to start while the walker is still on screen, this takes about 2.2 s, and then the quiz starts.
-
-1. Everything stops.
-2. A hole opens in the ground: a gap in the ground line with glowing orange ends, a flat beam of light shooting up and a pool of light on the ground.
-3. The lantern flares. The figure sinks into the hole (clipped at the ground line) while sparks and dirt fly up, and the lantern light goes out.
-4. The rope drags the skeleton along the ground into the hole.
-5. The hole closes.
-
 ### Menu tree panel
 
 `.tree-overlay`, `.tree-panel`, `.tree`, `.tree-step`, `.tree-here`: a panel with the dimmed page behind it. No blur: a blur is recomputed on every animation frame and made the pop-ups choppy.

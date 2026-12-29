@@ -222,6 +222,8 @@
   .feedback.bad strong { color: var(--bad); }
   .feedback.partial strong { color: var(--accent); }
   .feedback .points { color: var(--muted); }
+  .feedback .audio-wrap { margin-left: 8px; vertical-align: middle; }
+  .feedback .audio-btn.is-missing, .feedback .audio-note { display: none; }   /* no recording: nothing to hear, nothing to say */
   /* The points sit in the box's top right corner, on the heading's line */
   .feedback { position: relative; }
   .feedback > p:first-child { padding-right: 112px; }

@@ -1,16 +1,15 @@
 /* js/quiz-flow.js - starting a quiz, the words pop-up (grammar quizzes: the grammar pop-up), one question, answering, quitting
    Provides: startQuiz, questionTargets, quizTargetWords, glossarySenses, testedSenseIndex, openWordPreview, currentQuestion, currentRecord,
-             renderQuestion, sizePrompt, fitQuiz, updateScoreDisplay, submitAnswer, goNext, skipQuestion, requestQuit, quizKeyDown
-   Needs: CONFIG, wordCards, el, fmt, englishText, noteText, hashString, mulberry32, makeLorem, state, $, playSound, t, GLOSSARY,
+             renderQuestion, sizePrompt, fitQuiz, updateScoreDisplay, submitAnswer, spokenAnswer, goNext, skipQuestion, requestQuit, quizKeyDown
+   Needs: CONFIG, sound, sayWord, wordAudioButton, wordAudioUrl, wordCards, el, fmt, englishText, noteText, hashString, mulberry32, makeLorem, state, $, playSound, t, GLOSSARY,
           quizKey, getQuestions, prepareQuiz, correctAnswerText, answerNode, showScreen, getQuestionSeconds, openModal,
-          closeModal, startTimer, resumeTimer, pauseTimer, stopTimer, renderFillTap, RENDERERS, showResults, sinkWalker, saveQuizRun, newPlayId,
+          closeModal, startTimer, resumeTimer, pauseTimer, stopTimer, renderFillTap, RENDERERS, showResults, saveQuizRun, newPlayId,
           openGrammarPopup, isTestGame, openTestStart, makerAfterTry, focusAnswered, focusMissed, quizCardPlace, quizAnswerArrives, quizLeaving */
 'use strict';
 /* =========================================================================
  * QUIZ FLOW
  * ========================================================================= */
 function startQuiz() {
-  if (sinkWalker(startQuiz)) return; // Trick or Treat: a walker still on screen sinks into the ground first, then the quiz starts
   stopTimer();
   closeModal();
   state.fromList = state.pendingList;   // a game started in the "My playlist" pop-up (js/games-list-popup.js); null for a Retry or a menu start
@@ -229,24 +228,47 @@ function submitAnswer(outcome, userAnswer, points, note = null) {
   if (note) lines.push(el('p', { text: noteText(note) }));
   // The answer and the explanation are English content: they carry lang="en" inside the (maybe Turkish) line.
   const labelled = (key, value) => el('p', {}, [`${t(key)}: `, key === 'explanation' ? englishText(value) : answerNode(value)]);
+  let answerLine = null;
   if (outcome === 'correct' && q.type !== 'match') {
     // Say each fact once (docs/DECISIONS.md "Confirmed decisions", owner 2026-11-11): the note "Also correct: ..." already names
     // the answer, so a correct answer with that note has no "Answer" line.
-    if (!(note && note.key === 'alsoCorrect')) lines.push(labelled('answer', correctAnswerText(q)));
+    if (!(note && note.key === 'alsoCorrect')) lines.push(answerLine = labelled('answer', correctAnswerText(q)));
   } else if (outcome !== 'correct') {
     // Matching shows its answers in the question card itself (js/match.js matchCorrected), so they are not repeated here
-    if (q.type !== 'match') lines.push(labelled('correctAnswer', correctAnswerText(q)));
+    if (q.type !== 'match') lines.push(answerLine = labelled('correctAnswer', correctAnswerText(q)));
     if (q.explanation) lines.push(labelled('explanation', q.explanation));   // a teacher-made question may have none: then no line
   }
   if (quiz.graded) lines.push(el('p', { class: 'points', text: `${t('points')}: ${points > 0 ? '+' : ''}${fmt(points)}` }));
+  const spoken = spokenAnswer(q);
+  const say = spoken && wordAudioButton(spoken.word, spoken.file);
+  if (say) {
+    // the button stands after the answer; a right answer typed another way has no "Answer" line, so it gets the word itself
+    if (answerLine) answerLine.append(say);
+    else lines.splice(2, 0, el('p', {}, [el('span', { lang: 'en', text: spoken.word }), say]));
+  }
   fb.replaceChildren(...lines);
   fb.hidden = false;
+  if (say && sound.say && !sound.muted) {
+    sayWord(say, wordAudioUrl(spoken.word, spoken.file), () => state.screen === 'quiz' && state.quiz === quiz && currentRecord() === rec);
+  }
 
   const next = $('#quiz-next');
   next.textContent = t(quiz.index === quiz.questions.length - 1 ? 'seeResults' : 'next');
   next.hidden = false;
   next.focus({ preventScroll: true });
   quizAnswerArrives(place);
+}
+
+// The word an answer says and offers to hear again: the right option of a Multiple Choice or the word of a Fill in the Blanks, in a
+// vocabulary quiz (not True or False or Matching; owner, 2026-12-30). Exactly the form on screen, so "books" never plays "book".
+// file: the recording of the tested meaning, when that meaning has its own.
+function spokenAnswer(q) {
+  if (state.nav.category !== 'vocabulary' || isTestGame(state.nav) || (q.type !== 'mc' && q.type !== 'fill') || Array.isArray(q.answer)) return null;
+  const word = q.type === 'mc' ? q.options[q.answer] : q.answer;
+  const { type } = questionTargets(q)[0];
+  const senses = glossarySenses(state.nav.level, word);
+  const sense = senses[Math.max(0, testedSenseIndex(senses, type || senses[0].type, quizKey(state.nav)))];
+  return { word, file: sense && sense.audio };
 }
 
 function goNext() {

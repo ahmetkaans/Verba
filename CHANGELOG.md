@@ -2,6 +2,11 @@
 
 What changed in Verba, in plain language. The newest change is at the top. Every commit adds one entry here: its date, a short title and two or three sentences about what was added or changed. The code in brackets is the commit's ID on GitHub, so you can open that exact version.
 
+## 2026-12-30
+
+### Turkish meanings for A1, spoken answers, no Halloween walker
+With the game in Turkish, A1 word meanings now show in Turkish on the word cards, in the Word list, the Dictionary and Words you missed. After a Multiple Choice or Fill in the Blanks answer the correct word is said, with a new Say the answer switch in Settings. The Trick or Treat walker was removed; the Halloween colours stay.
+
 ## 2026-12-29
 
 ### Version 1.6: Child Mode (`b1180d0`)

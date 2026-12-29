@@ -176,8 +176,7 @@ Transitions are short (≤ 350ms) and soft (ease-out, tiny distances). The longe
 
 - confetti (~2.8s);
 - the ripple (0.6s);
-- the low-time pulse and the welcome caret (1s loops);
-- **the Halloween walker** (see below).
+- the low-time pulse and the welcome caret (1s loops).
 
 Everyday motion:
 
@@ -216,15 +215,6 @@ Everyday motion:
 - **Menu tree:** the backdrop fades in (0.25s). On wide screens the drawer slides in from the right (0.28s, ease-out); on phones the sheet slides up (0.22s).
 - Then the steps fade and slide in one after another (0.06s apart, starting 0.12s in).
 - Closing reverses it (`CONFIG.TREE_CLOSE_MS` = 280).
-
-### Walker motion
-
-The **Halloween walker** (Trick or Treat only) is a calm decoration that lasts much longer than other motion.
-
-- One slow pass along the bottom per visit, drawn frame by frame by a script (not CSS).
-- A pass takes about 25 s on a phone and about 57 s on a wide screen. The 2.2 s sinking into the ground follows when a quiz starts.
-- It never moves faster than a calm walk (28 px per second), lives behind everything and never blocks a tap.
-- The feet, bumps, tugs, look-back, rope and sinking are described in `docs/DESIGN_COMPONENTS.md`, "Components".
 
 ## Sound
 

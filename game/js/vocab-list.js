@@ -1,7 +1,7 @@
 /* js/vocab-list.js - the Vocabulary lists: which words a topic (or one quiz) tests, with their meanings (data in, lists out), and the Vocabulary screen
    Provides: vocabularyWords, vocabAccent, vocabCount, vocabSub, vocabRow, vocabTabs, selectVocabTab, renderVocabList, vocabLevelTabs, selectVocabLevel, renderVocabTopics, renderVocab, openVocab, vocabBack, refreshVocab, initVocab
    Needs: achEvent, bhNavigate, CONFIG, QUESTION_BANK, GLOSSARY, ICONS, $, el, t, state, getTopics, hasRealQuizzes, showScreen,
-          quizTargetWords, focusCount, renderFocusList, openUnfinishedConfirm, wordAudioButton, stopWordAudio, isLevelLocked, openLockedLevel */
+          quizTargetWords, focusCount, renderFocusList, openUnfinishedConfirm, wordAudioButton, meaningNode, stopWordAudio, isLevelLocked, openLockedLevel */
 'use strict';
 /* =========================================================================
  * VOCAB LIST  (docs/ROADMAP.md, Roadmap item 17; decided 2026-11-16. The lists come first, the screen (the Vocabulary button) is below.)
@@ -84,7 +84,7 @@ function vocabSub(result) {
 function vocabRow(w) {
   return el('li', {}, [
     el('div', { class: 'word-line' }, [el('span', { class: 'word', text: w.word }), wordAudioButton(w.word)]),
-    ...w.senses.map((s) => el('p', { class: 'vocab-sense' }, [el('i', { class: 'vocab-type', text: s.type }), ` · ${s.meaning}`, ...(s.audio ? [wordAudioButton(w.word, s.audio)] : [])])),
+    ...w.senses.map((s) => el('p', { class: 'vocab-sense' }, [el('i', { class: 'vocab-type', text: s.type }), ' · ', meaningNode(s), ...(s.audio ? [wordAudioButton(w.word, s.audio)] : [])])),
   ]);
 }
 
