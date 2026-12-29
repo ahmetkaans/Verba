@@ -4,10 +4,10 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-29
 
-### C1 vocabulary questions, still locked
+### C1 vocabulary questions, still locked (`b113a81`)
 All 24 C1 vocabulary themes are now in the game, with 384 quizzes and the meanings of their words. C1 stays locked, and most C1 words have no recording yet.
 
-### Recordings for most B2 words
+### Recordings for most B2 words (`74f300e`)
 1,075 B2 words now have a recording of how they are said. 35 B2 words still have none. The list of recordings also gains three older words it was missing.
 
 ## 2026-12-28
