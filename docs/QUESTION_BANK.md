@@ -84,8 +84,32 @@ Everything not listed here is still lorem ipsum. Every Multiple Choice, Fill in 
 | B2 | 21 | Change and Development | 104 | 2-2-2-2 |
 | B2 | 22 | Cause, Effect and Problems | 104 | 2-2-2-2 |
 | B2 | 23 | Ideas, Facts and Evidence | 111 | 4-4-4-3 |
+| C1 | 0 | Personality and Character | 108 | 3-3-3-3 |
+| C1 | 1 | Feelings and Reactions | 104 | 2-2-2-2 |
+| C1 | 2 | Relationships and Life Stages | 104 | 2-2-2-2 |
+| C1 | 3 | Home, Food and Shopping | 108 | 3-3-3-3 |
+| C1 | 4 | Health and Medicine | 110 | 3-3-4-4 |
+| C1 | 5 | Education and Learning | 104 | 2-2-2-2 |
+| C1 | 6 | Work and Careers | 107 | 3-3-3-2 |
+| C1 | 7 | Business and Companies | 112 | 4-4-4-4 |
+| C1 | 8 | Money and the Economy | 104 | 2-2-2-2 |
+| C1 | 9 | Travel, Places and Transport | 104 | 2-2-2-2 |
+| C1 | 10 | Nature and Environment | 104 | 2-2-2-2 |
+| C1 | 11 | Science and Research | 108 | 3-3-3-3 |
+| C1 | 12 | Technology and the Internet | 104 | 2-2-2-2 |
+| C1 | 13 | Arts, Literature and Design | 104 | 2-2-2-2 |
+| C1 | 14 | Media and Entertainment | 104 | 2-2-2-2 |
+| C1 | 15 | Sport and Free Time | 104 | 2-2-2-2 |
+| C1 | 16 | Government and Politics | 112 | 4-4-4-4 |
+| C1 | 17 | Society, Identity and Beliefs | 112 | 4-4-4-4 |
+| C1 | 18 | Law and Crime | 112 | 4-4-4-4 |
+| C1 | 19 | War and Conflict | 108 | 3-3-3-3 |
+| C1 | 20 | Communication and Argument | 112 | 4-4-4-4 |
+| C1 | 21 | Change, Growth and Decline | 109 | 4-3-3-3 |
+| C1 | 22 | Problems, Risks and Solutions | 108 | 3-3-3-3 |
+| C1 | 23 | Describing Things and Degree | 112 | 4-4-4-4 |
 
-- The 15 A2 theme names are in `TOPICS_BY_SECTION['A2|vocabulary']`, and the 18 B1 theme names in `TOPICS_BY_SECTION['B1|vocabulary']` (B1 has questions for all 18 themes and B2 for all 24; both levels are open).
+- The 15 A2 theme names are in `TOPICS_BY_SECTION['A2|vocabulary']`, and the 18 B1 theme names in `TOPICS_BY_SECTION['B1|vocabulary']` (B1 has questions for all 18 themes and B2 for all 24; both levels are open). C1 has questions for all 24 themes; the level is locked.
 - A word shared by two themes of a level keeps one glossary entry. The five words A2 Shopping and Money shares with Food and Cooking keep their Food meanings.
 - A1 School and Classroom has glossary meanings for 45 of its plan's words: the hardest ones were left out on purpose (owner).
 

@@ -183,55 +183,90 @@ They are in `game/data/`. The page loads them with script tags, in this order, b
 
 #### Data files: B1 questions
 
+B1 Vocabulary. Each file: 16 quizzes (4 types x 4 difficulties); meanings in `data/glossary/b1.js`.
+
 | Data file | Holds |
 |---|---|
-| `data/questions/b1-vocabulary-00-personality-and-feelings.js` | B1 Vocabulary, theme 0 (Personality and Feelings): 16 quizzes (4 types x 4 difficulties), 110 questions; 62 glossary entries in `data/glossary/b1.js` |
-| `data/questions/b1-vocabulary-01-relationships-and-life-events.js` | B1 Vocabulary, theme 1 (Relationships and Life Events): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b1.js` |
-| `data/questions/b1-vocabulary-02-home-and-cooking.js` | B1 Vocabulary, theme 2 (Home and Cooking): 16 quizzes (4 types x 4 difficulties), 105 questions; meanings in `data/glossary/b1.js` |
-| `data/questions/b1-vocabulary-03-shopping-and-money.js` | B1 Vocabulary, theme 3 (Shopping and Money): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b1.js` |
-| `data/questions/b1-vocabulary-04-clothes-and-appearance.js` | B1 Vocabulary, theme 4 (Clothes and Appearance): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b1.js` |
-| `data/questions/b1-vocabulary-05-health-and-body.js` | B1 Vocabulary, theme 5 (Health and Body): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b1.js` |
-| `data/questions/b1-vocabulary-06-school-and-learning.js` | B1 Vocabulary, theme 6 (School and Learning): 16 quizzes (4 types x 4 difficulties), 107 questions; meanings in `data/glossary/b1.js` |
-| `data/questions/b1-vocabulary-07-work-and-business.js` | B1 Vocabulary, theme 7 (Work and Business): 16 quizzes (4 types x 4 difficulties), 109 questions; meanings in `data/glossary/b1.js` |
-| `data/questions/b1-vocabulary-08-travel-and-places.js` | B1 Vocabulary, theme 8 (Travel and Places): 16 quizzes (4 types x 4 difficulties), 108 questions; meanings in `data/glossary/b1.js` |
-| `data/questions/b1-vocabulary-09-nature-and-environment.js` | B1 Vocabulary, theme 9 (Nature and Environment): 16 quizzes (4 types x 4 difficulties), 105 questions; meanings in `data/glossary/b1.js` |
-| `data/questions/b1-vocabulary-10-sport-and-free-time.js` | B1 Vocabulary, theme 10 (Sport and Free Time): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b1.js` |
-| `data/questions/b1-vocabulary-11-arts-and-entertainment.js` | B1 Vocabulary, theme 11 (Arts and Entertainment): 16 quizzes (4 types x 4 difficulties), 110 questions; meanings in `data/glossary/b1.js` |
-| `data/questions/b1-vocabulary-12-media-and-technology.js` | B1 Vocabulary, theme 12 (Media and Technology): 16 quizzes (4 types x 4 difficulties), 106 questions; meanings in `data/glossary/b1.js` |
-| `data/questions/b1-vocabulary-13-crime-safety-and-conflict.js` | B1 Vocabulary, theme 13 (Crime, Safety and Conflict): 16 quizzes (4 types x 4 difficulties), 105 questions; meanings in `data/glossary/b1.js` |
-| `data/questions/b1-vocabulary-14-society-politics-and-beliefs.js` | B1 Vocabulary, theme 14 (Society, Politics and Beliefs): 16 quizzes (4 types x 4 difficulties), 108 questions; meanings in `data/glossary/b1.js` |
-| `data/questions/b1-vocabulary-15-opinions-and-communication.js` | B1 Vocabulary, theme 15 (Opinions and Communication): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b1.js` |
-| `data/questions/b1-vocabulary-16-describing-things.js` | B1 Vocabulary, theme 16 (Describing Things): 16 quizzes (4 types x 4 difficulties), 105 questions; meanings in `data/glossary/b1.js` |
-| `data/questions/b1-vocabulary-17-ideas-facts-and-change.js` | B1 Vocabulary, theme 17 (Ideas, Facts and Change): 16 quizzes (4 types x 4 difficulties), 112 questions; meanings in `data/glossary/b1.js` |
+| `data/questions/b1-vocabulary-00-personality-and-feelings.js` | Theme 0 (Personality and Feelings), 110 questions; 62 glossary entries in `data/glossary/b1.js` |
+| `data/questions/b1-vocabulary-01-relationships-and-life-events.js` | Theme 1 (Relationships and Life Events), 104 questions |
+| `data/questions/b1-vocabulary-02-home-and-cooking.js` | Theme 2 (Home and Cooking), 105 questions |
+| `data/questions/b1-vocabulary-03-shopping-and-money.js` | Theme 3 (Shopping and Money), 104 questions |
+| `data/questions/b1-vocabulary-04-clothes-and-appearance.js` | Theme 4 (Clothes and Appearance), 104 questions |
+| `data/questions/b1-vocabulary-05-health-and-body.js` | Theme 5 (Health and Body), 104 questions |
+| `data/questions/b1-vocabulary-06-school-and-learning.js` | Theme 6 (School and Learning), 107 questions |
+| `data/questions/b1-vocabulary-07-work-and-business.js` | Theme 7 (Work and Business), 109 questions |
+| `data/questions/b1-vocabulary-08-travel-and-places.js` | Theme 8 (Travel and Places), 108 questions |
+| `data/questions/b1-vocabulary-09-nature-and-environment.js` | Theme 9 (Nature and Environment), 105 questions |
+| `data/questions/b1-vocabulary-10-sport-and-free-time.js` | Theme 10 (Sport and Free Time), 104 questions |
+| `data/questions/b1-vocabulary-11-arts-and-entertainment.js` | Theme 11 (Arts and Entertainment), 110 questions |
+| `data/questions/b1-vocabulary-12-media-and-technology.js` | Theme 12 (Media and Technology), 106 questions |
+| `data/questions/b1-vocabulary-13-crime-safety-and-conflict.js` | Theme 13 (Crime, Safety and Conflict), 105 questions |
+| `data/questions/b1-vocabulary-14-society-politics-and-beliefs.js` | Theme 14 (Society, Politics and Beliefs), 108 questions |
+| `data/questions/b1-vocabulary-15-opinions-and-communication.js` | Theme 15 (Opinions and Communication), 104 questions |
+| `data/questions/b1-vocabulary-16-describing-things.js` | Theme 16 (Describing Things), 105 questions |
+| `data/questions/b1-vocabulary-17-ideas-facts-and-change.js` | Theme 17 (Ideas, Facts and Change), 112 questions |
 
 #### Data files: B2 questions
 
+B2 Vocabulary. Each file: 16 quizzes (4 types x 4 difficulties); meanings in `data/glossary/b2.js`.
+
 | Data file | Holds |
 |---|---|
-| `data/questions/b2-vocabulary-00-travel-tourism-and-places.js` | B2 Vocabulary, theme 0 (Travel, Tourism and Places): 16 quizzes (4 types x 4 difficulties), 106 questions; meanings in `data/glossary/b2.js` |
-| `data/questions/b2-vocabulary-01-personality-and-character.js` | B2 Vocabulary, theme 1 (Personality and Character): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b2.js` |
-| `data/questions/b2-vocabulary-02-feelings-and-reactions.js` | B2 Vocabulary, theme 2 (Feelings and Reactions): 16 quizzes (4 types x 4 difficulties), 111 questions; meanings in `data/glossary/b2.js` |
-| `data/questions/b2-vocabulary-03-relationships-and-family-life.js` | B2 Vocabulary, theme 3 (Relationships and Family Life): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b2.js` |
-| `data/questions/b2-vocabulary-04-home-food-and-daily-life.js` | B2 Vocabulary, theme 4 (Home, Food and Daily Life): 16 quizzes (4 types x 4 difficulties), 112 questions; meanings in `data/glossary/b2.js` |
-| `data/questions/b2-vocabulary-05-shopping-money-and-finance.js` | B2 Vocabulary, theme 5 (Shopping, Money and Finance): 16 quizzes (4 types x 4 difficulties), 112 questions; meanings in `data/glossary/b2.js` |
-| `data/questions/b2-vocabulary-06-clothes-appearance-and-fashion.js` | B2 Vocabulary, theme 6 (Clothes, Appearance and Fashion): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b2.js` |
-| `data/questions/b2-vocabulary-07-health-medicine-and-the-body.js` | B2 Vocabulary, theme 7 (Health, Medicine and the Body): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b2.js` |
-| `data/questions/b2-vocabulary-08-education-and-learning.js` | B2 Vocabulary, theme 8 (Education and Learning): 16 quizzes (4 types x 4 difficulties), 112 questions; meanings in `data/glossary/b2.js` |
-| `data/questions/b2-vocabulary-09-work-and-careers.js` | B2 Vocabulary, theme 9 (Work and Careers): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b2.js` |
-| `data/questions/b2-vocabulary-10-business-and-organizations.js` | B2 Vocabulary, theme 10 (Business and Organizations): 16 quizzes (4 types x 4 difficulties), 106 questions; meanings in `data/glossary/b2.js` |
-| `data/questions/b2-vocabulary-11-environment-and-nature.js` | B2 Vocabulary, theme 11 (Environment and Nature): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b2.js` |
-| `data/questions/b2-vocabulary-12-sport-leisure-and-hobbies.js` | B2 Vocabulary, theme 12 (Sport, Leisure and Hobbies): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b2.js` |
-| `data/questions/b2-vocabulary-13-arts-media-and-entertainment.js` | B2 Vocabulary, theme 13 (Arts, Media and Entertainment): 16 quizzes (4 types x 4 difficulties), 108 questions; meanings in `data/glossary/b2.js` |
-| `data/questions/b2-vocabulary-14-science-and-research.js` | B2 Vocabulary, theme 14 (Science and Research): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b2.js` |
-| `data/questions/b2-vocabulary-15-technology-and-computers.js` | B2 Vocabulary, theme 15 (Technology and Computers): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b2.js` |
-| `data/questions/b2-vocabulary-16-crime-law-and-conflict.js` | B2 Vocabulary, theme 16 (Crime, Law and Conflict): 16 quizzes (4 types x 4 difficulties), 110 questions; meanings in `data/glossary/b2.js` |
-| `data/questions/b2-vocabulary-17-politics-government-and-society.js` | B2 Vocabulary, theme 17 (Politics, Government and Society): 16 quizzes (4 types x 4 difficulties), 112 questions; meanings in `data/glossary/b2.js` |
-| `data/questions/b2-vocabulary-18-communication-and-opinion.js` | B2 Vocabulary, theme 18 (Communication and Opinion): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b2.js` |
-| `data/questions/b2-vocabulary-19-describing-things.js` | B2 Vocabulary, theme 19 (Describing Things): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b2.js` |
-| `data/questions/b2-vocabulary-20-quality-degree-and-importance.js` | B2 Vocabulary, theme 20 (Quality, Degree and Importance): 16 quizzes (4 types x 4 difficulties), 112 questions; meanings in `data/glossary/b2.js` |
-| `data/questions/b2-vocabulary-21-change-and-development.js` | B2 Vocabulary, theme 21 (Change and Development): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b2.js` |
-| `data/questions/b2-vocabulary-22-cause-effect-and-problems.js` | B2 Vocabulary, theme 22 (Cause, Effect and Problems): 16 quizzes (4 types x 4 difficulties), 104 questions; meanings in `data/glossary/b2.js` |
-| `data/questions/b2-vocabulary-23-ideas-facts-and-evidence.js` | B2 Vocabulary, theme 23 (Ideas, Facts and Evidence): 16 quizzes (4 types x 4 difficulties), 111 questions; meanings in `data/glossary/b2.js` |
+| `data/questions/b2-vocabulary-00-travel-tourism-and-places.js` | Theme 0 (Travel, Tourism and Places), 106 questions |
+| `data/questions/b2-vocabulary-01-personality-and-character.js` | Theme 1 (Personality and Character), 104 questions |
+| `data/questions/b2-vocabulary-02-feelings-and-reactions.js` | Theme 2 (Feelings and Reactions), 111 questions |
+| `data/questions/b2-vocabulary-03-relationships-and-family-life.js` | Theme 3 (Relationships and Family Life), 104 questions |
+| `data/questions/b2-vocabulary-04-home-food-and-daily-life.js` | Theme 4 (Home, Food and Daily Life), 112 questions |
+| `data/questions/b2-vocabulary-05-shopping-money-and-finance.js` | Theme 5 (Shopping, Money and Finance), 112 questions |
+| `data/questions/b2-vocabulary-06-clothes-appearance-and-fashion.js` | Theme 6 (Clothes, Appearance and Fashion), 104 questions |
+| `data/questions/b2-vocabulary-07-health-medicine-and-the-body.js` | Theme 7 (Health, Medicine and the Body), 104 questions |
+| `data/questions/b2-vocabulary-08-education-and-learning.js` | Theme 8 (Education and Learning), 112 questions |
+| `data/questions/b2-vocabulary-09-work-and-careers.js` | Theme 9 (Work and Careers), 104 questions |
+| `data/questions/b2-vocabulary-10-business-and-organizations.js` | Theme 10 (Business and Organizations), 106 questions |
+| `data/questions/b2-vocabulary-11-environment-and-nature.js` | Theme 11 (Environment and Nature), 104 questions |
+| `data/questions/b2-vocabulary-12-sport-leisure-and-hobbies.js` | Theme 12 (Sport, Leisure and Hobbies), 104 questions |
+| `data/questions/b2-vocabulary-13-arts-media-and-entertainment.js` | Theme 13 (Arts, Media and Entertainment), 108 questions |
+| `data/questions/b2-vocabulary-14-science-and-research.js` | Theme 14 (Science and Research), 104 questions |
+| `data/questions/b2-vocabulary-15-technology-and-computers.js` | Theme 15 (Technology and Computers), 104 questions |
+| `data/questions/b2-vocabulary-16-crime-law-and-conflict.js` | Theme 16 (Crime, Law and Conflict), 110 questions |
+| `data/questions/b2-vocabulary-17-politics-government-and-society.js` | Theme 17 (Politics, Government and Society), 112 questions |
+| `data/questions/b2-vocabulary-18-communication-and-opinion.js` | Theme 18 (Communication and Opinion), 104 questions |
+| `data/questions/b2-vocabulary-19-describing-things.js` | Theme 19 (Describing Things), 104 questions |
+| `data/questions/b2-vocabulary-20-quality-degree-and-importance.js` | Theme 20 (Quality, Degree and Importance), 112 questions |
+| `data/questions/b2-vocabulary-21-change-and-development.js` | Theme 21 (Change and Development), 104 questions |
+| `data/questions/b2-vocabulary-22-cause-effect-and-problems.js` | Theme 22 (Cause, Effect and Problems), 104 questions |
+| `data/questions/b2-vocabulary-23-ideas-facts-and-evidence.js` | Theme 23 (Ideas, Facts and Evidence), 111 questions |
+
+#### Data files: C1 questions
+
+C1 Vocabulary. Each file: 16 quizzes (4 types x 4 difficulties); meanings in `data/glossary/c1.js`.
+
+| Data file | Holds |
+|---|---|
+| `data/questions/c1-vocabulary-00-personality-and-character.js` | Theme 0 (Personality and Character), 108 questions |
+| `data/questions/c1-vocabulary-01-feelings-and-reactions.js` | Theme 1 (Feelings and Reactions), 104 questions |
+| `data/questions/c1-vocabulary-02-relationships-and-life-stages.js` | Theme 2 (Relationships and Life Stages), 104 questions |
+| `data/questions/c1-vocabulary-03-home-food-and-shopping.js` | Theme 3 (Home, Food and Shopping), 108 questions |
+| `data/questions/c1-vocabulary-04-health-and-medicine.js` | Theme 4 (Health and Medicine), 110 questions |
+| `data/questions/c1-vocabulary-05-education-and-learning.js` | Theme 5 (Education and Learning), 104 questions |
+| `data/questions/c1-vocabulary-06-work-and-careers.js` | Theme 6 (Work and Careers), 107 questions |
+| `data/questions/c1-vocabulary-07-business-and-companies.js` | Theme 7 (Business and Companies), 112 questions |
+| `data/questions/c1-vocabulary-08-money-and-the-economy.js` | Theme 8 (Money and the Economy), 104 questions |
+| `data/questions/c1-vocabulary-09-travel-places-and-transport.js` | Theme 9 (Travel, Places and Transport), 104 questions |
+| `data/questions/c1-vocabulary-10-nature-and-environment.js` | Theme 10 (Nature and Environment), 104 questions |
+| `data/questions/c1-vocabulary-11-science-and-research.js` | Theme 11 (Science and Research), 108 questions |
+| `data/questions/c1-vocabulary-12-technology-and-the-internet.js` | Theme 12 (Technology and the Internet), 104 questions |
+| `data/questions/c1-vocabulary-13-arts-literature-and-design.js` | Theme 13 (Arts, Literature and Design), 104 questions |
+| `data/questions/c1-vocabulary-14-media-and-entertainment.js` | Theme 14 (Media and Entertainment), 104 questions |
+| `data/questions/c1-vocabulary-15-sport-and-free-time.js` | Theme 15 (Sport and Free Time), 104 questions |
+| `data/questions/c1-vocabulary-16-government-and-politics.js` | Theme 16 (Government and Politics), 112 questions |
+| `data/questions/c1-vocabulary-17-society-identity-and-beliefs.js` | Theme 17 (Society, Identity and Beliefs), 112 questions |
+| `data/questions/c1-vocabulary-18-law-and-crime.js` | Theme 18 (Law and Crime), 112 questions |
+| `data/questions/c1-vocabulary-19-war-and-conflict.js` | Theme 19 (War and Conflict), 108 questions |
+| `data/questions/c1-vocabulary-20-communication-and-argument.js` | Theme 20 (Communication and Argument), 112 questions |
+| `data/questions/c1-vocabulary-21-change-growth-and-decline.js` | Theme 21 (Change, Growth and Decline), 109 questions |
+| `data/questions/c1-vocabulary-22-problems-risks-and-solutions.js` | Theme 22 (Problems, Risks and Solutions), 108 questions |
+| `data/questions/c1-vocabulary-23-describing-things-and-degree.js` | Theme 23 (Describing Things and Degree), 112 questions |
 
 #### Data files: word meanings and grammar pop-ups
 
@@ -241,6 +276,7 @@ They are in `game/data/`. The page loads them with script tags, in this order, b
 | `data/glossary/a2.js` | the word meanings of level A2 (*comfortable* has two meanings tagged by theme); same shape as `a1.js`, key `"A2"` |
 | `data/glossary/b1.js` | the word meanings of level B1; same shape as `a1.js`, key `"B1"` |
 | `data/glossary/b2.js` | the word meanings of level B2; same shape as `a1.js`, key `"B2"` |
+| `data/glossary/c1.js` | the word meanings of level C1; same shape as `a1.js`, key `"C1"` |
 | `data/grammar/a1.js` | the grammar pop-ups of level A1, key `"A1\|grammar\|<topic index>"`; empty until a text is approved |
 
 ### CSS anchors
