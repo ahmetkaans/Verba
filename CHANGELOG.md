@@ -2,6 +2,11 @@
 
 What changed in Verba, in plain language. The newest change is at the top. Every commit adds one entry here: its date, a short title and two or three sentences about what was added or changed. The code in brackets is the commit's ID on GitHub, so you can open that exact version.
 
+## 2026-12-29
+
+### Recordings for most B2 words
+1,075 B2 words now have a recording of how they are said. 35 B2 words still have none. The list of recordings also gains three older words it was missing.
+
 ## 2026-12-28
 
 ### Rules for new windows and tidy notes (documentation only) (`6f32782`)
