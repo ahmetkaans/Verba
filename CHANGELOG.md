@@ -4,7 +4,7 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-30
 
-### Turkish meanings for A1, spoken answers, no Halloween walker
+### Turkish meanings for A1, spoken answers, no Halloween walker (`a88ab86`)
 With the game in Turkish, A1 word meanings now show in Turkish on the word cards, in the Word list, the Dictionary and Words you missed. After a Multiple Choice or Fill in the Blanks answer the correct word is said, with a new Say the answer switch in Settings. The Trick or Treat walker was removed; the Halloween colours stay.
 
 ## 2026-12-29
