@@ -215,7 +215,8 @@ Owner; `wasReloaded()` and `openReloadNotice()` in `dialogs.js`, called from `in
 
 Below, after a line: **Academic Word List** and its APA reference (`openCredits()`).
 
-- A second button, **About voice** (owner; `aboutVoice` in `I18N`), opens the voice credit pop-up (`openVoiceCredit()` in `js/dialogs.js`): title `voice.title`, paragraphs `voice.p1` to `voice.p3`, and the links of `VOICE_LINKS` in `js/topics.js`. Its left arrow goes back to Credits.
+- Last, after a line, the notices together (owner, 2026-12-30; `creditsNotices()`): **About voice**, **Privacy Notice**, **Terms of Use**. The last two open `game/legal/` in a new tab, in the game's language. After them, **GitHub** (the repository, new tab; not in Child Mode).
+- **About voice** (`aboutVoice` in `I18N`) opens the voice credit pop-up (`openVoiceCredit()` in `js/dialogs.js`): title `voice.title`, paragraphs `voice.p1` to `voice.p3`, and the links of `VOICE_LINKS` in `js/topics.js`. Its left arrow goes back to Credits.
 - See "Word audio" in `docs/GAME_LANGUAGE_AND_LOOK.md`, "Theme, sound and confetti".
 
 ### Top bar

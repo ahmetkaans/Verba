@@ -1,4 +1,4 @@
-// Verba's database rules (Cloud Firestore). NOT published yet: the database still refuses everything.
+// Verba's database rules (Cloud Firestore). Published 2026-12-30 (paste here and Publish after a change).
 // One record per player, users/{their own id}: only that player, signed in, can read, write or delete it.
 rules_version = '2';
 service cloud.firestore {

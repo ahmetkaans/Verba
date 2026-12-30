@@ -1,6 +1,6 @@
 /* js/dialogs.js - the pop-up engine, the inert page behind it, the "not finished yet" question, the reload notice, Credits
-   Provides: updateInert, openModal, closeModal, fitModalToKeyboard, openUnfinishedConfirm, wasReloaded, openReloadNotice, openCredits, openVoiceCredit, modalState
-   Needs: achEvent, el, $, t, CREDITS, VOICE_LINKS, stopWordAudio, bhOverlayOpened, bhOverlayClosed */
+   Provides: updateInert, openModal, closeModal, fitModalToKeyboard, openUnfinishedConfirm, wasReloaded, openReloadNotice, creditsNotices, openCredits, openVoiceCredit, modalState
+   Needs: achEvent, el, $, t, CREDITS, VOICE_LINKS, stopWordAudio, bhOverlayOpened, bhOverlayClosed, state */
 'use strict';
 /* =========================================================================
  * MODAL
@@ -105,6 +105,18 @@ function openReloadNotice() {
   });
 }
 
+// The legal notices, together at the end of Credits: the voice credit (a pop-up) and the two pages of game/legal/ in the
+// game's language (a new tab, so the game stays as it is).
+function creditsNotices() {
+  const voice = el('button', { type: 'button', class: 'notice-link', text: t('aboutVoice') });
+  voice.addEventListener('click', openVoiceCredit);
+  const page = (kind, key) => el('a', { class: 'notice-link', href: `legal/${kind}-${state.lang === 'tr' ? 'tr' : 'en'}.html`, target: '_blank', rel: 'noopener', text: t(key) });
+  const links = [voice, page('privacy', 'privacyNotice'), page('terms', 'termsOfUse')];
+  // the project's page (a child is not sent to another website)
+  if (!state.child) links.push(el('a', { class: 'notice-link', href: 'https://github.com/ahmetkaans/Verba', target: '_blank', rel: 'noopener', text: 'GitHub' }));
+  return el('li', { class: 'credit-notices' }, links);
+}
+
 function openCredits() {
   achEvent('behindTheScenes');   // Achievements (js/achievements.js)
   openModal({
@@ -115,8 +127,8 @@ function openCredits() {
     ])), el('li', { class: 'credit-source', lang: 'en' }, [
       el('span', { class: 'credit-name', text: 'Academic Word List' }),
       el('span', { class: 'credit-role' }, ['Coxhead, A. (2000). A new academic word list. ', el('i', { text: 'TESOL Quarterly, 34' }), '(2), 213–238.']),
-    ])]),
-    buttons: [{ label: t('aboutVoice'), onClick: openVoiceCredit }, { label: t('close'), primary: true, onClick: closeModal }],
+    ]), creditsNotices()]),
+    buttons: [{ label: t('close'), primary: true, onClick: closeModal }],
     dismissible: true,
   });
 }

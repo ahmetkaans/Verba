@@ -1,6 +1,6 @@
 /* js/focus-words.js - "Words you missed": the vocabulary words a student missed, kept by the game itself (roadmap item 22), and the page that shows them
    Provides: FOCUS_KEY, focusKeeps, focusSame, focusText, focusLoad, focusSave, focusAdd, focusRemove, focusCount, focusActive, focusAnswered, focusMissed, focusRow, renderFocusList, askClearFocus
-   Needs: achEvent, achFocusSize, CONFIG, loadPref, savePref, questionTargets, glossarySenses, vocabRow, el, t, state, quizIsReal, openModal, closeModal, ICONS, childFocusList */
+   Needs: achEvent, achFocusSize, CONFIG, loadPref, savePref, questionTargets, glossarySenses, vocabRow, el, t, state, quizIsReal, openModal, closeModal, ICONS, childFocusList, syncMarkRemoved */
 'use strict';
 /* =========================================================================
  * FOCUS WORDS  (owner's idea and answers, 2026-12-10: docs/ROADMAP.md item 22)
@@ -24,6 +24,7 @@ function focusLoad() {
 }
 
 function focusSave(words) {
+  syncMarkRemoved(focusLoad(), words);
   savePref(FOCUS_KEY, JSON.stringify({ v: 1, words }));
   achFocusSize(words.length);   // Achievements: Clean Slate (js/achievements.js)
 }

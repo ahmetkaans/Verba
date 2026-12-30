@@ -168,7 +168,7 @@ No statement may overclaim (owner).
 - The voice's model card names `MycroftAI/mimic3-voices` (CC BY-SA 4.0) as its dataset, but that repository does not list an Amy voice, and the Piper project lists the voice among those **without a documented licence**.
 - So the licence of Amy's own recordings is NOT settled (not legal advice; `.gitignore/plans/audio/PLAN_audio_words.md`, decision 7). As a precaution the recordings are shared under CC BY-SA 4.0.
 - The credit gives the creators' names, the licences with links, a note that the audio was changed, "no warranty" and no claim of endorsement.
-- It is in the **About voice** pop-up (button in Credits) and in `game/audio/LICENSE`. **Keep both texts the same** when one changes.
+- It is in the **About voice** pop-up (link in Credits) and in `game/audio/LICENSE`. **Keep both texts the same** when one changes.
 - A copy of the voice's model card (what the credit rests on) is `game/audio/MODEL_CARD_en_US-amy-medium.txt`, hosted with the game. The pop-up links to that copy and to the original card on Hugging Face (`VOICE_LINKS` in `js/topics.js`; the copy's address is built from `CONFIG.AUDIO_FOLDER`).
 - Ask someone if the game is ever sold.
 

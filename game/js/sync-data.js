@@ -1,7 +1,7 @@
 /* js/sync-data.js - what Google sign-in will sync: collect it from the browser, combine two copies, write it back and
    pack it for the cloud. No network and no Google code here (.gitignore/plans/PLAN_google_sync.md).
    Provides: SYNC_VERSION, SYNC_KEY, SYNC_SETTINGS, syncRead, syncSnapshot, syncUnion, syncCombine, syncStats, syncAchievements,
-             syncFocus, syncWrite, syncPack, syncUnpack
+             syncFocus, syncWrite, syncMark, syncMarkRemoved, syncPack, syncUnpack
    Needs: CONFIG, addToStats, cleanStats, emptyStats */
 'use strict';
 /* =========================================================================
@@ -15,6 +15,24 @@ const SYNC_KEY = 'lg-sync'; // this browser's sync notes: what was cleared or re
 // The settings that follow the player. SmartBoard mode, the developer unlock and backups belong to the device.
 const SYNC_SETTINGS = ['lg-lang', 'lg-theme', 'lg-halloween', 'lg-muted', 'lg-say', 'lg-same-duration', 'lg-show-all',
   'lg-overall-view', 'lg-mode', 'lg-child'];
+
+// Something was cleared here: remember when, so combining does not bring it back. Only once an account is used in this browser.
+function syncMark(change) {
+  try {
+    if (!localStorage.getItem('lg-account')) return;
+    const marks = syncRead((key) => localStorage.getItem(key), SYNC_KEY, {});
+    change(marks, Date.now());
+    localStorage.setItem(SYNC_KEY, JSON.stringify(marks));
+  } catch (e) { /* storage blocked */ }
+}
+
+// The missed words that are no longer in the list.
+function syncMarkRemoved(before, after) {
+  const keyOf = (w) => `${w.level}|${w.word.toLowerCase()}`;
+  const kept = new Set(after.map(keyOf));
+  const gone = before.map(keyOf).filter((key) => !kept.has(key));
+  if (gone.length) syncMark((marks, now) => { marks.focusRemoved = marks.focusRemoved || {}; gone.forEach((key) => { marks.focusRemoved[key] = now; }); });
+}
 
 // A saved text as data; `fallback` when it is missing or damaged.
 function syncRead(read, key, fallback) {

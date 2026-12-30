@@ -1,9 +1,9 @@
 /* js/welcome.js - the welcome pop-up: six pages shown once, on the first visit (and to a player of an earlier version who has not seen it)
-   Provides: welcomeSlide, WELCOME, WELCOME_PAGES, WELCOME_SEEN_KEY, WELCOME_PAGE_KEY, WELCOME_BUILDERS, welcomeStorageWorks, welcomeNeeded, wel, welcomeIcon,
+   Provides: welcomeSlide, WELCOME, welcomePages, WELCOME_SEEN_KEY, WELCOME_PAGE_KEY, WELCOME_BUILDERS, welcomeStorageWorks, welcomeNeeded, wel, welcomeIcon,
              welcomeLanguagePage, welcomeChildCards, welcomeThemePage, welcomeSmartBoardPage, welcomeLevelChips, welcomeTourPage, welcomeGoodPage, welcomeModePage, welcomeGoToPage,
              renderWelcome, openWelcome, openWelcomeNotice, endWelcomeNotice, refreshWelcome, finishWelcome
    Needs: openPendingLinkCode, CONFIG, ICONS, THEMES, $, el, t, state, loadPref, savePref, openModal, closeModal, setLanguage, setTheme, setSmartBoard,
-          currentTheme, halloweenOn, LANGS, LANG_NAMES, MODES, setMode, setChild */
+          currentTheme, halloweenOn, LANGS, LANG_NAMES, MODES, setMode, setChild, accountSkipping */
 'use strict';
 /* =========================================================================
  * WELCOME POP-UP  (`docs/ROADMAP.md`, "Welcome pop-up"; owner's idea 2026-11-23, mock-ups and decisions 2026-11-24)
@@ -15,7 +15,7 @@
  * Built on the pop-up engine (openModal) but with its own title row, step counter, progress bar and buttons.
  * ========================================================================= */
 const WELCOME = { open: false, notice: false, page: 0, demoWord: null, root: null, child: false };   // notice: the two-language link note is open (before the welcome pop-up)
-const WELCOME_PAGES = 6;
+const welcomePages = () => WELCOME_BUILDERS.length;   // one more where sign-in is offered (js/account-ui.js)
 const WELCOME_SEEN_KEY = 'lg-welcome-seen';
 const WELCOME_PAGE_KEY = 'lg-welcome-page';
 
@@ -234,7 +234,7 @@ function welcomeModePage() {
 const WELCOME_BUILDERS = [welcomeLanguagePage, welcomeThemePage, welcomeSmartBoardPage, welcomeTourPage, welcomeGoodPage, welcomeModePage];
 
 function welcomeGoToPage(n) {
-  WELCOME.page = Math.max(0, Math.min(WELCOME_PAGES - 1, n));
+  WELCOME.page = Math.max(0, Math.min(welcomePages() - 1, n));
   savePref(WELCOME_PAGE_KEY, String(WELCOME.page));
   renderWelcome(null, undefined, true);
 }
@@ -243,16 +243,16 @@ function welcomeGoToPage(n) {
 // entering: the page fades in (only when the page changed, not after a tap on a control of the same page).
 function renderWelcome(focusSel, fromTurkish, entering = false) {
   if (!WELCOME.open) return;
-  const last = WELCOME.page === WELCOME_PAGES - 1;
-  const bar = wel('div', 'welcome-bar', Array.from({ length: WELCOME_PAGES }, (_, i) => wel('i', i <= WELCOME.page ? 'is-on' : '')), { 'aria-hidden': 'true' });
+  const last = WELCOME.page === welcomePages() - 1;
+  const bar = wel('div', 'welcome-bar', Array.from({ length: welcomePages() }, (_, i) => wel('i', i <= WELCOME.page ? 'is-on' : '')), { 'aria-hidden': 'true' });
   const page = wel('div', `welcome-page${entering ? ' is-entering' : ''}`, WELCOME_BUILDERS[WELCOME.page](fromTurkish));
-  WELCOME.root.replaceChildren(wel('p', 'welcome-step', [t('welcomeStep', { n: WELCOME.page + 1, total: WELCOME_PAGES })]), bar, page);
+  WELCOME.root.replaceChildren(wel('p', 'welcome-step', [t('welcomeStep', { n: WELCOME.page + 1, total: welcomePages() })]), bar, page);
   $('#modal-overlay .modal').setAttribute('aria-labelledby', 'welcome-heading');
   welcomeSlide(entering);
 
   const first = WELCOME.page === 0;
   if (first && WELCOME.child) WELCOME.root.querySelectorAll('.welcome-step, .welcome-bar').forEach((x) => { x.hidden = true; });   // Child Mode has this one page
-  const next = el('button', { type: 'button', class: 'primary welcome-next' }, [t(first || last ? 'welcomeGo' : 'next'), welcomeIcon('arrowRight')]);
+  const next = el('button', { type: 'button', class: 'primary welcome-next' }, [t(last && accountSkipping() ? 'accountSkip' : first || last ? 'welcomeGo' : 'next'), welcomeIcon('arrowRight')]);
   next.addEventListener('click', () => {
     if (first) setChild(WELCOME.child);
     if (first && WELCOME.child) { setTheme('auto'); setMode('student'); finishWelcome(); return; }
@@ -286,7 +286,7 @@ function welcomeSlide(entering) {
 // Opens it on the page the player reached last time (page 1 for a new player).
 function openWelcome() {
   const saved = parseInt(loadPref(WELCOME_PAGE_KEY, '0'), 10);
-  WELCOME.page = Number.isInteger(saved) ? Math.max(0, Math.min(WELCOME_PAGES - 1, saved)) : 0;
+  WELCOME.page = Number.isInteger(saved) ? Math.max(0, Math.min(welcomePages() - 1, saved)) : 0;
   WELCOME.demoWord = null;
   WELCOME.root = wel('div', 'welcome');
   openModal({ body: WELCOME.root, buttons: [], dismissible: false });   // dismissible: false and no onDismiss: Escape, a click outside and Back do nothing

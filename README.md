@@ -1,7 +1,7 @@
 # Verba
 I have a dream so close.
 
-A language-learning quiz game in plain files with no build step. The page is [game/index.html](game/index.html): open it in a browser to play. Nothing is loaded from outside: the Inter font is in `game/fonts/` with its licence (the system font is used if it can't load).
+A language-learning quiz game in plain files with no build step. The page is [game/index.html](game/index.html): open it in a browser to play. Nothing is loaded from outside: the Inter font is in `game/fonts/` with its licence (the system font is used if it can't load). One exception: Google's sign-in code, loaded only when a player uses sign-in. The website also sends one visit count to GoatCounter (`GOATCOUNTER_URL`).
 
 | What | Where |
 |---|---|
@@ -127,6 +127,9 @@ All tunable numbers are in the `CONFIG` object in `js/config.js`:
 | `FOCUS_MAX` | 200 | Words you missed: the most words kept; the oldest go first |
 | `ACH_*` | see `js/config.js` | Achievements: pop-up, sound, two limits |
 | `HISTORY_MAX` | 500 | finished plays kept in the history; when it is full the oldest are dropped first |
+| `SYNC_CHECK_MS`, `SYNC_PULL_MIN_MS`, `SYNC_MAX_WRITES` | 4000, 15000, 30 | Google sync: look for changes; pull again after; most saves in ten minutes |
+| `GOATCOUNTER_URL` | verbagame.goatcounter.com | visit counting address; empty = off |
+| `GOOGLE_SIGNIN`, `FIREBASE_SDK`, `FIREBASE` | false, gstatic 13.5.1, the project | sign-in for everyone (always on localhost); Google's code; the public web settings |
 | `SYNC_HISTORY_MAX`, `SYNC_COUNTED_MAX` | 200, 600 | Google sync: games kept in the cloud copy; ids remembered as counted |
 | `HISTORY_PAGE_SIZE` | 10 | History screen: rows shown at first, and added by each press of "More" |
 | `OVERALL_MIN_PLAYS` | 3 | overall result: with fewer plays than this in the shown view there is **no comment** under the number, and the line "Play a few more quizzes for a fairer picture." shows (one or two plays can't say whether to try harder quizzes; owner) |

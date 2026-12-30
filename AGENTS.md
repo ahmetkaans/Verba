@@ -43,7 +43,7 @@ Rules a script checks fully (12, 13, 16 c, 16 d) are in Appendix A; their number
    - An answer covers only its own item. A question, an explain request or one "yes" is not a go-ahead for the rest.
    - No asking needed: the small fixes of rule 17, and the memory notes and plan files of rule 19.
 2. **Plain files, no build step.** `game/` = `index.html`, `css/`, `js/`, `data/`, `audio/`, app files.
-   - It opens by double-click, offline (not the site). The font is local. Lowercase file names.
+   - It opens by double-click, offline (not the site). Outside code: sign-in only. Lowercase file names.
    - No image files but app icons. No audio except the word recordings (one .mp3 per word, with a licence file, made by the private audio tools, rule 14) and one achievement sound (copyright free, in its own folder game/sounds, owner 2026-12-10).
    - Private material only in `.gitignore/`.
 3. **Placeholder content.** Text the owner has not named stays lorem ipsum (names fixed by the owner: `docs/DESIGN_STATUS.md`).

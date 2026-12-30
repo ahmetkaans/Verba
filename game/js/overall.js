@@ -1,7 +1,7 @@
 /* js/overall.js - the overall result: running totals of the finished plays, saved in the browser (the maths and the numbers the tips read)
    Provides: STATS_KEY, STATS_BACKUP_KEY, STATS_VERSION, isPercent, emptyStats, cleanLast, cleanStats, addToStats, statsFromPlays, loadStats, saveStats,
              recordStats, resetStats, overallBand, overallResult
-   Needs: CONFIG, loadHistory */
+   Needs: CONFIG, loadHistory, syncMark */
 'use strict';
 /* =========================================================================
  * OVERALL RESULT  (docs/GAME_RESULTS.md, "Overall result")
@@ -141,6 +141,7 @@ function recordStats(play) {
 // "Reset calculation": empty totals (and an empty recent list), kept as saved empty totals. Does not touch the history.
 // The backup of damaged totals is removed too. Returns false when the storage is blocked.
 function resetStats() {
+  syncMark((marks, now) => { marks.statsResetAt = now; });
   try { localStorage.removeItem(STATS_BACKUP_KEY); } catch (e) { /* ignore */ }
   return saveStats(emptyStats());
 }

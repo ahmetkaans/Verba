@@ -290,7 +290,7 @@ How a person is recognized:
 **To decide:** what is uploaded (a record holds the questions for review, so it is large: the 500-play limit, or only the summary); a "delete all my data" button; HTTPS, prepared database queries and a request rate limit; the rules for minors (item 24); backups.
 
 ### Item 25: Sign in with Google
-Accepted (owner) for the History sync and a teacher's sign-in for class results.
+Built 2026-12-30, not switched on (DECISIONS, "Google sign-in"; this older note is history). Accepted (owner) for the History sync and a teacher's sign-in for class results.
 It is easier and safer than accounts of our own: no passwords are stored and no reset emails are needed.
 - The owner accepts that it works only on the website (not from a folder), needs internet and may be blocked by a school's Google account. The game still works offline.
 - It needs a Google project with a client ID and Google's script on the page; the server checks Google's signed ID token.

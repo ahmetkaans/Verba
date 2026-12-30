@@ -34,6 +34,8 @@
   /* Credits pop-up: a name (600) and its tagline (muted) under it, no bullets */
   .modal ul.credits { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 14px; }
   .modal ul.credits .credit-source { padding-top: 14px; border-top: 1px solid var(--border); }   /* a work, not a person: set apart by a line */
+  .modal .credit-notices { display: flex; flex-wrap: wrap; gap: 4px 20px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .modal .notice-link { min-height: 36px; display: inline-flex; align-items: center; padding: 0; border: 0; background: none; box-shadow: none; font: inherit; font-size: 0.9rem; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .credit-name, .credit-role { display: block; }
   .credit-name { font-weight: 600; }
   .modal .credit-role { margin-top: 2px; color: var(--muted); font-size: 0.9rem; }

@@ -99,6 +99,7 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 | `.gitignore/tools/make_icons.py` | draws the app icons |
 | `firestore.rules` | database access rules (not published) |
 | `.gitignore/tools/test_sync_data.html` | browser self-test of `sync-data.js` |
+| `.gitignore/tools/test_account.html` | browser self-test of sign-in with a stand-in for Google (serve.py, localhost) |
 | `game/sw.js` | "please connect" page; stores nothing |
 | `game/manifest.webmanifest` | app name and icons |
 | `game/icons/` | app icons (PNG) |

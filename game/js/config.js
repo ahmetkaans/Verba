@@ -100,6 +100,16 @@ const CONFIG = {
   HISTORY_MAX: 500,              // finished plays kept in the history; when it is full the oldest are dropped first
   SYNC_HISTORY_MAX: 200,           // Google sync: the newest games kept in the cloud copy (owner, 2026-12-30; a new device starts with them)
   SYNC_COUNTED_MAX: 600,           // Google sync: the game ids remembered as already counted in the totals
+  SYNC_CHECK_MS: 4000,             // Google sync: how often the game looks for something new to save
+  SYNC_PULL_MIN_MS: 15000,         // Google sync: coming back to the tab pulls again only after this long
+  SYNC_MAX_WRITES: 30,             // Google sync: never more saves than this in ten minutes (a fault must not loop)
+  GOOGLE_SIGNIN: false,            // true shows Google sign-in to everyone (the owner's word only); on localhost it always shows
+  GOATCOUNTER_URL: 'https://verbagame.goatcounter.com/count',   // visit counting (the owner's account); empty = off
+  FIREBASE_SDK: 'https://www.gstatic.com/firebasejs/13.5.1/',   // Google's code, loaded only when sign-in is used
+  FIREBASE: {                      // the web app's public settings (the database rules protect the data)
+    apiKey: 'AIzaSyB9vUIdka5ykk11SbDgFUftnw7rlYXAoKI', authDomain: 'verbagame-app.firebaseapp.com', projectId: 'verbagame-app',
+    storageBucket: 'verbagame-app.firebasestorage.app', messagingSenderId: '596165602330', appId: '1:596165602330:web:b86f1584e1aae73e33f5a3',
+  },
   HISTORY_PAGE_SIZE: 10,         // History screen: rows shown at first, and added by each press of "More"
   OVERALL_RECENT_COUNT: 10,      // overall result: the "Recent plays" view uses this many of the newest finished plays
   OVERALL_MIN_PLAYS: 3,          // overall result: with fewer plays than this in the shown view there is no comment under the number, and "Play a few more quizzes for a fairer picture." shows

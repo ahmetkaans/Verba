@@ -1,7 +1,7 @@
 /* js/history.js - the history of plays: one record per finished real quiz, and one per real quiz cut short (a reload, a closed tab or browser); saved in the browser
    Provides: HISTORY_KEY, HISTORY_BACKUP_KEY, HISTORY_VERSION, QUIZ_RUN_KEY, ownQuizRunKey, newPlayId, buildPlayRecord, loadHistory, saveHistory,
              clearHistory, recordPlay, saveQuizRun, clearQuizRun, buildQuitRecord, quizRunKeys, addQuitPlay, recordInterruptedQuiz
-   Needs: CONFIG, state, quizIsReal, questionText, correctAnswerText, getTopics, getQuestionSeconds, clampScore, recordStats, isTestGame */
+   Needs: CONFIG, state, quizIsReal, questionText, correctAnswerText, getTopics, getQuestionSeconds, clampScore, recordStats, isTestGame, syncMark */
 'use strict';
 /* =========================================================================
  * HISTORY  (recording only for now; docs/GAME_RESULTS.md, "History")
@@ -105,6 +105,7 @@ function clearHistory() {
   try {
     localStorage.removeItem(HISTORY_KEY);
     localStorage.removeItem(HISTORY_BACKUP_KEY);
+    syncMark((marks, now) => { marks.historyClearedAt = now; });
     return true;
   } catch (e) {
     return false;

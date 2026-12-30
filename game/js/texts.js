@@ -64,7 +64,7 @@ const I18N = {
     mainMenu: 'Main menu', menuTree: 'Menu tree', settings: 'Settings', credits: 'Credits',
     'credits.ahmet': 'The creator of Verba', 'credits.claude': 'Coding and design', 'credits.enes': 'A friend of mine who shared many ideas for the game',
     // "About voice": the credit for the word recordings (a button in the Credits pop-up; owner's wording, 2026-11-22; the licences ask for the names, the licences, a note that it was changed, no warranty and no endorsement)
-    aboutVoice: 'About voice', 'voice.title': 'About the voice',
+    aboutVoice: 'About voice', privacyNotice: 'Privacy Notice', termsOfUse: 'Terms of Use', 'voice.title': 'About the voice',
     'voice.p1': 'The word audio was made by a program, Piper, with the voice “Amy”. The voice was fine-tuned from the Hi-Fi TTS voice of reader 92 (Cori Samuel; dataset by NVIDIA: Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg and Yang Zhang; CC BY 4.0).',
     'voice.p2': 'The voice’s model card names the repository MycroftAI/mimic3-voices (CC BY-SA 4.0) as its dataset. That repository does not list an Amy voice, and the licence of Amy’s original recordings is not documented. The Piper project lists the voice among those without a documented licence.',
     'voice.p3': 'The audio was edited by the game’s author (trimmed, volume levelled, speed adjusted, converted to MP3). As a precaution, it is shared under CC BY-SA 4.0. No warranty. The creators do not endorse this game.',
@@ -256,7 +256,7 @@ const I18N = {
     'tip.trend.3': 'Güzel ilerleme! Son puanların her zamankinin üstünde.',
     mainMenu: 'Ana menü', menuTree: 'Menü ağacı', settings: 'Ayarlar', credits: 'Emeği Geçenler',
     'credits.ahmet': "Verba'nın yaratıcısı", 'credits.claude': 'Kodlama ve tasarım', 'credits.enes': 'Oyun için pek çok fikir paylaşan bir arkadaşım',
-    aboutVoice: 'Ses hakkında', 'voice.title': 'Ses hakkında',
+    aboutVoice: 'Ses hakkında', privacyNotice: 'Gizlilik Bildirimi', termsOfUse: 'Kullanım Koşulları', 'voice.title': 'Ses hakkında',
     'voice.p1': "Kelime sesleri, Piper adlı bir program tarafından “Amy” sesiyle üretildi. Bu ses, 92 numaralı okuyucunun (Cori Samuel) Hi-Fi TTS sesi üzerinden ince ayarla eğitildi (NVIDIA veri seti: Evelina Bakhturina, Vitaly Lavrukhin, Boris Ginsburg ve Yang Zhang; CC BY 4.0).",
     'voice.p2': "Sesin model kartı, veri seti olarak MycroftAI/mimic3-voices deposunu (CC BY-SA 4.0) gösterir. Bu depoda Amy sesi listelenmez ve Amy'nin özgün kayıtlarının lisansı belgelenmemiştir. Piper projesi bu sesi, lisansı belgelenmemiş sesler arasında sayar.",
     'voice.p3': "Ses dosyaları oyunun yazarı tarafından düzenlendi (kırpıldı, ses seviyesi dengelendi, hızı ayarlandı, MP3'e dönüştürüldü). Önlem olarak CC BY-SA 4.0 altında paylaşılır. Garanti verilmez. Sesin yaratıcıları bu oyunu onaylamaz.",

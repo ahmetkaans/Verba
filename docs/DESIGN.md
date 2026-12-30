@@ -288,7 +288,7 @@ The **Dictionary button** (`#dict-btn`, `.pill-btn`; owner; "Dictionary" / "Söz
 
 ### About the voice pop-up
 
-"About voice" (`openVoiceCredit()`, `.voice-credit`) is a button in the Credits pop-up. It opens a second pop-up, "About the voice":
+"About voice" (`openVoiceCredit()`, `.voice-credit`) is a text link among the notices at the end of the Credits pop-up (`.credit-notices`). It opens a second pop-up, "About the voice":
 
 - three short paragraphs;
 - a wrapping row of underlined licence links in the accent color;

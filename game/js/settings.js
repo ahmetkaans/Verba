@@ -3,7 +3,7 @@
              initSettings, openSettings, closeSettings, settingsUi, settingsFrom, MODES, setMode
    Needs: CONFIG, el, savePref, state, $, setLanguage, setMuted, setSayWords, moveOffered, moveButton, loadPref, MOVE_KEY, sound, t, LANGS, LANG_NAMES, setTheme, THEMES,
           currentTheme, halloweenOn, setHalloween, ICONS, setSameDuration, showScreen, renderResultsContent, saveGameMode, welcomeStorageWorks, setChild,
-          installOffered, installApp */
+          installOffered, installApp, accountRender */
 'use strict';
 /* =========================================================================
  * SETTINGS  (a page of its own since 2026-11-21, before that a pop-up: language, theme, Trick or Treat, sound, same duration,
@@ -35,6 +35,7 @@ function refreshSettings() {
   settingsUi.modeButtons.forEach((btn, i) => { btn.setAttribute('aria-pressed', String(MODES[i] === state.mode)); });
   settingsUi.modeNote.hidden = state.mode !== 'teacher';
   settingsUi.childButtons.forEach((btn, i) => { btn.setAttribute('aria-pressed', String(Boolean(i) === state.child)); });
+  accountRender();   // the account card and the Child Mode line (js/account-ui.js)
   // A quiz always runs in one mode: the switch is locked while a quiz is on screen.
   const locked = state.screen === 'quiz';
   settingsUi.smartBoardSwitch.disabled = locked;
