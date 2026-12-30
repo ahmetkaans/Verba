@@ -4,7 +4,7 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-30
 
-### Sign-in groundwork, share code notice and local font
+### Sign-in groundwork, share code notice and local font (`8a4b221`)
 Adds the sync data code and draft database rules for Google sign-in, which is not switched on. A privacy notice now appears where a share code is made, the Inter font is hosted with the game, and draft Terms of Use and Privacy Notice pages are in game/legal (not linked yet).
 
 ### Gentler offline messages and difficulty names in Child Mode (`37b307e`)
