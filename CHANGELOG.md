@@ -4,7 +4,7 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-30
 
-### Verba moved to verbagame.org
+### Verba moved to verbagame.org (`d107a1e`)
 The game is at its own address, verbagame.org, and the old address forwards to it. On a first visit the game fetches what was saved at the old address (history, achievements, settings and progress), and a card in Settings can try again.
 
 ### Turkish meanings for A1, spoken answers, no Halloween walker (`a88ab86`)
