@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-30
 
+### Publication date on the Terms and Privacy pages
+The Terms of Use and Privacy Notice pages are dated 30 December 2026.
+
 ### Version 2.0 notes and offline messages for accounts (`34d0182`)
 What's new shows v2.0 where sign-in is offered. A signed-in player is told when the connection drops and when saving resumes. The Theme switch now fits a 320 px phone in Turkish.
 
