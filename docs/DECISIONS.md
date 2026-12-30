@@ -126,7 +126,7 @@ Why: with one meaning per word per level, a word that two themes test in differe
 - The trip and the card can be removed once nobody is expected from the old address.
 
 ### Turkish word meanings (owner)
-- With the menus in Turkish, a word's meaning shows in Turkish (word cards, Word list, Dictionary, Words you missed); in English it shows in English. Words, word types, examples and quiz questions (Match too) stay English. Levels without Turkish show English.
+- With the menus in Turkish, a word's meaning shows in Turkish (word cards, Word list, Dictionary, Words you missed); in English it shows in English. Word types are Turkish too (`wordType` in `js/language.js`). Words, examples and quiz questions (Match too) stay English. Levels without Turkish show English.
 - Planned later: a separate choice of the meaning language, following the menu language until the player changes it.
 
 ### The answered word is said (owner, 2026-12-30)

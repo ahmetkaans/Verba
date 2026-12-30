@@ -22,6 +22,7 @@
   .icon-btn svg { width: 20px; height: 20px; }
   /* The Main menu button is the first button of the top bar, in the upper LEFT corner of every screen that has the top bar (owner, 2026-11-21).
      Its auto margin pushes the other buttons to the right; in the Halloween theme the ghost (halloween.css) sits next to it and has the auto margin. */
+  html { touch-action: manipulation; }   /* two quick taps never zoom (owner, 2026-12-30); pinching still does */
   html:not([data-halloween="on"]) #home-btn { margin-right: auto; }
   /* The top bar keeps every button on every screen (owner, 2026-11-21). The button of the page you are on is .is-current (also disabled, so no
      hover, lift or ripple): it looks pressed (accent outline and tint, full strength), not dimmed like a disabled button. All the buttons are

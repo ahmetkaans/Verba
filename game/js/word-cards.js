@@ -1,6 +1,6 @@
 /* js/word-cards.js - the flashcards of the "Game words" pop-up: one word per card, slid away like a real card
    Provides: wordCards
-   Needs: CONFIG, state, $, el, t, wordAudioButton, meaningNode, stopWordAudio */
+   Needs: CONFIG, state, $, el, t, wordAudioButton, meaningNode, wordTypeNode, stopWordAudio */
 'use strict';
 /* =========================================================================
  * WORD CARDS  (owner's choice from mock-ups, 2026-12-25; docs/DESIGN_COMPONENTS.md "Word cards")
@@ -40,7 +40,7 @@ function wordCards(items) {
   // The meanings the quiz does not test wait behind a button; the space opens smoothly.
   const moreMeanings = (word, rest) => {
     const label = t(rest.length > 1 ? 'cardMoreMany' : 'cardMoreOne', { n: rest.length });
-    const list = el('div', { class: 'wc-extra-inner' }, rest.map((s) => el('p', { lang: 'en' }, [el('span', { class: 'wc-type', text: s.type }), ...senseLine(word, s)])));
+    const list = el('div', { class: 'wc-extra-inner' }, rest.map((s) => el('p', { lang: 'en' }, [wordTypeNode('span', 'wc-type', s.type), ...senseLine(word, s)])));
     const extra = el('div', { class: 'wc-extra' }, [list]);
     const button = el('button', { type: 'button', class: 'wc-more', lang: state.lang, text: label, 'aria-expanded': 'false' });
     button.addEventListener('click', () => {
@@ -56,7 +56,7 @@ function wordCards(items) {
     const { word, senses } = items[i];
     const card = el('div', { class: 'wc-card' }, [
       el('div', { class: 'wc-head' }, [el('span', { class: 'wc-word', lang: 'en', text: word }), wordAudioButton(word)]),
-      el('span', { class: 'wc-type', lang: 'en', text: senses[0].type }),
+      wordTypeNode('span', 'wc-type', senses[0].type),
       el('p', { class: 'wc-mean', lang: 'en' }, senseLine(word, senses[0])),
       ...(senses.length > 1 ? moreMeanings(word, senses.slice(1)) : []),
     ]);

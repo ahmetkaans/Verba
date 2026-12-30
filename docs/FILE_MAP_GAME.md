@@ -28,7 +28,7 @@ A banner is the first uppercase words of a `/* ===` comment. A function belongs 
 | `STATE` | the state object | - | state | `js/core.js` |
 | `HELPERS` | element builder, number format, storage, seeded random | el, fmt, englishText, answerNode, questionNodes, questionSpan, noteText, clampScore, findById, loadPref, savePref, prefersReducedMotion, hashString, mulberry32, makeLorem | - | `js/core.js` |
 | `MOVE` | data from the old address | takeMovedData, moveHopNeeded, moveOffered, startMove, moveButton | MOVE_HOST, MOVE_HELPER, MOVE_KEY, MOVE_ASKED_KEY | `js/move.js` |
-| `LANGUAGE` | saved language, static texts, switching language | initLanguage, meaningNode, applyStaticTexts, setLanguage | - | `js/language.js` |
+| `LANGUAGE` | saved language, static texts, switching language | initLanguage, meaningNode, wordType, wordTypeNode, applyStaticTexts, setLanguage | WORD_TYPES_TR | `js/language.js` |
 | `THEME` | Auto, Light, Dark; Trick or Treat (the Halloween theme) | setTheme, initTheme, setHalloween | THEMES, currentTheme, halloweenOn | `js/theme.js` |
 | `SOUND` | Web Audio sounds and mute | getAudio, playNote, playSound, setMuted, setSayWords, initSound | sound, SOUNDS | `js/sound.js` |
 | `WORD AUDIO` | the pronunciation button and the spoken answer: a recording's address, one sound at a time, "Coming soon" | wordAudioFile, wordAudioUrl, probeWordAudio, stopWordAudio, wordAudioEnded, playWordAudio, sayWord, wordAudioButton | audioHas, audioMissing, audioProbes, audioNow | `js/word-audio.js` |

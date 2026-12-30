@@ -124,6 +124,7 @@ Owner. `setHalloween` in `js/theme.js`, the look in `css/halloween.css`.
 - **Reduced motion:** `prefersReducedMotion()` skips confetti. CSS disables all animations and transitions under `prefers-reduced-motion: reduce`.
 
 ### Word audio
+- **Word cards** (owner, 2026-12-30): the word sits in the middle with a 44px speaker to its right; a word without a recording shows no button and no note there.
 - **The answered word** (`sayWord`, `spokenAnswer`): said `WORD_SAY_DELAY_MS` after a Multiple Choice or Fill answer; `docs/DECISIONS.md`, "The answered word is said". Saved in `localStorage["lg-say"]` (`'0'` = off).
 One `.mp3` per word in `game/audio/` (owner). The pronunciation buttons are built. The game never needs the private tools; it only plays the files.
 

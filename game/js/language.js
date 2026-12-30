@@ -1,5 +1,5 @@
 /* js/language.js - the saved language, the static texts of the page, switching the language
-   Provides: initLanguage, meaningNode, applyStaticTexts, setLanguage
+   Provides: initLanguage, meaningNode, WORD_TYPES_TR, wordType, wordTypeNode, applyStaticTexts, setLanguage
    Needs: t, el, LANGS, loadPref, savePref, state, refreshBreadcrumb, renderDifficultyButtons, renderMenus,
           renderTopicButtons, translateSettings, renderResultsContent, refreshHistoryScreen, refreshVocab, childTopbar */
 'use strict';
@@ -16,6 +16,18 @@ function initLanguage() {
 function meaningNode(sense) {
   const turkish = state.lang === 'tr' ? sense.tr : '';
   return el('span', { lang: turkish ? 'tr' : 'en', text: turkish || sense.meaning });
+}
+
+// The word type of a meaning (noun, verb ...) in the language of the menus; the word itself stays English.
+const WORD_TYPES_TR = { noun: 'isim', verb: 'fiil', adjective: 'sıfat', adverb: 'zarf', pronoun: 'zamir', determiner: 'belirteç',
+  exclamation: 'ünlem', number: 'sayı', 'linking word': 'bağlaç' };
+
+function wordType(type) {
+  return (state.lang === 'tr' && WORD_TYPES_TR[type]) || type;
+}
+
+function wordTypeNode(tag, cls, type) {
+  return el(tag, { class: cls, lang: state.lang, text: wordType(type) });
 }
 
 // Static texts carry data-i18n="key" (their text) or data-i18n-label="key" (tooltip and screen reader name).

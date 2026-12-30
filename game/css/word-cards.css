@@ -29,7 +29,16 @@
   @keyframes wc-rise { from { transform: translateY(8px) scale(0.95); } }
   @keyframes wc-leave { to { transform: translateX(calc(var(--side) * -130vw)) rotate(calc(var(--side) * -6deg)); } }
 
-  .wc-head { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; max-width: 100%; }
+  /* The speaker on a card is big enough for a finger (owner, 2026-12-30): 44px, 56px to the touch. */
+  .wc-card button.audio-btn { width: 44px; height: 44px; }
+  .wc-card button.audio-btn::before { inset: -6px; }
+  .wc-card .audio-btn svg { width: 22px; height: 22px; }
+  /* The word sits in the exact middle of the card; the speaker stands to its right (owner, 2026-12-30): two equal side columns. */
+  .wc-head { display: grid; grid-template-columns: minmax(52px, 1fr) auto minmax(52px, 1fr); align-items: center; column-gap: 10px; width: 100%; }
+  .wc-head .wc-word { grid-column: 2; min-width: 0; overflow-wrap: anywhere; }
+  .wc-head .audio-wrap { grid-column: 3; justify-self: start; position: relative; }
+  /* No recording (owner, 2026-12-30): no button and no note beside the word; the word stands alone. */
+  .wc-head .audio-btn.is-missing, .wc-head .audio-note { display: none; }
   .wc-word { font-size: 2.2rem; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; color: transparent;
     background: linear-gradient(90deg, var(--card-word-1), var(--card-word-2)); -webkit-background-clip: text; background-clip: text; }
   .wc-type { display: block; margin-top: 4px; color: var(--muted); font-size: 0.85rem; font-style: italic; }
