@@ -210,3 +210,7 @@ Why: the owner's context window drained fast, mostly from reading docs. See Road
 7. `playthrough.js` is kept and must be refreshed.
 8. `.claude/launch.json` is excluded through `.git/info/exclude`.
 9. Where the Python question check reports MORE than its PowerShell original (the A1 drafts of themes 6, 7 and 13: check 26 for *desk* and *key* used 5 times as wrong options of one quiz; info 33 "wrong options that are never an answer"), the numbers are right (counted by hand). The Python behavior is kept and its output is the accepted baseline of those cases (the known-difference list in `golden.py`).
+
+### Website as an app (owner, 2026-12-30)
+1. Offline, the website starts no new exercise; a running one can be finished. The double-clicked copy stays offline.
+2. "Add to Home Screen" is a button in Settings on phones. App icons are the one kind of image file in `game/`.

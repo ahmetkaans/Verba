@@ -136,7 +136,7 @@ Facts to remember:
 | 3 | Choose the final web address early, or add export and import of the History | open |
 | 4 | Host the Google font ourselves, so visitors' addresses are not sent to Google; needs a change of AGENTS.md rule 2 (owner: "we will see") | open |
 | 5 | Website basics: a description, an icon and a preview for shared links | open |
-| 6 | Optional, last: a service worker, so the website also opens offline | open |
+| 6 | A service worker that saves the game for offline use | dropped (below) |
 
 - Point 3: people who sign in with Google and have a History on the server (item 25) get it back by signing in on the new address. The new address must be added to the Google project, and the same project kept.
 - Point 6: a service worker saves the game on the visitor's device after the first visit. It needs care with updates and version numbers.
@@ -146,19 +146,10 @@ Also open:
 - Put the link in the GitHub "About" section ("Website").
 - Before server scoring (item 26): collect the scoring now spread over `choice.js`, `fill.js`, `match.js` and `timer.js` into one pure function, protected by the play-through test.
 
-#### "Add to Home Screen", no offline play on the website (plan, 2026-12-30; not built)
-- Its own task, after the Python port. A "connect to the internet" pop-up; a new exercise cannot start offline.
-- Owner: a running exercise can be finished; its result waits on the device (even if the tab closes) and goes to the web later (needs item 25). Late results: no scoreboard.
-- Open: why block it. Not airtight.
-- First change AGENTS.md rule 2 (icons are image files; offline). Replaces checklist point 6 and the app below.
-
-#### Installable web app for offline use (not built, not planned)
-- For offline use of the website: an installable web app (PWA). It is possible on GitHub Pages, which gives https.
-- It needs a manifest, a service worker that saves the game, and app icons.
-- A new version must refresh the saved copy (version number), or students keep an old one.
-- On iPhone it is installed with Share > Add to Home Screen and has had more limits than on Android: test on a real device.
-- A browser's "Save page" can save a broken copy of a multi-file game: another reason to offer the install button instead.
-- A multi-file game cannot be opened from phone storage (reports, not tested: Android gives files `content://` addresses, so relative links fail; iOS restricts local files).
+#### "Add to Home Screen", no offline play on the website (built 2026-12-30, branch `home-screen-app`, not merged)
+- README "Website as an app". Still open: a test on a real Android phone and an iPhone.
+- Later, with item 25: a result saved offline is sent to the web when the connection is back (even if the tab closed). Late results: no scoreboard.
+- This replaces checklist point 6 (a saved offline copy).
 
 ### Item 14: helper agents and a file map
 - **a) File map. Built:** `docs/FILE_MAP.md`, "File map". `.gitignore/tools/check_filemap.py` checks it both ways (AGENTS.md rule 12).

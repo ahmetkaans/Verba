@@ -2,7 +2,8 @@
    Provides: refreshSettings, setSmartBoard, settingText, settingSwitch, languageToggle, translateSettings,
              initSettings, openSettings, closeSettings, settingsUi, settingsFrom, MODES, setMode
    Needs: CONFIG, el, savePref, state, $, setLanguage, setMuted, setSayWords, moveOffered, moveButton, loadPref, MOVE_KEY, sound, t, LANGS, LANG_NAMES, setTheme, THEMES,
-          currentTheme, halloweenOn, setHalloween, ICONS, setSameDuration, showScreen, renderResultsContent, saveGameMode, welcomeStorageWorks, setChild */
+          currentTheme, halloweenOn, setHalloween, ICONS, setSameDuration, showScreen, renderResultsContent, saveGameMode, welcomeStorageWorks, setChild,
+          installOffered, installApp */
 'use strict';
 /* =========================================================================
  * SETTINGS  (a page of its own since 2026-11-21, before that a pop-up: language, theme, Trick or Treat, sound, same duration,
@@ -27,6 +28,7 @@ function refreshSettings() {
   settingsUi.halloweenSwitch.checked = halloweenOn;
   settingsUi.soundSwitch.checked = !sound.muted;
   settingsUi.moveRow.hidden = !moveOffered();
+  settingsUi.installRow.hidden = !installOffered();
   settingsUi.saySwitch.checked = sound.say;
   settingsUi.durationSwitch.checked = state.nav.sameDuration;
   settingsUi.smartBoardSwitch.checked = state.smartBoard;
@@ -141,6 +143,14 @@ function initSettings() {
     ...(moveNone ? [] : [moveButton(t('moveButton'))]),
   ])]);
   if (!moveNone) texts.push([moveRow.querySelector('button'), 'moveButton']);
+  // "Add to Home Screen" (js/web-app.js): a card of its own, only on a phone on the website.
+  const installButton = settingText(texts, 'button', { type: 'button', class: 'pill firm' }, 'installButton');
+  installButton.addEventListener('click', installApp);
+  const installRow = el('div', { class: 'settings-card' }, [el('div', { class: 'setting' }, [
+    el('div', { class: 'setting-head' }, [settingText(texts, 'span', { class: 'setting-name' }, 'installName')]),
+    settingText(texts, 'p', { class: 'setting-help' }, 'installHelp'),
+    el('div', { class: 'actions' }, [installButton]),
+  ])]);
   const modeButtons = MODES.map((m) => {
     const btn = el('button', { type: 'button', 'aria-pressed': 'false', disabled: m === 'teacher' && !welcomeStorageWorks() }, [settingText(texts, 'span', {}, m === 'teacher' ? 'modeTeacher' : 'modeStudent')]);
     btn.insertAdjacentHTML('afterbegin', ICONS[m === 'teacher' ? 'modeTeacher' : 'modeStudent']);
@@ -163,7 +173,7 @@ function initSettings() {
     el('div', { class: 'segmented', role: 'group', 'aria-labelledby': 'setting-child-name' }, childButtons),
   ]);
   [modeRow, durationRow.row, smartBoardRow.row, halloweenRow.row].forEach((row) => row.classList.add('not-for-child'));
-  settingsUi = { moveRow, childButtons, texts, modeButtons, modeNote, languageToggle: languageControl, themeButtons, themeHelp, halloweenSwitch: halloweenRow.input, soundSwitch: soundRow.input,
+  settingsUi = { moveRow, installRow, childButtons, texts, modeButtons, modeNote, languageToggle: languageControl, themeButtons, themeHelp, halloweenSwitch: halloweenRow.input, soundSwitch: soundRow.input,
     saySwitch: sayRow.input, durationSwitch: durationRow.input, smartBoardSwitch: smartBoardRow.input, smartBoardLock };
   refreshSettings();
   const group = (key, rows) => [
@@ -175,6 +185,7 @@ function initSettings() {
     ...group('settingsGroupLanguage', [languageRow]),
     ...group('settingsGroupLook', [themeRow, halloweenRow.row]),
     ...group('settingsGroupPlay', [modeRow, soundRow.row, sayRow.row, durationRow.row, smartBoardRow.row]),
+    installRow,
     moveRow,
   );
   $('#settings-back').addEventListener('click', closeSettings);

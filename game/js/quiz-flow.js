@@ -4,12 +4,13 @@
    Needs: CONFIG, sound, sayWord, wordAudioButton, wordAudioUrl, wordCards, el, fmt, englishText, noteText, hashString, mulberry32, makeLorem, state, $, playSound, t, GLOSSARY,
           quizKey, getQuestions, prepareQuiz, correctAnswerText, answerNode, showScreen, getQuestionSeconds, openModal,
           closeModal, startTimer, resumeTimer, pauseTimer, stopTimer, renderFillTap, RENDERERS, showResults, saveQuizRun, newPlayId,
-          openGrammarPopup, isTestGame, openTestStart, makerAfterTry, focusAnswered, focusMissed, quizCardPlace, quizAnswerArrives, quizLeaving */
+          openGrammarPopup, isTestGame, openTestStart, makerAfterTry, focusAnswered, focusMissed, quizCardPlace, quizAnswerArrives, quizLeaving, offlineStopsStart */
 'use strict';
 /* =========================================================================
  * QUIZ FLOW
  * ========================================================================= */
 function startQuiz() {
+  if (offlineStopsStart()) return;    // offline on the website: nothing new starts (js/web-app.js)
   stopTimer();
   closeModal();
   state.fromList = state.pendingList;   // a game started in the "My playlist" pop-up (js/games-list-popup.js); null for a Retry or a menu start
