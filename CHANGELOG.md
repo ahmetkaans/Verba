@@ -4,7 +4,7 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-30
 
-### Gentler offline messages and difficulty names in Child Mode
+### Gentler offline messages and difficulty names in Child Mode (`37b307e`)
 Losing the connection in a game now shows only a small notification, and the offline page has a new design. Child Mode shows Easy to Very Hard instead of stars, with five stars for a finished theme.
 
 ### Add Verba to the Home Screen, and no new exercise offline (`b050a49`)
