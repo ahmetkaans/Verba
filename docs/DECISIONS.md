@@ -120,6 +120,11 @@ Why: with one meaning per word per level, a word that two themes test in differe
    - A meaning left out on purpose is written in `.gitignore/plans/questions/glossary_exceptions.txt` (word, word type, reason). A missing meaning that is not on that list is an error.
 - **Not decided:** a word with two meanings that the SAME quiz tests (the script reports it; the owner decides case by case).
 
+### Moving data from the old address (owner, 2026-12-30)
+- On `verbagame.org`, a first visit (no play history) goes by itself, once, to fetch the data of the old address (everything saved under `lg-`; it replaces what is there), before anything is shown; a card in Settings tries again.
+  The trip goes to `ahmetkaans.github.io/verba-move/` (repository `verba-move`), which returns the `lg-` entries after `#move=`; `js/move.js` takes them only in the tab that asked. With no old data the player sees the welcome pop-up as usual. Once data has come, the card is gone.
+- The trip and the card can be removed once nobody is expected from the old address.
+
 ### Turkish word meanings (owner)
 - With the menus in Turkish, a word's meaning shows in Turkish (word cards, Word list, Dictionary, Words you missed); in English it shows in English. Words, word types, examples and quiz questions (Match too) stay English. Levels without Turkish show English.
 - Planned later: a separate choice of the meaning language, following the menu language until the player changes it.

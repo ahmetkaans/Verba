@@ -78,7 +78,7 @@ Sections that left this page keep their headings. A pointer or code comment that
 - The **Dictionary** button looks up any word of the game while you type: its types, meanings, levels and sound.
 - **My playlist** (the third button in the top bar): put games on a list with the round "+" on a difficulty card, play them in order, and see ticks for the finished ones. The list is saved in that browser. In **Student** mode a second tab, **Teacher's games**, opens a six-digit code (or a link ending in `#482913`) from a teacher; **Teacher** mode shows "Create code" to share a list. Codes need the share service (`CONFIG.GAMES_SERVICE_URL`); without it the game says it cannot reach the service.
 
-**Play online:** https://ahmetkaans.github.io/Verba/ (nothing to download).
+**Play online:** https://verbagame.org/ (nothing to download).
 
 ## Configuration
 
@@ -271,7 +271,7 @@ The self-tests (`test_check_questions.py`) always run from the main folder, beca
 ### Website check
 Every change must work in both ways: from the folder on a PC, offline, and on a website. Before handing over any change to `game/`:
 
-1. Every link and path in the page and the files is relative and does not start with `/` (a site may live in a sub-address such as `ahmetkaans.github.io/Verba/`).
+1. Every link and path in the page and the files is relative and does not start with `/` (a site may live in a sub-address, not only at the root).
 2. Every file name in `game/` is lowercase and matches its script or link tag letter for letter (a PC ignores capital letters, a web server does not).
 3. No `fetch`, no ES modules (`import`, `type="module"`), nothing that works only from a website or only from a folder.
 4. No file or class names with `ad(s)`, `banner`, `sponsor`, `tracker` or `popup` (adblockers).
@@ -287,7 +287,8 @@ Every change must work in both ways: from the folder on a PC, offline, and on a 
 - The folder layout stays as it is, because GitHub Pages serves only the repository root or `docs/` by itself.
 - The Pages source in the repository settings is "GitHub Actions".
 - Cloudflare Pages is not used: it is blocked in Turkey.
-- The old address `https://ahmetkaans.github.io/Verba/game/` has no redirect (owner), so only the main address works.
+- The site is at `https://verbagame.org/` (own domain, 2026-12-30); `www.` and the old `ahmetkaans.github.io/Verba/` forward to it. A `/game/` address has no redirect (owner).
+- Domain: registered at Porkbun; its DNS has four A and four AAAA records of GitHub Pages, a `www` CNAME to `ahmetkaans.github.io` and GitHub's verification TXT record (keep it). The domain is set in the repository's Pages settings, so no CNAME file.
 - The test buttons' code stays in the published game, hidden (see "Hidden test buttons").
 
 ## Changelog

@@ -27,6 +27,7 @@ A banner is the first uppercase words of a `/* ===` comment. A function belongs 
 | `TOPICS AND DATA` | topic names, credits, the two lists the data files fill, lorem words, icons | getTopics | DEFAULT_TOPICS, TOPICS_BY_SECTION, CREDITS, VOICE_LINKS, QUESTION_BANK, GLOSSARY, LOREM_WORDS, ICONS | `js/topics.js` |
 | `STATE` | the state object | - | state | `js/core.js` |
 | `HELPERS` | element builder, number format, storage, seeded random | el, fmt, englishText, answerNode, questionNodes, questionSpan, noteText, clampScore, findById, loadPref, savePref, prefersReducedMotion, hashString, mulberry32, makeLorem | - | `js/core.js` |
+| `MOVE` | data from the old address | takeMovedData, moveHopNeeded, moveOffered, startMove, moveButton | MOVE_HOST, MOVE_HELPER, MOVE_KEY, MOVE_ASKED_KEY | `js/move.js` |
 | `LANGUAGE` | saved language, static texts, switching language | initLanguage, meaningNode, applyStaticTexts, setLanguage | - | `js/language.js` |
 | `THEME` | Auto, Light, Dark; Trick or Treat (the Halloween theme) | setTheme, initTheme, setHalloween | THEMES, currentTheme, halloweenOn | `js/theme.js` |
 | `SOUND` | Web Audio sounds and mute | getAudio, playNote, playSound, setMuted, setSayWords, initSound | sound, SOUNDS | `js/sound.js` |

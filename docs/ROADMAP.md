@@ -108,7 +108,7 @@ Ask before every change of what students see or what is saved (AGENTS.md rules 1
 **Later:** class results (item 24), the History on a server (item 25).
 
 ### Item 11: website
-The site is live on GitHub Pages at `https://ahmetkaans.github.io/Verba/`. An own domain stays possible later.
+The site is live on GitHub Pages at its own domain, `https://verbagame.org/` (2026-12-30).
 How publishing works, and what to test before handing over: README "Testing", Website check.
 
 Decisions (owner):

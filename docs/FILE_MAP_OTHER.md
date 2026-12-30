@@ -20,7 +20,7 @@ Docs, tools and private files. The page, css, data and code files are in `docs/F
 - Permission for anything else is asked through the GitHub issues page. Third-party material (the voice recordings) keeps its own licences.
 - It is "as is", with no warranty. If the English and Turkish versions differ, the English one prevails (owner). A plain-language text, not reviewed by a lawyer.
 - `pages.yml`: official GitHub actions only, no build, no secrets. Pages is on (repository Settings > Pages > Source: GitHub Actions).
-- The site is live at `https://ahmetkaans.github.io/Verba/` (Roadmap item 11, "Website check").
+- The site is live at `https://verbagame.org/` (Roadmap item 11, "Website check").
 
 ### Map, design and game docs
 
