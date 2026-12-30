@@ -4,7 +4,7 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-30
 
-### Google sign-in, visit counting and notices in Credits
+### Google sign-in, visit counting and notices in Credits (`1467b20`)
 Adds optional Google sign-in with saving across devices, shown only on localhost for now, and publishes the database rules. The website will count visits with GoatCounter once published. Credits now links the Privacy Notice, Terms of Use and GitHub.
 
 ### Sign-in groundwork, share code notice and local font (`8a4b221`)
