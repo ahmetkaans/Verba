@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-30
 
+### Google sign-in switched on
+Players aged 18 or older can now sign in with Google on verbagame.org and keep their games on all their devices. What's new shows v2.0.
+
 ### Publication date on the Terms and Privacy pages
 The Terms of Use and Privacy Notice pages are dated 30 December 2026.
 

@@ -130,7 +130,7 @@ All tunable numbers are in the `CONFIG` object in `js/config.js`:
 | `SYNC_CHECK_MS`, `SYNC_PULL_MIN_MS`, `SYNC_MAX_WRITES` | 4000, 15000, 30 | Google sync: look for changes; pull again after; most saves in ten minutes |
 | `ACCOUNT_DELETE_WAIT_MS` | 30000 | wait before "Delete my data" can be pressed |
 | `GOATCOUNTER_URL` | verbagame.goatcounter.com | visit counting address; empty = off |
-| `GOOGLE_SIGNIN`, `FIREBASE_SDK`, `FIREBASE` | false, gstatic 13.5.1, the project | sign-in for everyone (always on localhost); Google's code; the public web settings |
+| `GOOGLE_SIGNIN`, `FIREBASE_SDK`, `FIREBASE` | true, gstatic 13.5.1, the project | sign-in for everyone (always on localhost); Google's code; the public web settings |
 | `SYNC_HISTORY_MAX`, `SYNC_COUNTED_MAX` | 200, 600 | Google sync: games kept in the cloud copy; ids remembered as counted |
 | `HISTORY_PAGE_SIZE` | 10 | History screen: rows shown at first, and added by each press of "More" |
 | `OVERALL_MIN_PLAYS` | 3 | overall result: with fewer plays than this in the shown view there is **no comment** under the number, and the line "Play a few more quizzes for a fairer picture." shows (one or two plays can't say whether to try harder quizzes; owner) |

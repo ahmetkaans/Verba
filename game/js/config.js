@@ -104,7 +104,7 @@ const CONFIG = {
   SYNC_PULL_MIN_MS: 15000,         // Google sync: coming back to the tab pulls again only after this long
   SYNC_MAX_WRITES: 30,             // Google sync: never more saves than this in ten minutes (a fault must not loop)
   ACCOUNT_DELETE_WAIT_MS: 30000,   // "Delete my data": the Delete button works only after this long (owner)
-  GOOGLE_SIGNIN: false,           // true shows Google sign-in to everyone (the owner's word only); on localhost it always shows
+  GOOGLE_SIGNIN: true,            // Google sign-in for everyone (owner, 2026-12-30); false hides it on the website (localhost keeps it)
   GOATCOUNTER_URL: 'https://verbagame.goatcounter.com/count',   // visit counting (the owner's account); empty = off
   FIREBASE_SDK: 'https://www.gstatic.com/firebasejs/13.5.1/',   // Google's code, loaded only when sign-in is used
   FIREBASE: {                      // the web app's public settings (the database rules protect the data)

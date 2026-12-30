@@ -218,5 +218,5 @@ Why: the owner's context window drained fast, mostly from reading docs. See Road
 ### Google sign-in (owner, 2026-12-30)
 1. Optional, 18 and older only (one tick); no sign-in in Child Mode. An adult who switches to Child Mode keeps saving (a line under Game style says so) and sees the account details, without Sign out and Delete.
 2. Games combine, the newest setting wins, cleared stays cleared. A browser with its own games asks first; "Not now" signs nobody in.
-3. Not shown to the public until the owner says so (`GOOGLE_SIGNIN`); on localhost it shows. A quit game cannot be continued elsewhere.
+3. On for everyone since 2026-12-30 (owner; `GOOGLE_SIGNIN`). A quit game cannot be continued elsewhere.
 4. Visits are counted with GoatCounter (no cookies, no script of theirs): website only, not in Child Mode. The Privacy Notice says so.
