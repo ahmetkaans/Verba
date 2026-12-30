@@ -146,7 +146,13 @@ Also open:
 - Put the link in the GitHub "About" section ("Website").
 - Before server scoring (item 26): collect the scoring now spread over `choice.js`, `fill.js`, `match.js` and `timer.js` into one pure function, protected by the play-through test.
 
-#### Installable web app (not built, not planned)
+#### "Add to Home Screen", no offline play on the website (plan, 2026-12-30; not built)
+- Its own task, after the Python port. A "connect to the internet" pop-up; a new exercise cannot start offline.
+- Owner: a running exercise can be finished; its result waits on the device (even if the tab closes) and goes to the web later (needs item 25). Late results: no scoreboard.
+- Open: why block it. Not airtight.
+- First change AGENTS.md rule 2 (icons are image files; offline). Replaces checklist point 6 and the app below.
+
+#### Installable web app for offline use (not built, not planned)
 - For offline use of the website: an installable web app (PWA). It is possible on GitHub Pages, which gives https.
 - It needs a manifest, a service worker that saves the game, and app icons.
 - A new version must refresh the saved copy (version number), or students keep an old one.

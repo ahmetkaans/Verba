@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-30
 
+### Home screen app idea written into the roadmap (documentation only)
+The roadmap records the plan for adding Verba to a phone's home screen, with no new exercise while offline. Nothing is built yet.
+
 ### Private tools moved from PowerShell to Python (documentation only) (`0bad15f`)
 The private tools are now Python, and the docs and rules name the new commands. The full test run takes under a minute instead of about two. Nothing in the game changed.
 
