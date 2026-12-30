@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-30
 
+### Sign-in groundwork, share code notice and local font
+Adds the sync data code and draft database rules for Google sign-in, which is not switched on. A privacy notice now appears where a share code is made, the Inter font is hosted with the game, and draft Terms of Use and Privacy Notice pages are in game/legal (not linked yet).
+
 ### Gentler offline messages and difficulty names in Child Mode (`37b307e`)
 Losing the connection in a game now shows only a small notification, and the offline page has a new design. Child Mode shows Easy to Very Hard instead of stars, with five stars for a finished theme.
 

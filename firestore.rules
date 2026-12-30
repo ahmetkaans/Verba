@@ -1,0 +1,22 @@
+// Verba's database rules (Cloud Firestore). NOT published yet: the database still refuses everything.
+// One record per player, users/{their own id}: only that player, signed in, can read, write or delete it.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read, delete: if request.auth != null && request.auth.uid == userId;
+      allow create, update: if request.auth != null && request.auth.uid == userId
+        // only the packed copy of the game data (game/js/sync-data.js, syncPack), under the record limit
+        && request.resource.data.keys().hasOnly(['v', 'z', 'data', 'savedAt', 'adultAt'])
+        && request.resource.data.v is int
+        && request.resource.data.z in ['gzip', 'none']
+        && request.resource.data.data is string
+        && request.resource.data.data.size() < 900000
+        && request.resource.data.savedAt == request.time
+        // when the player confirmed "I am 18 or older": every record has it, set on the first save and never changed
+        && (resource == null ? request.resource.data.adultAt == request.time
+                             : request.resource.data.adultAt == resource.data.adultAt);
+    }
+    // everything not named above stays closed
+  }
+}

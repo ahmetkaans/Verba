@@ -1,7 +1,7 @@
 # Verba
 I have a dream so close.
 
-A language-learning quiz game in plain files with no build step. The page is [game/index.html](game/index.html): open it in a browser to play. The only external resource is the Inter font from Google Fonts (optional: the system font is used when it can't load).
+A language-learning quiz game in plain files with no build step. The page is [game/index.html](game/index.html): open it in a browser to play. Nothing is loaded from outside: the Inter font is in `game/fonts/` with its licence (the system font is used if it can't load).
 
 | What | Where |
 |---|---|
@@ -127,6 +127,7 @@ All tunable numbers are in the `CONFIG` object in `js/config.js`:
 | `FOCUS_MAX` | 200 | Words you missed: the most words kept; the oldest go first |
 | `ACH_*` | see `js/config.js` | Achievements: pop-up, sound, two limits |
 | `HISTORY_MAX` | 500 | finished plays kept in the history; when it is full the oldest are dropped first |
+| `SYNC_HISTORY_MAX`, `SYNC_COUNTED_MAX` | 200, 600 | Google sync: games kept in the cloud copy; ids remembered as counted |
 | `HISTORY_PAGE_SIZE` | 10 | History screen: rows shown at first, and added by each press of "More" |
 | `OVERALL_MIN_PLAYS` | 3 | overall result: with fewer plays than this in the shown view there is **no comment** under the number, and the line "Play a few more quizzes for a fairer picture." shows (one or two plays can't say whether to try harder quizzes; owner) |
 | `OVERALL_COMMENT_BANDS` | [40, 60, 80, 95] | overall result: the comment changes at these whole scores (below 40, 40 to 59, 60 to 79, 80 to 94, 95 and up; the rounded score that is shown decides) |
@@ -275,7 +276,7 @@ Every change must work in both ways: from the folder on a PC, offline, and on a 
 2. Every file name in `game/` is lowercase and matches its script or link tag letter for letter (a PC ignores capital letters, a web server does not).
 3. No `fetch`, no ES modules (`import`, `type="module"`), nothing that works only from a website or only from a folder.
 4. No file or class names with `ad(s)`, `banner`, `sponsor`, `tracker` or `popup` (adblockers).
-5. The only outside request is the Inter font.
+5. The page makes no outside request to draw itself (the font is in `game/fonts/`).
 6. The play-through test passes on the served folder (`serve_test.py`, a real web address) **and** the page opens by double-click from the folder (`file://`), with no console errors in either.
 7. Saved settings belong to the web address, so a new address starts fresh.
 8. Every local link in the page carries a version number (`?v=` and a fingerprint of the linked file): run `set_versions.py` after changing any file in `game/`, and `set_versions.py --check` must say OK before a commit.

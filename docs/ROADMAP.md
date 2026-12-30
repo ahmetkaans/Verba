@@ -126,7 +126,7 @@ Facts to remember:
 - The assistant can open the public site in the built-in browser to test it. It cannot see the host's dashboard or anything behind a login.
 - A custom domain such as a `.com` costs about 10 to 15 dollars a year.
 - GitHub Pages allows about 1 GB per site (written from memory: check the current limits). The estimate for all five levels of text is 10 to 15 MB.
-- **Keep names clean for adblockers:** no class or file names with `ad(s)`, `banner`, `sponsor`, `tracker` or `popup`. Words inside question text are never blocked. The only outside request is the Inter font; if a privacy tool blocks it, the game uses a normal font.
+- **Keep names clean for adblockers:** no class or file names with `ad(s)`, `banner`, `sponsor`, `tracker` or `popup`. Words inside question text are never blocked. The Inter font is hosted with the game (`game/fonts/`).
 
 #### Website checklist
 | No. | Point | State |

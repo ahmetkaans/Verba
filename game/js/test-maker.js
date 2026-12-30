@@ -1,6 +1,6 @@
 /* js/test-maker.js - the test maker: the pop-ups a teacher fills in to make a game of her own (Teacher mode; roadmap item 10, stage 3)
    Provides: MK, mkSave, mkLabel, mkField, mkHint, mkShow, mkGo, mkRender, makerEntryButton, openMaker, openMakerResume, mkStepA, mkStepB, mkStepC, mkStepQ, mkSummary, mkTest, mkStepReady, mkMakeCode, mkStepCode, makerAfterTry, makerShowReady
-   Needs: achEvent, CONFIG, MAKER_TYPES, makerNew, makerLoad, makerSave, makerClear, makerHasDraft, makerBlankQuestion, makerFull, makerProblem, makerToText, makerOneLine, parseTestText, createTestCode, startTest, shareLinkFor, copyText, typeName, el, $, t, state, openModal, closeModal, modalState, GAMES_LIST_COPIED_MS */
+   Needs: achEvent, CONFIG, MAKER_TYPES, makerNew, makerLoad, makerSave, makerClear, makerHasDraft, makerBlankQuestion, makerFull, makerProblem, makerToText, makerOneLine, parseTestText, createTestCode, startTest, shareLinkFor, copyText, typeName, el, $, t, state, openModal, closeModal, modalState, GAMES_LIST_COPIED_MS, codeNotice */
 'use strict';
 /* =========================================================================
  * TEST MAKER  (owner's flow, approved on the working mock-up, 2026-12-10: docs/ROADMAP.md item 10)
@@ -281,7 +281,7 @@ function mkStepReady() {
   });
   const change = el('button', { type: 'button', class: 'mk-link', text: t('mkChangeQ') });
   change.addEventListener('click', () => { MK.d.i = 0; mkGo('q'); });
-  mkShow(t('mkReadyTitle'), [mkSummary(), make, tryIt, ...(MK.error ? [el('p', { class: 'games-err', role: 'alert', text: t(MK.error) })] : []), change], null, null);
+  mkShow(t('mkReadyTitle'), [mkSummary(), make, codeNotice(), tryIt, ...(MK.error ? [el('p', { class: 'games-err', role: 'alert', text: t(MK.error) })] : []), change], null, null);
 }
 
 function mkMakeCode() {

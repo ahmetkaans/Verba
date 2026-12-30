@@ -1,5 +1,7 @@
 
   /* Design language: see DESIGN.md. Change token values here, not inline. */
+  /* Inter, hosted with the game (fonts/license.txt): no outside request. Weights 400 to 600, as the design uses. */
+  @font-face { font-family: "Inter"; src: url("../fonts/inter-variable.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; }
   :root {
     --note-bg: #F6DD85;   /* the sticky note "Words you missed" in the Word list: the same yellow in light and dark */
     --note-fg: #2B2410;
@@ -172,6 +174,7 @@
     background: var(--page-bg);
     color: var(--fg);
     font-family: var(--font);
+    font-optical-sizing: none;   /* one letter shape at every size */
     font-weight: 400;
     font-size: 16px;
     line-height: 1.5;

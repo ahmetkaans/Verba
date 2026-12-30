@@ -1,5 +1,5 @@
 /* js/games-list-popup.js - the "My playlist" menu button and its page: the games in clear rows, remove with Undo, drag to reorder, the teacher's code (teacher mode, build plan step 4)
-   Provides: listPop, listSource, renderAfterMove, gamesTabs, GAMES_LIST_COPIED_MS, GAMES_LIST_DONE_MS, GAMES_LIST_GLIDE_MS, gameIsDone, listNextKey, startFromList, afterListGame, finishAnimation, gameRowInfo, shareLinkFor, copyText, openGamesList, closeGamesList, leaveGamesList, renderGamesList, gameRow, gamesShare, gamesCodeBox, removeListGame, startRowDrag, moveRowWithKey, saveListChange, makeCode, initGamesList
+   Provides: listPop, listSource, renderAfterMove, gamesTabs, GAMES_LIST_COPIED_MS, GAMES_LIST_DONE_MS, GAMES_LIST_GLIDE_MS, gameIsDone, listNextKey, startFromList, afterListGame, finishAnimation, gameRowInfo, shareLinkFor, copyText, openGamesList, closeGamesList, leaveGamesList, renderGamesList, gameRow, gamesShare, codeNotice, gamesCodeBox, removeListGame, startRowDrag, moveRowWithKey, saveListChange, makeCode, initGamesList
    Needs: makerEntryButton, gamesTeacherNodes, gamesFoundView, gamesCheckView, refreshResultsAdd, initResultsAdd, finishGame, startQuiz, ICONS, el, $, t, state, typeName, getTopics, parseGameKey, gameStatus, removeGame, restoreGame, moveGame, saveGameLists, createCode, CONFIG, showNote, refreshGameAddButton, showScreen, pageOrigin, backToScreen */
 'use strict';
 /* =========================================================================
@@ -283,6 +283,15 @@ function gameRow(key, isNext, source = 'mine') {
   return row;
 }
 
+// The privacy notice where a code is made (owner, 2026-12-30): one line always shown, the rest one tap away. Also used
+// by the test maker (js/test-maker.js).
+function codeNotice() {
+  return el('div', { class: 'code-notice' }, [
+    el('p', { class: 'games-note', text: t('codeNoticeShort') }),
+    el('details', { class: 'games-note' }, [el('summary', { text: t('codeNoticeMore') }), ...t('codeNoticeFull').split('\n').map((line) => el('p', { text: line }))]),
+  ]);
+}
+
 // The teacher's part above the rows: the button, or the code box. Gives an array of nodes.
 function gamesCodeBox() {
   const nodes = [];
@@ -295,7 +304,7 @@ function gamesCodeBox() {
   } else if (!made) {
     const make = el('button', { type: 'button', class: 'primary games-wide', text: t('codeCreate') });
     make.addEventListener('click', makeCode);
-    nodes.push(make, el('p', { class: 'games-note', text: t('codeCreateNote') }));
+    nodes.push(make, el('p', { class: 'games-note', text: t('codeCreateNote') }), codeNotice());
   } else {
     const stale = listPop.keys.join(',') !== keys.join(',');
     const again = el('button', { type: 'button', class: 'games-linkbtn', text: t('codeNew') });

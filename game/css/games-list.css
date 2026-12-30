@@ -109,6 +109,8 @@
   .games-found { display: grid; gap: 4px; padding: 12px 14px; background: var(--accent-soft); border-radius: var(--radius-sm); }
   .games-found small { color: var(--muted); font-size: 0.85rem; }
   .games-found-btns { display: grid; gap: 8px; }
+  .code-notice summary { cursor: pointer; text-decoration: underline; }   /* the privacy notice under "Create a code" */
+  .code-notice details p { margin: 6px 0 0; }
   .games-note-big { font-size: 0.9rem; color: var(--fg); }
   /* A code is being looked up (js/games-teacher.js): a spinner and one line; "reduce motion" keeps the ring still */
   .games-loading { display: grid; justify-items: center; gap: 14px; padding: 36px 0 28px; color: var(--muted); }

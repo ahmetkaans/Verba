@@ -164,8 +164,8 @@ The **Halloween theme** (Trick or Treat in Settings; owner; `css/halloween.css`)
 
 ## Typography
 
-- **Inter** from Google Fonts, `display=swap`, in weights **400 (regular)**, **500 (medium)** and **600 (semibold)**.
-- Fallback: the device's system font (`system-ui, -apple-system, "Segoe UI", Roboto, …`), used automatically when offline or while Inter loads.
+- **Inter**, hosted with the game (`game/fonts/`), `display=swap`, in weights **400 (regular)**, **500 (medium)** and **600 (semibold)**.
+- Fallback: the device's system font (`system-ui, -apple-system, "Segoe UI", Roboto, …`), used automatically while Inter loads or if it cannot load.
 - Body text uses 400. Buttons use 500.
 - Page titles (h1), the level code and the quiz question use 600. Nothing heavier (no 700).
 - Numbers in the timer and score use tabular figures.
@@ -309,6 +309,8 @@ A mock-up is a private HTML page in `.gitignore/drafts/mockups/` (never publishe
 - **Leave the preview on the mock-up**, never on a test page, when handing it over.
 - **Use real texts, the real date format and the longest names** (question types, difficulties, months), in light and dark and with "reduce motion".
 - **Make it fully clickable** (owner, 2026-12-25): every button shown, main menu ones too, does what it would do in the game, Back included. Press each one before showing it.
+- **A change inside a flow must survive the game redrawing it** (owner, 2026-12-30): a mock-up that adds a page or a state to a pop-up or screen is redrawn by the game on Back, Next, a language or theme change. Redraw with it, change a shared button only while the new part is on screen, and never open a second pop-up over one (it replaces it).
+- **Walk it before showing** (owner, 2026-12-30), with clicks, not by calling functions: every page forward AND back to the first; every state on and off again; then the language and theme switched on the first page, the new part and after going back; each button's label and place read every time; the starter's `mockCheck` check must return nothing at 375, 360 and 320 px. Say in the hand-over what was walked.
 - **Show two or three variants** when a placement or wording is open, so the owner can compare.
 - **Check phones at 375, 360 and 320 px wide, in English and Turkish** (owner, 2026-12-25): a top bar that fits at 375 can wrap at 360. For a top bar change, sweep 280 to 1280 px, also with the Halloween theme (its ghost takes room) and with a scrollbar (a narrow computer window).
 - **Skip the opening animation and the welcome pop-up** (owner, 2026-12-25): every frame opens straight on the screen being compared, without saving anything. The script at the end of `_template_frame.html` does it, hides the frames' scrollbars and gives each frame a temporary copy of the saved data. A mock-up about one of the two shows it.

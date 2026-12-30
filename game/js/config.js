@@ -98,6 +98,8 @@ const CONFIG = {
   ACH_CLEAN_SLATE_WORDS: 10,     // Clean Slate: the Words you missed list must have had this many words
   ACH_LAST_SECOND_MS: 3000,      // Last Second: a right answer with less than this left
   HISTORY_MAX: 500,              // finished plays kept in the history; when it is full the oldest are dropped first
+  SYNC_HISTORY_MAX: 200,           // Google sync: the newest games kept in the cloud copy (owner, 2026-12-30; a new device starts with them)
+  SYNC_COUNTED_MAX: 600,           // Google sync: the game ids remembered as already counted in the totals
   HISTORY_PAGE_SIZE: 10,         // History screen: rows shown at first, and added by each press of "More"
   OVERALL_RECENT_COUNT: 10,      // overall result: the "Recent plays" view uses this many of the newest finished plays
   OVERALL_MIN_PLAYS: 3,          // overall result: with fewer plays than this in the shown view there is no comment under the number, and "Play a few more quizzes for a fairer picture." shows
