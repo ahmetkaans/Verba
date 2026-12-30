@@ -2,7 +2,7 @@
    double-clicked copy, which stays offline as before)
    Provides: onWebsite, offlineNow, offlineStopsStart, offlineNote, openOfflineNotice, connectionBack, isPhone, isInstalled,
              installOffered, installApp, initWebApp, installEvent
-   Needs: state, $, el, t, openModal, closeModal, modalState, showNote, showScreen, refreshSettings */
+   Needs: state, $, el, t, openModal, closeModal, modalState, showNote, showScreen, refreshSettings, account */
 'use strict';
 /* =========================================================================
  * WEB APP  (owner, 2026-12-30: a new exercise cannot start offline; a running one can be finished; a phone can keep the
@@ -20,7 +20,8 @@ function offlineNow() {
 
 // The connection drops: only the small bar of "My playlist" (owner: a pop-up would distract in a game); the timer runs on.
 function offlineNote() {
-  showNote(t(state.screen === 'quiz' ? 'offlineSaved' : 'offlineNote'));   // in a game: the result stays on the device
+  const signedIn = account.status === 'in';                                 // a signed-in player: saved to the account later
+  showNote(t(state.screen === 'quiz' ? 'offlineSaved' : signedIn ? 'accountErrNetwork' : 'offlineNote'));   // in a game: the result stays on the device
   if (state.screen === 'quiz') $('#note-bar').classList.add('is-wide');             // phones: two even, centred lines
 }
 

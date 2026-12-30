@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-30
 
+### Version 2.0 notes and offline messages for accounts
+What's new shows v2.0 where sign-in is offered. A signed-in player is told when the connection drops and when saving resumes. The Theme switch now fits a 320 px phone in Turkish.
+
 ### New account card and welcome back (`e213030`)
 The account card shows the Google photo, three numbers and a sync sign, and deleting data now waits 30 seconds. A signed-in player is welcomed back when the game opens, and the account stays on screen without a connection.
 

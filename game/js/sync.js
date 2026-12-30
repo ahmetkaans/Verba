@@ -287,6 +287,8 @@ function accountCheck() {
 
 if (accountEnabled()) {
   setInterval(accountCheck, CONFIG.SYNC_CHECK_MS);
+  // the connection drops: what is not saved yet waits (js/web-app.js says so); saving it later is announced
+  window.addEventListener('offline', () => { if (account.status === 'in') { account.unsaved = true; accountRender(); } });
   window.addEventListener('online', () => { if (account.verified) accountSync(); else accountStart(); });
   document.addEventListener('visibilitychange', () => {
     if (account.status !== 'in') return;

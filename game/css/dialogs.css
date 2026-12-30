@@ -79,6 +79,7 @@
     font-weight: 400;
   }
   .segmented button svg { width: 18px; height: 18px; flex: none; }
+  @media (max-width: 340px) { .segmented button { gap: 3px; padding-inline: 2px; font-size: 0.88rem; } .segmented button svg { width: 15px; height: 15px; } }   /* three words with icons fit a 320 px phone in Turkish */
   .segmented button[aria-pressed="true"],
   .segmented button[aria-pressed="true"]:hover:not(:disabled) { background: var(--accent); color: var(--on-accent); font-weight: 500; }
   .setting-head.can-wrap { flex-wrap: wrap; }

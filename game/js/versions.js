@@ -1,6 +1,6 @@
 /* js/versions.js - the version list ("What's new?") and its pop-up, opened by the button next to Credits
    Provides: VERSIONS, WHATS_NEW_MONTHS, versionDate, versionNode, openWhatsNew, initWhatsNew
-   Needs: ICONS, el, t, state, $, openModal, closeModal */
+   Needs: ICONS, el, t, state, $, openModal, closeModal, accountEnabled */
 'use strict';
 /* =========================================================================
  * VERSIONS  (docs/ROADMAP.md, Roadmap item 29; owner's request and mock-up, 2026-11-24)
@@ -10,6 +10,40 @@
  * parts, no developer features (Grammar, the locked levels, the welcome pop-up).
  * ========================================================================= */
 const VERSIONS = [
+  {
+    id: 'v2.0',
+    date: '2026-12-30',
+    signIn: true,   // shown only where sign-in is offered (accountEnabled): never promise the public what it cannot use
+    tagline: { en: 'Verba on every device', tr: 'Verba her cihazda' },
+    features: {
+      en: [
+        'Sign in with Google (in Standard Mode) to keep your games, achievements and settings on all your devices. The game works without it.',
+        'Your account card shows your photo, games played, achievements, average score and whether everything is synced.',
+        'When you open Verba, it welcomes you back by name.',
+        'Verba has a new address: verbagame.org.',
+        'On a phone, you can add Verba to your Home Screen from Settings.',
+        'Without internet, Verba tells you, and lets you finish the game you are playing.',
+        'After you answer in Multiple Choice or Fill in the Blanks, you hear the word.',
+        'With the game in Turkish, A1 word meanings are in Turkish.',
+        'Child Mode shows Easy to Very Hard for each theme, and five stars when you finish one.',
+        'Easier on a phone: no accidental zoom, and clearer word cards.',
+        'Share codes are deleted two years after their last use. The Privacy Notice and Terms of Use are in Credits.',
+      ],
+      tr: [
+        'Google ile giriş yap (Standart Mod\'da): oyunların, başarımların ve ayarların tüm cihazlarında olsun. Oyun giriş yapmadan da çalışır.',
+        'Hesap kartında fotoğrafın, oynadığın oyun sayısı, başarımların, ortalama puanın ve her şeyin eşitlenip eşitlenmediği görünür.',
+        'Verba\'yı açtığında seni adınla karşılar.',
+        'Verba\'nın yeni adresi: verbagame.org.',
+        'Telefonda Ayarlar\'dan Verba\'yı Ana Ekran\'a ekleyebilirsin.',
+        'İnternet yokken Verba bunu söyler ve oynadığın oyunu bitirmene izin verir.',
+        'Çoktan Seçmeli veya Boşluk Doldurma sorusunu cevapladıktan sonra kelimeyi duyarsın.',
+        'Oyun Türkçeyken A1 kelimelerinin anlamları Türkçe görünür.',
+        'Çocuk Modu\'nda her temada Kolay\'dan Çok Zor\'a kadar yazar; tema bitince beş yıldız olur.',
+        'Telefonda daha rahat: yanlışlıkla yakınlaşma yok, kelime kartları daha net.',
+        'Paylaşım kodları son kullanımından iki yıl sonra silinir. Gizlilik Bildirimi ve Kullanım Koşulları Emeği Geçenler\'de.',
+      ],
+    },
+  },
   {
     id: 'v1.6',
     date: '2026-12-29',
@@ -243,7 +277,7 @@ function versionNode(v, isLatest) {
 function openWhatsNew() {
   openModal({
     title: t('whatsNew'),
-    body: el('div', { class: 'wn' }, VERSIONS.map((v, i) => versionNode(v, i === 0))),
+    body: el('div', { class: 'wn' }, VERSIONS.filter((v) => !v.signIn || accountEnabled()).map((v, i) => versionNode(v, i === 0))),
     dismissible: true,
     buttons: [{ label: t('close'), primary: true, class: 'pill', onClick: closeModal }],
   });
