@@ -90,7 +90,8 @@ function loadChild() {
 }
 
 // The theme cards: the game's own topic buttons, with the progress at the right. Dots = games finished at this difficulty,
-// stars = the difficulty (1 Easy ... 4 Very Hard); a finished theme has five stars, a "Completed" tag and no dots.
+// beside them the difficulty's name (owner, 2026-12-30; nothing before the first game); a finished theme has five stars, a
+// "Completed" tag and no dots.
 function childTopics() {
   const level = state.nav.level;
   const types = CONFIG.CHILD.types.length;
@@ -98,7 +99,6 @@ function childTopics() {
     const btn = old.cloneNode(true);   // the art and the name stay, the normal click does not
     const n = childCount(level, i);
     const full = n >= childGames();
-    const stars = full ? CONFIG.DIFFICULTIES.length + 1 : n ? Math.floor(n / types) + 1 : 0;
     btn.querySelectorAll('.menu-done').forEach((x) => x.remove());
     btn.classList.remove('is-done');
     btn.classList.add('is-child');
@@ -106,7 +106,8 @@ function childTopics() {
     if (full) btn.append(el('span', { class: 'next-tag child-done', text: t('childDone') }));
     btn.append(el('span', { class: 'child-progress' }, [
       ...(full ? [] : [el('span', { class: 'child-dots', 'aria-label': t('childDots', { n: n % types, max: types }), role: 'img' }, CONFIG.CHILD.types.map((x, k) => el('b', { class: k < n % types ? 'is-on' : '' })))]),
-      ...(stars ? [el('span', { class: 'child-stars', role: 'img', 'aria-label': t('childStars', { n: stars }), text: '★'.repeat(stars) })] : []),
+      ...(full ? [el('span', { class: 'child-stars', role: 'img', 'aria-label': t('childStars', { n: 5 }), text: '★★★★★' })] : []),
+      ...(!full && n ? [el('span', { class: 'child-level', text: t(`difficulty.${childStep(n).difficulty}`) })] : []),
     ]));
     btn.addEventListener('click', () => childStart(level, i));
     old.replaceWith(btn);

@@ -27,6 +27,9 @@
   .modal-head .icon-btn { margin-left: -6px; flex: none; }
   .modal h2 { margin: 0; font-size: 1.35rem; font-weight: 600; letter-spacing: -0.01em; }
   .modal p { color: var(--muted); }
+  /* a title, one short text and one button: text stays with its title, the button gets the same space as the edges */
+  .modal .net-note { margin: 0; }
+  .modal:has(.net-note) #modal-actions { margin-top: 24px; }
   .modal ul { padding-left: 20px; }
   /* Credits pop-up: a name (600) and its tagline (muted) under it, no bullets */
   .modal ul.credits { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 14px; }
@@ -51,6 +54,7 @@
   #settings-title:focus { outline: none; }
   .settings-group { margin: 22px 0 8px; padding: 0 4px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
   .settings-card { padding: 0 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .settings-card + .settings-card { margin-top: 16px; }   /* a card without a heading of its own (Home Screen, Old website) */
   .setting { padding: 14px 0; border: 0; border-top: 1px solid var(--border); }
   .setting:first-child { border-top: 0; }
   .setting-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; }

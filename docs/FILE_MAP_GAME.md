@@ -100,7 +100,7 @@ More on single banners:
 | `UI EFFECTS` | ripple and button lift (mouse) | initButtonRipple | RIPPLE_TARGETS | `js/ui-effects.js` |
 | `BROWSER HISTORY` | the browser's Back and Forward buttons (Roadmap item 15) | bhView, bhSame, bhFail, bhPush, bhReplace, bhGo, bhBack, bhDo, bhFlush, bhNavigate, bhNavNow, bhOverlayOpened, bhOverlayClosed, bhCloseOverlayByBack, bhShow, bhApply, bhPop, initBrowserHistory | BH | `js/browser-history.js` |
 | `DEMO DATA` | **HIDDEN, KEEP** (owner): test helper | demoWrongAnswer, makeDemoPlay, rebuildDemoStats, addDemoPlays, backupRealData, restoreRealData, demoRecord, buildScenario, addManualPlay, setNewestPlayDaysAgo, describeTips, removeDemoData, initDemoData | DEMO_PLAY_COUNT, DEMO_DAYS, DEMO_BACKUP_KEY, DEMO_HOUR, DEMO_DAY, DEMO_SCENARIOS, DEMO_BUTTON_STYLE, DEMO_FIELD_STYLE, demoPick, demoRepeat, demoTypeAt | `js/demo-data.js` |
-| `WEB APP` | offline and Home Screen | onWebsite, offlineNow, openOfflineNotice, offlineStopsStart, connectionLost, connectionBack, isPhone, isInstalled, installOffered, installApp, initWebApp | installEvent | `js/web-app.js` |
+| `WEB APP` | offline and Home Screen | onWebsite, offlineNow, offlineNote, openOfflineNotice, connectionBack, offlineStopsStart, isPhone, isInstalled, installOffered, installApp, initWebApp | installEvent | `js/web-app.js` |
 | `INIT` | start-up order | - | - | `js/init.js` |
 
 More on single banners:

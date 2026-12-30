@@ -1,8 +1,8 @@
 /* js/web-app.js - the website as an app: no new exercise while offline, and "Add to Home Screen" (never in a
    double-clicked copy, which stays offline as before)
-   Provides: onWebsite, offlineNow, offlineStopsStart, openOfflineNotice, connectionLost, connectionBack, isPhone, isInstalled,
+   Provides: onWebsite, offlineNow, offlineStopsStart, offlineNote, openOfflineNotice, connectionBack, isPhone, isInstalled,
              installOffered, installApp, initWebApp, installEvent
-   Needs: state, $, t, openModal, closeModal, modalState, showNote, showScreen, pauseTimer, resumeTimer, refreshSettings */
+   Needs: state, $, el, t, openModal, closeModal, modalState, showNote, showScreen, refreshSettings */
 'use strict';
 /* =========================================================================
  * WEB APP  (owner, 2026-12-30: a new exercise cannot start offline; a running one can be finished; a phone can keep the
@@ -18,24 +18,26 @@ function offlineNow() {
   return onWebsite() && navigator.onLine === false;
 }
 
-// The pop-up "please connect". Over another pop-up only the small bar shows, so nothing the player is choosing is lost.
-// A running question waits while it is read.
-function openOfflineNotice(textKey) {
-  if (!$('#modal-overlay').hidden) {
-    if (modalState.kind !== 'offline') showNote(t(textKey));
-    return;
-  }
-  const timer = state.screen === 'quiz' && state.quiz ? state.quiz.timer : null;
-  const wasRunning = !!timer && timer.intervalId !== null;
-  pauseTimer();
-  const done = () => { closeModal(); if (wasRunning) resumeTimer(); };
+// The connection drops: only the small bar of "My playlist" (owner: a pop-up would distract in a game); the timer runs on.
+function offlineNote() {
+  showNote(t(state.screen === 'quiz' ? 'offlineSaved' : 'offlineNote'));   // in a game: the result stays on the device
+  if (state.screen === 'quiz') $('#note-bar').classList.add('is-wide');             // phones: two even, centred lines
+}
+
+// The pop-up "please connect": only when someone tries to start an exercise.
+function openOfflineNotice() {
   openModal({
     kind: 'offline',
-    title: t('offlineTitle'),
-    body: t(textKey),
-    buttons: [{ label: t('ok'), primary: true, onClick: done }],
-    onDismiss: done,
+    title: t('offlineNote'),
+    body: el('p', { class: 'net-note', text: t('offlineStart') }),
+    buttons: [{ label: t('ok'), primary: true, onClick: closeModal }],
+    dismissible: true,
   });
+}
+
+// The connection is back: that pop-up goes by itself.
+function connectionBack() {
+  if (modalState.kind === 'offline') closeModal();
 }
 
 // Asked by startQuiz() before anything changes: true = no connection, nothing starts.
@@ -44,18 +46,8 @@ function offlineStopsStart() {
   state.pendingList = null;
   closeModal();
   if (state.screen === 'quiz') showScreen('level'); // Retry after a time-out: the finished game is left
-  openOfflineNotice('offlineStart');
+  openOfflineNotice();
   return true;
-}
-
-function connectionLost() {
-  if (!onWebsite()) return;
-  openOfflineNotice(state.screen === 'quiz' ? 'offlineDuring' : 'offlineStart');
-}
-
-// The connection is back: our own pop-up goes by itself, and a question that waited goes on.
-function connectionBack() {
-  if (modalState.kind === 'offline' && !$('#modal-overlay').hidden) modalState.onDismiss();
 }
 
 function isPhone() {
@@ -83,7 +75,7 @@ function installApp() {
   const apple = /iPhone|iPad|iPod/.test(navigator.userAgent);
   openModal({
     title: t('installName'),
-    body: t(apple ? 'installStepsApple' : 'installStepsOther'),
+    body: el('p', { class: 'net-note', text: t(apple ? 'installStepsApple' : 'installStepsOther') }),
     buttons: [{ label: t('ok'), primary: true, onClick: closeModal }],
     dismissible: true,
   });
@@ -98,9 +90,9 @@ function initWebApp() {
   document.head.append(manifest);
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvent = e; });
   window.addEventListener('appinstalled', () => { installEvent = null; refreshSettings(); });
-  window.addEventListener('offline', connectionLost);
+  window.addEventListener('offline', offlineNote);
   window.addEventListener('online', connectionBack);
   // Only so that opening the app without a connection shows "please connect" (sw.js stores nothing).
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-  if (offlineNow()) connectionLost();
+  if (offlineNow()) offlineNote();
 }

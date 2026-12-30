@@ -143,6 +143,7 @@ Facts to remember:
 - Offline use has limits (owner): an offline play reaches the History on the device but not the scoreboard, and may reach the teacher late (items 24 and 26). This does not come from the service worker, which only lets the page open offline; we will see.
 
 Also open:
+- A feedback section where users can send a message (owner, 2026-12-30). Open: where it goes (the share service or Firebase), what it may ask (no name needed) and spam protection.
 - Put the link in the GitHub "About" section ("Website").
 - Before server scoring (item 26): collect the scoring now spread over `choice.js`, `fill.js`, `match.js` and `timer.js` into one pure function, protected by the play-through test.
 

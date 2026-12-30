@@ -28,6 +28,11 @@
   .note-drain { position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: color-mix(in srgb, var(--bg) 55%, transparent); transform-origin: left; animation: note-drain linear forwards; }
   @keyframes note-slide { from { transform: translate(-50%, -140%); } }
   @keyframes note-drain { to { transform: scaleX(0); } }
+  /* "No internet" during an exercise on a phone: full width, two even centred lines (owner) */
+  @media (max-width: 600px) {
+    .note-bar.is-wide { width: calc(100vw - 28px); justify-content: center; padding-block: 12px; text-align: center; }
+    .note-bar.is-wide span { line-height: 1.4; text-wrap: balance; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .note-bar { animation: note-fade 0.2s ease-out; }
     @keyframes note-fade { from { opacity: 0; } }

@@ -31,6 +31,7 @@
   .child-dots { display: flex; gap: 4px; }
   .child-dots b { width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--accent); }
   .child-dots b.is-on { background: var(--accent); }
+  .child-level { color: var(--muted); font-size: 0.85rem; font-weight: 600; white-space: nowrap; }   /* Easy ... Very Hard */
   .child-stars { color: #E3B341; font-size: 0.95rem; letter-spacing: 1px; }   /* the gold of a secret achievement */
   .menu-btn.menu-topic.is-full { border-color: #E3B341; box-shadow: 0 0 0 1px rgba(227, 179, 65, 0.25), 0 0 20px rgba(227, 179, 65, 0.28); }
   .menu-btn .next-tag.child-done { top: -9px; color: #3A2A00; background: linear-gradient(135deg, #F6DC8C, #D9A21B); }

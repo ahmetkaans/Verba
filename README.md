@@ -283,7 +283,7 @@ Every change must work in both ways: from the folder on a PC, offline, and on a 
 `check_filemap.py` already checks lower case names of the code files and that the page loads every file. It does not check the other points, so read them yourself.
 
 ### Website as an app (owner, 2026-12-30; website only, a double-clicked copy is unchanged)
-- `js/web-app.js`: offline, `startQuiz()` starts nothing and a "please connect" pop-up shows; a running exercise can be finished (its timer waits while the pop-up is open). `navigator.onLine` is the test, so it is not airtight.
+- `js/web-app.js`: offline, `startQuiz()` starts nothing and a "please connect" pop-up shows. When the connection drops, only the "My playlist" notification bar shows (owner: no pop-up in a game) and the timer runs on. `navigator.onLine` is the test, so it is not airtight.
 - `sw.js` only shows "please connect" when the website is opened offline. It stores nothing, so no old copy is ever served.
 - Settings shows "Add to Home Screen" on a phone when the game is not installed; iPhone gets the Share steps.
 - Icons: `game/icons/`, drawn by `.gitignore/tools/make_icons.py`.

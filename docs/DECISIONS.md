@@ -80,7 +80,7 @@ Owner, 2026-12-25.
 Owner, 2026-12-29 (mock-up `.gitignore/drafts/mockups/easy_mode/real_styles.html`); `js/child.js`, `css/child.css`.
 - A second face of the game for children. **Standard Mode** is the default and comes first; **Child Mode** second. Chosen on page 1 of the welcome pop-up (Standard goes on to page 2; Child Mode ends there, sets Auto colours and Student) and in Settings.
 - Path: Level -> Theme -> play. The game picks the type, in order Multiple Choice, True or False, Matching, Fill in the Blanks, then the next difficulty. **A finished game counts whatever the score.**
-- Theme card: dots = games done at this difficulty; stars = 1 Easy to 4 Very Hard; a finished theme has 5 stars, a "Completed" tag and no dots. A message after each difficulty and after the whole theme.
+- Theme card: dots = games done at this difficulty; the difficulty by name (Easy to Very Hard, owner 2026-12-30, instead of 1 to 4 stars); a finished theme has 5 stars, a "Completed" tag and no dots. A message after each difficulty and after the whole theme.
 - One fixed time (60 s) and tapping instead of typing; the player's own settings are not overwritten.
 - Hidden: the Dictionary button, the Menu tree, What's new, the playlist unless a teacher's link brought games (play only). Word list becomes "My words" (missed words: word, sound, one meaning).
 - History: the cards and "Clear history" only. Levels: two columns with dividers, the game's own card. AWL keeps its own path. Grammar is not in it (none written yet; questions for children later).
