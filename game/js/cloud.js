@@ -36,7 +36,12 @@ const cloudLink = (() => {
     return loading;
   }
 
-  const who = (user) => (user ? { uid: user.uid, name: user.displayName || '', email: user.email || '' } : null);
+  // Google's own entry (providerData) is refreshed at each new sign-in; the account's first copy of the photo is not.
+  const who = (user) => {
+    if (!user) return null;
+    const google = (user.providerData || []).find((p) => p && p.providerId === 'google.com') || user;
+    return { uid: user.uid, name: google.displayName || user.displayName || '', email: user.email || '', photo: google.photoURL || user.photoURL || '' };
+  };
   const record = (uid) => db.collection('users').doc(uid);
   const provider = () => {
     const google = new firebase.auth.GoogleAuthProvider();

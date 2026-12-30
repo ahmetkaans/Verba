@@ -1,6 +1,6 @@
 /* js/sync.js - the signed-in account: when to save, combining with the cloud copy, signing in and out, deleting.
    The screens are in js/account-ui.js, the Google code in js/cloud.js, the combining rules in js/sync-data.js.
-   Provides: ACCOUNT_KEY, account, accountEnabled, accountNotes, accountSignature, accountHasLocal, accountSync, accountStart, accountSignIn, accountSignOut, accountDelete, accountCheck, accountChanged, accountSeen, accountBusyScreen, accountReload, accountSyncOnce, accountFailed, accountForget, ACCOUNT_DATA, ACCOUNT_BACKUPS, accountRead, accountWrite, accountRemove, stableText, accountRunning
+   Provides: ACCOUNT_KEY, account, accountEnabled, accountNotes, accountSignature, accountHasLocal, accountSync, accountRemember, accountStart, accountSignIn, accountSignOut, accountDelete, accountCheck, accountChanged, accountSeen, accountBusyScreen, accountReload, accountSyncOnce, accountFailed, accountForget, ACCOUNT_DATA, ACCOUNT_BACKUPS, accountRead, accountWrite, accountRemove, stableText, accountRunning
    Needs: CONFIG, state, cloudLink, syncSnapshot, syncCombine, syncWrite, syncPack, syncUnpack, SYNC_SETTINGS, SYNC_KEY, hashString, loadPref, savePref,
           setLanguage, setTheme, setHalloween, setMuted, setSayWords, setSameDuration, setChild, setMode, loadGameMode, loadGameLists,
           accountRender, accountAsk, showNote, t, $, WELCOME */
@@ -21,6 +21,8 @@ const account = {
   adult: false,         // the "18 or older" tick (never saved in the browser; the cloud record keeps the date)
   error: '',            // a key of the account texts
   saving: false,
+  verified: false,      // Google has confirmed this player in this visit; nothing is sent to the cloud before
+  starting: 0,          // the newest start-up check (an older answer is ignored)
   unsaved: false,       // the last save did not reach the cloud
   savedAt: 0,
   seenSignature: null,  // the saved data as it was after the last sync
@@ -95,7 +97,7 @@ function accountSync() {
 
 async function accountSyncOnce() {
   const notes = accountNotes();
-  if (account.status !== 'in' || !account.user) return false;
+  if (account.status !== 'in' || !account.user || !account.verified) return false;
   if (!notes || notes.uid !== account.user.uid) { account.status = 'out'; account.user = null; return false; } // signed out in another tab
   if (accountBusyScreen()) return false;
   const now = Date.now();
@@ -155,25 +157,48 @@ function accountFailed(e) {
   account.seenSignature = accountSignature(); // tried: again after the next change, when back online or back on the tab
 }
 
-// At start-up, and after js/cloud.js is replaced in a test: is someone signed in here?
+// What this browser remembers of the signed-in player, so the card can show before (or without) Google's answer.
+function accountRemember(user, seen) {
+  savePref(ACCOUNT_KEY, JSON.stringify({ uid: user.uid, name: user.name, email: user.email, photo: user.photo || '', seen }));
+}
+
+// At start-up, when back online or back on the tab, and after js/cloud.js is replaced in a test: is someone signed in here?
 async function accountStart() {
   const notes = accountNotes();
   if (!accountEnabled() || !notes) return;
-  account.status = 'busy';
+  const turn = ++account.starting;
+  if (notes.email) {
+    account.user = { uid: notes.uid, name: notes.name, email: notes.email, photo: notes.photo };
+    account.status = 'in';
+    account.saving = true;
+  } else {
+    account.status = 'busy';
+  }
   accountRender();
   try {
     const user = await cloudLink.restore();
+    if (turn !== account.starting) return;
+    account.saving = false;
     if (user && user.uid === notes.uid) {
       account.user = user;
       account.status = 'in';
+      account.verified = true;
+      accountRemember(user, notes.seen);
       await accountSync();
     } else {
-      account.status = 'out';
+      account.status = 'out'; // Google says nobody (or someone else) is signed in here
+      account.user = null;
     }
   } catch (e) {
-    // offline or Google's code blocked: still this player; the next check tries again
-    account.status = 'out';
-    account.error = 'accountErrNetwork';
+    // offline or Google's code blocked: still this player, to be synced later
+    if (turn !== account.starting) return;
+    account.saving = false;
+    if (notes.email) {
+      account.unsaved = true;
+    } else {
+      account.status = 'out';
+      account.error = 'accountErrNetwork';
+    }
   }
   accountRender();
 }
@@ -194,10 +219,12 @@ async function accountSignIn() {
       accountRender();
       return;
     }
-    localStorage.setItem(ACCOUNT_KEY, JSON.stringify({ uid: user.uid, seen: notes && notes.uid === user.uid ? notes.seen : null }));
+    accountRemember(user, notes && notes.uid === user.uid ? notes.seen : null);
     if (!notes || notes.uid !== user.uid) accountRemove(SYNC_KEY);
     account.user = user;
     account.status = 'in';
+    account.verified = true;
+    account.starting += 1;
     await accountSync();
   } catch (e) {
     const code = String((e && e.code) || '');
@@ -211,7 +238,8 @@ async function accountSignIn() {
 
 function accountForget() {
   [ACCOUNT_KEY, SYNC_KEY].forEach(accountRemove);
-  Object.assign(account, { status: 'out', user: null, adult: false, unsaved: false, savedAt: 0, seenSignature: null, error: '' });
+  account.starting += 1;
+  Object.assign(account, { status: 'out', verified: false, saving: false, user: null, adult: false, unsaved: false, savedAt: 0, seenSignature: null, error: '' });
 }
 
 // remove: also take this player's data out of this browser (only once it is safely in the account).
@@ -259,9 +287,10 @@ function accountCheck() {
 
 if (accountEnabled()) {
   setInterval(accountCheck, CONFIG.SYNC_CHECK_MS);
-  window.addEventListener('online', () => { if (account.status === 'in') accountSync(); else accountStart(); });
+  window.addEventListener('online', () => { if (account.verified) accountSync(); else accountStart(); });
   document.addEventListener('visibilitychange', () => {
     if (account.status !== 'in') return;
+    if (!account.verified) { if (document.visibilityState === 'visible') accountStart(); return; }
     if (document.visibilityState === 'hidden') accountCheck();
     else if (Date.now() - account.savedAt > CONFIG.SYNC_PULL_MIN_MS) accountSync();
   });

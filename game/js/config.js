@@ -74,7 +74,7 @@ const CONFIG = {
   CONFETTI_MIN_MATCH_SCORE: 75,  // matching: final score >= this
   CONFETTI_COUNT: 90,
   CONFETTI_MS: 2800,
-  OPENING: { HOLD_MS: 850, MIN_HOLD_MS: 350, OUT_MS: 260 },   // the name shown while the game opens (js/page-swap.js): gone this long after the page loads; shown at least this long; its fade
+  OPENING: { HOLD_MS: 850, MIN_HOLD_MS: 350, OUT_MS: 260, GREET_MS: 1650 },   // the name shown while the game opens (js/page-swap.js): gone this long after the page loads; shown at least this long; its fade; how much longer a signed-in player is greeted
   PAGE_SWAP: { OUT_MS: 100, IN_MS: 260, STEP_MS: 28, MAX_STEPS: 6 }, // page change (js/page-swap.js): old page out; each new part in; delay between parts; most delayed part
   QUIZ_MOTION: { SLIDE_MS: 450, IN_MS: 350, IN_DELAY_MS: 220, PHONE_IN_DELAY_MS: 120, NEXT_DELAY_MS: 80, OUT_MS: 200, TEXT_MS: 300, TEXT_DELAY_MS: 120, SIDE_PX: 28, RISE_PX: 24, SINK_PX: 20 }, // the question screen (js/quiz-motion.js): the card's slide; the explanation coming in (wait: wide, phone; Next after it); the old one leaving; the new text; distances
   WORD_CARDS: { SWIPE_PX: 60, THROW_MS: 380, OPEN_MS: 360 }, // "Game words" cards (js/word-cards.js): slide distance that changes the word; card leaving; extra meanings open
@@ -103,7 +103,8 @@ const CONFIG = {
   SYNC_CHECK_MS: 4000,             // Google sync: how often the game looks for something new to save
   SYNC_PULL_MIN_MS: 15000,         // Google sync: coming back to the tab pulls again only after this long
   SYNC_MAX_WRITES: 30,             // Google sync: never more saves than this in ten minutes (a fault must not loop)
-  GOOGLE_SIGNIN: false,            // true shows Google sign-in to everyone (the owner's word only); on localhost it always shows
+  ACCOUNT_DELETE_WAIT_MS: 30000,   // "Delete my data": the Delete button works only after this long (owner)
+  GOOGLE_SIGNIN: false,           // true shows Google sign-in to everyone (the owner's word only); on localhost it always shows
   GOATCOUNTER_URL: 'https://verbagame.goatcounter.com/count',   // visit counting (the owner's account); empty = off
   FIREBASE_SDK: 'https://www.gstatic.com/firebasejs/13.5.1/',   // Google's code, loaded only when sign-in is used
   FIREBASE: {                      // the web app's public settings (the database rules protect the data)

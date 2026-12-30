@@ -1,6 +1,6 @@
 /* js/page-swap.js - the page change animation: the old page leaves, then the parts of the new one pop in one by one
    Provides: pageSwapLeave, pageSwapArrive, popIn, screenParts, openingPlay
-   Needs: CONFIG, $ */
+   Needs: CONFIG, $, accountOpening */
 'use strict';
 /* =========================================================================
  * PAGE SWAP  (owner's choice "H, tuned", 2026-12-25; docs/DESIGN.md "Page changes")
@@ -60,7 +60,8 @@ function openingPlay() {
   if (!splash) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { splash.remove(); return; }
   const { HOLD_MS, MIN_HOLD_MS, OUT_MS } = CONFIG.OPENING;
-  const delay = Math.max(MIN_HOLD_MS, HOLD_MS - performance.now());   // a slow load does not add to the wait
+  const hold = Math.max(MIN_HOLD_MS, HOLD_MS - performance.now());   // a slow load does not add to the wait
+  const delay = accountOpening(splash, hold);   // longer for a signed-in player, who is greeted after the name (js/account-ui.js)
   splash.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(1.06)' }], { duration: OUT_MS, delay, easing: 'ease-in', fill: 'forwards' });
   setTimeout(() => splash.remove(), delay + OUT_MS);
   const modal = $('#modal-overlay');

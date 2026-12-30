@@ -4,6 +4,9 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-30
 
+### New account card and welcome back
+The account card shows the Google photo, three numbers and a sync sign, and deleting data now waits 30 seconds. A signed-in player is welcomed back when the game opens, and the account stays on screen without a connection.
+
 ### Google sign-in, visit counting and notices in Credits (`1467b20`)
 Adds optional Google sign-in with saving across devices, shown only on localhost for now, and publishes the database rules. The website will count visits with GoatCounter once published. Credits now links the Privacy Notice, Terms of Use and GitHub.
 

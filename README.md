@@ -128,6 +128,7 @@ All tunable numbers are in the `CONFIG` object in `js/config.js`:
 | `ACH_*` | see `js/config.js` | Achievements: pop-up, sound, two limits |
 | `HISTORY_MAX` | 500 | finished plays kept in the history; when it is full the oldest are dropped first |
 | `SYNC_CHECK_MS`, `SYNC_PULL_MIN_MS`, `SYNC_MAX_WRITES` | 4000, 15000, 30 | Google sync: look for changes; pull again after; most saves in ten minutes |
+| `ACCOUNT_DELETE_WAIT_MS` | 30000 | wait before "Delete my data" can be pressed |
 | `GOATCOUNTER_URL` | verbagame.goatcounter.com | visit counting address; empty = off |
 | `GOOGLE_SIGNIN`, `FIREBASE_SDK`, `FIREBASE` | false, gstatic 13.5.1, the project | sign-in for everyone (always on localhost); Google's code; the public web settings |
 | `SYNC_HISTORY_MAX`, `SYNC_COUNTED_MAX` | 200, 600 | Google sync: games kept in the cloud copy; ids remembered as counted |
@@ -143,7 +144,7 @@ All tunable numbers are in the `CONFIG` object in `js/config.js`:
 | `TIPS_BALANCE_MIN_PLAYS`, `TIPS_BALANCE_SHARE`, `TIPS_BALANCE_MIN_AVERAGE` | 10, 0.7, 70 | tips: the difficulty hint needs this many plays, this share of them in one difficulty (not Very Hard) and an average of at least this much in it |
 | `TIPS_TYPE_MIN_PLAYS`, `TIPS_TYPE_SHARE` | 10, 0.6 | tips: the question type hint needs this many plays and this share of them in one question type |
 | `WORD_CARDS` | 60,380,360 | cards |
-| `OPENING` | 850,350,260 | the name at start: ms |
+| `OPENING` | 850,350,260,1650 | the name at start: ms; the last is the longer "welcome back" of a signed-in player |
 | `PAGE_SWAP` | 100, 260, 28, 6 | page change: out, in, step ms, steps |
 | `QUIZ_MOTION` | see file | quiz motion: ms and px |
 | `TREE_CLOSE_MS` | 280 | how long the menu tree's close animation runs before the panel is hidden (matches the CSS, 0.28 s) |

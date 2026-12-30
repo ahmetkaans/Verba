@@ -6,28 +6,55 @@
   .google-btn:hover:not(:disabled) { background: #F2F2F2; color: #1F1F1F; }
   .google-btn:disabled { opacity: 0.45; cursor: default; }
   .google-btn svg { width: 20px; height: 20px; flex: none; }
-  .account-safe { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 4px 0; font-size: 0.85rem; color: var(--fg); }
-  .google-btn + .account-safe, .account-error + .account-safe { margin-top: 14px; }
-  .account-safe svg { width: 14px; height: 14px; flex: none; color: var(--muted); }
   .account-legal { margin: 4px 0 0; font-size: 0.8rem; line-height: 1.5; color: var(--muted); text-align: center; }
   .account-inline { display: inline; padding: 0; min-height: 0; border: 0; background: none; box-shadow: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
   .account-error { margin: 10px 0 0; font-size: 0.85rem; line-height: 1.45; color: var(--fg); text-align: center; }
-  .account-who { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
-  .account-dot { width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); font-weight: 600; }
-  .account-who p { margin: 0; line-height: 1.35; overflow-wrap: anywhere; text-align: left; }
+  .account-head { margin: 0; font-size: 1.05rem; text-align: center; }
+  .account-free { margin: 4px 0 0; font-size: 0.85rem; color: var(--muted); text-align: center; }
+  .account-who { display: flex; align-items: center; gap: 12px; }
+  .account-dot { width: 56px; height: 56px; flex: none; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 1.4rem; color: #FFFFFF; background: linear-gradient(135deg, var(--lvl-A2), var(--lvl-B2)); overflow: hidden; }
+  .account-dot img { width: 100%; height: 100%; object-fit: cover; }
+  .account-who > div { flex: 1; min-width: 0; line-height: 1.35; overflow-wrap: anywhere; text-align: left; }
+  .account-who p { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 2px 8px; margin: 0; }
+  .account-who p > span { font-weight: 600; }
   .account-who small { display: block; color: var(--muted); }
-  .account-sync { margin: 12px 0; font-size: 0.85rem; color: var(--muted); }
-  .account-links { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
-  .account-link { min-height: 40px; padding: 0 4px; border: 0; background: none; box-shadow: none; color: var(--muted); font: inherit; font-size: 0.85rem; text-decoration: underline; cursor: pointer; }
+  /* numbers, not buttons: no boxes, only thin lines around and between them */
+  .account-tiles { display: grid; grid-template-columns: repeat(3, 1fr); margin: 14px 0 4px; padding: 10px 0; border-block: 1px solid var(--border); }
+  .account-tile { padding: 0 6px; text-align: center; min-width: 0; }
+  .account-tile + .account-tile { border-left: 1px solid var(--border); }
+  .account-tile b { display: block; font-size: 1.25rem; line-height: 1.2; }
+  .account-tile b svg { width: 22px; height: 22px; }
+  .account-tile span { display: block; font-size: 0.72rem; line-height: 1.35; color: var(--muted); overflow-wrap: anywhere; }
+  .account-consent + .google-btn { margin-top: 0; }
+  .google-btn { width: 100%; border-radius: 999px; }
+  .account-badge { display: inline-flex; flex: none; align-items: center; gap: 5px; margin-left: auto; padding: 2px 9px; border-radius: 999px; font-size: 0.72rem; font-style: normal; font-weight: 600; background: var(--ctrl-fill); }
+  .account-badge svg { width: 13px; height: 13px; flex: none; }
+  .account-badge.is-synced { background: color-mix(in srgb, var(--lvl-A1) 22%, transparent); }
+  .account-badge.is-syncing svg { animation: account-spin 1s linear infinite; }
+  @keyframes account-spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .account-badge.is-syncing svg { animation: none; } }
+  .account-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .account-pill { flex: 1; min-height: 44px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--ctrl-fill); color: var(--fg); font: inherit; font-size: 0.85rem; font-weight: 600; box-shadow: none; cursor: pointer; }
+  .account-del, .account-del:hover { background: transparent; border-color: color-mix(in srgb, var(--bad) 60%, transparent); color: var(--bad); }
+  .account-sync { margin: 12px 0; font-size: 0.85rem; color: var(--muted); text-align: center; }
   .account-welcome { display: block; text-align: left; }
-  .account-welcome > .setting-help:first-child { margin-top: 0; }
+  .account-welcome > .account-free:first-child { margin-top: 0; }
+  .google-btn + .account-legal, .account-error + .account-legal { margin-top: 10px; }
 
   .account-ask { width: min(92vw, 420px); padding: 20px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); color: var(--fg); box-shadow: var(--shadow-lg); }
   .account-ask::backdrop, .legal-sheet::backdrop { background: var(--overlay); }
   .account-ask h2 { margin: 0 0 8px; font-size: 1.15rem; }
+  .account-ask h2 svg { width: 1.1em; height: 1.1em; margin-right: 8px; vertical-align: -0.15em; color: var(--bad, #E0564F); }
   .account-ask p { margin: 0 0 16px; line-height: 1.5; }
   .account-ask-buttons { display: flex; gap: 10px; }
   .account-ask-buttons button { flex: 1; min-height: 44px; }
+  .account-ask { overflow: hidden; }
+  .account-wait { position: absolute; left: 0; bottom: 0; width: 100%; height: 4px; background: var(--bad); transform-origin: left; animation: account-wait linear forwards; }
+  @keyframes account-wait { to { transform: scaleX(0); } }
+  .account-ask-buttons button:disabled { opacity: 0.45; cursor: default; }
+  .account-danger { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .account-danger svg { width: 16px; height: 16px; flex: none; }
+  .account-ask-buttons .account-danger, .account-ask-buttons .account-danger:hover { border: 2px solid var(--bad); }   /* what cannot be undone */
 
   .legal-sheet { width: min(100vw, 640px); max-width: 100vw; height: 92dvh; max-height: 92dvh; margin: auto auto 0; padding: 0; border: 0; border-radius: 20px 20px 0 0; background: var(--surface); color: var(--fg); box-shadow: var(--shadow-lg); }
   .legal-sheet[open] { display: flex; flex-direction: column; }
@@ -37,3 +64,15 @@
   .legal-sheet-x { width: 44px; height: 44px; flex: none; padding: 0; border: 0; border-radius: 50%; background: var(--ctrl-fill); color: var(--fg); font-size: 1.4rem; line-height: 1; cursor: pointer; }
   .legal-sheet-page { flex: 1; width: 100%; border: 0; }
   .legal-sheet-done { margin: 8px 16px 14px; }
+
+  /* The opening of a signed-in player: photo in a ring of the level colours, "Welcome back" and the sync state (js/account-ui.js) */
+  .opening-you { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; text-align: center; }
+  .opening-face { position: relative; width: 92px; height: 92px; }
+  .opening-face::before { content: ""; position: absolute; inset: -5px; border-radius: 50%; background: conic-gradient(var(--lvl-A1), var(--lvl-A2), var(--lvl-B1), var(--lvl-B2), var(--lvl-C1), var(--lvl-A1)); -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); animation: opening-ring 1.1s cubic-bezier(.2,.7,.2,1) 0.75s backwards; }
+  .opening-face .account-dot { width: 100%; height: 100%; font-size: 2.4rem; }
+  .opening-you p { margin: 0; font-size: 1rem; font-weight: 400; color: var(--muted); }
+  .opening-you strong { display: block; font-size: 1.6rem; font-weight: 600; color: var(--fg); overflow-wrap: anywhere; }
+  .opening-state { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+  .opening-state.is-synced { color: #3ECF8E; }
+  .opening-state.is-synced::before { content: "✓ "; }
+  @keyframes opening-ring { from { transform: rotate(-200deg); } }

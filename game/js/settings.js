@@ -199,6 +199,7 @@ let settingsFrom = null;
 function openSettings() {
   if (state.screen !== 'settings') settingsFrom = state.screen;
   showScreen('settings');
+  accountRender();   // its numbers are read anew
   $('#settings-title').focus({ preventScroll: true });
 }
 
