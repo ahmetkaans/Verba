@@ -4,7 +4,7 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-30
 
-### Add Verba to the Home Screen, and no new exercise offline
+### Add Verba to the Home Screen, and no new exercise offline (`b050a49`)
 On a phone, Settings can add the website to the Home Screen, with its own icon. Without internet the website asks you to connect and starts no new exercise, but a running one can be finished.
 
 ### Home screen app idea written into the roadmap (documentation only) (`2d4ee8b`)
