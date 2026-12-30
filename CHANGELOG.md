@@ -4,7 +4,7 @@ What changed in Verba, in plain language. The newest change is at the top. Every
 
 ## 2026-12-30
 
-### Easier to use on a phone
+### Easier to use on a phone (`b66aaa6`)
 Two quick taps no longer zoom the page, and word types show in Turkish when the game is in Turkish. On the word cards the word sits in the middle with a bigger speaker button beside it; a word without a recording shows no button.
 
 ### Verba moved to verbagame.org (`d107a1e`)
