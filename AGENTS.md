@@ -75,15 +75,15 @@ Rules a script checks fully (12, 13, 16 c, 16 d) are in Appendix A; their number
     - AGENTS.md, `docs/RULES_FULL.md`, `docs/ADDING_QUESTIONS.md`, README, `docs/FILE_MAP*.md`, `docs/GAME_*.md`, `docs/QUESTION_*.md`, `docs/DESIGN*.md`;
     - the game files, the check scripts, the private files (never `A1_WORDS.md` or another original word list) and memory notes.
     - Tell the owner which places changed.
-12. **Keep the file map true.** Enforced by `check_filemap.ps1`: Appendix A.
+12. **Keep the file map true.** Enforced by `check_filemap.py`: Appendix A.
 13. **Keep the question check script and its guide true.** Enforced by the self-tests and `run_all_tests.py`: Appendix A.
 14. **Audio.** Before any audio work read `.gitignore/plans/audio/AUDIO_GUIDE.md` and `audio_pronunciation_log.md`.
     - **Never regenerate an approved recording** (Piper is random: a remake is a different take).
     - Use only the new Piper: `.gitignore/audio/piper15/make_audio.py`, and `make_fixes.py` for a wrong word. The old Piper is retired and never used again (owner).
-    - A theme is made only into its folder in `.gitignore/audio/recordings/<LEVEL>_VOICES/`, never into `game/audio/`. Only `publish_audio.ps1` copies approved files there.
+    - A theme is made only into its folder in `.gitignore/audio/recordings/<LEVEL>_VOICES/`, never into `game/audio/`. Only `publish_audio.py` copies approved files there.
     - One word, one file. While unpublished it is in the folder of every theme that needs it; once published, `game/audio/` holds it.
     - Finished audio files (chosen takes, published copies) go to `.gitignore/archive/audio/` without asking (owner).
-    - `publish_audio.ps1` never overwrites a different file silently: the owner decides.
+    - `publish_audio.py` never overwrites a different file silently: the owner decides.
     - A word with several pronunciations uses the one of the theme's meaning (not built: ask the owner first).
     - Log every new mispronunciation, and learn from the log for the next theme.
 
@@ -124,10 +124,10 @@ The script judges: don't re-check by hand; read only the failing lines.
 | Rule | What the script enforces | Command |
 |---|---|---|
 | 6 (mechanical part) | version numbers on the page's file links are current (the browser tests stay manual) | `py -I .gitignore/tools/set_versions.py` after a change in `game/`, then `--check` must say OK |
-| 12 | the file map (`docs/FILE_MAP*.md`) matches the files, both ways | `powershell -ExecutionPolicy Bypass -File .gitignore/tools/check_filemap.ps1` must say OK |
+| 12 | the file map (`docs/FILE_MAP*.md`) matches the files, both ways | `py -I .gitignore/tools/check_filemap.py` must say OK |
 | 13 | the question check, its guide, `--checks` list and self-tests agree; the real bank's report is compared before and after | `py -I .gitignore/tools/test_check_questions.py`, inside `run_all_tests.py` |
 | 16 (c) | registration, data files, script tags, glossary, recordings, `index.json`, doc paths agree | `py -I .gitignore/tools/sync_check.py` |
-| 16 (d) | zero regressions after any script, data or game-code change | `py -I .gitignore/tools/run_all_tests.py` (`--quick` while working only) |
+| 16 (d) | zero regressions after any script, data or game-code change | `py -I .gitignore/tools/run_all_tests.py` (`--quick` while working only; unchanged self-tests are left out, `--all` runs them too) |
 | 7 gate | **fast** = whole bank + sync + versions + file map + repetition (+ draft check with `--prefix`); **full** = the whole suite + repetition; a stage that read nothing fails | `py -I .gitignore/tools/questions/theme_gate.py --tier fast\|full [--prefix <Prefix>]` |
 
 ## Reader-only checklist (no script checks these; read each, with a quote as evidence)
@@ -157,4 +157,4 @@ The script judges: don't re-check by hand; read only the failing lines.
 
 ### Audio
 - Making and fixing words: the commands are in `AUDIO_GUIDE.md` (read it first).
-- Copy approved files to the game: `.gitignore/audio/tools/publish_audio.ps1 -DryRun`.
+- Copy approved files to the game: `.gitignore/audio/tools/publish_audio.py --dry-run`.

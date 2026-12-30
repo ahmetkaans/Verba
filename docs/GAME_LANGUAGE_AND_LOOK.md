@@ -176,7 +176,7 @@ No statement may overclaim (owner).
 The guide is `.gitignore/plans/audio/AUDIO_GUIDE.md` (AGENTS.md rule 14). Only the new Piper is used (owner).
 1. `piper15/make_audio.py` makes the words of a level into the theme folders of `.gitignore/audio/recordings/<LEVEL>_VOICES/`. It copies an existing file instead of making a word again, and never writes into `game/audio/`.
 2. The owner listens. For a wrong word, `piper15/make_fixes.py` makes takes to choose from, and the word gets a row in `audio_pronunciation_log.md`.
-3. `publish_audio.ps1` copies the approved files to `game/audio/` and rebuilds `index.json`. It never overwrites a different file silently: it says it already exists, and the owner decides. It also moves the published copies and their takes to `.gitignore/archive/audio/` by itself.
+3. `publish_audio.py` copies the approved files to `game/audio/` and rebuilds `index.json`. It never overwrites a different file silently: it says it already exists, and the owner decides. It also moves the published copies and their takes to `.gitignore/archive/audio/` by itself.
 
 - Since 2026-11-28 a new recording is cut from the end of "Next word: <word>." (owner: better intonation). Older ones are the word alone with a dot (a falling tone).
 - An approved recording is never regenerated (Piper is random).

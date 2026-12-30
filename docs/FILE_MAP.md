@@ -40,7 +40,7 @@ Other parts of this map: **B** (the page, css, data and code files) is `docs/FIL
 - Search every anchor of your task's row in **one** call (for example `grep -n -E "^ \* (TIMER|TEXTS)"`).
 - Read the routed doc sections in parallel calls.
 - **Docs (README.md, docs/*.md): read the whole section the map points to.** Find it with `^## Heading` (for example `^## Screen flow`); it runs to the next `## ` heading.
-- **Current line ranges** of every banner and `##` heading: `powershell -ExecutionPolicy Bypass -File .gitignore/tools/check_filemap.ps1 -Lines`.
+- **Current line ranges** of every banner and `##` heading: `py -I .gitignore/tools/check_filemap.py --lines`.
 - The same script, run without `-Lines`, checks that this map matches the files (see F).
 
 ### What to read whole, and what always
@@ -63,7 +63,7 @@ This machine runs Windows PowerShell 5.1. Change text files with the Edit tool (
 
 If a script is the only way:
 - keep it ASCII (write special characters as character codes, or as `\u` escapes inside JavaScript strings);
-- after every scripted edit, look at the changed lines with `git diff` and run `check_filemap.ps1`.
+- after every scripted edit, look at the changed lines with `git diff` and run `check_filemap.py`.
 
 ### A. Start here: the task, then what to read
 
@@ -178,7 +178,7 @@ Sub-sections (`###`) you may need, inside the sections above. The map check does
 | The cards of the Category, Topic and Question type pages | `js/menu-art.js`, `css/menu-cards.css`; `docs/DESIGN_COMPONENTS.md`, "Menu page cards" |
 | The "Game words" flashcards (before a quiz) | `js/word-cards.js`, `css/word-cards.css`; `docs/DESIGN_COMPONENTS.md`, "Word cards"; `CONFIG.WORD_CARDS` |
 | The pronunciation button or the audio folder: the code | `WORD AUDIO` in `js/word-audio.js` (`wordAudioButton(word, file)`: a meaning's own recording); `CONFIG.AUDIO_FOLDER` and `AUDIO_EXTENSION`; the rows `vocabRow` (`VOCAB LIST`) and `wordRow` (`QUIZ FLOW`); `showScreenRaw` (`NAVIGATION / MENUS`), `closeModal` (`MODAL`) and `renderVocabList` stop the sound |
-| The pronunciation button or the audio folder: the rest | the `audio*` texts in both languages; the `Vocabulary lists` css (`.audio-btn`); the script line in the page; `docs/GAME_LANGUAGE_AND_LOOK.md` "Word audio"; README Configuration; DESIGN_COMPONENTS Components; the file names must follow `piper15/make_audio.py` and `publish_audio.ps1` |
+| The pronunciation button or the audio folder: the rest | the `audio*` texts in both languages; the `Vocabulary lists` css (`.audio-btn`); the script line in the page; `docs/GAME_LANGUAGE_AND_LOOK.md` "Word audio"; README Configuration; DESIGN_COMPONENTS Components; the file names must follow `piper15/make_audio.py` and `publish_audio.py` |
 | The shape of a question | `docs/QUESTION_TYPES.md` Question types, the renderers, `generateLoremQuestions`, the check script |
 | A screen | its HTML section, `SCREEN_DEPTH`, `showScreen`, the menu tree steps; `docs/GAME_SCREENS.md` Screen flow |
 | The Halloween theme | `css/halloween.css` (tokens and outlines), `halloween*` texts (both languages), `setHalloween` and the Settings rows (`settings.js`), `<head>` script; `docs/GAME_LANGUAGE_AND_LOOK.md` Theme, sound and confetti; DESIGN Light and dark mode; DESIGN_COMPONENTS Components; DESIGN_STATUS Status (texts); the play-through test |
@@ -195,7 +195,7 @@ Sub-sections (`###`) you may need, inside the sections above. The map check does
 Then run:
 
 ```bash
-powershell -ExecutionPolicy Bypass -File .gitignore/tools/check_filemap.ps1
+py -I .gitignore/tools/check_filemap.py
 ```
 
 It must end with `OK`. If the map and the files disagree, fix the one that is wrong and tell the owner.
@@ -215,7 +215,7 @@ It must end with `OK`. If the map and the files disagree, fix the one that is wr
 - `'use strict';` must follow its header (each file needs its own);
 - its header must list exactly the names the file defines (`Provides`) and the names of other files that it uses (`Needs`).
 
-A name used only as an object key, or inside a string or comment, does not count. So when a code file gets a new function, or starts using something from another file, change its header in the same change. The scanner is `jsnames.ps1`.
+A name used only as an object key, or inside a string or comment, does not count. So when a code file gets a new function, or starts using something from another file, change its header in the same change. The scanner is `jsnames.py`.
 
 **Stale names in the docs:** it reports an **error** when a doc names something that is not in the code (the page and `game/js/`), a renamed or removed name:
 - a function name written in backticks with round brackets right after it;

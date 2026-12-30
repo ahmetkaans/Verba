@@ -114,11 +114,11 @@ A grammar topic differs (number of options, bank, Matching instruction): `docs/Q
    - While drafting, mix the shapes of explanations (scene first, "When you ...", "X means ...", a contrast).
    - Give every word a different scene in each question type. The script cannot see the same scene twice (for example the same sentence in Multiple Choice and Fill): look for it in the by-word table of the readable file.
 
-   **To fix a WRITTEN theme** (A1 only: `repetition_propose.py` and `repetition_fix.ps1` read A1 files):
+   **To fix a WRITTEN theme** (A1 only: `repetition_propose.py` and `repetition_fix.py` read A1 files):
    1. `py -I .gitignore/tools/questions/repetition_propose.py --theme <N> --limit 6`. It changes nothing.
       It writes a sheet `.gitignore/drafts/proposals/propose_theme_NN.md` (each sentence filled in with the new word) and a swaps file.
    2. READ every line (clearly wrong? could it also be right? reads well?) and delete the lines you do not accept.
-   3. Apply with `repetition_fix.ps1 -Theme <N> -Swaps <file>`.
+   3. Apply with `repetition_fix.py --theme <N> --swaps <file>`.
    4. Run the repetition report, the check script, `set_versions.py` and the browser load test.
 
    "POOL TIGHT" and "NO CANDIDATE" lines are the owner's decision (a small word pool), never decided silently.
@@ -145,7 +145,7 @@ A grammar topic differs (number of options, bank, Matching instruction): `docs/Q
 5. **Write** only after the owner's go-ahead.
    - First save the whole-bank `bank_index.py` output (no options) in the scratchpad, to compare in step 6.
    - Then small, exact Edit calls: one question per line, inside the array of its key. A glossary meaning goes next to its alphabetical neighbour in the level's file in `game/data/glossary/`.
-   - A whole new theme is written by `.gitignore/tools/questions/build_theme_file.ps1` instead (its glossary words: `merge_glossary.ps1`).
+   - A whole new theme is written by `.gitignore/tools/questions/build_theme_file.py` instead (its glossary words: `merge_glossary.py`).
    - Use the Edit tool, never PowerShell strings.
 6. **Verify the theme:** `py -I .gitignore/tools/check_questions.py --only '<LEVEL>|vocabulary|<N>|'; $LASTEXITCODE` (the number must be 0; end the theme number with `|`).
    Then the whole bank once, with no options. Compare `bank_index.py` before and after: only the intended counts change.
@@ -159,7 +159,7 @@ A grammar topic differs (number of options, bank, Matching instruction): `docs/Q
    - "Written so far" under `docs/QUESTION_BANK.md`, "Content (questions)".
 
    The theme's name is already in `TOPICS_BY_SECTION` (`js/topics.js`; the A1, A2 and B1 vocabulary names exist): look, and add one only for a brand-new topic.
-   Then `powershell -ExecutionPolicy Bypass -File .gitignore/tools/check_filemap.ps1` (must say OK).
+   Then `py -I .gitignore/tools/check_filemap.py` (must say OK).
 9. **Commit** only when asked, with a `CHANGELOG.md` entry (AGENTS.md rule 7).
 
 ## Helper review (drafts of a new theme, and written themes; owner)
@@ -188,7 +188,7 @@ Never read the questions in this chat. `review_sheet.py` does the rest (its head
    - Run the check script; for a new theme run `make_readable.py` again.
 5. **Tell the owner** in a short table: finding, kept or rejected, why. The owner's review stays the last word (the helper is the same kind of model as the writer).
 6. The rubric in the script is a short copy of the Review checklist: change it with the checklist (AGENTS.md rule 11).
-   `blind_sheet.ps1` (answers hidden, the reader picks) is an optional extra for Matching quizzes.
+   `blind_sheet.py` (answers hidden, the reader picks) is an optional extra for Matching quizzes.
 8. **Blind round: optional, not a routine step** (owner, 2026-11-29: after the trial it added little). Only when the owner asks: `blind_packet.py --draft <Prefix>_ALL.json --out-dir <review folder> --packet <PACKETS>/<Prefix>_BLIND.md`.
    The reply is saved as `REPLIES/<Prefix>_BLIND_reply.txt`; score it with `blind_packet.py --score --out-dir <review folder> --findings <reply>`.
 9. **Findings log** (owner): every accepted finding gets a row in `.gitignore/plans/questions/review_findings_log.csv` (columns and rules: the `.md` file beside it).

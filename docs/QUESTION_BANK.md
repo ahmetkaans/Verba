@@ -287,15 +287,15 @@ The script reads the file by its headings, so keep them exactly as in `ORG_A1_WO
 | `repetition_report.py` (`--draft N` / `--theme N` / `--files a.json b.json`) | counts, inside one theme, wrong options and bank words, explanation openings, the "A/An/To X is ..." template, names and 5-word phrases; prints REPEAT when a limit is broken |
 | `repetition_overview.py --limit 6` | one line per A1 theme |
 | `repetition_propose.py --theme N --limit 6` | A1 only; proposes swaps and changes nothing in `game/` |
-| `repetition_fix.ps1` | A1 only; applies a swaps file (`-Swaps`) |
+| `repetition_fix.py` | A1 only; applies a swaps file (`--swaps`) |
 
 - The limits: 6 uses of a wrong option, 6 of an explanation opening, 45 % for the definition template, 6 questions for a name, 3 for a phrase.
 - "-ed / -ing" pair questions (*bored / boring*, *excited / exciting*, *interested / interesting*) need the paired word as a wrong option; the report does not count those.
 - `repetition_propose.py` chooses with running counts, from words of the same theme with the same main word type as the question (the vote of its 4 options). It avoids near words, a hint from *a / an* and a duplicate option set, and never touches a pair question.
-- It writes a sheet (`.gitignore/drafts/proposals/propose_theme_NN.md`, each sentence filled in with the new word) and a swaps file for `repetition_fix.ps1`, and ends with a pool block per word type.
+- It writes a sheet (`.gitignore/drafts/proposals/propose_theme_NN.md`, each sentence filled in with the new word) and a swaps file for `repetition_fix.py`, and ends with a pool block per word type.
 - **Read the sheet:** is the new word clearly wrong, and could it also be right? The tool cannot judge meaning. Weak options are accepted at A1 only (`docs/QUESTION_METHOD.md`, "Level settings").
 - A line that says POOL TIGHT or NO CANDIDATE means the theme has too few words: the owner decides, never silently.
-- `repetition_fix.ps1` refuses a swap unless the word is not the answer and is in the question once.
+- `repetition_fix.py` refuses a swap unless the word is not the answer and is in the question once.
 - After applying: repetition report, check script, `set_versions.py`, load in the browser.
 - **Left as it is:** the number words in theme 1 and the container words (*bottle, glass, cup*) in theme 6; a few words stay at 7 uses.
 - **Open decision:** the definition template in A1 themes 3, 5, 8 and 13 (43 to 45 %) was not changed; it needs a rewrite of explanations the owner has reviewed.

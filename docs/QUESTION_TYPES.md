@@ -151,7 +151,7 @@ Do these in order, and change **everything in the same commit**.
    - use the existing note mechanism (`submitAnswer(..., note)` with `{ key, params }`, shown by `noteText()`);
    - add the approved sentence to `docs/DESIGN_STATUS.md`, "Status";
    - check that the feedback box does not already say the same thing in another line (`docs/DECISIONS.md`: say each fact once).
-5. **Headers and the file map** (AGENTS.md rule 12): update `Provides` / `Needs` in the headers of the code files, add new function names to the Banner table row, and run `check_filemap.ps1`.
+5. **Headers and the file map** (AGENTS.md rule 12): update `Provides` / `Needs` in the headers of the code files, add new function names to the Banner table row, and run `check_filemap.py`.
 6. **The check script** (rule 13):
    - check the shape (check 4) and compare the new values with the existing rules (for `accept`: checks 14 and 15);
    - print it in `--worksheet`;

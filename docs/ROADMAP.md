@@ -155,7 +155,7 @@ Also open:
 - A multi-file game cannot be opened from phone storage (reports, not tested: Android gives files `content://` addresses, so relative links fail; iOS restricts local files).
 
 ### Item 14: helper agents and a file map
-- **a) File map. Built:** `docs/FILE_MAP.md`, "File map". `.gitignore/tools/check_filemap.ps1` checks it both ways (AGENTS.md rule 12).
+- **a) File map. Built:** `docs/FILE_MAP.md`, "File map". `.gitignore/tools/check_filemap.py` checks it both ways (AGENTS.md rule 12).
 - **b) Helper agents for bulk, read-only jobs. Dropped (owner):** they were very heavy on the context window. The rule and its one exception: AGENTS.md rule 20.
   - A helper is not for small edits, writing or translating text, or anything that depends on the owner's decisions or exact wording: those stay in the main conversation.
   - A helper never commits or changes files unless the owner says so.

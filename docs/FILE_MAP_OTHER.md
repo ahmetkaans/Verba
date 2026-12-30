@@ -92,9 +92,9 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 | `.gitignore/tools/test_sync_check.py` | self-test of `sync_check.py` on broken copies of `game/` and on made-up doc paths |
 | `.gitignore/tools/awl_check.py` | checks the Academic Word List questions and meanings in `game/data/awl/` (and that they match the drafts) |
 | `.gitignore/tools/test_awl_check.py` | self-test of `awl_check.py` on broken copies of the AWL data |
-| `.gitignore/tools/check_filemap.ps1` | file map check, also for stale function and constant names in the docs; run after any structural change or doc edit (F) |
-| `.gitignore/tools/test_check_filemap.py` | self-test of the split-docs part of `check_filemap.ps1`, on a scratch copy of the docs and the game |
-| `.gitignore/tools/lib/jsnames.ps1` | the scanner behind the header check of `check_filemap.ps1`; not run by hand |
+| `.gitignore/tools/check_filemap.py` | file map check, also for stale function and constant names in the docs; run after any structural change or doc edit (F) |
+| `.gitignore/tools/test_check_filemap.py` | self-test of the split-docs part of `check_filemap.py`, on a scratch copy of the docs and the game |
+| `.gitignore/tools/lib/jsnames.py` | the scanner behind the header check of `check_filemap.py`; not run by hand |
 | `.gitignore/tools/set_versions.py` | puts a fingerprint after `?v=` on every local file link of `game/index.html`; `--check` only reports |
 | `.gitignore/tools/test_set_versions.py` | golden test of `set_versions.py` on a fixture game |
 | `.gitignore/tools/doc_check.py` | size limits and dead heading pointers of the working docs (owner); `--all`, `--save-baseline` |
@@ -104,6 +104,18 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 | `.gitignore/tools/word_lookup.py` | is a word in the word lists of a level, at which level and in which word types (`load_types`, `lookup`, `unknown_words`); checks a sentence or a source file; read-only, nothing generated |
 | `.gitignore/tools/test_word_lookup.py` | self-test of `word_lookup.py` on a made-up project folder |
 | `.gitignore/tools/lib/tool_common.py` | the shared file helpers of the Python tools (owner): `read_text`, `read_lines`, `strip_parens`, `norm`, `ci_in`, `uniq`, `test_pair`, `sort_key`, `get_words` |
+| `.gitignore/tools/lib/safefiles.py` | whole-file writes and strict JSON reading for the tools that change files |
+| `.gitignore/tools/lib/porttest.py` | the harness of the tests of the tools ported from PowerShell (scratch projects, golden records) |
+| `.gitignore/tools/golden/ports/` | what the PowerShell originals printed and wrote, recorded for `lib/porttest.py` |
+| `.gitignore/tools/test_publish_audio.py` | self-test of `publish_audio.py` on made-up recordings |
+| `.gitignore/tools/test_wav_to_mp3.py` | self-test of `wav_to_mp3.py` on made-up tones |
+| `.gitignore/tools/test_backup.py` | self-test of `backup.py` on a made-up project |
+| `.gitignore/tools/test_run_all_tests.py` | self-test of the daily skip of `run_all_tests.py` |
+| `.gitignore/tools/questions/test_make_draft_kit.py` | self-test of `make_draft_kit.py` |
+| `.gitignore/tools/questions/test_blind_sheet.py` | self-test of `blind_sheet.py` |
+| `.gitignore/tools/questions/test_repetition_fix.py` | self-test of `repetition_fix.py` |
+| `.gitignore/tools/questions/test_build_theme_file.py` | self-test of `build_theme_file.py` |
+| `.gitignore/tools/questions/test_merge_glossary.py` | self-test of `merge_glossary.py` |
 | `.gitignore/tools/lib/copied_clue.py` | how a Matching meaning copies a pop-up meaning; used by check 44 and by `bulk.py` |
 | `.gitignore/tools/test_tool_common.py` | self-test of `tool_common.py`; fails when a tool defines its own copy again |
 
@@ -121,7 +133,7 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 - `run_all_tests.py` runs its steps side by side (`--jobs`; the two that use the live drafts run alone). It runs the self-tests, `golden.py check`, `test_golden`, `test_draft_check`, `test_pool_check`, `test_risk_table`, `test_theme_gate`, `test_grammar_tools`, `test_review_tool`,
   the whole-bank question check, `sync_check`, the file map and the version numbers.
 - `doc_check.py`: what `doc_check_baseline.json` lists is a warning, anything new is an error. `--save-baseline` prints what it adds.
-- `jsnames.ps1` finds the names a code file defines and the names it uses from other files.
+- `jsnames.py` finds the names a code file defines and the names it uses from other files.
 - `set_versions.py`: a browser then never mixes old and new files. Exit code 1 from `--check` means a number is missing or old. Run it after any change in `game/` and before a commit.
 - `test_set_versions.py` plays a fixture (LF, CRLF, non-ASCII, an old number, an external link, a missing file) against `golden/set_versions/transcript.txt`.
 - `test_check_filemap.py`: a missing heading, an unlisted heading, a wrong file and a missing file must each fail.
@@ -171,12 +183,14 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 
 | File | What and when |
 |---|---|
-| `.gitignore/tools/serve.ps1` | private, read-only static server for the browser pane (`-Port`, default 8765); started by `.claude/launch.json`; `/` leads to `/game/index.html` |
-| `.gitignore/tools/backup.ps1` | copies the project (with `.git` and `.gitignore/`) and the memory notes into a new dated folder, by default on `D:`; never deletes or overwrites |
-| `.gitignore/tools/serve_test.ps1` | private test server for any folder (also a split one); `?playtest` adds the play-through test (README Testing) |
+| `.gitignore/tools/serve.py` | private, read-only static server for the browser pane (`--port`, default 8765); started by `.claude/launch.json`; `/` leads to `/game/index.html` |
+| `.gitignore/tools/backup.py` | copies the project (with `.git` and `.gitignore/`) and the memory notes into a new dated folder, by default on `D:`; never deletes or overwrites |
+| `.gitignore/tools/lib/httpserve.py` | the shared server part of `serve.py` and `serve_test.py` |
+| `.gitignore/tools/test_serve.py` | self-test of both servers |
+| `.gitignore/tools/serve_test.py` | private test server for any folder (also a split one); `?playtest` adds the play-through test (README Testing) |
 | `.gitignore/tools/playthrough.js` | the play-through test: every question type, the timer, pop-ups, language and settings through the real screens (README Testing) |
 
-`serve.ps1` also shows mock-ups in `.gitignore/drafts/mockups/`. The play-through test is run by `serve_test.ps1`. Neither server nor test is part of the game.
+`serve.py` also shows mock-ups in `.gitignore/drafts/mockups/`. The play-through test is run by `serve_test.py`. Neither server nor test is part of the game.
 
 ### Question check and gate
 
@@ -205,15 +219,15 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 | `.gitignore/tools/questions/blueprint_solve.py` | PROPOSES the blueprint of an A2+ vocabulary theme from the approved plan and the word files |
 | `.gitignore/tools/questions/blueprint_check.py` | checks a theme's blueprint before any sentence is written (`--file <blueprint> --level A2 [--detail]`) |
 | `.gitignore/tools/questions/blueprint_check_selftest.py` | 31 cases for `blueprint_check.py`, in one process (`RESULT: 31 passed, 0 failed`) |
-| `.gitignore/tools/questions/make_draft_kit.ps1` | writes `draft_kit_<LEVEL>.md` from the `ORG_<LEVEL>_WORDS.md` files (`-Level A2`) |
+| `.gitignore/tools/questions/make_draft_kit.py` | writes `draft_kit_<LEVEL>.md` from the `ORG_<LEVEL>_WORDS.md` files (`--level A2`) |
 | `.gitignore/tools/questions/build_org_words.py` | builds `ORG_<LEVEL>_WORDS.md` from the raw list, an assignment file and a template; stops on any gap or double; `--prove <ORG file>` rebuilds an existing one |
 | `.gitignore/tools/questions/pick_options.py` | chooses the wrong options of one theme from hand-vetted candidates (`<N> [--write] [--view]`); lists what it cannot fill |
 | `.gitignore/tools/questions/bulk.py` | unattended bulk drafting of vocabulary themes, any level (`run`, `capacity`, `build`, `feasible`, `pick` (`--only`, `--thorough`), `preview`, `lint`, `groups`, `check`, `recheck`, `view`, `fix`, `packet`); writes a run log |
 | `.gitignore/tools/questions/test_bulk.py` | self-tests of `bulk.py` on a made-up theme in a temporary folder |
 | `.gitignore/tools/questions/draft_check.py` | ONE command for the whole draft check of a theme (owner), one PASS / FAIL line per stage and a verdict |
 | `.gitignore/tools/questions/test_draft_check.py` | regression test: `draft_check.py` reports what the single tools report, for every draft theme |
-| `.gitignore/tools/questions/build_theme_file.ps1` | builds the game data file of ONE vocabulary theme from its four draft files (dry run with `-OutDir`, `-Apply` writes) |
-| `.gitignore/tools/questions/merge_glossary.ps1` | puts the glossary drafts of new themes into the level's glossary file (dry run with `-OutDir`, `-Apply` writes) |
+| `.gitignore/tools/questions/build_theme_file.py` | builds the game data file of ONE vocabulary theme from its four draft files (dry run with `--out-dir`, `--apply` writes) |
+| `.gitignore/tools/questions/merge_glossary.py` | puts the glossary drafts of new themes into the level's glossary file (dry run with `--out-dir`, `--apply` writes) |
 
 **Pool check**
 - Per word type: how many level wrong options the planned questions need, and whether the theme can supply them with each word used at most 6 times.
@@ -232,14 +246,14 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 
 **Draft kit and draft check**
 - The kit holds the level rule, the order of work, look-alike words in no list up to the level, limited word types, and every word of the level and lower levels.
-- `make_draft_kit.ps1` refuses A1 (its kit is older and kept).
+- `make_draft_kit.py` refuses A1 (its kit is older and kept).
 - `py -I .gitignore/tools/questions/draft_check.py --prefix A2_vocabulary_1` runs: readable file, blueprint check, question check, repetition report, option check and (with `--sheet-dir`) the review sheet.
 - A grammar draft skips the option check (closeness of meaning does not apply; a reader judges the wrong options).
 - `test_draft_check.py` also checks that the readable file is the one `make_readable.py` writes.
 
 **Writing into the game**
-- `build_theme_file.ps1 -Number <N> [-Level A1]` then checks: pure ASCII, 16 keys, equal to the joined draft. It refuses to overwrite a theme file.
-- `merge_glossary.ps1 -Themes "11,12,13" [-Level A1]` appends new words, replaces entries in place and prints every replaced one for the owner to approve.
+- `build_theme_file.py --number <N> [--level A1]` then checks: pure ASCII, 16 keys, equal to the joined draft. It refuses to overwrite a theme file.
+- `merge_glossary.py --themes "11,12,13" [--level A1]` appends new words, replaces entries in place and prints every replaced one for the owner to approve.
 
 ### Review and repetition tools
 
@@ -251,7 +265,7 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 | `.gitignore/tools/questions/test_blind_packet.py` | self-tests of `blind_packet.py` on made-up questions |
 | `.gitignore/tools/questions/review_tool.py` | an external review round: `changes` (before and after sheet), `claims` (fixed / rejected / open), `try` (edits on a temporary copy), `repeat` (repetition against the last commit) |
 | `.gitignore/tools/questions/test_review_tool.py` | self-tests of `review_tool.py` on made-up questions; run by `run_all_tests.py` |
-| `.gitignore/tools/questions/blind_sheet.ps1` | the blind-solve sheet of a draft and its answer key; now only an optional extra for Matching quizzes |
+| `.gitignore/tools/questions/blind_sheet.py` | the blind-solve sheet of a draft and its answer key; now only an optional extra for Matching quizzes |
 | `.gitignore/tools/questions/risk_table.py` | READ-ONLY table of second-answer risks in a draft; it says where to look, the reader judges |
 | `.gitignore/tools/questions/test_risk_table.py` | regression test of `risk_table.py` |
 | `.gitignore/tools/questions/option_check.py` | closeness audit of the wrong options of one theme or one draft file (`--theme N`, `--level A2`, `--file <draft>`, `--detail`) |
@@ -260,7 +274,7 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 | `.gitignore/tools/questions/repetition_report.py` | repetition inside one theme (`--draft N`, `--theme N`, `--files a.json b.json`) |
 | `.gitignore/tools/questions/repetition_overview.py` | one line per A1 theme with the repetition numbers (`--limit 6`) |
 | `.gitignore/tools/questions/repetition_propose.py` | proposes replacements for repeated wrong options of a written A1 theme; changes no game file |
-| `.gitignore/tools/questions/repetition_fix.ps1` | A1 only: lists the repeated wrong options of a written theme, or applies a swaps file (`-Swaps`) to the theme file |
+| `.gitignore/tools/questions/repetition_fix.py` | A1 only: lists the repeated wrong options of a written theme, or applies a swaps file (`--swaps`) to the theme file |
 | `.gitignore/tools/questions/test_grammar_tools.py` | self-test of the grammar rules of the draft tools on made-up drafts; run by `run_all_tests.py` |
 
 **Readable file and sheets**
@@ -270,7 +284,7 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 - `--packet` goes further (not in the original): the SENSE pass, the suitability, difficulty and copied-meaning points and one more planted question (`docs/ADDING_QUESTIONS.md`, "Helper review").
 - Grammar drafts have their own rubric and planted questions (written for "To be"; a new topic needs its own) and show the Matching instruction and `accept`.
 - They add the writer's notes `<Prefix>_review.txt` (rival forms, mistake list, acceptable forms) and the pop-up (findings `P | ...`).
-- `blind_sheet.ps1`: `<Prefix>_BLIND.md` (questions and options shuffled, no answers or explanations, reader instructions) and `<Prefix>_BLIND_KEY.json` (writer only).
+- `blind_sheet.py`: `<Prefix>_BLIND.md` (questions and options shuffled, no answers or explanations, reader instructions) and `<Prefix>_BLIND_KEY.json` (writer only).
 - When it is used: docs/ADDING_QUESTIONS.md "Helper review", step 6.
 
 **Risk table and option check**
@@ -284,7 +298,7 @@ docs/ROADMAP.md lists every item number in "All items", so every "Roadmap item N
 - New per-quiz limits there, Matching not counted: a name in at most 2 questions, the same first two words in at most 2.
 - `repetition_overview.py` runs `repetition_report.py` in the same process.
 - `repetition_propose.py --theme N --limit 6` (optional `--out`, `--sheet`) writes the review sheet and the swaps file into `.gitignore/drafts/proposals/`.
-- `repetition_fix.ps1` takes `-Theme <N> [-Limit 6]`. A swap is applied only when safe; a backup goes to `%TEMP%`. Run the question check after it.
+- `repetition_fix.py` takes `--theme <N> [--limit 6]`. A swap is applied only when safe; a backup goes to `%TEMP%`. Run the question check after it.
 - `test_grammar_tools.py` covers `repetition_report`, `draft_check`, `make_readable` and `review_sheet`: each rule works for grammar and leaves vocabulary alone.
 
 ### Golden outputs and frozen originals
@@ -365,7 +379,7 @@ The Python question tools are ports of PowerShell scripts. The originals are ret
 | `.gitignore/plans/audio/audio_pronunciation_log.md` | private: every pronunciation problem so far; read before making audio, add every new mistake |
 | `.gitignore/plans/audio/PLAN_audio_words.md` | private: decisions, licence facts and the credit text of the word audio (history; the workflow is in the guide) |
 | `.gitignore/audio/piper15/` | private: the new Piper in `venv/` with our scripts |
-| `.gitignore/audio/tools/publish_audio.ps1` | private: copies the waiting recordings from the theme folders to `game/audio/` and rebuilds `index.json` |
+| `.gitignore/audio/tools/publish_audio.py` | private: copies the waiting recordings from the theme folders to `game/audio/` and rebuilds `index.json` |
 | `.gitignore/audio/recordings/` | private: all the audio work, one `<LEVEL>_VOICES/` folder per level, holding what is not published yet |
 | `.gitignore/archive/audio/` | private, history only: the old settings tests, A1 takes and problem words, the A1 remake round and blind tests |
 | `.gitignore/audio/voices/amy/` | private, not ours: the Amy voice; its licence is NOT settled |
@@ -377,12 +391,12 @@ The Python question tools are ports of PowerShell scripts. The originals are ret
 
 **`piper15/`** (piper-tts 1.8.0)
 - `make_audio.py` makes the recordings of a level's vocabulary themes in stages (first used for A2, into `recordings/A2_VOICES/`).
-- `wav_to_mp3.ps1` converts them. `make_fixes.py` (with `audiolib.py`) makes variants of reported words into `recordings/<LEVEL>_VOICES/_variants/<word>/`.
+- `wav_to_mp3.py` converts them. `make_fixes.py` (with `audiolib.py`) makes variants of reported words into `recordings/<LEVEL>_VOICES/_variants/<word>/`.
 - `make_variants.py` was for the A1 round; `AUDIO_GUIDE.md` still points to it for a word that sounds wrong.
 - None of them plays anything unless asked. The A1 round (`round1/`, the 54 remade words) and the blind tests (`tests/`) are in `.gitignore/archive/audio/piper15/`.
 
 **Other audio folders**
-- `publish_audio.ps1` stops on two takes of one word and lists existing different files for the owner to decide.
+- `publish_audio.py` stops on two takes of one word and lists existing different files for the owner to decide.
 - `recordings/`: `A1_VOICES/` (empty: all published) and `A2_VOICES/` (waiting words and takes), `README_VOICE.md` (index and status).
 - `voices/amy/`: `en_US-amy-medium.onnx` and its json, the helper json copies made for the old Piper, a copy of the model card. Shared by both Pipers; licence: plan, decision 7.
 - `licence_evidence/`: the model card, Piper's licence pages and fingerprints of the voice files.
@@ -391,7 +405,7 @@ The Python question tools are ports of PowerShell scripts. The originals are ret
 
 | File | What and when |
 |---|---|
-| `.gitignore/archive/tools/serve.ps1` | the old test server (served only an `index.html` in the project folder), replaced by `serve_test.ps1` |
+| `.gitignore/archive/tools/serve.ps1` | the old test server (served only an `index.html` in the project folder), replaced by `serve_test.py` |
 | `.gitignore/archive/tools/batch_themes_11_14/` | the batch helpers that wrote the A1 themes 11 to 14; retired, the themes are written |
 | `.gitignore/archive/tools/dryrun_split.ps1` | dry run of the folder split into a scratch folder, with the text proofs |
 | `.gitignore/archive/tools/split_css.ps1` | folder split step 2: cut the old `<style>` block into the five css files |

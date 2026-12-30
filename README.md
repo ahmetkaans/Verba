@@ -170,19 +170,19 @@ A preview of the file (a `data:` address, or a file shown as a snapshot) blocks 
 1. Start the private test server. It serves the game folder `game/` at `http://localhost:8766/`:
 
 ```
-powershell -ExecutionPolicy Bypass -File .gitignore/tools/serve_test.ps1
+py -I .gitignore/tools/serve_test.py
 ```
 
 2. Open that address and test.
 3. Clear the test storage afterwards (`localStorage.clear()` in the console).
-4. Stop the server (Ctrl+C, or end its PowerShell process).
+4. Stop the server (Ctrl+C, or end its Python process).
 
 - The server never serves a cached page, so a reload always shows the latest `index.html`.
-- If it says the port is busy, an old server is still running: stop it, or start another with `-Port 8767` and open that port.
+- If it says the port is busy, an old server is still running: stop it, or start another with `--port 8767` and open that port.
 - If it was started hidden (for example by an assistant), stop it with:
 
 ```
-Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" | Where-Object { $_.CommandLine -like '*serve_test.ps1*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
+Get-CimInstance Win32_Process -Filter "Name='python.exe' OR Name='py.exe'" | Where-Object { $_.CommandLine -like '*serve_test.py*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
 ```
 
 - The tool is private (in `.gitignore/tools/`) and only for testing; players never need it.
@@ -222,14 +222,14 @@ The box sits in the bottom right corner of every screen, marked "TEST ONLY":
 5. Run the file map check and the play-through test.
 
 ### Play-through test
-Start the test server with the same command as above and open the address with `?playtest` at the end. `-Root <folder>` serves another folder. The server adds the test (`.gitignore/tools/playthrough.js`) to the page; the files on disk are never changed.
+Start the test server with the same command as above and open the address with `?playtest` at the end. `--root <folder>` serves another folder. The server adds the test (`.gitignore/tools/playthrough.js`) to the page; the files on disk are never changed.
 
 - About 6 seconds after the page loads, `window.__playtest.summary` holds the result. There should be no errors in the browser console.
 - Every check should pass. A failure is looked into before anything else; an outdated check is updated only when the new behavior is wanted.
 - The number of checks changes a little when a theme is written, and grows with new tests.
 - The test finds the first theme that is still lorem ipsum by itself (the name LOREM at the top of the test file), so writing a new theme needs no change to it.
 - It uses only the game's global names, so it must work the same after files are split; run it before and after every split step.
-- Stop the server as above, with `'*serve_test.ps1*'` in the filter.
+- Stop the server as above, with `'*serve_test.py*'` in the filter.
 
 What it covers:
 
@@ -244,7 +244,7 @@ What it covers:
 ### Checks after a change
 - **Questions or the check script:** run `py -I .gitignore/tools/check_questions.py`. Expect 0 errors. Read the warnings that `.gitignore/tools/questions/check_brief.py` lists as new (`docs/CHECK_SCRIPT.md`, "Known warnings").
 - **The check script itself:** also run `py -I .gitignore/tools/test_check_questions.py`. Every test must say PASS and the last line `0 failed` (`docs/CHECK_SCRIPT.md`, "Changing the script").
-- **Structural change** (a banner, function, id, doc heading or file added, removed, renamed or moved): run `check_filemap.ps1`. Expect 0 errors and 0 warnings (`docs/FILE_MAP.md`, "File map", F).
+- **Structural change** (a banner, function, id, doc heading or file added, removed, renamed or moved): run `check_filemap.py`. Expect 0 errors and 0 warnings (`docs/FILE_MAP.md`, "File map", F).
 - The file map check also reports function and constant names written in the docs that no longer exist in the code, so run it after editing docs that name code too. Its `-Lines` option prints the current line ranges.
 
 ### Checking a work folder
@@ -252,9 +252,9 @@ For a separate working copy of another branch, point the tools at it:
 
 | Tool | Option |
 |---|---|
-| `check_filemap.ps1` | `-Work <work>` (it finds the page, the css files and the notes there; the private files are still looked for in the main folder) |
+| `check_filemap.py` | `--work <work>` (it finds the page, the css files and the notes there; the private files are still looked for in the main folder) |
 | `check_questions.py` | `--html <work>\game\index.html` |
-| `serve_test.ps1` | `-Root <work>\game` |
+| `serve_test.py` | `--root <work>\game` |
 
 The self-tests (`test_check_questions.py`) always run from the main folder, because the private tools live only there.
 
@@ -276,11 +276,11 @@ Every change must work in both ways: from the folder on a PC, offline, and on a 
 3. No `fetch`, no ES modules (`import`, `type="module"`), nothing that works only from a website or only from a folder.
 4. No file or class names with `ad(s)`, `banner`, `sponsor`, `tracker` or `popup` (adblockers).
 5. The only outside request is the Inter font.
-6. The play-through test passes on the served folder (`serve_test.ps1`, a real web address) **and** the page opens by double-click from the folder (`file://`), with no console errors in either.
+6. The play-through test passes on the served folder (`serve_test.py`, a real web address) **and** the page opens by double-click from the folder (`file://`), with no console errors in either.
 7. Saved settings belong to the web address, so a new address starts fresh.
 8. Every local link in the page carries a version number (`?v=` and a fingerprint of the linked file): run `set_versions.py` after changing any file in `game/`, and `set_versions.py --check` must say OK before a commit.
 
-`check_filemap.ps1` already checks lower case names of the code files and that the page loads every file. It does not check the other points, so read them yourself.
+`check_filemap.py` already checks lower case names of the code files and that the page loads every file. It does not check the other points, so read them yourself.
 
 ### Publishing
 - **GitHub Pages** (owner): the workflow `.github/workflows/pages.yml` uploads the `game/` folder on every push to `main`. There is no build step.

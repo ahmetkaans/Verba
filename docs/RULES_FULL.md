@@ -76,14 +76,14 @@ What to read for each kind of task: AGENTS.md, "What to read (and what not)".
 13. **Keep the question check script and its guide true.** Enforced by scripts: full text in Appendix A.
 
 ## Rule 14: audio
-14. **Audio (the word recordings).** Recordings are made with the new Piper only (`.gitignore/audio/piper15/`) and published with `.gitignore/audio/tools/publish_audio.ps1`.
+14. **Audio (the word recordings).** Recordings are made with the new Piper only (`.gitignore/audio/piper15/`) and published with `.gitignore/audio/tools/publish_audio.py`.
     - The old Piper and its scripts are retired to the archive and never used again (owner).
     - Recordings workspace: `.gitignore/audio/recordings/`. The one guide: `.gitignore/plans/audio/AUDIO_GUIDE.md`. Every pronunciation problem: `.gitignore/plans/audio/audio_pronunciation_log.md`. Before any audio work (making, listening, fixing, copying, deleting) read both.
     - (a) **An approved recording is never regenerated** (Piper is random: the same word made twice sounds different). To change a word, `make_fixes.py` makes takes, the owner chooses, and the chosen take is copied (owner).
-    - (b) **A theme is made only into its folder in `<LEVEL>_VOICES/`** (`.gitignore/audio/piper15/make_audio.py` never writes into `game/audio/`); only `publish_audio.ps1` copies approved files to `game/audio/`.
-    - (c) **One word, one file.** A word with one pronunciation has one recording. While it is unpublished, an identical copy is in the folder of every theme that tests the word; once it is published, `game/audio/` holds it. The recording script copies it instead of making it again; `publish_audio.ps1` stops on two different takes in the theme folders.
-    - **Finished audio files** go to `.gitignore/archive/audio/` without asking (owner): a word's takes as soon as its choice is in place, its theme and `_made/` copies when it is published (`publish_audio.ps1` does this itself).
-    - **Publishing never overwrites silently:** when a file already exists in `game/audio/` with a different take, `publish_audio.ps1` says so and the owner decides (keep, replace with `-Replace`, or it is another pronunciation of the word).
+    - (b) **A theme is made only into its folder in `<LEVEL>_VOICES/`** (`.gitignore/audio/piper15/make_audio.py` never writes into `game/audio/`); only `publish_audio.py` copies approved files to `game/audio/`.
+    - (c) **One word, one file.** A word with one pronunciation has one recording. While it is unpublished, an identical copy is in the folder of every theme that tests the word; once it is published, `game/audio/` holds it. The recording script copies it instead of making it again; `publish_audio.py` stops on two different takes in the theme folders.
+    - **Finished audio files** go to `.gitignore/archive/audio/` without asking (owner): a word's takes as soon as its choice is in place, its theme and `_made/` copies when it is published (`publish_audio.py` does this itself).
+    - **Publishing never overwrites silently:** when a file already exists in `game/audio/` with a different take, `publish_audio.py` says so and the owner decides (keep, replace with `--replace`, or it is another pronunciation of the word).
     - (d) **A word with more than one pronunciation uses the pronunciation of the meaning used in the theme.** This needs a naming rule, glossary links, tool support and a game change that are not built, so ask the owner when such a word appears.
     - (e) **Learn from the log:** before making audio read the log; after the owner listens, add every new mispronunciation, so the next level avoids it.
     - Changing an audio tool or file name rule means updating the guide, the tool's header and `docs/GAME_LANGUAGE_AND_LOOK.md`, "Word audio", together (rule 11).
@@ -160,22 +160,23 @@ These rules are checked by a script, so a session runs the command and reads onl
 
 12. **Keep the file map true.** The "File map" (`docs/FILE_MAP*.md`) must always match the files.
     - In the same change, update it whenever you add, remove, rename or move a section banner, function, HTML id, data file, code file, CSS section anchor, doc heading or file that the map lists, or change what it says lives where.
-    - Then run `powershell -ExecutionPolicy Bypass -File .gitignore/tools/check_filemap.ps1`; it must say OK before you hand over. If the map and the files disagree, fix the one that is wrong and tell the owner (rule 10).
+    - Then run `py -I .gitignore/tools/check_filemap.py`; it must say OK before you hand over. If the map and the files disagree, fix the one that is wrong and tell the owner (rule 10).
 13. **Keep the question check script and its guide true.** When you add, change or remove a check, an option, a number or a file format the script depends on, update in the same change: the script's header, the guide (`docs/CHECK_SCRIPT.md`, "Check script"), the list the script prints with `--checks`, the self-test cases, and every place that quotes the expected result.
     - Run the self-tests and compare the real bank's report before and after: it must stay the same unless the change is meant to change it, and then tell the owner what changed.
     - Never weaken a check to make a question pass.
 16. **Four habits**, parts (c) and (d) (parts (a) and (b) are in the rules above).
     - **(c) Keep data and asset wiring synchronized, checked by a script, not by memory.** These must agree whenever content changes: theme registration (`js/topics.js`), the question files and their `<script>` tags, the glossary meanings, the audio files in `game/audio/` and `index.json`, the bank index, the file map and the version numbers.
-      - `check_questions.py`, `check_filemap.ps1`, `set_versions.py --check` and `sync_check.py` do this. Run `py -I .gitignore/tools/run_all_tests.py` after every content change.
+      - `check_questions.py`, `check_filemap.py`, `set_versions.py --check` and `sync_check.py` do this. Run `py -I .gitignore/tools/run_all_tests.py` after every content change.
       - `sync_check.py` checks registration <-> data files <-> script tags <-> glossary <-> recordings <-> `index.json`, and every path and script name in AGENTS.md, README.md and docs/*.md. It fails only for ACTIVE themes (pending or unpublished content is info); a missing doc path always fails.
     - **(d) Optimize safely, with zero regressions.** Make small, focused, backward-compatible changes (old flags and output formats keep working); never rewrite a working module when a targeted fix works.
       - Never weaken a pedagogical check, a repetition cap or a CEFR vocabulary ceiling to make a question or a test pass.
-      - After ANY change to a script or to game code run the whole regression suite and report the result: **one command: `py -I .gitignore/tools/run_all_tests.py`** (the script lists its own steps; `--quick` skips the slow steps and is for working; a full run is needed before a report). For game code also the browser load test (README "Testing"). A change that breaks any of them is fixed or reverted before it is shown.
+      - After ANY change to a script or to game code run the whole regression suite and report the result: **one command: `py -I .gitignore/tools/run_all_tests.py`** (the script lists its own steps;
+        a self-test whose tool and test data did not change since it last passed is left out, `--all` runs it too (owner, 2026-12-30); `--quick` skips the slow steps and is for working; a full run is needed before a report). For game code also the browser load test (README "Testing"). A change that breaks any of them is fixed or reverted before it is shown.
 
 ### The two-tier gate (rule 7)
 Script: `.gitignore/tools/questions/theme_gate.py` (owner). Self-test: `questions/test_theme_gate.py` (a step of `run_all_tests.py`).
-- `--tier fast` (a few seconds) runs the whole-bank question check, `sync_check.py`, `set_versions.py --check`, `check_filemap.ps1` and the repetition check; with `--prefix <Prefix>`, `draft_check.py` first.
-- `--tier full` runs the draft check (with `--prefix`), `run_all_tests.py` without `--quick` (the suite already contains the bank, sync, versions and file-map steps, so they are not run twice) and the repetition check.
+- `--tier fast` (a few seconds) runs the whole-bank question check, `sync_check.py`, `set_versions.py --check`, `check_filemap.py` and the repetition check; with `--prefix <Prefix>`, `draft_check.py` first.
+- `--tier full` runs the draft check (with `--prefix`), `run_all_tests.py --all` without `--quick` (the suite already contains the bank, sync, versions and file-map steps, so they are not run twice) and the repetition check.
 - The repetition check (`review_tool.py repeat`): in a game theme changed since the last commit, no wrong option used more than 6 times may be used more than before.
 - Every stage must report an item count above zero (quizzes, links, rows, suite steps, draft questions): a check that read nothing never passes (`docs/QUESTION_LESSONS.md`, lesson 9).
 - The output is one verdict line, one counts line and only the failing lines.
